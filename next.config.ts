@@ -19,7 +19,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
+  cacheComponents: false,
   output: 'standalone',
   images: {
     remotePatterns: [

@@ -5,7 +5,6 @@ import { getLiveComparisonData } from '@/lib/data/attractions';
 import { HeroSavingsInfographic } from '@/components/TravelVisualInfographics';
 import { HomeComparisonShowcase } from '@/components/HomeComparisonShowcase';
 
-export const instant = false;
 
 export async function generateMetadata({
   params,
