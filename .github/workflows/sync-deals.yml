@@ -1,0 +1,31 @@
+name: The Live Time - Automated Deal & Catalog Sync
+on:
+  schedule:
+    # Every 6 hours (4x/day): Cuelinks + LinkMyDeals incremental + 5 rotating Viator cities
+    - cron: '15 */6 * * *'
+    # Twice daily (every 12 hours): Feedico Free-tier sync
+    - cron: '45 */12 * * *'
+    # Weekly Sunday 03:00 UTC: Full LinkMyDeals reconciliation
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine Sync Mode
+        id: mode
+        run: |
+          if [ "${{ github.event.schedule }}" = "45 */12 * * *" ]; then
+            echo "endpoint=https://thelivetime.com/api/cron/sync-deals?mode=feedico" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.schedule }}" = "0 3 * * 0" ]; then
+            echo "endpoint=https://thelivetime.com/api/cron/sync-deals?mode=coupons&full=1" >> $GITHUB_OUTPUT
+          else
+            echo "endpoint=https://thelivetime.com/api/cron/sync-deals?mode=fast" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Execute Sync
+        run: |
+          curl --fail --silent --show-error --max-time 60 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ steps.mode.outputs.endpoint }}"
