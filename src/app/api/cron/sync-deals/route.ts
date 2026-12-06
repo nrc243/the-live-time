@@ -149,7 +149,7 @@ export async function GET(request: Request) {
         await saveCheckpoint('cron_router', nextIdx, 1, null);
       }
 
-      // 1A. Cuelinks Travel Category (1 page of 40 offers per invocation to stay < 50 subrequests)
+      // 1A. Cuelinks Travel Category
       if (activeSlice === 'cuelinks_cat') {
         try {
           const cp = await getCheckpoint('cuelinks_cat');
@@ -193,7 +193,7 @@ export async function GET(request: Request) {
         }
       }
 
-      // 2. LinkMyDeals Incremental Delta Sync
+      // 2. LinkMyDeals (paginated initial sync -> automatic incremental delta sync)
       if (activeSlice === 'linkmydeals') {
         try {
           const cp = await getCheckpoint('linkmydeals');
@@ -201,18 +201,26 @@ export async function GET(request: Request) {
             ? Number(cp.last_extract_unix)
             : undefined;
           const useIncremental = !forceFull && Boolean(lastUnix);
+          const startOffset = useIncremental ? 0 : Number(cp.cursor_index || 0);
           const nextUnix = Math.floor(Date.now() / 1000);
 
           const lmd = await pullSyncLinkMyDealsOffers({
             incremental: useIncremental,
             lastExtractUnix: lastUnix,
+            startOffset,
+            maxOperations: 20,
           });
 
-          await saveCheckpoint('linkmydeals', 0, 1, nextUnix);
+          if (!useIncremental && lmd.hasMore) {
+            await saveCheckpoint('linkmydeals', lmd.nextOffset, 1, null);
+          } else {
+            await saveCheckpoint('linkmydeals', 0, 1, nextUnix);
+          }
 
           report.linkmydeals = {
             ok: true,
             incremental: useIncremental,
+            startOffset,
             ...lmd,
           };
           totalChanges +=
@@ -222,7 +230,7 @@ export async function GET(request: Request) {
         }
       }
 
-      // 3. Viator Catalog (1 city x 10 products per invocation to stay < 50 subrequests)
+      // 3. Viator Catalog (1 city x 8 products per invocation)
       if (activeSlice === 'viator') {
         try {
           const cp = await getCheckpoint('viator');
@@ -233,16 +241,16 @@ export async function GET(request: Request) {
 
           const res = await pullSyncViatorDestination({
             ...target,
-            count: 10,
+            count: 8,
             start: pageStart,
           });
 
           const nextCityIndex = (cityIndex + 1) % totalCities;
           const wrappedAround = cityIndex + 1 >= totalCities;
           const nextPageOffset = wrappedAround
-            ? pageStart >= 141
+            ? pageStart >= 145
               ? 1
-              : pageStart + 10
+              : pageStart + 8
             : pageStart;
 
           await saveCheckpoint('viator', nextCityIndex, nextPageOffset, null);
@@ -261,7 +269,7 @@ export async function GET(request: Request) {
         }
       }
 
-      // 4. Feedico Partner Hub (1 page of 40 offers per invocation)
+      // 4. Feedico Partner Hub
       if (activeSlice === 'feedico') {
         try {
           const cp = await getCheckpoint('feedico');

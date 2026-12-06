@@ -8,7 +8,9 @@ const ISO_TS_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/;
 function resolveSupabaseUrl(): string {
   const explicit =
     process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (explicit) return explicit.replace(/\/+$/, '');
+  if (explicit) {
+    return explicit.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+  }
 
   const dbUrl = process.env.DATABASE_URL || '';
   const match = dbUrl.match(/postgres\.([a-z0-9]+)/i);

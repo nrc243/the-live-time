@@ -1,12 +1,12 @@
 import { and, eq, or } from 'drizzle-orm';
 import { db } from '@/db';
 import {
+  allowedDomains,
   attractions,
   attractionPartnerDeals,
   brands,
   offers,
 } from '@/db/schema';
-import { validateOutboundUrl } from '@/lib/security';
 
 export type AttractionCategorySlug =
   | 'theme_park'
@@ -96,6 +96,28 @@ function slugify(text: string): string {
     .slice(0, 120);
 }
 
+function sanitizeViatorProductUrl(rawUrl?: string, productCode?: string): string {
+  const fallback = productCode
+    ? `https://www.viator.com/searchResults/all?text=${encodeURIComponent(productCode)}`
+    : 'https://www.viator.com/';
+
+  if (!rawUrl) return fallback;
+
+  try {
+    const parsed = new URL(rawUrl.trim());
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    if (
+      parsed.protocol === 'https:' &&
+      (host === 'viator.com' || host.endsWith('.viator.com'))
+    ) {
+      return parsed.toString();
+    }
+  } catch {
+    // Fall through to safe Viator search URL
+  }
+  return fallback;
+}
+
 function inferAttractionType(
   title: string,
   fallback?: AttractionCategorySlug
@@ -173,11 +195,52 @@ function formatDurationRequirement(
   return `Estimated experience duration: ~${mins} mins`;
 }
 
+async function ensureViatorBrandAndDomain(): Promise<{ id: string }> {
+  const existing = await db
+    .select({ id: brands.id })
+    .from(brands)
+    .where(eq(brands.slug, 'viator'))
+    .limit(1);
+
+  if (existing[0]) {
+    return existing[0];
+  }
+
+  await db
+    .insert(allowedDomains)
+    .values({
+      domain: 'viator.com',
+      partnerName: 'Viator',
+      isActive: true,
+    })
+    .onConflictDoUpdate({
+      target: allowedDomains.domain,
+      set: { isActive: true },
+    });
+
+  const [created] = await db
+    .insert(brands)
+    .values({
+      name: 'Viator',
+      slug: 'viator',
+      brandType: 'merchant',
+      domain: 'viator.com',
+      isActive: true,
+    })
+    .onConflictDoUpdate({
+      target: brands.slug,
+      set: { isActive: true, updatedAt: new Date() },
+    })
+    .returning({ id: brands.id });
+
+  return created;
+}
+
 async function fetchViatorProductsForDestination(
   destId: string,
   apiKey: string,
   start = 1,
-  count = 15
+  count = 10
 ): Promise<{ products?: ViatorProduct[] }> {
   const buildBody = (currency: 'INR' | 'USD') =>
     JSON.stringify({
@@ -201,7 +264,6 @@ async function fetchViatorProductsForDestination(
     cache: 'no-store',
   });
 
-  // Fall back to USD if this affiliate API key is contracted in USD
   if (res.status === 400) {
     res = await fetch('https://api.viator.com/partner/products/search', {
       method: 'POST',
@@ -242,13 +304,7 @@ export async function pullSyncViatorDestination(
     };
   }
 
-  const viatorBrand = await db.query.brands.findFirst({
-    where: eq(brands.slug, 'viator'),
-  });
-
-  if (!viatorBrand) {
-    throw new Error('Brand with slug "viator" was not found in brands table.');
-  }
+  const viatorBrand = await ensureViatorBrandAndDomain();
 
   const pageOffset =
     typeof options === 'number'
@@ -257,7 +313,7 @@ export async function pullSyncViatorDestination(
   const count =
     typeof options === 'object' && options?.limit
       ? options.limit
-      : target.count ?? target.limit ?? 15;
+      : target.count ?? target.limit ?? 8;
   const start =
     typeof target.start === 'number' && target.start > 0
       ? target.start
@@ -325,25 +381,26 @@ export async function pullSyncViatorDestination(
     const attractionSlug = slugify(`${target.city}-${product.title}`);
     const externalOfferId = `viator-${product.productCode}`;
     const offerSlug = slugify(externalOfferId);
+    const destinationUrl = sanitizeViatorProductUrl(
+      product.productUrl,
+      product.productCode
+    );
 
-    const candidateUrl =
-      product.productUrl?.trim() ||
-      `https://www.viator.com/searchResults/all?text=${encodeURIComponent(product.productCode)}`;
-    const safeUrl = await validateOutboundUrl(candidateUrl);
-    const destinationUrl = safeUrl
-      ? safeUrl.toString()
-      : 'https://www.viator.com/';
-
-    let attraction = await db.query.attractions.findFirst({
-      where: or(
-        eq(attractions.externalAttractionId, product.productCode),
-        eq(attractions.slug, attractionSlug),
-        and(
-          eq(attractions.name, product.title.trim()),
-          eq(attractions.city, target.city)
+    let attraction = await db
+      .select({ id: attractions.id, rating: attractions.rating })
+      .from(attractions)
+      .where(
+        or(
+          eq(attractions.externalAttractionId, product.productCode),
+          eq(attractions.slug, attractionSlug),
+          and(
+            eq(attractions.name, product.title.trim()),
+            eq(attractions.city, target.city)
+          )
         )
-      ),
-    });
+      )
+      .limit(1)
+      .then((rows) => rows[0]);
 
     if (attraction) {
       await db
@@ -376,18 +433,23 @@ export async function pullSyncViatorDestination(
           createdAt: now,
           updatedAt: now,
         })
-        .returning();
+        .returning({ id: attractions.id, rating: attractions.rating });
       attraction = inserted;
     }
 
     if (!attraction) continue;
 
-    let offer = await db.query.offers.findFirst({
-      where: or(
-        eq(offers.externalOfferId, externalOfferId),
-        eq(offers.slug, offerSlug)
-      ),
-    });
+    let offer = await db
+      .select({ id: offers.id })
+      .from(offers)
+      .where(
+        or(
+          eq(offers.externalOfferId, externalOfferId),
+          eq(offers.slug, offerSlug)
+        )
+      )
+      .limit(1)
+      .then((rows) => rows[0]);
 
     if (offer) {
       await db
@@ -417,19 +479,24 @@ export async function pullSyncViatorDestination(
           firstSeenAt: now,
           lastVerifiedAt: now,
         })
-        .returning();
+        .returning({ id: offers.id });
       offer = insertedOffer;
     }
 
     if (!offer) continue;
     syncedOffers += 1;
 
-    const existingDeal = await db.query.attractionPartnerDeals.findFirst({
-      where: and(
-        eq(attractionPartnerDeals.attractionId, attraction.id),
-        eq(attractionPartnerDeals.brandId, viatorBrand.id)
-      ),
-    });
+    const existingDeal = await db
+      .select({ id: attractionPartnerDeals.id })
+      .from(attractionPartnerDeals)
+      .where(
+        and(
+          eq(attractionPartnerDeals.attractionId, attraction.id),
+          eq(attractionPartnerDeals.brandId, viatorBrand.id)
+        )
+      )
+      .limit(1)
+      .then((rows) => rows[0]);
 
     const formattedOriginal =
       beforeDiscount > fromPrice ? beforeDiscount.toFixed(2) : null;

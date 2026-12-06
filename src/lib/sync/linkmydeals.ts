@@ -1,7 +1,7 @@
-import { and, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { db } from '@/db';
-import { brands, cardBankOffers, offers } from '@/db/schema';
-import { sanitizePlainText, validateOutboundUrl } from '@/lib/security';
+import { allowedDomains, brands, cardBankOffers, offers } from '@/db/schema';
+import { sanitizePlainText } from '@/lib/security';
 
 const LMD_FEED_URL = 'https://feed.linkmydeals.com/getOffers/';
 
@@ -9,6 +9,8 @@ export interface LinkMyDealsSyncOptions {
   incremental?: boolean;
   lastExtractUnix?: number;
   includeAllCategories?: boolean;
+  startOffset?: number;
+  maxOperations?: number;
 }
 
 export interface LinkMyDealsSyncSummary {
@@ -18,6 +20,8 @@ export interface LinkMyDealsSyncSummary {
   offersDeactivated: number;
   cardOffersSynced: number;
   skippedUnapprovedDomain: number;
+  nextOffset: number;
+  hasMore: boolean;
 }
 
 interface RawLmdOffer {
@@ -177,6 +181,24 @@ function extractMinSpendNote(text: string): string | null {
   return match ? match[0].trim() : null;
 }
 
+function validateUrlAgainstSet(
+  rawUrl: string,
+  activeDomains: Set<string>
+): URL | null {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== 'https:') return null;
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    if (activeDomains.has(host)) return parsed;
+    for (const domain of activeDomains) {
+      if (host.endsWith(`.${domain}`)) return parsed;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export async function pullSyncLinkMyDealsOffers(
   options: LinkMyDealsSyncOptions = {}
 ): Promise<LinkMyDealsSyncSummary> {
@@ -222,33 +244,92 @@ export async function pullSyncLinkMyDealsOffers(
   }
 
   const rawList = Array.isArray(payload.offers) ? payload.offers : [];
+  const startOffset = Math.max(0, options.startOffset ?? 0);
+  const maxOperations = Math.max(1, options.maxOperations ?? 20);
+
+  if (startOffset >= rawList.length) {
+    return {
+      fetched: rawList.length,
+      matched: 0,
+      offersSynced: 0,
+      offersDeactivated: 0,
+      cardOffersSynced: 0,
+      skippedUnapprovedDomain: 0,
+      nextOffset: 0,
+      hasMore: false,
+    };
+  }
+
+  // Preload reference tables once (4 subrequests total instead of 4+ per offer)
+  const [domainRows, brandRows, existingOfferRows, existingCardRows] =
+    await Promise.all([
+      db
+        .select({ domain: allowedDomains.domain })
+        .from(allowedDomains)
+        .where(eq(allowedDomains.isActive, true)),
+      db.select({ id: brands.id, slug: brands.slug }).from(brands),
+      db
+        .select({
+          id: offers.id,
+          externalOfferId: offers.externalOfferId,
+          isActive: offers.isActive,
+        })
+        .from(offers)
+        .where(eq(offers.sourceNetwork, 'linkmydeals')),
+      db
+        .select({
+          id: cardBankOffers.id,
+          partnerBrandId: cardBankOffers.partnerBrandId,
+          bankOrNetwork: cardBankOffers.bankOrNetwork,
+          offerHeadline: cardBankOffers.offerHeadline,
+        })
+        .from(cardBankOffers),
+    ]);
+
+  const activeDomains = new Set(
+    domainRows.map((d) => d.domain.toLowerCase().replace(/^www\./, ''))
+  );
+  const brandBySlug = new Map(brandRows.map((b) => [b.slug, b.id]));
+  const existingOffersMap = new Map(
+    existingOfferRows
+      .filter((o): o is typeof o & { externalOfferId: string } =>
+        Boolean(o.externalOfferId)
+      )
+      .map((o) => [o.externalOfferId, { id: o.id, isActive: o.isActive }])
+  );
+  const cardOfferIdByKey = new Map(
+    existingCardRows.map((c) => [
+      `${c.partnerBrandId ?? ''}::${c.bankOrNetwork}::${c.offerHeadline}`,
+      c.id,
+    ])
+  );
 
   let matched = 0;
   let offersSynced = 0;
   let offersDeactivated = 0;
   let cardOffersSynced = 0;
   let skippedUnapprovedDomain = 0;
+  let dbWrites = 0;
+  let cursor = startOffset;
 
-  for (const raw of rawList) {
+  for (; cursor < rawList.length; cursor++) {
+    if (dbWrites >= maxOperations) break;
+
+    const raw = rawList[cursor];
     if (!raw.lmd_id || !raw.title) continue;
 
     const externalOfferId = `lmd_${String(raw.lmd_id)}`;
 
-    // Deactivate coupons flagged as suspended by LinkMyDeals
     if (raw.status === 'suspended') {
-      const existingSuspended = await db.query.offers.findFirst({
-        where: and(
-          eq(offers.sourceNetwork, 'linkmydeals'),
-          eq(offers.externalOfferId, externalOfferId)
-        ),
-      });
-
+      const existingSuspended = existingOffersMap.get(externalOfferId);
       if (existingSuspended && existingSuspended.isActive) {
         await db
           .update(offers)
           .set({ isActive: false, updatedAt: new Date() })
           .where(eq(offers.id, existingSuspended.id));
+        existingSuspended.isActive = false;
         offersDeactivated++;
+        dbWrites++;
       }
       continue;
     }
@@ -267,8 +348,7 @@ export async function pullSyncLinkMyDealsOffers(
       raw.smartLink || raw.affiliate_link || raw.url || '';
     if (!candidateUrl) continue;
 
-    // Validate HTTPS + allowed_domains before persisting
-    const safeUrl = await validateOutboundUrl(candidateUrl);
+    const safeUrl = validateUrlAgainstSet(candidateUrl, activeDomains);
     if (!safeUrl) {
       skippedUnapprovedDomain++;
       continue;
@@ -280,12 +360,8 @@ export async function pullSyncLinkMyDealsOffers(
         ? parsedExpiry
         : null;
 
-    // 1. Upsert canonical partner brand
-    let brand = await db.query.brands.findFirst({
-      where: eq(brands.slug, partner.slug),
-    });
-
-    if (!brand) {
+    let brandId = brandBySlug.get(partner.slug);
+    if (!brandId) {
       const [createdBrand] = await db
         .insert(brands)
         .values({
@@ -294,31 +370,50 @@ export async function pullSyncLinkMyDealsOffers(
           domain: partner.domain,
           brandType: 'merchant',
         })
-        .returning();
-      brand = createdBrand;
+        .onConflictDoUpdate({
+          target: brands.slug,
+          set: { isActive: true, updatedAt: new Date() },
+        })
+        .returning({ id: brands.id });
+      brandId = createdBrand.id;
+      brandBySlug.set(partner.slug, brandId);
+      dbWrites++;
     }
 
-    // 2. Upsert into offers table
-    const existingOffer = await db.query.offers.findFirst({
-      where: and(
-        eq(offers.sourceNetwork, 'linkmydeals'),
-        eq(offers.externalOfferId, externalOfferId)
-      ),
-    });
-
+    const existingOffer = existingOffersMap.get(externalOfferId);
     if (!existingOffer) {
-      await db.insert(offers).values({
-        title: cleanTitle,
-        slug: `lmd-${partner.slug}-${String(raw.lmd_id)}`,
-        description: cleanDesc || null,
-        offerType: cleanCode ? 'coupon' : 'deal',
-        couponCode: cleanCode,
-        destinationUrl: safeUrl.toString(),
-        brandId: brand.id,
-        sourceNetwork: 'linkmydeals',
-        externalOfferId,
-        expiresAt: validExpiry,
-        isVerified: true,
+      const [insertedOffer] = await db
+        .insert(offers)
+        .values({
+          title: cleanTitle,
+          slug: `lmd-${partner.slug}-${String(raw.lmd_id)}`,
+          description: cleanDesc || null,
+          offerType: cleanCode ? 'coupon' : 'deal',
+          couponCode: cleanCode,
+          destinationUrl: safeUrl.toString(),
+          brandId,
+          sourceNetwork: 'linkmydeals',
+          externalOfferId,
+          expiresAt: validExpiry,
+          isVerified: true,
+          isActive: true,
+        })
+        .onConflictDoUpdate({
+          target: offers.slug,
+          set: {
+            title: cleanTitle,
+            description: cleanDesc || null,
+            couponCode: cleanCode,
+            destinationUrl: safeUrl.toString(),
+            expiresAt: validExpiry,
+            isActive: true,
+            lastVerifiedAt: new Date(),
+            updatedAt: new Date(),
+          },
+        })
+        .returning({ id: offers.id });
+      existingOffersMap.set(externalOfferId, {
+        id: insertedOffer.id,
         isActive: true,
       });
     } else {
@@ -336,31 +431,29 @@ export async function pullSyncLinkMyDealsOffers(
         })
         .where(eq(offers.id, existingOffer.id));
     }
-
     offersSynced++;
+    dbWrites++;
 
-    // 3. Attach detected bank/card discounts to card_bank_offers
     const bankMatch = detectBankOffer(`${cleanTitle} ${cleanDesc}`);
     if (bankMatch) {
       const minSpendNote = extractMinSpendNote(`${cleanTitle} ${cleanDesc}`);
-      const existingCardOffer = await db.query.cardBankOffers.findFirst({
-        where: and(
-          eq(cardBankOffers.partnerBrandId, brand.id),
-          eq(cardBankOffers.bankOrNetwork, bankMatch.label),
-          eq(cardBankOffers.offerHeadline, cleanTitle)
-        ),
-      });
+      const cardKey = `${brandId}::${bankMatch.label}::${cleanTitle}`;
+      const existingCardId = cardOfferIdByKey.get(cardKey);
 
-      if (!existingCardOffer) {
-        await db.insert(cardBankOffers).values({
-          partnerBrandId: brand.id,
-          bankOrNetwork: bankMatch.label,
-          cardType: bankMatch.cardType,
-          offerHeadline: cleanTitle,
-          promoCode: cleanCode,
-          minSpendNote,
-          isActive: true,
-        });
+      if (!existingCardId) {
+        const [insertedCard] = await db
+          .insert(cardBankOffers)
+          .values({
+            partnerBrandId: brandId,
+            bankOrNetwork: bankMatch.label,
+            cardType: bankMatch.cardType,
+            offerHeadline: cleanTitle,
+            promoCode: cleanCode,
+            minSpendNote,
+            isActive: true,
+          })
+          .returning({ id: cardBankOffers.id });
+        cardOfferIdByKey.set(cardKey, insertedCard.id);
       } else {
         await db
           .update(cardBankOffers)
@@ -369,12 +462,14 @@ export async function pullSyncLinkMyDealsOffers(
             minSpendNote,
             isActive: true,
           })
-          .where(eq(cardBankOffers.id, existingCardOffer.id));
+          .where(eq(cardBankOffers.id, existingCardId));
       }
-
       cardOffersSynced++;
+      dbWrites++;
     }
   }
+
+  const hasMore = cursor < rawList.length;
 
   return {
     fetched: rawList.length,
@@ -383,5 +478,7 @@ export async function pullSyncLinkMyDealsOffers(
     offersDeactivated,
     cardOffersSynced,
     skippedUnapprovedDomain,
+    nextOffset: hasMore ? cursor : 0,
+    hasMore,
   };
 }
