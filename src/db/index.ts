@@ -24,12 +24,10 @@ function createClient() {
   });
 }
 
-// Used by React Server Components (/en, etc.)
 const getRscRequestDb = cache((): DbInstance => {
   return drizzle(createClient(), { schema });
 });
 
-// Used by API Route Handlers (/api/cron/sync-deals, etc.)
 export async function withDbScope<T>(fn: () => Promise<T>): Promise<T> {
   const client = createClient();
   const scopedDb = drizzle(client, { schema });
