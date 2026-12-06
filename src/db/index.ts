@@ -11,8 +11,9 @@ const getRequestDb = cache((): PostgresJsDatabase<typeof schema> => {
 
   const client = postgres(connectionString, {
     prepare: false,
-    max: 3,
-    idle_timeout: 1,
+    ssl: 'require',
+    max: 1,
+    idle_timeout: 5,
     connect_timeout: 10,
     fetch_types: false,
   });

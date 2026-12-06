@@ -10,5 +10,6 @@ export default defineConfig({
     schemaFilter: ['public'],
     dbCredentials: {
         url: process.env.DATABASE_URL!,
+        ssl: 'require',
     },
 });
