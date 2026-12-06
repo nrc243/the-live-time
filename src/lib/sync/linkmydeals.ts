@@ -111,22 +111,22 @@ const BANK_PATTERNS: Array<{
   label: string;
   cardType: 'credit' | 'debit' | 'credit_or_debit';
 }> = [
-  { pattern: /\bhdfc\b/i, label: 'HDFC Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bicici\b/i, label: 'ICICI Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bsbi\b/i, label: 'SBI Card', cardType: 'credit' },
-  { pattern: /\baxis\b/i, label: 'Axis Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\b(amex|american express)\b/i, label: 'American Express Cards', cardType: 'credit' },
-  { pattern: /\bidfc\b/i, label: 'IDFC FIRST Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bau\s*(bank|small finance|ixigo)\b/i, label: 'AU Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bindusind\b/i, label: 'IndusInd Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\brbl\b/i, label: 'RBL Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bfederal\b/i, label: 'Federal Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bkotak\b/i, label: 'Kotak Mahindra Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\byes\s*bank\b/i, label: 'Yes Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\brupay\b/i, label: 'RuPay Credit/Debit Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bvisa\b/i, label: 'Visa Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bmastercard\b/i, label: 'Mastercard', cardType: 'credit_or_debit' },
-];
+    { pattern: /\bhdfc\b/i, label: 'HDFC Bank Cards', cardType: 'credit_or_debit' },
+    { pattern: /\bicici\b/i, label: 'ICICI Bank Cards', cardType: 'credit_or_debit' },
+    { pattern: /\bsbi\b/i, label: 'SBI Card', cardType: 'credit' },
+    { pattern: /\baxis\b/i, label: 'Axis Bank Cards', cardType: 'credit_or_debit' },
+    { pattern: /\b(amex|american express)\b/i, label: 'American Express Cards', cardType: 'credit' },
+    { pattern: /\bidfc\b/i, label: 'IDFC FIRST Bank Cards', cardType: 'credit_or_debit' },
+    { pattern: /\bau\s*(bank|small finance|ixigo)\b/i, label: 'AU Bank Cards', cardType: 'credit_or_debit' },
+    { pattern: /\bindusind\b/i, label: 'IndusInd Bank Cards', cardType: 'credit_or_debit' },
+    { pattern: /\brbl\b/i, label: 'RBL Bank Cards', cardType: 'credit_or_debit' },
+    { pattern: /\bfederal\b/i, label: 'Federal Bank Cards', cardType: 'credit_or_debit' },
+    { pattern: /\bkotak\b/i, label: 'Kotak Mahindra Bank Cards', cardType: 'credit_or_debit' },
+    { pattern: /\byes\s*bank\b/i, label: 'Yes Bank Cards', cardType: 'credit_or_debit' },
+    { pattern: /\brupay\b/i, label: 'RuPay Credit/Debit Cards', cardType: 'credit_or_debit' },
+    { pattern: /\bvisa\b/i, label: 'Visa Cards', cardType: 'credit_or_debit' },
+    { pattern: /\bmastercard\b/i, label: 'Mastercard', cardType: 'credit_or_debit' },
+  ];
 
 function toSlug(text: string): string {
   return text
@@ -295,11 +295,17 @@ export async function pullSyncLinkMyDealsOffers(
     'linkmydeals.com',
   ]) {
     if (!activeDomains.has(requiredDomain)) {
-      await db.insert(allowedDomains).values({
-        domain: requiredDomain,
-        partnerName: 'LinkMyDeals',
-        isActive: true,
-      });
+      await db
+        .insert(allowedDomains)
+        .values({
+          domain: requiredDomain,
+          partnerName: 'LinkMyDeals',
+          isActive: true,
+        })
+        .onConflictDoUpdate({
+          target: allowedDomains.domain,
+          set: { isActive: true },
+        });
       activeDomains.add(requiredDomain);
     }
   }
