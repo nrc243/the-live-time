@@ -1,50 +1,93 @@
-import { AsyncLocalStorage } from 'node:async_hooks';
-import { cache } from 'react';
-import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { Pool } from 'pg';
+import { drizzle } from 'drizzle-orm/pg-proxy';
 import * as schema from './schema';
 
-type DbInstance = NodePgDatabase<typeof schema>;
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ISO_TS_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/;
 
-const dbStorage = new AsyncLocalStorage<DbInstance>();
+function resolveSupabaseUrl(): string {
+  const explicit =
+    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (explicit) return explicit.replace(/\/+$/, '');
 
-function createPool() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) {
-    throw new Error('DATABASE_URL environment variable is not set');
+  const dbUrl = process.env.DATABASE_URL || '';
+  const match = dbUrl.match(/postgres\.([a-z0-9]+)/i);
+  if (match?.[1]) {
+    return `https://${match[1]}.supabase.co`;
   }
 
-  const cleanUrl = connectionString.replace(
-    /([?&])sslmode=[^&]*(&|$)/,
-    (_match, p1, p2) => (p2 === '&' ? p1 : '')
-  );
-
-  return new Pool({
-    connectionString: cleanUrl,
-    max: 1,
-    idleTimeoutMillis: 5000,
-    connectionTimeoutMillis: 10000,
-    ssl: { rejectUnauthorized: false },
-  });
+  throw new Error('SUPABASE_URL (or DATABASE_URL with project ref) is not set');
 }
 
-const getRscRequestDb = cache((): DbInstance => {
-  return drizzle(createPool(), { schema });
-});
+function serializeParam(param: unknown): { v: string | null; t: string } {
+  if (param === null || param === undefined) {
+    return { v: null, t: 'null' };
+  }
+  if (typeof param === 'boolean') {
+    return { v: String(param), t: 'bool' };
+  }
+  if (typeof param === 'number') {
+    return {
+      v: String(param),
+      t: Number.isInteger(param) ? 'int8' : 'numeric',
+    };
+  }
+  if (param instanceof Date) {
+    return { v: param.toISOString(), t: 'timestamptz' };
+  }
+  if (Array.isArray(param)) {
+    return { v: JSON.stringify(param), t: 'text[]' };
+  }
+  if (typeof param === 'string') {
+    if (UUID_RE.test(param)) return { v: param, t: 'uuid' };
+    if (ISO_TS_RE.test(param)) return { v: param, t: 'timestamptz' };
+    return { v: param, t: 'text' };
+  }
+  return { v: JSON.stringify(param), t: 'jsonb' };
+}
+
+export const db = drizzle(
+  async (sql, params, method) => {
+    const supabaseUrl = resolveSupabaseUrl();
+    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!serviceRoleKey) {
+      throw new Error('SUPABASE_SERVICE_ROLE_KEY environment variable is not set');
+    }
+
+    const serializedParams = (params ?? []).map(serializeParam);
+
+    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/pg_proxy_exec`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: serviceRoleKey,
+        Authorization: `Bearer ${serviceRoleKey}`,
+      },
+      body: JSON.stringify({
+        p_sql: sql,
+        p_params: serializedParams,
+      }),
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`Supabase RPC error (${response.status}): ${errText}`);
+    }
+
+    const data = (await response.json()) as {
+      tuples?: unknown[][];
+      objects?: Record<string, unknown>[];
+    };
+
+    if (method === 'execute') {
+      return { rows: (data.objects ?? []) as unknown as unknown[][] };
+    }
+
+    return { rows: data.tuples ?? [] };
+  },
+  { schema }
+);
 
 export async function withDbScope<T>(fn: () => Promise<T>): Promise<T> {
-  const pool = createPool();
-  const scopedDb = drizzle(pool, { schema });
-  try {
-    return await dbStorage.run(scopedDb, fn);
-  } finally {
-    await pool.end().catch(() => {});
-  }
+  return fn();
 }
-
-export const db = new Proxy({} as DbInstance, {
-  get(_target, prop, receiver) {
-    const activeDb = dbStorage.getStore() ?? getRscRequestDb();
-    return Reflect.get(activeDb, prop, receiver);
-  },
-});
