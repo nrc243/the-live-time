@@ -9,7 +9,6 @@ import { pullSyncFeedicoOffers } from '@/lib/sync/feedico';
 import {
   GLOBAL_VIATOR_CATALOG,
   pullSyncViatorDestination,
-  type ViatorDestinationTarget,
 } from '@/lib/sync/viator';
 
 interface CheckpointRow {
@@ -18,6 +17,13 @@ interface CheckpointRow {
   page_offset: number;
   last_extract_unix: string | number | null;
 }
+
+type SyncSlice =
+  | 'cuelinks_cat'
+  | 'cuelinks_search'
+  | 'linkmydeals'
+  | 'viator'
+  | 'feedico';
 
 function formatSyncError(err: unknown): string {
   if (!(err instanceof Error)) return String(err);
@@ -50,19 +56,19 @@ async function ensureCheckpointTable() {
 }
 
 async function getCheckpoint(provider: string): Promise<CheckpointRow> {
-  await ensureCheckpointTable();
-  const res = await db.execute(
-    sql`SELECT provider, cursor_index, page_offset, last_extract_unix FROM sync_checkpoints WHERE provider = ${provider} LIMIT 1`
-  );
-  const rows =
-    (res as unknown as { rows?: CheckpointRow[] }).rows ||
-    (res as unknown as CheckpointRow[]);
-  if (rows[0]) {
-    return rows[0];
+  try {
+    const res = await db.execute(
+      sql`SELECT provider, cursor_index, page_offset, last_extract_unix FROM sync_checkpoints WHERE provider = ${provider} LIMIT 1`
+    );
+    const rows =
+      (res as unknown as { rows?: CheckpointRow[] }).rows ||
+      (res as unknown as CheckpointRow[]);
+    if (rows[0]) {
+      return rows[0];
+    }
+  } catch {
+    await ensureCheckpointTable();
   }
-  await db.execute(
-    sql`INSERT INTO sync_checkpoints (provider, cursor_index, page_offset, last_extract_unix) VALUES (${provider}, 0, 1, NULL) ON CONFLICT (provider) DO NOTHING`
-  );
   return { provider, cursor_index: 0, page_offset: 1, last_extract_unix: null };
 }
 
@@ -72,16 +78,23 @@ async function saveCheckpoint(
   pageOffset: number,
   lastExtractUnix: number | null
 ) {
-  await ensureCheckpointTable();
-  await db.execute(
-    sql`INSERT INTO sync_checkpoints (provider, cursor_index, page_offset, last_extract_unix, last_run_at)
-        VALUES (${provider}, ${cursorIndex}, ${pageOffset}, ${lastExtractUnix}, now())
-        ON CONFLICT (provider) DO UPDATE SET
-          cursor_index = EXCLUDED.cursor_index,
-          page_offset = EXCLUDED.page_offset,
-          last_extract_unix = COALESCE(EXCLUDED.last_extract_unix, sync_checkpoints.last_extract_unix),
-          last_run_at = now()`
-  );
+  const runUpsert = () =>
+    db.execute(
+      sql`INSERT INTO sync_checkpoints (provider, cursor_index, page_offset, last_extract_unix, last_run_at)
+          VALUES (${provider}, ${cursorIndex}, ${pageOffset}, ${lastExtractUnix}, now())
+          ON CONFLICT (provider) DO UPDATE SET
+            cursor_index = EXCLUDED.cursor_index,
+            page_offset = EXCLUDED.page_offset,
+            last_extract_unix = COALESCE(EXCLUDED.last_extract_unix, sync_checkpoints.last_extract_unix),
+            last_run_at = now()`
+    );
+
+  try {
+    await runUpsert();
+  } catch {
+    await ensureCheckpointTable();
+    await runUpsert();
+  }
 }
 
 export async function GET(request: Request) {
@@ -92,47 +105,96 @@ export async function GET(request: Request) {
   return withDbScope(async () => {
     const startedAt = Date.now();
     const { searchParams } = new URL(request.url);
-    const mode = searchParams.get('mode') || 'fast';
+    const requestedProvider = searchParams.get('provider') as SyncSlice | null;
     const forceFull = searchParams.get('full') === '1';
 
-    const runCoupons = mode === 'fast' || mode === 'coupons' || mode === 'all';
-    const runCatalog = mode === 'fast' || mode === 'catalog' || mode === 'all';
-    const runFeedico = mode === 'feedico' || mode === 'all';
+    const availableSlices: SyncSlice[] = [];
+    if (process.env.CUELINKS_API_KEY) {
+      availableSlices.push('cuelinks_cat', 'cuelinks_search');
+    }
+    if (process.env.LINKMYDEALS_API_KEY) {
+      availableSlices.push('linkmydeals');
+    }
+    if (process.env.VIATOR_API_KEY) {
+      availableSlices.push('viator');
+    }
+    if (process.env.FEEDICO_API_KEY) {
+      availableSlices.push('feedico');
+    }
+
+    if (availableSlices.length === 0) {
+      return NextResponse.json({
+        ok: true,
+        totalChanges: 0,
+        message: 'No provider API keys configured',
+      });
+    }
 
     const report: Record<string, unknown> = {};
     let totalChanges = 0;
 
     try {
-      // 1. Cuelinks API v3
-      if (runCoupons && process.env.CUELINKS_API_KEY) {
+      let activeSlice: SyncSlice;
+      let nextSlice: SyncSlice;
+
+      if (requestedProvider && availableSlices.includes(requestedProvider)) {
+        activeSlice = requestedProvider;
+        nextSlice = requestedProvider;
+      } else {
+        const routerCp = await getCheckpoint('cron_router');
+        const idx = routerCp.cursor_index % availableSlices.length;
+        const nextIdx = (idx + 1) % availableSlices.length;
+        activeSlice = availableSlices[idx];
+        nextSlice = availableSlices[nextIdx];
+        await saveCheckpoint('cron_router', nextIdx, 1, null);
+      }
+
+      // 1A. Cuelinks Travel Category (1 page of 40 offers per invocation to stay < 50 subrequests)
+      if (activeSlice === 'cuelinks_cat') {
         try {
-          const [p1, p2, klookRes, cardRes] = await Promise.all([
-            pullSyncCuelinksOffers({ page: 1, perPage: 100, categories: '11' }),
-            pullSyncCuelinksOffers({ page: 2, perPage: 100, categories: '11' }),
-            pullSyncCuelinksOffers({ page: 1, perPage: 50, searchTerm: 'klook' }),
-            pullSyncCuelinksOffers({ page: 1, perPage: 50, searchTerm: 'card' }),
-          ]);
+          const cp = await getCheckpoint('cuelinks_cat');
+          const page = cp.page_offset || 1;
+          const res = await pullSyncCuelinksOffers({
+            page,
+            perPage: 40,
+            categories: '11',
+          });
+          const nextPage = page >= 3 ? 1 : page + 1;
+          await saveCheckpoint('cuelinks_cat', 0, nextPage, null);
 
-          const offersSynced =
-            p1.offersSynced +
-            p2.offersSynced +
-            klookRes.offersSynced +
-            cardRes.offersSynced;
-          const cardOffersSynced =
-            p1.cardOffersSynced +
-            p2.cardOffersSynced +
-            klookRes.cardOffersSynced +
-            cardRes.cardOffersSynced;
-
-          report.cuelinks = { ok: true, apiCalls: 4, offersSynced, cardOffersSynced };
-          totalChanges += offersSynced + cardOffersSynced;
+          report.cuelinks_cat = { ok: true, page, nextPage, ...res };
+          totalChanges += res.offersSynced + res.cardOffersSynced;
         } catch (err) {
-          report.cuelinks = { ok: false, error: formatSyncError(err) };
+          report.cuelinks_cat = { ok: false, error: formatSyncError(err) };
         }
       }
 
-      // 2. LinkMyDeals
-      if (runCoupons && process.env.LINKMYDEALS_API_KEY) {
+      // 1B. Cuelinks Targeted Searches (Klook + Bank/Card offers)
+      if (activeSlice === 'cuelinks_search') {
+        try {
+          const klookRes = await pullSyncCuelinksOffers({
+            page: 1,
+            perPage: 25,
+            searchTerm: 'klook',
+          });
+          const cardRes = await pullSyncCuelinksOffers({
+            page: 1,
+            perPage: 25,
+            searchTerm: 'card',
+          });
+          const offersSynced = klookRes.offersSynced + cardRes.offersSynced;
+          const cardOffersSynced =
+            klookRes.cardOffersSynced + cardRes.cardOffersSynced;
+
+          report.cuelinks_search = { ok: true, offersSynced, cardOffersSynced };
+          totalChanges += offersSynced + cardOffersSynced;
+        } catch (err) {
+          report.cuelinks_search = { ok: false, error: formatSyncError(err) };
+        }
+      }
+
+      // 2. LinkMyDeals Incremental Delta Sync
+      if (activeSlice === 'linkmydeals') {
         try {
           const cp = await getCheckpoint('linkmydeals');
           const lastUnix = cp.last_extract_unix
@@ -150,7 +212,6 @@ export async function GET(request: Request) {
 
           report.linkmydeals = {
             ok: true,
-            apiCalls: 1,
             incremental: useIncremental,
             ...lmd,
           };
@@ -161,76 +222,56 @@ export async function GET(request: Request) {
         }
       }
 
-      // 3. Viator API v2.0
-      if (runCatalog && process.env.VIATOR_API_KEY) {
+      // 3. Viator Catalog (1 city x 10 products per invocation to stay < 50 subrequests)
+      if (activeSlice === 'viator') {
         try {
           const cp = await getCheckpoint('viator');
-          const batchSize = 5;
           const totalCities = GLOBAL_VIATOR_CATALOG.length;
-          const startIndex = cp.cursor_index % totalCities;
+          const cityIndex = cp.cursor_index % totalCities;
           const pageStart = cp.page_offset || 1;
+          const target = GLOBAL_VIATOR_CATALOG[cityIndex];
 
-          const batch: ViatorDestinationTarget[] = [];
-          for (let i = 0; i < batchSize; i++) {
-            batch.push(GLOBAL_VIATOR_CATALOG[(startIndex + i) % totalCities]);
-          }
-
-          let viatorSynced = 0;
-          const settled = await Promise.allSettled(
-            batch.map((target) =>
-              pullSyncViatorDestination({ ...target, count: 50, start: pageStart })
-            )
-          );
-
-          const destinations = settled.map((result, idx) => {
-            if (result.status === 'fulfilled') {
-              viatorSynced += result.value.synced;
-              return { ok: true, ...result.value };
-            }
-            return {
-              ok: false,
-              city: batch[idx]?.city,
-              error: formatSyncError(result.reason),
-            };
+          const res = await pullSyncViatorDestination({
+            ...target,
+            count: 10,
+            start: pageStart,
           });
 
-          const nextIndex = (startIndex + batchSize) % totalCities;
-          const wrappedAround = startIndex + batchSize >= totalCities;
+          const nextCityIndex = (cityIndex + 1) % totalCities;
+          const wrappedAround = cityIndex + 1 >= totalCities;
           const nextPageOffset = wrappedAround
-            ? pageStart >= 101
+            ? pageStart >= 141
               ? 1
-              : pageStart + 50
+              : pageStart + 10
             : pageStart;
 
-          await saveCheckpoint('viator', nextIndex, nextPageOffset, null);
+          await saveCheckpoint('viator', nextCityIndex, nextPageOffset, null);
 
           report.viator = {
             ok: true,
-            apiCalls: batchSize,
+            city: target.city,
             pageStart,
-            nextCursorIndex: nextIndex,
+            nextCityIndex,
             nextPageOffset,
-            totalSynced: viatorSynced,
-            destinations,
+            ...res,
           };
-          totalChanges += viatorSynced;
+          totalChanges += res.synced;
         } catch (err) {
           report.viator = { ok: false, error: formatSyncError(err) };
         }
       }
 
-      // 4. Feedico Partner Hub
-      if (runFeedico && process.env.FEEDICO_API_KEY) {
+      // 4. Feedico Partner Hub (1 page of 40 offers per invocation)
+      if (activeSlice === 'feedico') {
         try {
-          const [p1, p2] = await Promise.all([
-            pullSyncFeedicoOffers({ page: 1, limit: 100 }),
-            pullSyncFeedicoOffers({ page: 2, limit: 100 }),
-          ]);
-          const offersSynced = p1.offersSynced + p2.offersSynced;
-          const cardOffersSynced = p1.cardOffersSynced + p2.cardOffersSynced;
+          const cp = await getCheckpoint('feedico');
+          const page = cp.page_offset || 1;
+          const res = await pullSyncFeedicoOffers({ page, limit: 40 });
+          const nextPage = page >= 3 ? 1 : page + 1;
+          await saveCheckpoint('feedico', 0, nextPage, null);
 
-          report.feedico = { ok: true, apiCalls: 2, offersSynced, cardOffersSynced };
-          totalChanges += offersSynced + cardOffersSynced;
+          report.feedico = { ok: true, page, nextPage, ...res };
+          totalChanges += res.offersSynced + res.cardOffersSynced;
         } catch (err) {
           report.feedico = { ok: false, error: formatSyncError(err) };
         }
@@ -246,7 +287,8 @@ export async function GET(request: Request) {
 
       return NextResponse.json({
         ok: true,
-        mode,
+        slice: activeSlice,
+        nextSlice,
         totalChanges,
         durationMs: Date.now() - startedAt,
         providers: report,
