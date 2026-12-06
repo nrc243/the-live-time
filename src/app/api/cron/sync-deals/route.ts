@@ -130,8 +130,19 @@ export async function GET(request: Request) {
       };
     }
 
-    const expiredPurged = await deactivateExpiredDeals();
-    totalChanges += expiredPurged;
+    try {
+      const expiredPurged = await deactivateExpiredDeals();
+      totalChanges += expiredPurged;
+    } catch (err) {
+      report.expiredCleanup = {
+        ok: false,
+        error: err instanceof Error ? err.message : 'Expired cleanup error',
+        cause:
+          err instanceof Error && err.cause instanceof Error
+            ? err.cause.message
+            : undefined,
+      };
+    }
 
     // 1. Cuelinks API v3: Travel category pages 1-2 + targeted bank/OTA searches (4 calls)
     if (runCoupons && process.env.CUELINKS_API_KEY) {
@@ -303,6 +314,10 @@ export async function GET(request: Request) {
       {
         ok: false,
         error: err instanceof Error ? err.message : String(err),
+        cause:
+          err instanceof Error && err.cause instanceof Error
+            ? err.cause.message
+            : undefined,
       },
       { status: 500 }
     );
