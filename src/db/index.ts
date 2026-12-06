@@ -1,40 +1,44 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { cache } from 'react';
-import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
-import postgres from 'postgres';
+import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
 import * as schema from './schema';
 
-type DbInstance = PostgresJsDatabase<typeof schema>;
+type DbInstance = NodePgDatabase<typeof schema>;
 
 const dbStorage = new AsyncLocalStorage<DbInstance>();
 
-function createClient() {
+function createPool() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error('DATABASE_URL environment variable is not set');
   }
 
-  return postgres(connectionString, {
-    prepare: false,
-    ssl: 'require',
+  const cleanUrl = connectionString.replace(
+    /([?&])sslmode=[^&]*(&|$)/,
+    (_match, p1, p2) => (p2 === '&' ? p1 : '')
+  );
+
+  return new Pool({
+    connectionString: cleanUrl,
     max: 1,
-    idle_timeout: 5,
-    connect_timeout: 10,
-    fetch_types: false,
+    idleTimeoutMillis: 5000,
+    connectionTimeoutMillis: 10000,
+    ssl: { rejectUnauthorized: false },
   });
 }
 
 const getRscRequestDb = cache((): DbInstance => {
-  return drizzle(createClient(), { schema });
+  return drizzle(createPool(), { schema });
 });
 
 export async function withDbScope<T>(fn: () => Promise<T>): Promise<T> {
-  const client = createClient();
-  const scopedDb = drizzle(client, { schema });
+  const pool = createPool();
+  const scopedDb = drizzle(pool, { schema });
   try {
     return await dbStorage.run(scopedDb, fn);
   } finally {
-    await client.end({ timeout: 1 }).catch(() => {});
+    await pool.end().catch(() => {});
   }
 }
 
