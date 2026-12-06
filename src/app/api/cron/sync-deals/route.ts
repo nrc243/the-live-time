@@ -238,10 +238,9 @@ export async function GET(request: Request) {
           const cityIndex = cp.cursor_index % totalCities;
           const pageStart = cp.page_offset || 1;
           const target = GLOBAL_VIATOR_CATALOG[cityIndex];
-
           const res = await pullSyncViatorDestination({
             ...target,
-            count: 6,
+            count: 5,
             start: pageStart,
           });
 
@@ -274,6 +273,7 @@ export async function GET(request: Request) {
         try {
           const cp = await getCheckpoint('feedico');
           const page = cp.page_offset || 1;
+
           const res = await pullSyncFeedicoOffers({ page, limit: 40 });
           const nextPage = page >= 3 ? 1 : page + 1;
           await saveCheckpoint('feedico', 0, nextPage, null);

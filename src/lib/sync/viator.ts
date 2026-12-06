@@ -277,6 +277,7 @@ export async function pullSyncViatorDestination(
   created: number;
   updated: number;
   fetched: number;
+  skipReasons: { noPrice: number; noAttraction: number; noOffer: number };
 }> {
   const apiKey = process.env.VIATOR_API_KEY;
   if (!apiKey) {
@@ -287,6 +288,7 @@ export async function pullSyncViatorDestination(
       created: 0,
       updated: 0,
       fetched: 0,
+      skipReasons: { noPrice: 0, noAttraction: 0, noOffer: 0 },
     };
   }
 
@@ -299,7 +301,7 @@ export async function pullSyncViatorDestination(
   const count =
     typeof options === 'object' && options?.limit
       ? options.limit
-      : target.count ?? target.limit ?? 6;
+      : target.count ?? target.limit ?? 5;
   const start =
     typeof target.start === 'number' && target.start > 0
       ? target.start
@@ -317,6 +319,7 @@ export async function pullSyncViatorDestination(
   const now = new Date();
   let syncedOffers = 0;
   let updatedDeals = 0;
+  const skipReasons = { noPrice: 0, noAttraction: 0, noOffer: 0 };
 
   for (const product of products) {
     if (!product.productCode || !product.title) continue;
@@ -326,7 +329,10 @@ export async function pullSyncViatorDestination(
       product.pricing?.summary?.fromPrice ??
       0
     );
-    if (!Number.isFinite(fromPrice) || fromPrice <= 0) continue;
+    if (!Number.isFinite(fromPrice) || fromPrice <= 0) {
+      skipReasons.noPrice += 1;
+      continue;
+    }
 
     const beforeDiscount = Number(
       product.pricing?.extraChargesSummary?.fromPriceBeforeDiscount ??
@@ -338,7 +344,7 @@ export async function pullSyncViatorDestination(
       product.flags?.includes('FREE_CANCELLATION')
     );
 
-    const returnedCurrency = (product.pricing?.currency || 'INR').toUpperCase();
+    const returnedCurrency = (product.pricing?.currency || 'USD').toUpperCase();
     const isGroupPriced =
       product.pricing?.type === 'UNIT' ||
       Boolean(product.pricing?.summary?.fromPriceBeforeDiscount);
@@ -372,7 +378,7 @@ export async function pullSyncViatorDestination(
       product.productCode
     );
 
-    const [attraction] = await db
+    await db
       .insert(attractions)
       .values({
         name: product.title.trim(),
@@ -402,12 +408,20 @@ export async function pullSyncViatorDestination(
           isActive: true,
           updatedAt: now,
         },
-      })
-      .returning({ id: attractions.id });
+      });
 
-    if (!attraction) continue;
+    const [attraction] = await db
+      .select({ id: attractions.id })
+      .from(attractions)
+      .where(eq(attractions.slug, attractionSlug))
+      .limit(1);
 
-    const [offer] = await db
+    if (!attraction) {
+      skipReasons.noAttraction += 1;
+      continue;
+    }
+
+    await db
       .insert(offers)
       .values({
         title: product.title.trim(),
@@ -433,13 +447,21 @@ export async function pullSyncViatorDestination(
           lastVerifiedAt: now,
           updatedAt: now,
         },
-      })
-      .returning({ id: offers.id });
+      });
 
-    if (!offer) continue;
+    const [offer] = await db
+      .select({ id: offers.id })
+      .from(offers)
+      .where(eq(offers.slug, offerSlug))
+      .limit(1);
+
+    if (!offer) {
+      skipReasons.noOffer += 1;
+      continue;
+    }
     syncedOffers += 1;
 
-    const existingDeal = await db
+    const [existingDeal] = await db
       .select({ id: attractionPartnerDeals.id })
       .from(attractionPartnerDeals)
       .where(
@@ -448,8 +470,7 @@ export async function pullSyncViatorDestination(
           eq(attractionPartnerDeals.brandId, viatorBrand.id)
         )
       )
-      .limit(1)
-      .then((rows) => rows[0]);
+      .limit(1);
 
     const formattedOriginal =
       beforeDiscount > fromPrice ? beforeDiscount.toFixed(2) : null;
@@ -491,6 +512,7 @@ export async function pullSyncViatorDestination(
     created: syncedOffers,
     updated: updatedDeals,
     fetched: products.length,
+    skipReasons,
   };
 }
 
