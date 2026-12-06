@@ -7,12 +7,15 @@ function createDb(): PostgresJsDatabase<typeof schema> {
   if (!connectionString) {
     throw new Error('DATABASE_URL environment variable is not set');
   }
+
   const client = postgres(connectionString, {
     prepare: false,
     max: 1,
-    idle_timeout: 2,
+    idle_timeout: 1,
     connect_timeout: 10,
+    fetch_types: false,
   });
+
   return drizzle(client, { schema });
 }
 
