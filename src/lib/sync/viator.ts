@@ -240,38 +240,24 @@ async function fetchViatorProductsForDestination(
   destId: string,
   apiKey: string,
   start = 1,
-  count = 10
+  count = 6
 ): Promise<{ products?: ViatorProduct[] }> {
-  const buildBody = (currency: 'INR' | 'USD') =>
-    JSON.stringify({
+  const res = await fetch('https://api.viator.com/partner/products/search', {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json;version=2.0',
+      'Accept-Language': 'en-US',
+      'Content-Type': 'application/json',
+      'exp-api-key': apiKey,
+    },
+    body: JSON.stringify({
       filtering: { destination: String(destId) },
       sorting: { sort: 'TRAVELER_RATING', order: 'DESCENDING' },
       pagination: { start, count },
-      currency,
-    });
-
-  const headers = {
-    Accept: 'application/json;version=2.0',
-    'Accept-Language': 'en-US',
-    'Content-Type': 'application/json',
-    'exp-api-key': apiKey,
-  };
-
-  let res = await fetch('https://api.viator.com/partner/products/search', {
-    method: 'POST',
-    headers,
-    body: buildBody('INR'),
+      currency: 'USD',
+    }),
     cache: 'no-store',
   });
-
-  if (res.status === 400) {
-    res = await fetch('https://api.viator.com/partner/products/search', {
-      method: 'POST',
-      headers,
-      body: buildBody('USD'),
-      cache: 'no-store',
-    });
-  }
 
   if (!res.ok) {
     const errText = await res.text();
@@ -310,10 +296,10 @@ export async function pullSyncViatorDestination(
     typeof options === 'number'
       ? Math.max(1, options)
       : Math.max(1, options?.pageOffset ?? options?.page ?? 1);
-  const count =
+      const count =
     typeof options === 'object' && options?.limit
       ? options.limit
-      : target.count ?? target.limit ?? 8;
+      : target.count ?? target.limit ?? 6;
   const start =
     typeof target.start === 'number' && target.start > 0
       ? target.start

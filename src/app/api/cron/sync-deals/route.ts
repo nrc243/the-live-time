@@ -241,7 +241,7 @@ export async function GET(request: Request) {
 
           const res = await pullSyncViatorDestination({
             ...target,
-            count: 8,
+            count: 6,
             start: pageStart,
           });
 
@@ -250,7 +250,7 @@ export async function GET(request: Request) {
           const nextPageOffset = wrappedAround
             ? pageStart >= 145
               ? 1
-              : pageStart + 8
+              : pageStart + 6
             : pageStart;
 
           await saveCheckpoint('viator', nextCityIndex, nextPageOffset, null);

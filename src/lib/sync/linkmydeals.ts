@@ -289,6 +289,20 @@ export async function pullSyncLinkMyDealsOffers(
   const activeDomains = new Set(
     domainRows.map((d) => d.domain.toLowerCase().replace(/^www\./, ''))
   );
+
+  for (const requiredDomain of [
+    'smartlink.linkmydeals.com',
+    'linkmydeals.com',
+  ]) {
+    if (!activeDomains.has(requiredDomain)) {
+      await db.insert(allowedDomains).values({
+        domain: requiredDomain,
+        partnerName: 'LinkMyDeals',
+        isActive: true,
+      });
+      activeDomains.add(requiredDomain);
+    }
+  }
   const brandBySlug = new Map(brandRows.map((b) => [b.slug, b.id]));
   const existingOffersMap = new Map(
     existingOfferRows
