@@ -1,4 +1,4 @@
-import { and, eq, or } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { db } from '@/db';
 import {
   allowedDomains,
@@ -296,7 +296,7 @@ export async function pullSyncViatorDestination(
     typeof options === 'number'
       ? Math.max(1, options)
       : Math.max(1, options?.pageOffset ?? options?.page ?? 1);
-      const count =
+  const count =
     typeof options === 'object' && options?.limit
       ? options.limit
       : target.count ?? target.limit ?? 6;
@@ -323,15 +323,15 @@ export async function pullSyncViatorDestination(
 
     const fromPrice = Number(
       product.pricing?.extraChargesSummary?.fromPrice ??
-        product.pricing?.summary?.fromPrice ??
-        0
+      product.pricing?.summary?.fromPrice ??
+      0
     );
     if (!Number.isFinite(fromPrice) || fromPrice <= 0) continue;
 
     const beforeDiscount = Number(
       product.pricing?.extraChargesSummary?.fromPriceBeforeDiscount ??
-        product.pricing?.summary?.fromPriceBeforeDiscount ??
-        0
+      product.pricing?.summary?.fromPriceBeforeDiscount ??
+      0
     );
 
     const hasFreeCancellation = Boolean(
@@ -372,102 +372,69 @@ export async function pullSyncViatorDestination(
       product.productCode
     );
 
-    let attraction = await db
-      .select({ id: attractions.id, rating: attractions.rating })
-      .from(attractions)
-      .where(
-        or(
-          eq(attractions.externalAttractionId, product.productCode),
-          eq(attractions.slug, attractionSlug),
-          and(
-            eq(attractions.name, product.title.trim()),
-            eq(attractions.city, target.city)
-          )
-        )
-      )
-      .limit(1)
-      .then((rows) => rows[0]);
-
-    if (attraction) {
-      await db
-        .update(attractions)
-        .set({
-          externalAttractionId: product.productCode,
-          rating: ratingValue ?? attraction.rating,
-          ticketRequirements,
-          updatedAt: now,
-        })
-        .where(eq(attractions.id, attraction.id));
-    } else {
-      const [inserted] = await db
-        .insert(attractions)
-        .values({
+    const [attraction] = await db
+      .insert(attractions)
+      .values({
+        name: product.title.trim(),
+        slug: attractionSlug,
+        attractionType: inferAttractionType(
+          product.title,
+          target.attractionType ||
+          target.categorySlug ||
+          target.defaultCategory
+        ),
+        city: target.city,
+        country: target.country,
+        rating: ratingValue,
+        ticketRequirements,
+        externalAttractionId: product.productCode,
+        isActive: true,
+        createdAt: now,
+        updatedAt: now,
+      })
+      .onConflictDoUpdate({
+        target: attractions.slug,
+        set: {
           name: product.title.trim(),
-          slug: attractionSlug,
-          attractionType: inferAttractionType(
-            product.title,
-            target.attractionType ||
-              target.categorySlug ||
-              target.defaultCategory
-          ),
-          city: target.city,
-          country: target.country,
-          rating: ratingValue,
-          ticketRequirements,
           externalAttractionId: product.productCode,
+          ...(ratingValue ? { rating: ratingValue } : {}),
+          ticketRequirements,
           isActive: true,
-          createdAt: now,
           updatedAt: now,
-        })
-        .returning({ id: attractions.id, rating: attractions.rating });
-      attraction = inserted;
-    }
+        },
+      })
+      .returning({ id: attractions.id });
 
     if (!attraction) continue;
 
-    let offer = await db
-      .select({ id: offers.id })
-      .from(offers)
-      .where(
-        or(
-          eq(offers.externalOfferId, externalOfferId),
-          eq(offers.slug, offerSlug)
-        )
-      )
-      .limit(1)
-      .then((rows) => rows[0]);
-
-    if (offer) {
-      await db
-        .update(offers)
-        .set({
+    const [offer] = await db
+      .insert(offers)
+      .values({
+        title: product.title.trim(),
+        slug: offerSlug,
+        description: dealSummary,
+        destinationUrl,
+        brandId: viatorBrand.id,
+        sourceNetwork: 'viator',
+        externalOfferId,
+        isVerified: true,
+        isActive: true,
+        firstSeenAt: now,
+        lastVerifiedAt: now,
+      })
+      .onConflictDoUpdate({
+        target: offers.slug,
+        set: {
           title: product.title.trim(),
+          description: dealSummary,
           destinationUrl,
           isActive: true,
           isVerified: true,
           lastVerifiedAt: now,
           updatedAt: now,
-        })
-        .where(eq(offers.id, offer.id));
-    } else {
-      const [insertedOffer] = await db
-        .insert(offers)
-        .values({
-          title: product.title.trim(),
-          slug: offerSlug,
-          description: dealSummary,
-          destinationUrl,
-          brandId: viatorBrand.id,
-          sourceNetwork: 'viator',
-          externalOfferId,
-          isVerified: true,
-          isActive: true,
-          firstSeenAt: now,
-          lastVerifiedAt: now,
-        })
-        .returning({ id: offers.id });
-      offer = insertedOffer;
-    }
+        },
+      })
+      .returning({ id: offers.id });
 
     if (!offer) continue;
     syncedOffers += 1;
