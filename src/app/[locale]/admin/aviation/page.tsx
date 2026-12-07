@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useParams, useSearchParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { AdminNavBar } from '@/components/AdminNavBar';
 import type {
   AviationAircraftItem,
@@ -28,13 +28,9 @@ const TABS: Array<{ key: AviationEntityKey; label: string; publicPath: string }>
 
 export default function AviationAdminManagerPage() {
   const params = useParams();
-  const searchParams = useSearchParams();
   const locale = typeof params?.locale === 'string' ? params.locale : 'en';
 
-  const initialTab = (searchParams.get('tab') as AviationEntityKey) || 'articles';
-  const [activeTab, setActiveTab] = useState<AviationEntityKey>(
-    TABS.some((t) => t.key === initialTab) ? initialTab : 'articles'
-  );
+  const [activeTab, setActiveTab] = useState<AviationEntityKey>('articles');
 
   const [secret, setSecret] = useState('');
   const [unlocked, setUnlocked] = useState(false);
@@ -148,7 +144,7 @@ export default function AviationAdminManagerPage() {
     if (Array.isArray(data.creditCards)) setCreditCards(data.creditCards as AviationCreditCardItem[]);
   };
 
-  const loadAll = async (authSecret: string) => {
+  const loadAll = async (authSecret: string, tabOverride?: AviationEntityKey) => {
     setLoading(true);
     setStatusMsg(null);
     setIsError(false);
@@ -167,7 +163,7 @@ export default function AviationAdminManagerPage() {
       syncAllFromResponse(data);
       setUnlocked(true);
       sessionStorage.setItem(SESSION_KEY, authSecret);
-      resetFormForTab(activeTab);
+      resetFormForTab(tabOverride ?? activeTab);
     } catch {
       setIsError(true);
       setStatusMsg('Failed to connect to Aviation Admin API.');
@@ -177,12 +173,20 @@ export default function AviationAdminManagerPage() {
   };
 
   useEffect(() => {
+    const urlTab =
+      typeof window !== 'undefined'
+        ? (new URLSearchParams(window.location.search).get('tab') as AviationEntityKey | null)
+        : null;
+    const resolvedTab: AviationEntityKey =
+      urlTab && TABS.some((t) => t.key === urlTab) ? urlTab : 'articles';
+    setActiveTab(resolvedTab);
+
     const saved = sessionStorage.getItem(SESSION_KEY);
     if (saved) {
       setSecret(saved);
-      loadAll(saved);
+      loadAll(saved, resolvedTab);
     } else {
-      resetFormForTab(activeTab);
+      resetFormForTab(resolvedTab);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
