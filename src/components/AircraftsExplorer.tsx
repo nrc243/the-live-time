@@ -191,7 +191,6 @@ export function AircraftsExplorer({
 
   return (
     <div className="space-y-6">
-      {/* Search, Manufacturer & Country Filter Bar */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
@@ -254,7 +253,6 @@ export function AircraftsExplorer({
           </div>
         </div>
 
-        {/* Manufacturer Quick Pills */}
         <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3 text-xs">
           <span className="mr-1 font-semibold text-slate-500">
             Manufacturer:
@@ -286,7 +284,6 @@ export function AircraftsExplorer({
           ))}
         </div>
 
-        {/* Body Type Filter + Reset */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-1 font-semibold text-slate-500">Category:</span>
@@ -329,13 +326,11 @@ export function AircraftsExplorer({
         </div>
       </div>
 
-      {/* Count Header */}
       <div className="text-xs font-bold text-slate-800 sm:text-sm">
         Showing {filteredAircrafts.length}{' '}
         {filteredAircrafts.length === 1 ? 'aircraft type' : 'aircraft types'}
       </div>
 
-      {/* Aircraft Cards Grid */}
       {filteredAircrafts.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <p className="text-base font-bold text-slate-900">
@@ -413,7 +408,6 @@ export function AircraftsExplorer({
                 )}
               </div>
 
-              {/* Operating Airlines & Countries Section */}
               <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-3">
                 {ac.notableOperators.length > 0 && (
                   <div>
