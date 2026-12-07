@@ -52,6 +52,37 @@ function toComplimentaryArray(val: unknown): CardComplimentaryDetail[] {
   return list;
 }
 
+function toRedemptionArray(val: unknown): Array<{ channel: string; valueLabel: string; notes: string }> {
+  if (!Array.isArray(val)) return [];
+  return val
+    .filter((item) => item && typeof item === 'object')
+    .map((item) => {
+      const rec = item as Record<string, unknown>;
+      return {
+        channel: String(rec.channel || 'Reward Portal').trim(),
+        valueLabel: String(rec.valueLabel || '').trim(),
+        notes: String(rec.notes || '').trim(),
+      };
+    })
+    .filter((x) => Boolean(x.channel));
+}
+
+function toTransferPartnersArray(val: unknown): Array<{ program: string; type: string; ratio: string; notes: string }> {
+  if (!Array.isArray(val)) return [];
+  return val
+    .filter((item) => item && typeof item === 'object')
+    .map((item) => {
+      const rec = item as Record<string, unknown>;
+      return {
+        program: String(rec.program || '').trim(),
+        type: String(rec.type || 'Loyalty Programme').trim(),
+        ratio: String(rec.ratio || '').trim(),
+        notes: String(rec.notes || '').trim(),
+      };
+    })
+    .filter((x) => Boolean(x.program));
+}
+
 export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
   return {
     id: String(r.id || ''),
@@ -86,6 +117,8 @@ export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
     fastTrackWays: toStringArray(r.fast_track_ways),
     keyFeatures: toStringArray(r.key_features),
     complimentaryDetails: toComplimentaryArray(r.complimentary_details),
+    redemptionOptions: toRedemptionArray(r.redemption_options),
+    transferPartners: toTransferPartnersArray(r.transfer_partners),
     exclusionsNotes: r.exclusions_notes ? String(r.exclusions_notes) : null,
     rating: Number(r.rating || 4.5),
     imageUrl: r.image_url ? String(r.image_url) : null,

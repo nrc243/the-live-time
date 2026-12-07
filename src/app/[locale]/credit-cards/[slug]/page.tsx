@@ -11,6 +11,9 @@ import {
   Globe,
   Percent,
   ShieldCheck,
+  ArrowLeftRight,
+  Coins,
+  Plane,
   Sparkles,
   Star,
   Target,
@@ -195,6 +198,105 @@ export default async function CreditCardDetailPage({
           <p className="mt-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
             {card.feeOffsetExplanation}
           </p>
+        </section>
+
+        {/* Reward Point Redemption Strategy & Official Transfer Partners */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Coins className="h-5 w-5 text-indigo-600" />
+              <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
+                Reward Point Redemption Strategy
+              </h2>
+            </div>
+            <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
+              Unit: {card.rewardUnitName}
+            </span>
+          </div>
+
+          {/* Redemption Options Grid */}
+          {card.redemptionOptions.length > 0 && (
+            <div className="mt-4">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                Ways to Redeem {card.rewardUnitName}
+              </h3>
+              <div className="mt-2.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                {card.redemptionOptions.map((opt, idx) => (
+                  <div
+                    key={`${opt.channel}-${idx}`}
+                    className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-sm font-extrabold text-slate-900">
+                        {opt.channel}
+                      </span>
+                      {opt.valueLabel && (
+                        <span className="rounded-md bg-emerald-50 px-2.5 py-0.5 text-xs font-extrabold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                          {opt.valueLabel}
+                        </span>
+                      )}
+                    </div>
+                    {opt.notes && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                        {opt.notes}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Official Point Transfer Partners (Hotel Chains & Airline Programmes) */}
+          <div className="mt-6 border-t border-slate-100 pt-5">
+            <div className="flex items-center gap-1.5">
+              <Plane className="h-4 w-4 text-orange-500" />
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                Official Point Transfer Partners (Hotel Chains &amp; Airline
+                Programmes)
+              </h3>
+            </div>
+
+            {card.transferPartners.length > 0 ? (
+              <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 text-[11px] font-bold uppercase text-slate-500">
+                    <tr>
+                      <th className="px-4 py-2.5">Programme / Hotel Chain</th>
+                      <th className="px-4 py-2.5">Type</th>
+                      <th className="px-4 py-2.5">Transfer Ratio</th>
+                      <th className="px-4 py-2.5">Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 bg-white">
+                    {card.transferPartners.map((tp, idx) => (
+                      <tr key={`${tp.program}-${idx}`}>
+                        <td className="px-4 py-3 font-extrabold text-slate-900">
+                          {tp.program}
+                        </td>
+                        <td className="px-4 py-3 text-slate-600">{tp.type}</td>
+                        <td className="px-4 py-3">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2.5 py-1 font-mono text-xs font-black text-indigo-800">
+                            <ArrowLeftRight className="h-3 w-3" />
+                            <span>{tp.ratio}</span>
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-slate-600">
+                          {tp.notes}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="mt-2 rounded-xl bg-slate-50 p-3.5 text-xs text-slate-600">
+                No direct airline or hotel point transfer partners on this card
+                (redeemable via direct cashback or issuer reward options
+                above).
+              </p>
+            )}
+          </div>
         </section>
 
         {/* Interactive Reward Points Spend Calculator */}

@@ -4,6 +4,19 @@ export interface CardComplimentaryDetail {
   details: string;
 }
 
+export interface CardRedemptionOption {
+  channel: string;
+  valueLabel: string;
+  notes: string;
+}
+
+export interface CardTransferPartner {
+  program: string;
+  type: string;
+  ratio: string;
+  notes: string;
+}
+
 export interface CreditCardItem {
   id: string;
   name: string;
@@ -34,6 +47,8 @@ export interface CreditCardItem {
   fastTrackWays: string[];
   keyFeatures: string[];
   complimentaryDetails: CardComplimentaryDetail[];
+  redemptionOptions: CardRedemptionOption[];
+  transferPartners: CardTransferPartner[];
   exclusionsNotes: string | null;
   rating: number;
   imageUrl: string | null;
