@@ -20,6 +20,8 @@ function toSlug(raw: string): string {
 
 function validateHttpsUrl(raw: unknown): string | null {
   if (!raw || typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (trimmed.startsWith('/images/')) return trimmed;
   try {
     const parsed = new URL(raw.trim());
     if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
