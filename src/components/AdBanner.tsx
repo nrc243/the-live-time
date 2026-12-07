@@ -78,7 +78,7 @@ export function AdBanner({
     <div
       ref={containerRef}
       style={{ width: '100%', minHeight }}
-      className={`w-full ${className}`}
+      className={`w-full max-w-full overflow-hidden ${className}`}
     >
       <ins
         ref={insRef}
