@@ -48,6 +48,77 @@ function serializeParam(param: unknown): { v: string | null; t: string } {
   return { v: JSON.stringify(param), t: 'jsonb' };
 }
 
+function extractSelectKeys(sql: string): string[] | null {
+  const trimmed = sql.trim();
+  if (!/^select\b/i.test(trimmed)) return null;
+
+  let depth = 0;
+  let inQuotes = false;
+  let fromIndex = -1;
+
+  for (let i = 6; i < trimmed.length; i++) {
+    const ch = trimmed[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+      continue;
+    }
+    if (inQuotes) continue;
+    if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if (
+      depth === 0 &&
+      /\s/.test(trimmed[i - 1]) &&
+      /^from\b/i.test(trimmed.slice(i))
+    ) {
+      fromIndex = i;
+      break;
+    }
+  }
+
+  if (fromIndex === -1) return null;
+
+  const projection = trimmed.slice(6, fromIndex).trim();
+  if (!projection || projection === '*') return null;
+
+  const parts: string[] = [];
+  let current = '';
+  depth = 0;
+  inQuotes = false;
+
+  for (let i = 0; i < projection.length; i++) {
+    const ch = projection[i];
+    if (ch === '"') inQuotes = !inQuotes;
+    if (!inQuotes) {
+      if (ch === '(') depth++;
+      else if (ch === ')') depth = Math.max(0, depth - 1);
+      else if (ch === ',' && depth === 0) {
+        parts.push(current.trim());
+        current = '';
+        continue;
+      }
+    }
+    current += ch;
+  }
+  if (current.trim()) parts.push(current.trim());
+
+  const keys: string[] = [];
+  for (const part of parts) {
+    const aliasMatch = part.match(/\bas\s+"([^"]+)"\s*$/i);
+    if (aliasMatch) {
+      keys.push(aliasMatch[1]);
+      continue;
+    }
+    const colMatch = part.match(/"([^"]+)"\s*$/);
+    if (colMatch) {
+      keys.push(colMatch[1]);
+      continue;
+    }
+    return null;
+  }
+
+  return keys.length > 0 ? keys : null;
+}
+
 export const db = drizzle(
   async (sql, params, method) => {
     const supabaseUrl = resolveSupabaseUrl();
@@ -83,6 +154,15 @@ export const db = drizzle(
 
     if (method === 'execute') {
       return { rows: (data.objects ?? []) as unknown as unknown[][] };
+    }
+
+    if (Array.isArray(data.objects) && data.objects.length > 0) {
+      const keys = extractSelectKeys(sql);
+      if (keys && keys.every((k) => k in data.objects![0])) {
+        return {
+          rows: data.objects.map((obj) => keys.map((k) => obj[k])),
+        };
+      }
     }
 
     return { rows: data.tuples ?? [] };

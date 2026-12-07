@@ -1,13 +1,6 @@
 import { connection } from 'next/server';
-import { and, desc, eq, gt, isNull, or, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import { db } from '@/db';
-import {
-  attractions,
-  attractionPartnerDeals,
-  brands,
-  cardBankOffers,
-  offers,
-} from '@/db/schema';
 import type {
   AttractionCardItem,
   BankOfferItem,
@@ -21,6 +14,60 @@ export interface LiveComparisonPayload {
   >;
   lastSyncedAt: string;
   activeOfferCount: number;
+}
+
+interface AttractionRow {
+  id: string;
+  name: string;
+  slug: string;
+  attraction_type: string;
+  city: string;
+  country: string;
+  rating: string | number | null;
+  ticket_requirements: unknown;
+}
+
+interface PartnerDealRow {
+  id: string;
+  attraction_id: string;
+  brand_id: string;
+  offer_id: string;
+  ticket_tier_name: string;
+  deal_price: string | number;
+  original_price: string | number | null;
+  currency: string | null;
+  coupon_code: string | null;
+  deal_summary: string | null;
+}
+
+interface BrandRow {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+interface OfferRow {
+  id: string;
+  coupon_code: string | null;
+  description: string | null;
+  first_seen_at: string | Date | null;
+  last_verified_at: string | Date | null;
+  expires_at: string | Date | null;
+  click_count: number | null;
+}
+
+interface BankOfferRow {
+  id: string;
+  partner_brand_id: string | null;
+  bank_or_network: string;
+  offer_headline: string;
+  promo_code: string | null;
+  min_spend_note: string | null;
+  first_seen_at: string | Date | null;
+}
+
+function extractRows<T>(result: unknown): T[] {
+  return ((result as { rows?: T[] })?.rows ?? []) as T[];
 }
 
 function toIsoOrNull(value: unknown): string | null {
@@ -41,9 +88,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     const syncRes = await db.execute(
       sql`SELECT MAX(last_extract_unix) AS max_unix FROM sync_checkpoints`
     );
-    const rows =
-      (syncRes as unknown as { rows?: Array<{ max_unix?: string | number | null }> })
-        .rows ?? [];
+    const rows = extractRows<{ max_unix?: string | number | null }>(syncRes);
     const maxUnix = Number(rows[0]?.max_unix || 0);
     if (maxUnix > 0) {
       lastSyncedAt = new Date(maxUnix * 1000).toISOString();
@@ -52,88 +97,89 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     // Fall back to current request timestamp if sync_checkpoints is empty
   }
 
-  // Query each table independently to avoid duplicate column collapsing in pg_proxy_exec
   const [
-    activeAttractions,
-    activeDeals,
-    activeBrands,
-    activeOffers,
-    activeBankOffers,
+    attractionsRes,
+    dealsRes,
+    brandsRes,
+    offersRes,
+    bankOffersRes,
   ] = await Promise.all([
-    db
-      .select()
-      .from(attractions)
-      .where(eq(attractions.isActive, true))
-      .orderBy(desc(attractions.rating), desc(attractions.updatedAt)),
-
-    db
-      .select()
-      .from(attractionPartnerDeals)
-      .where(eq(attractionPartnerDeals.isActive, true)),
-
-    db
-      .select()
-      .from(brands)
-      .where(eq(brands.isActive, true)),
-
-    db
-      .select()
-      .from(offers)
-      .where(
-        and(
-          eq(offers.isActive, true),
-          or(isNull(offers.expiresAt), gt(offers.expiresAt, now))
-        )
-      ),
-
-    db
-      .select()
-      .from(cardBankOffers)
-      .where(
-        and(
-          eq(cardBankOffers.isActive, true),
-          or(isNull(cardBankOffers.expiresAt), gt(cardBankOffers.expiresAt, now))
-        )
-      )
-      .orderBy(desc(cardBankOffers.firstSeenAt)),
+    db.execute(sql`
+      SELECT id, name, slug, attraction_type, city, country, rating, ticket_requirements
+      FROM attractions
+      WHERE is_active = true
+      ORDER BY rating DESC NULLS LAST, updated_at DESC
+    `),
+    db.execute(sql`
+      SELECT id, attraction_id, brand_id, offer_id, ticket_tier_name, deal_price, original_price, currency, coupon_code, deal_summary
+      FROM attraction_partner_deals
+      WHERE is_active = true
+    `),
+    db.execute(sql`
+      SELECT id, name, slug
+      FROM brands
+      WHERE is_active = true
+    `),
+    db.execute(sql`
+      SELECT id, coupon_code, description, first_seen_at, last_verified_at, expires_at, click_count
+      FROM offers
+      WHERE is_active = true
+        AND (expires_at IS NULL OR expires_at > NOW())
+    `),
+    db.execute(sql`
+      SELECT id, partner_brand_id, bank_or_network, offer_headline, promo_code, min_spend_note, first_seen_at
+      FROM card_bank_offers
+      WHERE is_active = true
+        AND (expires_at IS NULL OR expires_at > NOW())
+      ORDER BY first_seen_at DESC
+    `),
   ]);
+
+  const activeAttractions = extractRows<AttractionRow>(attractionsRes);
+  const activeDeals = extractRows<PartnerDealRow>(dealsRes);
+  const activeBrands = extractRows<BrandRow>(brandsRes);
+  const activeOffers = extractRows<OfferRow>(offersRes);
+  const activeBankOffers = extractRows<BankOfferRow>(bankOffersRes);
 
   const brandById = new Map(activeBrands.map((b) => [b.id, b]));
   const offerById = new Map(activeOffers.map((o) => [o.id, o]));
 
   const dealsByAttraction = new Map<string, PartnerDealItem[]>();
   for (const deal of activeDeals) {
-    if (!deal.attractionId || !deal.brandId || !deal.offerId) continue;
-    const brand = brandById.get(deal.brandId);
-    const offer = offerById.get(deal.offerId);
+    if (!deal.attraction_id || !deal.brand_id || !deal.offer_id) continue;
+    const brand = brandById.get(deal.brand_id);
+    const offer = offerById.get(deal.offer_id);
     if (!brand || !offer) continue;
 
-    const list = dealsByAttraction.get(deal.attractionId) ?? [];
+    const list = dealsByAttraction.get(deal.attraction_id) ?? [];
     list.push({
       id: deal.id,
       offerId: offer.id,
       partnerName: brand.name,
       partnerSlug: brand.slug,
-      ticketTierName: deal.ticketTierName,
-      dealPrice: Number(deal.dealPrice),
-      originalPrice: deal.originalPrice ? Number(deal.originalPrice) : null,
+      ticketTierName: deal.ticket_tier_name,
+      dealPrice: Number(deal.deal_price),
+      originalPrice:
+        deal.original_price !== null && deal.original_price !== undefined
+          ? Number(deal.original_price)
+          : null,
       currency: (deal.currency || 'USD').toUpperCase(),
-      couponCode: deal.couponCode ?? offer.couponCode ?? null,
-      dealSummary: deal.dealSummary ?? offer.description ?? null,
-      firstSeenAt: toIsoOrNull(offer.firstSeenAt) ?? now.toISOString(),
-      lastVerifiedAt: toIsoOrNull(offer.lastVerifiedAt),
-      expiresAt: toIsoOrNull(offer.expiresAt),
-      clickCount: offer.clickCount ?? 0,
+      couponCode: deal.coupon_code ?? offer.coupon_code ?? null,
+      dealSummary: deal.deal_summary ?? offer.description ?? null,
+      firstSeenAt: toIsoOrNull(offer.first_seen_at) ?? now.toISOString(),
+      lastVerifiedAt: toIsoOrNull(offer.last_verified_at),
+      expiresAt: toIsoOrNull(offer.expires_at),
+      clickCount: Number(offer.click_count ?? 0),
     });
-    dealsByAttraction.set(deal.attractionId, list);
+    dealsByAttraction.set(deal.attraction_id, list);
   }
 
   const allBankOffers: Array<
     BankOfferItem & { partnerName: string; brandId: string }
   > = [];
   for (const bankOffer of activeBankOffers) {
-    if (!bankOffer.partnerBrandId) continue;
-    const brand = brandById.get(bankOffer.partnerBrandId);
+    if (!bankOffer.partner_brand_id) continue;
+    const brand = brandById.get(bankOffer.partner_brand_id);
     if (!brand) continue;
 
     allBankOffers.push({
@@ -141,11 +187,11 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       brandId: brand.id,
       partnerSlug: brand.slug,
       partnerName: brand.name,
-      bankOrNetwork: bankOffer.bankOrNetwork,
-      offerHeadline: bankOffer.offerHeadline,
-      promoCode: bankOffer.promoCode ?? null,
-      minSpendNote: bankOffer.minSpendNote ?? null,
-      firstSeenAt: toIsoOrNull(bankOffer.firstSeenAt) ?? now.toISOString(),
+      bankOrNetwork: bankOffer.bank_or_network,
+      offerHeadline: bankOffer.offer_headline,
+      promoCode: bankOffer.promo_code ?? null,
+      minSpendNote: bankOffer.min_spend_note ?? null,
+      firstSeenAt: toIsoOrNull(bankOffer.first_seen_at) ?? now.toISOString(),
     });
   }
 
@@ -163,12 +209,15 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       id: attr.id,
       name: attr.name,
       slug: attr.slug,
-      attractionType: attr.attractionType,
+      attractionType: attr.attraction_type,
       city: attr.city,
       country: attr.country,
-      rating: attr.rating ? String(attr.rating) : null,
-      ticketRequirements: Array.isArray(attr.ticketRequirements)
-        ? attr.ticketRequirements
+      rating:
+        attr.rating !== null && attr.rating !== undefined
+          ? String(attr.rating)
+          : null,
+      ticketRequirements: Array.isArray(attr.ticket_requirements)
+        ? attr.ticket_requirements
         : [],
       partnerDeals,
       bankOffers: matchingBankOffers,
