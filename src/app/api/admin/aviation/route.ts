@@ -257,6 +257,12 @@ function buildDbRecord(
     if (!isUpdate || data.imageUrl !== undefined) {
       base.image_url = validateHttpsUrl(data.imageUrl);
     }
+    if (!isUpdate || data.imageCredit !== undefined) {
+      base.image_credit = data.imageCredit ? sanitizePlainText(String(data.imageCredit)) : null;
+    }
+    if (!isUpdate || data.imageSourceUrl !== undefined) {
+      base.image_source_url = validateHttpsUrl(data.imageSourceUrl);
+    }
     if (!isUpdate || data.isActive !== undefined) {
       base.is_active = data.isActive !== false;
     }

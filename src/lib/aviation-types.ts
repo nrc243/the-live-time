@@ -36,6 +36,8 @@ export interface AviationAircraftItem {
   notableOperators: string[];
   operatingCountries: string[];
   imageUrl: string | null;
+  imageCredit: string | null;
+  imageSourceUrl: string | null;
   isActive: boolean;
   sortOrder: number;
   createdAt: string;

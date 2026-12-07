@@ -80,6 +80,7 @@ export default function AviationAdminManagerPage() {
         notableOperators: '',
         operatingCountries: '',
         imageUrl: '',
+        imageCredit: '',
         sortOrder: 0,
         isActive: true,
       });
@@ -452,9 +453,13 @@ export default function AviationAdminManagerPage() {
                     <label className="block text-xs font-bold text-slate-700">Operating Countries (comma-separated)</label>
                     <input type="text" placeholder="India, Singapore, United States, United Kingdom" value={String(formState.operatingCountries || '')} onChange={(e) => setField('operatingCountries', e.target.value)} className={INPUT_CLASS} />
                   </div>
-                  <div className="sm:col-span-2">
+                  <div>
                     <label className="block text-xs font-bold text-slate-700">Image URL (HTTPS optional)</label>
                     <input type="url" value={String(formState.imageUrl || '')} onChange={(e) => setField('imageUrl', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Photo Credit / License</label>
+                    <input type="text" placeholder="e.g. Wikimedia Commons (CC BY-SA 4.0)" value={String(formState.imageCredit || '')} onChange={(e) => setField('imageCredit', e.target.value)} className={INPUT_CLASS} />
                   </div>
                 </div>
               )}
@@ -719,6 +724,7 @@ export default function AviationAdminManagerPage() {
                           notableOperators: item.notableOperators.join(', '),
                           operatingCountries: (item.operatingCountries || []).join(', '),
                           imageUrl: item.imageUrl || '',
+                          imageCredit: item.imageCredit || '',
                           sortOrder: item.sortOrder,
                           isActive: item.isActive,
                         });

@@ -76,6 +76,8 @@ export function mapAircraftRow(r: Record<string, unknown>): AviationAircraftItem
     notableOperators: toStringArray(r.notable_operators),
     operatingCountries: toStringArray(r.operating_countries),
     imageUrl: r.image_url ? String(r.image_url) : null,
+    imageCredit: r.image_credit ? String(r.image_credit) : null,
+    imageSourceUrl: r.image_source_url ? String(r.image_source_url) : null,
     isActive: r.is_active !== false,
     sortOrder: Number(r.sort_order || 0),
     createdAt: String(r.created_at || new Date().toISOString()),

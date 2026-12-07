@@ -22,6 +22,51 @@ const BODY_TYPES = [
   'Regional Turboprop',
 ];
 
+function AircraftPhotoBanner({ aircraft }: { aircraft: AviationAircraftItem }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (!aircraft.imageUrl || imgFailed) {
+    return (
+      <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-br from-sky-50 via-slate-50 to-indigo-50 px-4 text-center">
+        <Plane className="h-9 w-9 text-indigo-400/80" />
+        <span className="mt-1.5 text-[11px] font-bold tracking-wide text-slate-500">
+          {aircraft.manufacturer} &bull; {aircraft.bodyType}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="group/photo relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
+      <img
+        src={aircraft.imageUrl}
+        alt={aircraft.modelName}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setImgFailed(true)}
+        className="h-full w-full object-cover transition duration-300 group-hover/photo:scale-[1.02]"
+      />
+      {aircraft.imageCredit && (
+        <div className="absolute right-1.5 bottom-1.5 max-w-[90%] truncate rounded bg-slate-950/70 px-2 py-0.5 text-[10px] font-medium text-white/90 backdrop-blur-2xs">
+          {aircraft.imageSourceUrl ? (
+            <a
+              href={aircraft.imageSourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+              title={aircraft.imageCredit}
+            >
+              {aircraft.imageCredit}
+            </a>
+          ) : (
+            <span title={aircraft.imageCredit}>{aircraft.imageCredit}</span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function AircraftsExplorer({
   initialAircrafts,
   initialAirlines = [],
@@ -34,7 +79,6 @@ export function AircraftsExplorer({
   const [selectedCountry, setSelectedCountry] = useState('all');
   const [selectedBodyType, setSelectedBodyType] = useState('all');
 
-  // Map airline name (lowercase) -> airline record so we can show IATA codes and auto-link countries
   const airlineLookup = useMemo(() => {
     const map = new Map<string, AviationAirlineItem>();
     for (const al of initialAirlines) {
@@ -43,7 +87,6 @@ export function AircraftsExplorer({
     return map;
   }, [initialAirlines]);
 
-  // Enrich each aircraft with merged operating countries (explicit + derived from operating airlines)
   const enrichedAircrafts = useMemo(() => {
     return initialAircrafts.map((ac) => {
       const countrySet = new Set<string>(ac.operatingCountries || []);
@@ -151,7 +194,6 @@ export function AircraftsExplorer({
       {/* Search, Manufacturer & Country Filter Bar */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          {/* Name / Airline Search */}
           <div className="relative md:col-span-5">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -163,7 +205,6 @@ export function AircraftsExplorer({
             />
           </div>
 
-          {/* Manufacturer Select */}
           <div className="md:col-span-3">
             <label htmlFor="aircraft-manufacturer" className="sr-only">
               Filter by Manufacturer
@@ -188,7 +229,6 @@ export function AircraftsExplorer({
             </div>
           </div>
 
-          {/* Country Select */}
           <div className="md:col-span-4">
             <label htmlFor="aircraft-country" className="sr-only">
               Filter by Operating Country
@@ -321,7 +361,7 @@ export function AircraftsExplorer({
               className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-md"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="rounded-md bg-slate-900 px-2.5 py-0.5 font-extrabold text-white">
                     {ac.manufacturer}
                   </span>
@@ -330,18 +370,9 @@ export function AircraftsExplorer({
                   </span>
                 </div>
 
-                {ac.imageUrl && (
-                  <div className="mt-3 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-50">
-                    <img
-                      src={ac.imageUrl}
-                      alt={ac.modelName}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                )}
+                <AircraftPhotoBanner aircraft={ac} />
 
-                <h2 className="mt-3 text-lg font-extrabold text-slate-900">
+                <h2 className="mt-3.5 text-lg font-extrabold text-slate-900">
                   {ac.modelName}
                 </h2>
 
