@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -503,13 +503,11 @@ export function AttractionComparisonExplorer({
             </div>
           </div>
 
-          {process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR && (
-            <AdBanner
-              slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR}
-              instanceId="sidebar"
-              format="vertical"
-            />
-          )}
+          <AdBanner
+            slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || '8408951865'}
+            instanceId="sidebar"
+            format="auto"
+          />
         </aside>
 
         {/* Right Comparison Cards Column */}
