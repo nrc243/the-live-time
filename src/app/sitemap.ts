@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const routes = [
     '',
+    '/picks',
     '/about',
     '/privacy-policy',
     '/terms',

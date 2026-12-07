@@ -1,0 +1,750 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import {
+  AFFILIATE_CATEGORIES,
+  getCategoryLabel,
+  type AffiliatePickItem,
+} from '@/lib/affiliate-categories';
+
+const INPUT_CLASS =
+  'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20';
+
+const SESSION_KEY = 'tlt_admin_secret';
+
+export default function AffiliatePicksAdminPage() {
+  const params = useParams();
+  const locale = typeof params?.locale === 'string' ? params.locale : 'en';
+
+  const [secret, setSecret] = useState('');
+  const [unlocked, setUnlocked] = useState(false);
+  const [picks, setPicks] = useState<AffiliatePickItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [isError, setIsError] = useState(false);
+
+  // Edit mode state
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  // Form fields
+  const [title, setTitle] = useState('');
+  const [categoryPreset, setCategoryPreset] = useState('travel-gear');
+  const [customCategory, setCustomCategory] = useState('');
+  const [merchantName, setMerchantName] = useState('');
+  const [destinationUrl, setDestinationUrl] = useState('');
+  const [priceLabel, setPriceLabel] = useState('');
+  const [numericPrice, setNumericPrice] = useState('');
+  const [currency, setCurrency] = useState('INR');
+  const [badgeText, setBadgeText] = useState('');
+  const [couponCode, setCouponCode] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [tagsInput, setTagsInput] = useState('');
+  const [description, setDescription] = useState('');
+  const [sortOrder, setSortOrder] = useState('0');
+  const [isFeatured, setIsFeatured] = useState(false);
+  const [isActive, setIsActive] = useState(true);
+
+  // Admin table filters
+  const [filterCategory, setFilterCategory] = useState('all');
+  const [filterStatus, setFilterStatus] = useState<'all' | 'active' | 'inactive'>('all');
+  const [adminSearch, setAdminSearch] = useState('');
+
+  const resetForm = () => {
+    setEditingId(null);
+    setTitle('');
+    setCategoryPreset('travel-gear');
+    setCustomCategory('');
+    setMerchantName('');
+    setDestinationUrl('');
+    setPriceLabel('');
+    setNumericPrice('');
+    setCurrency('INR');
+    setBadgeText('');
+    setCouponCode('');
+    setImageUrl('');
+    setTagsInput('');
+    setDescription('');
+    setSortOrder('0');
+    setIsFeatured(false);
+    setIsActive(true);
+  };
+
+  const fetchPicks = async (authSecret: string) => {
+    setLoading(true);
+    setStatusMsg(null);
+    setIsError(false);
+    try {
+      const res = await fetch('/api/admin/affiliate-picks', {
+        headers: { Authorization: `Bearer ${authSecret}` },
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setIsError(true);
+        setStatusMsg(data.error || 'Invalid CRON_SECRET.');
+        setUnlocked(false);
+        sessionStorage.removeItem(SESSION_KEY);
+        return;
+      }
+      setPicks(data.picks || []);
+      setUnlocked(true);
+      sessionStorage.setItem(SESSION_KEY, authSecret);
+    } catch {
+      setIsError(true);
+      setStatusMsg('Failed to connect to admin API.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const saved = sessionStorage.getItem(SESSION_KEY);
+    if (saved) {
+      setSecret(saved);
+      fetchPicks(saved);
+    }
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setStatusMsg(null);
+    setIsError(false);
+
+    const resolvedCategory =
+      categoryPreset === '__custom__'
+        ? customCategory.trim() || 'everyday-essentials'
+        : categoryPreset;
+
+    const parsedNum =
+      numericPrice.trim() !== '' && !Number.isNaN(Number(numericPrice))
+        ? Number(numericPrice)
+        : null;
+
+    const payload = {
+      ...(editingId ? { id: editingId } : {}),
+      title,
+      category: resolvedCategory,
+      merchantName,
+      description: description.trim() || null,
+      badgeText: badgeText.trim() || null,
+      priceLabel: priceLabel.trim() || null,
+      numericPrice: parsedNum,
+      currency: currency.trim().toUpperCase() || 'INR',
+      imageUrl: imageUrl.trim() || null,
+      destinationUrl: destinationUrl.trim(),
+      couponCode: couponCode.trim() || null,
+      tags: tagsInput
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean),
+      isFeatured,
+      isActive,
+      sortOrder: Number.parseInt(sortOrder, 10) || 0,
+    };
+
+    try {
+      const res = await fetch('/api/admin/affiliate-picks', {
+        method: editingId ? 'PATCH' : 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${secret}`,
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setIsError(true);
+        setStatusMsg(data.error || 'Failed to save affiliate pick.');
+        return;
+      }
+      setPicks(data.picks || []);
+      setStatusMsg(
+        editingId
+          ? 'Affiliate pick updated!'
+          : 'Affiliate pick added and live!'
+      );
+      resetForm();
+    } catch {
+      setIsError(true);
+      setStatusMsg('Network error saving affiliate pick.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const startEdit = (item: AffiliatePickItem) => {
+    setEditingId(item.id);
+    setTitle(item.title);
+    const isPreset = AFFILIATE_CATEGORIES.some((c) => c.slug === item.category);
+    if (isPreset) {
+      setCategoryPreset(item.category);
+      setCustomCategory('');
+    } else {
+      setCategoryPreset('__custom__');
+      setCustomCategory(item.category);
+    }
+    setMerchantName(item.merchantName);
+    setDestinationUrl(item.destinationUrl);
+    setPriceLabel(item.priceLabel || '');
+    setNumericPrice(
+      item.numericPrice !== null ? String(item.numericPrice) : ''
+    );
+    setCurrency(item.currency || 'INR');
+    setBadgeText(item.badgeText || '');
+    setCouponCode(item.couponCode || '');
+    setImageUrl(item.imageUrl || '');
+    setTagsInput(item.tags.join(', '));
+    setDescription(item.description || '');
+    setSortOrder(String(item.sortOrder || 0));
+    setIsFeatured(item.isFeatured);
+    setIsActive(item.isActive);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleQuickPatch = async (
+    id: string,
+    patch: Partial<{ isActive: boolean; isFeatured: boolean }>
+  ) => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/admin/affiliate-picks', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${secret}`,
+        },
+        body: JSON.stringify({ id, ...patch }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setPicks(data.picks || []);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (item: AffiliatePickItem) => {
+    if (!window.confirm(`Delete "${item.title}" permanently?`)) return;
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `/api/admin/affiliate-picks?id=${encodeURIComponent(item.id)}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${secret}` },
+        }
+      );
+      const data = await res.json();
+      if (res.ok) {
+        setPicks(data.picks || []);
+        if (editingId === item.id) resetForm();
+        setStatusMsg(`Deleted "${item.title}".`);
+        setIsError(false);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const filteredAdminPicks = useMemo(() => {
+    const q = adminSearch.trim().toLowerCase();
+    return picks.filter((p) => {
+      if (filterCategory !== 'all' && p.category !== filterCategory) return false;
+      if (filterStatus === 'active' && !p.isActive) return false;
+      if (filterStatus === 'inactive' && p.isActive) return false;
+      if (q) {
+        const blob = `${p.title} ${p.merchantName} ${p.category} ${p.couponCode || ''}`.toLowerCase();
+        if (!blob.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [picks, filterCategory, filterStatus, adminSearch]);
+
+  const activeCount = picks.filter((p) => p.isActive).length;
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-extrabold text-slate-900">
+              Affiliate Picks Manager
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Add, edit, activate, or remove curated affiliate products shown on
+              the public Affiliate Picks page.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/${locale}/picks`}
+              target="_blank"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+            >
+              View Live Page &rarr;
+            </Link>
+            {unlocked && (
+              <button
+                type="button"
+                onClick={() => {
+                  sessionStorage.removeItem(SESSION_KEY);
+                  setSecret('');
+                  setUnlocked(false);
+                }}
+                className="rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200"
+              >
+                Lock
+              </button>
+            )}
+          </div>
+        </div>
+
+        {!unlocked ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              fetchPicks(secret);
+            }}
+            className="mt-5 flex flex-wrap items-end gap-3"
+          >
+            <div className="flex-1">
+              <label className="block text-xs font-bold text-slate-700">
+                Admin Secret (CRON_SECRET)
+              </label>
+              <input
+                type="password"
+                required
+                placeholder="Paste CRON_SECRET from .env.local"
+                value={secret}
+                onChange={(e) => setSecret(e.target.value)}
+                className={INPUT_CLASS}
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-600"
+            >
+              {loading ? 'Unlocking...' : 'Unlock Manager'}
+            </button>
+          </form>
+        ) : (
+          <>
+            {/* Add / Edit Form */}
+            <form
+              onSubmit={handleSubmit}
+              className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/60 p-5"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-sm font-extrabold text-slate-900">
+                  {editingId ? 'Edit Affiliate Pick' : 'Add New Affiliate Pick'}
+                </h2>
+                {editingId && (
+                  <button
+                    type="button"
+                    onClick={resetForm}
+                    className="text-xs font-bold text-orange-600 hover:underline"
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Item Title *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Airalo Global Travel eSIM (10GB)"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Category *
+                  </label>
+                  <select
+                    value={categoryPreset}
+                    onChange={(e) => setCategoryPreset(e.target.value)}
+                    className={INPUT_CLASS}
+                  >
+                    {AFFILIATE_CATEGORIES.map((cat) => (
+                      <option key={cat.slug} value={cat.slug}>
+                        {cat.label}
+                      </option>
+                    ))}
+                    <option value="__custom__">+ Custom Category...</option>
+                  </select>
+                </div>
+
+                {categoryPreset === '__custom__' && (
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-slate-700">
+                      Custom Category Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Airport Lounge Passes"
+                      value={customCategory}
+                      onChange={(e) => setCustomCategory(e.target.value)}
+                      className={INPUT_CLASS}
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Merchant / Partner Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Amazon, Airalo, Klook, Samsonite"
+                    value={merchantName}
+                    onChange={(e) => setMerchantName(e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Affiliate Destination URL (HTTPS) *
+                  </label>
+                  <input
+                    type="url"
+                    required
+                    placeholder="https://..."
+                    value={destinationUrl}
+                    onChange={(e) => setDestinationUrl(e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Display Price Label (shown on card)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. ₹2,499 or From $9.50 or Lifetime Free"
+                    value={priceLabel}
+                    onChange={(e) => setPriceLabel(e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="col-span-2">
+                    <label className="block text-xs font-bold text-slate-700">
+                      Numeric Price (for sorting)
+                    </label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      placeholder="e.g. 2499"
+                      value={numericPrice}
+                      onChange={(e) => setNumericPrice(e.target.value)}
+                      className={INPUT_CLASS}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">
+                      Currency
+                    </label>
+                    <select
+                      value={currency}
+                      onChange={(e) => setCurrency(e.target.value)}
+                      className={INPUT_CLASS}
+                    >
+                      <option value="INR">INR</option>
+                      <option value="USD">USD</option>
+                      <option value="EUR">EUR</option>
+                      <option value="GBP">GBP</option>
+                      <option value="SGD">SGD</option>
+                      <option value="AED">AED</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Highlight Badge (optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Editor's Pick, Zero Forex, Cabin Approved"
+                    value={badgeText}
+                    onChange={(e) => setBadgeText(e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Coupon / Referral Code (optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. TLT15"
+                    value={couponCode}
+                    onChange={(e) => setCouponCode(e.target.value)}
+                    className={`${INPUT_CLASS} font-mono uppercase`}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Image URL (optional, R2 / CDN HTTPS link)
+                  </label>
+                  <input
+                    type="url"
+                    placeholder="https://..."
+                    value={imageUrl}
+                    onChange={(e) => setImageUrl(e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="col-span-2">
+                    <label className="block text-xs font-bold text-slate-700">
+                      Search Tags (comma-separated)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="cabin bag, international, wifi"
+                      value={tagsInput}
+                      onChange={(e) => setTagsInput(e.target.value)}
+                      className={INPUT_CLASS}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">
+                      Sort Order
+                    </label>
+                    <input
+                      type="number"
+                      value={sortOrder}
+                      onChange={(e) => setSortOrder(e.target.value)}
+                      className={INPUT_CLASS}
+                    />
+                  </div>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Short Description / Why We Recommend It
+                  </label>
+                  <textarea
+                    rows={2}
+                    placeholder="Concise summary of key features, weight limits, or card reward benefits..."
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-5 text-xs font-bold text-slate-700">
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={isActive}
+                      onChange={(e) => setIsActive(e.target.checked)}
+                      className="h-4 w-4 rounded border-slate-300 text-emerald-600"
+                    />
+                    <span>Active (Visible on Affiliate Picks menu)</span>
+                  </label>
+
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={isFeatured}
+                      onChange={(e) => setIsFeatured(e.target.checked)}
+                      className="h-4 w-4 rounded border-slate-300 text-orange-500"
+                    />
+                    <span>Pin as Featured Pick</span>
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-xs hover:bg-indigo-700"
+                >
+                  {loading
+                    ? 'Saving...'
+                    : editingId
+                      ? 'Update Affiliate Pick'
+                      : 'Save Affiliate Pick'}
+                </button>
+              </div>
+            </form>
+
+            {statusMsg && (
+              <div
+                className={`mt-4 rounded-xl border px-4 py-3 text-xs font-semibold ${
+                  isError
+                    ? 'border-rose-200 bg-rose-50 text-rose-800'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                }`}
+              >
+                {statusMsg}
+              </div>
+            )}
+
+            {/* Existing Picks Management List */}
+            <div className="mt-8">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-sm font-extrabold text-slate-900">
+                  Manage Affiliate Links ({activeCount} active / {picks.length}{' '}
+                  total)
+                </h2>
+
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <input
+                    type="search"
+                    placeholder="Filter list..."
+                    value={adminSearch}
+                    onChange={(e) => setAdminSearch(e.target.value)}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-slate-800"
+                  />
+                  <select
+                    value={filterCategory}
+                    onChange={(e) => setFilterCategory(e.target.value)}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-800"
+                  >
+                    <option value="all">All Categories</option>
+                    {AFFILIATE_CATEGORIES.map((c) => (
+                      <option key={c.slug} value={c.slug}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    value={filterStatus}
+                    onChange={(e) =>
+                      setFilterStatus(
+                        e.target.value as 'all' | 'active' | 'inactive'
+                      )
+                    }
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-800"
+                  >
+                    <option value="all">All Status</option>
+                    <option value="active">Active Only</option>
+                    <option value="inactive">Hidden Only</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200">
+                {filteredAdminPicks.length === 0 ? (
+                  <p className="p-6 text-center text-xs text-slate-500">
+                    No affiliate picks found. Add your first link above!
+                  </p>
+                ) : (
+                  filteredAdminPicks.map((item) => (
+                    <div
+                      key={item.id}
+                      className={`flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between ${
+                        item.isActive ? 'bg-white' : 'bg-slate-50 opacity-75'
+                      }`}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                          <span
+                            className={`rounded-full px-2 py-0.5 font-bold ${
+                              item.isActive
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-slate-200 text-slate-600'
+                            }`}
+                          >
+                            {item.isActive ? 'Active' : 'Hidden'}
+                          </span>
+                          {item.isFeatured && (
+                            <span className="rounded-full bg-orange-100 px-2 py-0.5 font-bold text-orange-800">
+                              Featured
+                            </span>
+                          )}
+                          <span className="rounded bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-700">
+                            {getCategoryLabel(item.category)}
+                          </span>
+                          <span className="font-bold text-slate-700">
+                            {item.merchantName}
+                          </span>
+                          {item.priceLabel && (
+                            <span className="font-extrabold text-slate-900">
+                              &bull; {item.priceLabel}
+                            </span>
+                          )}
+                        </div>
+
+                        <p className="mt-1 truncate text-sm font-bold text-slate-900">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 truncate text-[11px] text-slate-400">
+                          {item.destinationUrl} &bull; {item.clickCount} clicks
+                        </p>
+                      </div>
+
+                      <div className="flex shrink-0 flex-wrap items-center gap-1.5 text-xs">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleQuickPatch(item.id, {
+                              isActive: !item.isActive,
+                            })
+                          }
+                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-100"
+                        >
+                          {item.isActive ? 'Hide' : 'Activate'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleQuickPatch(item.id, {
+                              isFeatured: !item.isFeatured,
+                            })
+                          }
+                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-100"
+                        >
+                          {item.isFeatured ? 'Unpin' : 'Feature'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => startEdit(item)}
+                          className="rounded-lg bg-indigo-50 px-2.5 py-1.5 font-bold text-indigo-700 hover:bg-indigo-100"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(item)}
+                          className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 hover:bg-rose-100"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}

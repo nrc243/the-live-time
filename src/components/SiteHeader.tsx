@@ -25,7 +25,7 @@ const NAV_ITEMS: NavItem[] = [
   { labelKey: 'navCreditCards', href: '/credit-cards', enabled: false },
   { labelKey: 'navBanking', href: '/banking', enabled: false },
   { labelKey: 'navAviation', href: '/aviation', enabled: false },
-  { labelKey: 'navPicks', href: '/picks', enabled: false },
+  { labelKey: 'navPicks', href: '/picks', enabled: true },
 ];
 
 const LOCALES = [
@@ -142,6 +142,35 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
           </select>
         </div>
       </div>
+      {/* Mobile Primary Navigation Strip */}
+      <nav
+        aria-label="Mobile navigation"
+        className="flex items-center gap-1.5 overflow-x-auto border-t border-slate-100 px-4 py-2 no-scrollbar md:hidden"
+      >
+        {NAV_ITEMS.filter((item) => item.enabled).map((item) => {
+          const localizedHref =
+            item.href === '/'
+              ? `/${currentLocale}`
+              : `/${currentLocale}${item.href}`;
+          const isActive =
+            pathname === localizedHref ||
+            (item.href === '/' && pathname === '/');
+
+          return (
+            <Link
+              key={item.labelKey}
+              href={localizedHref}
+              className={`shrink-0 rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                isActive
+                  ? 'bg-orange-50 text-orange-700'
+                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              {t(item.labelKey)}
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 }
