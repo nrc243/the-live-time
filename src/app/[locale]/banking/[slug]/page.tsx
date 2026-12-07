@@ -50,7 +50,8 @@ export default async function BankDetailPage({
   if (!bank) notFound();
 
   const relatedBanks = allBanks
-    .filter((b) => b.id !== bank.id && b.bankCategory === bank.bankCategory)
+    .filter((b) => b.id !== bank.id)
+    .sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured) || a.sortOrder - b.sortOrder)
     .slice(0, 3);
 
   const sampleInterestOn1L = Math.round((100000 * bank.interestRateMax) / 100);
