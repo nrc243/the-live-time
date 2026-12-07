@@ -31,7 +31,7 @@ interface PartnerDealRow {
   brand_id: string;
   offer_id: string;
   ticket_tier_name: string;
-  deal_price: string | number;
+  deal_price: string | number | null;
   original_price: string | number | null;
   currency: string | null;
   coupon_code: string | null;
@@ -206,7 +206,13 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       partnerName: brand.name,
       partnerSlug: brand.slug,
       ticketTierName: deal.ticket_tier_name,
-      dealPrice: Number(deal.deal_price),
+      dealPrice:
+        deal.deal_price !== null &&
+        deal.deal_price !== undefined &&
+        deal.deal_price !== '' &&
+        !Number.isNaN(Number(deal.deal_price))
+          ? Number(deal.deal_price)
+          : null,
       originalPrice:
         deal.original_price !== null && deal.original_price !== undefined
           ? Number(deal.original_price)

@@ -21,7 +21,7 @@ export interface PartnerDealItem {
   partnerName: string;
   partnerSlug: string;
   ticketTierName: string;
-  dealPrice: number;
+  dealPrice: number | null;
   originalPrice?: number | null;
   currency: string;
   couponCode?: string | null;
@@ -254,10 +254,17 @@ export function AttractionComparisonExplorer({
         return true;
       })
       .sort((a, b) => {
-        const minA = Math.min(...a.partnerDeals.map((d) => d.dealPrice));
-        const minB = Math.min(...b.partnerDeals.map((d) => d.dealPrice));
+        const minA = Math.min(
+          ...a.partnerDeals.map((d) => d.dealPrice ?? Number.POSITIVE_INFINITY)
+        );
+        const minB = Math.min(
+          ...b.partnerDeals.map((d) => d.dealPrice ?? Number.POSITIVE_INFINITY)
+        );
 
-        if (sortBy === 'lowest_price') return minA - minB;
+        if (sortBy === 'lowest_price') {
+          if (minA === minB) return 0;
+          return minA - minB;
+        }
         if (sortBy === 'top_rated') {
           return Number(b.rating || 0) - Number(a.rating || 0);
         }
@@ -562,9 +569,13 @@ export function AttractionComparisonExplorer({
           ) : (
             filteredItems.map((attraction, index) => {
               const sortedDeals = [...attraction.partnerDeals].sort(
-                (a, b) => a.dealPrice - b.dealPrice
+                (a, b) =>
+                  (a.dealPrice ?? Number.POSITIVE_INFINITY) -
+                  (b.dealPrice ?? Number.POSITIVE_INFINITY)
               );
-              const lowestPrice = sortedDeals[0]?.dealPrice;
+              const lowestPrice = sortedDeals.find(
+                (d) => typeof d.dealPrice === 'number' && d.dealPrice > 0
+              )?.dealPrice;
               const totalClicks = sortedDeals.reduce(
                 (sum, d) => sum + (d.clickCount || 0),
                 0
@@ -671,19 +682,24 @@ export function AttractionComparisonExplorer({
                     {/* Partner Price Comparison Rows */}
                     <div className="mt-4 divide-y divide-slate-200/70 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/40">
                       {sortedDeals.map((deal) => {
-                        const isBest = deal.dealPrice === lowestPrice;
+                        const hasPrice =
+                          typeof deal.dealPrice === 'number' &&
+                          deal.dealPrice > 0;
+                        const isBest =
+                          hasPrice && deal.dealPrice === lowestPrice;
                         const hasDiscount =
+                          hasPrice &&
                           typeof deal.originalPrice === 'number' &&
-                          deal.originalPrice > deal.dealPrice;
+                          deal.originalPrice > deal.dealPrice!;
                         const discountPercent = hasDiscount
                           ? Math.round(
-                              ((deal.originalPrice! - deal.dealPrice) /
+                              ((deal.originalPrice! - deal.dealPrice!) /
                                 deal.originalPrice!) *
                                 100
                             )
                           : 0;
                         const savingsAmount = hasDiscount
-                          ? deal.originalPrice! - deal.dealPrice
+                          ? deal.originalPrice! - deal.dealPrice!
                           : 0;
                         const hoursLeft = deal.expiresAt
                           ? Math.floor(
@@ -778,21 +794,38 @@ export function AttractionComparisonExplorer({
                                   </div>
                                 )}
 
-                                <div
-                                  className={`inline-flex items-baseline rounded-lg px-2 py-0.5 text-lg font-black tracking-tight tabular-nums ${
-                                    hasDiscount || isBest
-                                      ? 'bg-emerald-50/90 text-emerald-700 ring-1 ring-inset ring-emerald-200/80'
-                                      : 'text-slate-900'
-                                  }`}
-                                >
-                                  {formatPrice(deal.dealPrice, deal.currency)}
-                                </div>
-                                {deal.currency.toUpperCase() !== currency && (
-                                  <div className="mt-0.5 text-[10px] font-medium text-slate-400">
-                                    {deal.currency.toUpperCase()}{' '}
-                                    {deal.dealPrice.toFixed(2)} {'\u2022'} Est.{' '}
-                                    {currency}
-                                  </div>
+                                {hasPrice ? (
+                                  <>
+                                    <div
+                                      className={`inline-flex items-baseline rounded-lg px-2 py-0.5 text-lg font-black tracking-tight tabular-nums ${
+                                        hasDiscount || isBest
+                                          ? 'bg-emerald-50/90 text-emerald-700 ring-1 ring-inset ring-emerald-200/80'
+                                          : 'text-slate-900'
+                                      }`}
+                                    >
+                                      {formatPrice(
+                                        deal.dealPrice!,
+                                        deal.currency
+                                      )}
+                                    </div>
+                                    {deal.currency.toUpperCase() !==
+                                      currency && (
+                                      <div className="mt-0.5 text-[10px] font-medium text-slate-400">
+                                        {deal.currency.toUpperCase()}{' '}
+                                        {deal.dealPrice!.toFixed(2)}{' '}
+                                        {'\u2022'} Est. {currency}
+                                      </div>
+                                    )}
+                                  </>
+                                ) : (
+                                  <>
+                                    <div className="inline-flex items-center rounded-lg bg-teal-50/90 px-2.5 py-1 text-xs font-extrabold text-teal-800 ring-1 ring-inset ring-teal-200/80">
+                                      Check Live Price
+                                    </div>
+                                    <div className="mt-0.5 text-[10px] font-medium text-slate-400">
+                                      Live partner rate
+                                    </div>
+                                  </>
                                 )}
                               </div>
                               <a

@@ -28,6 +28,20 @@ export function PartnerLogo({
   }
 
   // Tiqets — signature deep-violet ticket stub mark
+  // KKday - signature turquoise-teal mark
+  if (key.includes('kkday')) {
+    return (
+      <span
+        className={`inline-flex shrink-0 items-center justify-center bg-[#00B5C8] font-black tracking-tighter text-white shadow-2xs ${
+          size === 'sm' ? 'h-5 w-5 rounded-md text-[9px]' : 'h-8 w-8 rounded-xl text-xs'
+        }`}
+        aria-hidden="true"
+      >
+        KK
+      </span>
+    );
+  }
+
   if (key.includes('tiqets')) {
     return (
       <span
