@@ -1,8 +1,5 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
+﻿import { createHash, timingSafeEqual } from 'node:crypto';
 import sanitizeHtml from 'sanitize-html';
-import { eq } from 'drizzle-orm';
-import { db } from '@/db';
-import { allowedDomains } from '@/db/schema';
 
 const UUID_REGEX =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -39,32 +36,99 @@ export function isValidCronSecret(authHeader: string | null): boolean {
     return timingSafeEqual(providedBuf, expectedBuf);
 }
 
+let cachedAllowedDomains: { domains: string[]; expiresAt: number } | null = null;
+
+function resolveSupabaseRestConfig(): { url: string; key: string } | null {
+    const explicit =
+        process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+    let url = '';
+    if (explicit) {
+        url = explicit.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+    } else {
+        const dbUrl = process.env.DATABASE_URL || '';
+        const match = dbUrl.match(/postgres\.([a-z0-9]+)/i);
+        if (match?.[1]) {
+            url = `https://${match[1]}.supabase.co`;
+        }
+    }
+
+    const key =
+        process.env.SUPABASE_SERVICE_ROLE_KEY ||
+        process.env.SUPABASE_SECRET_KEY ||
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+        '';
+
+    if (!url || !key) return null;
+    return { url, key };
+}
+
+async function getActiveAllowedDomains(): Promise<string[]> {
+    const now = Date.now();
+    if (cachedAllowedDomains && cachedAllowedDomains.expiresAt > now) {
+        return cachedAllowedDomains.domains;
+    }
+
+    const cfg = resolveSupabaseRestConfig();
+    if (!cfg) return [];
+
+    try {
+        const res = await fetch(
+            `${cfg.url}/rest/v1/allowed_domains?is_active=eq.true&select=domain`,
+            {
+                headers: {
+                    apikey: cfg.key,
+                    Authorization: `Bearer ${cfg.key}`,
+                },
+                cache: 'no-store',
+            }
+        );
+
+        if (!res.ok) return cachedAllowedDomains?.domains ?? [];
+
+        const rows = (await res.json()) as Array<{ domain?: string | null }>;
+        const domains = rows
+            .map((r) =>
+                String(r.domain || '')
+                    .toLowerCase()
+                    .trim()
+                    .replace(/^\*\./, '')
+                    .replace(/\.$/, '')
+            )
+            .filter(Boolean);
+
+        cachedAllowedDomains = {
+            domains,
+            expiresAt: now + 60_000,
+        };
+        return domains;
+    } catch {
+        return cachedAllowedDomains?.domains ?? [];
+    }
+}
+
 /**
  * Rule 1: Parse destination URL, require HTTPS, and verify hostname against
- * active entries in the `allowed_domains` PostgreSQL table.
+ * active entries in the `allowed_domains` Supabase table.
  */
 export async function validateOutboundUrl(rawUrl: string): Promise<URL | null> {
     let parsed: URL;
     try {
-        parsed = new URL(rawUrl);
+        parsed = new URL(rawUrl.trim());
     } catch {
         return null;
     }
 
-    if (parsed.protocol !== 'https:') {
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
         return null;
     }
 
-    const hostname = parsed.hostname.toLowerCase();
-    const activeDomains = await db
-        .select({ domain: allowedDomains.domain })
-        .from(allowedDomains)
-        .where(eq(allowedDomains.isActive, true));
+    const hostname = parsed.hostname.toLowerCase().replace(/\.$/, '');
+    const activeDomains = await getActiveAllowedDomains();
 
-    const isAllowed = activeDomains.some(({ domain }) => {
-        const cleanDomain = domain.toLowerCase().trim();
-        return hostname === cleanDomain || hostname.endsWith(`.${cleanDomain}`);
-    });
+    const isAllowed = activeDomains.some(
+        (cleanDomain) =>
+            hostname === cleanDomain || hostname.endsWith(`.${cleanDomain}`)
+    );
 
     return isAllowed ? parsed : null;
 }
