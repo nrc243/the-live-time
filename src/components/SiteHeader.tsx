@@ -25,7 +25,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { labelKey: 'navAttractions', href: '/', enabled: true },
   { labelKey: 'navCreditCards', href: '/credit-cards', enabled: false },
-  { labelKey: 'navBanking', href: '/banking', enabled: false },
+  { labelKey: 'navBanking', href: '/banking', enabled: true },
   {
     labelKey: 'navAviation',
     href: '/aviation',

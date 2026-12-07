@@ -1,0 +1,693 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import { AdminNavBar } from '@/components/AdminNavBar';
+import type { BankingInstitutionItem } from '@/lib/banking-types';
+
+const INPUT_CLASS =
+  'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20';
+
+const SESSION_KEY = 'tlt_admin_secret';
+
+const BANK_CATEGORIES = [
+  'Public Sector Bank',
+  'Private Bank',
+  'Neo Bank',
+  'Small Finance Bank',
+  'Payments Bank',
+  'Co-operative Bank',
+  'Foreign Bank',
+];
+
+export default function BankingAdminManagerPage() {
+  const params = useParams();
+  const locale = typeof params?.locale === 'string' ? params.locale : 'en';
+
+  const [secret, setSecret] = useState('');
+  const [unlocked, setUnlocked] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [isError, setIsError] = useState(false);
+
+  const [banks, setBanks] = useState<BankingInstitutionItem[]>([]);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [formState, setFormState] = useState<Record<string, unknown>>({});
+
+  const setField = (key: string, value: unknown) => {
+    setFormState((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const resetForm = () => {
+    setEditingId(null);
+    setFormState({
+      name: '',
+      slug: '',
+      bankCategory: 'Private Bank',
+      isScheduled: true,
+      isDigitalOnly: false,
+      isZeroBalance: false,
+      headOffice: 'Mumbai, Maharashtra',
+      approxCustomers: '',
+      branchesCount: 0,
+      branchesDisplay: '',
+      foundedYear: '',
+      rating: '4.5',
+      interestRateMax: '6.50',
+      interestRateLabel: 'Up to 6.50% p.a.',
+      minBalanceAmount: 0,
+      minBalanceLabel: '₹0 (Zero Balance)',
+      heroProductName: '',
+      heroProductSummary: '',
+      heroProductPerks: '',
+      productsOffered: '',
+      keyHighlights: '',
+      bankTrivia: '',
+      logoUrl: '',
+      websiteUrl: '',
+      affiliateUrl: '',
+      badgeText: '',
+      sortOrder: 0,
+      isFeatured: false,
+      isActive: true,
+    });
+  };
+
+  const loadBanks = async (authSecret: string) => {
+    setLoading(true);
+    setStatusMsg(null);
+    setIsError(false);
+    try {
+      const res = await fetch('/api/admin/banking', {
+        headers: { Authorization: `Bearer ${authSecret}` },
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setIsError(true);
+        setStatusMsg(data.error || 'Invalid CRON_SECRET.');
+        setUnlocked(false);
+        sessionStorage.removeItem(SESSION_KEY);
+        return;
+      }
+      setBanks(Array.isArray(data.banks) ? data.banks : []);
+      setUnlocked(true);
+      sessionStorage.setItem(SESSION_KEY, authSecret);
+      resetForm();
+    } catch {
+      setIsError(true);
+      setStatusMsg('Failed to connect to Banking Admin API.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const saved = sessionStorage.getItem(SESSION_KEY);
+    if (saved) {
+      setSecret(saved);
+      loadBanks(saved);
+    } else {
+      resetForm();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setStatusMsg(null);
+    setIsError(false);
+
+    try {
+      const res = await fetch('/api/admin/banking', {
+        method: editingId ? 'PATCH' : 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${secret}`,
+        },
+        body: JSON.stringify({
+          ...(editingId ? { id: editingId } : {}),
+          data: formState,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setIsError(true);
+        setStatusMsg(data.error || 'Failed to save bank record.');
+        return;
+      }
+      setBanks(Array.isArray(data.banks) ? data.banks : []);
+      setStatusMsg(editingId ? 'Bank updated!' : 'Bank added and published!');
+      resetForm();
+    } catch {
+      setIsError(true);
+      setStatusMsg('Network error saving bank record.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id: string, name: string) => {
+    if (!window.confirm(`Delete "${name}" permanently?`)) return;
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `/api/admin/banking?id=${encodeURIComponent(id)}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${secret}` },
+        }
+      );
+      const data = await res.json();
+      if (res.ok) {
+        setBanks(Array.isArray(data.banks) ? data.banks : []);
+        if (editingId === id) resetForm();
+        setStatusMsg(`Deleted "${name}".`);
+        setIsError(false);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <AdminNavBar locale={locale} />
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-extrabold text-slate-900">
+              Banking &amp; Savings Affiliate Manager ({banks.length})
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Manage banks, savings interest rates, hero products, product
+              lists, bank trivia, and tracked affiliate URLs.
+            </p>
+          </div>
+          <Link
+            href={`/${locale}/banking`}
+            target="_blank"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+          >
+            View Live Banking Page &rarr;
+          </Link>
+        </div>
+
+        {!unlocked ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              loadBanks(secret);
+            }}
+            className="mt-5 flex max-w-xl flex-wrap items-end gap-3"
+          >
+            <div className="flex-1">
+              <label className="block text-xs font-bold text-slate-700">
+                Admin Secret (CRON_SECRET)
+              </label>
+              <input
+                type="password"
+                required
+                placeholder="Paste CRON_SECRET from .env.local"
+                value={secret}
+                onChange={(e) => setSecret(e.target.value)}
+                className={INPUT_CLASS}
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700"
+            >
+              {loading ? 'Unlocking...' : 'Unlock Banking CMS'}
+            </button>
+          </form>
+        ) : (
+          <>
+            <form
+              onSubmit={handleSave}
+              className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-5"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-sm font-extrabold text-slate-900">
+                  {editingId ? 'Edit Bank & Affiliate Link' : 'Add New Bank'}
+                </h2>
+                {editingId && (
+                  <button
+                    type="button"
+                    onClick={resetForm}
+                    className="text-xs font-bold text-orange-600 hover:underline"
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Bank Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={String(formState.name || '')}
+                    onChange={(e) => setField('name', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Bank Category *
+                  </label>
+                  <select
+                    value={String(formState.bankCategory || 'Private Bank')}
+                    onChange={(e) => setField('bankCategory', e.target.value)}
+                    className={INPUT_CLASS}
+                  >
+                    {BANK_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Head Office *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Mumbai, Maharashtra"
+                    value={String(formState.headOffice || '')}
+                    onChange={(e) => setField('headOffice', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Approx. Customers
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 5.1 Crore+"
+                    value={String(formState.approxCustomers || '')}
+                    onChange={(e) => setField('approxCustomers', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Branches Display Label
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 1,950+ Branches or 100% Digital"
+                    value={String(formState.branchesDisplay || '')}
+                    onChange={(e) => setField('branchesDisplay', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">
+                      Branches #
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={Number(formState.branchesCount || 0)}
+                      onChange={(e) => setField('branchesCount', e.target.value)}
+                      className={INPUT_CLASS}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">
+                      Rating (1-5)
+                    </label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      min={1}
+                      max={5}
+                      value={String(formState.rating || '4.5')}
+                      onChange={(e) => setField('rating', e.target.value)}
+                      className={INPUT_CLASS}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Max Interest Rate % (for Calculator) *
+                  </label>
+                  <input
+                    type="number"
+                    step="0.05"
+                    min={0}
+                    required
+                    value={String(formState.interestRateMax || '6.50')}
+                    onChange={(e) => setField('interestRateMax', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Interest Rate Display Label *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Up to 7.25% p.a."
+                    value={String(formState.interestRateLabel || '')}
+                    onChange={(e) =>
+                      setField('interestRateLabel', e.target.value)
+                    }
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">
+                      Min Bal ₹
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={Number(formState.minBalanceAmount || 0)}
+                      onChange={(e) =>
+                        setField('minBalanceAmount', e.target.value)
+                      }
+                      className={INPUT_CLASS}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">
+                      Min Bal Label
+                    </label>
+                    <input
+                      type="text"
+                      value={String(formState.minBalanceLabel || '')}
+                      onChange={(e) =>
+                        setField('minBalanceLabel', e.target.value)
+                      }
+                      className={INPUT_CLASS}
+                    />
+                  </div>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Affiliate Destination URL (HTTPS — Primary CTA)
+                  </label>
+                  <input
+                    type="url"
+                    placeholder="https://..."
+                    value={String(formState.affiliateUrl || '')}
+                    onChange={(e) => setField('affiliateUrl', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Official Website Fallback (HTTPS)
+                  </label>
+                  <input
+                    type="url"
+                    placeholder="https://www..."
+                    value={String(formState.websiteUrl || '')}
+                    onChange={(e) => setField('websiteUrl', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Hero / Featured Product Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Kotak 811 Digital Zero-Balance Savings Account"
+                    value={String(formState.heroProductName || '')}
+                    onChange={(e) => setField('heroProductName', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700">
+                    Brand Logo URL (HTTPS)
+                  </label>
+                  <input
+                    type="url"
+                    value={String(formState.logoUrl || '')}
+                    onChange={(e) => setField('logoUrl', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div className="sm:col-span-3">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Hero Product Summary
+                  </label>
+                  <input
+                    type="text"
+                    value={String(formState.heroProductSummary || '')}
+                    onChange={(e) =>
+                      setField('heroProductSummary', e.target.value)
+                    }
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div className="sm:col-span-3">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Products Offered (One per line: Category | Product Name | Highlight | Optional Affiliate URL)
+                  </label>
+                  <textarea
+                    rows={4}
+                    placeholder="Savings Account | Kotak 811 Zero-Balance | ₹0 minimum balance with virtual card&#10;Credit Cards | Kotak White Card | Travel & lounge rewards"
+                    value={String(formState.productsOffered || '')}
+                    onChange={(e) => setField('productsOffered', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div className="sm:col-span-3">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Key Highlights (one per line)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={String(formState.keyHighlights || '')}
+                    onChange={(e) => setField('keyHighlights', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+
+                <div className="sm:col-span-3">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Bank Trivia / Unique Story
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={String(formState.bankTrivia || '')}
+                    onChange={(e) => setField('bankTrivia', e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
+                  <label className="flex cursor-pointer items-center gap-1.5">
+                    <input
+                      type="checkbox"
+                      checked={formState.isScheduled !== false}
+                      onChange={(e) =>
+                        setField('isScheduled', e.target.checked)
+                      }
+                      className="h-4 w-4 rounded"
+                    />
+                    <span>Scheduled Bank</span>
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-1.5">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(formState.isZeroBalance)}
+                      onChange={(e) =>
+                        setField('isZeroBalance', e.target.checked)
+                      }
+                      className="h-4 w-4 rounded"
+                    />
+                    <span>Zero Balance</span>
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-1.5">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(formState.isDigitalOnly)}
+                      onChange={(e) =>
+                        setField('isDigitalOnly', e.target.checked)
+                      }
+                      className="h-4 w-4 rounded"
+                    />
+                    <span>Digital-Only</span>
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-1.5">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(formState.isFeatured)}
+                      onChange={(e) => setField('isFeatured', e.target.checked)}
+                      className="h-4 w-4 rounded"
+                    />
+                    <span>Featured</span>
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-1.5">
+                    <input
+                      type="checkbox"
+                      checked={formState.isActive !== false}
+                      onChange={(e) => setField('isActive', e.target.checked)}
+                      className="h-4 w-4 rounded"
+                    />
+                    <span>Active</span>
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-2xs hover:bg-emerald-700"
+                >
+                  {loading
+                    ? 'Saving...'
+                    : editingId
+                      ? 'Update Bank'
+                      : 'Save Bank'}
+                </button>
+              </div>
+            </form>
+
+            {statusMsg && (
+              <div
+                className={`mt-4 rounded-xl border px-4 py-3 text-xs font-semibold ${
+                  isError
+                    ? 'border-rose-200 bg-rose-50 text-rose-800'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                }`}
+              >
+                {statusMsg}
+              </div>
+            )}
+
+            {/* Existing Banks List */}
+            <div className="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200">
+              {banks.map((b) => (
+                <div
+                  key={b.id}
+                  className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded bg-slate-900 px-2 py-0.5 font-bold text-white">
+                        {b.bankCategory}
+                      </span>
+                      <span className="text-sm font-extrabold text-slate-900">
+                        {b.name}
+                      </span>
+                      <span className="rounded bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700">
+                        {b.interestRateLabel}
+                      </span>
+                      <span className="rounded bg-amber-50 px-2 py-0.5 font-bold text-amber-800">
+                        {b.clickCount} clicks
+                      </span>
+                      {b.affiliateUrl ? (
+                        <span className="rounded bg-indigo-50 px-2 py-0.5 font-bold text-indigo-700">
+                          Affiliate Link Set
+                        </span>
+                      ) : (
+                        <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-500">
+                          Using Official Site
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-1 text-slate-500">
+                      Hero: {b.heroProductName} &bull; HQ: {b.headOffice}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingId(b.id);
+                        setFormState({
+                          name: b.name,
+                          slug: b.slug,
+                          bankCategory: b.bankCategory,
+                          isScheduled: b.isScheduled,
+                          isDigitalOnly: b.isDigitalOnly,
+                          isZeroBalance: b.isZeroBalance,
+                          headOffice: b.headOffice,
+                          approxCustomers: b.approxCustomers || '',
+                          branchesCount: b.branchesCount,
+                          branchesDisplay: b.branchesDisplay || '',
+                          foundedYear: b.foundedYear ?? '',
+                          rating: String(b.rating),
+                          interestRateMax: String(b.interestRateMax),
+                          interestRateLabel: b.interestRateLabel,
+                          minBalanceAmount: b.minBalanceAmount,
+                          minBalanceLabel: b.minBalanceLabel,
+                          heroProductName: b.heroProductName,
+                          heroProductSummary: b.heroProductSummary || '',
+                          heroProductPerks: b.heroProductPerks.join('\n'),
+                          productsOffered: b.productsOffered
+                            .map(
+                              (p) =>
+                                `${p.category} | ${p.name} | ${p.highlight}${p.applyUrl ? ` | ${p.applyUrl}` : ''}`
+                            )
+                            .join('\n'),
+                          keyHighlights: b.keyHighlights.join('\n'),
+                          bankTrivia: b.bankTrivia || '',
+                          logoUrl: b.logoUrl || '',
+                          websiteUrl: b.websiteUrl || '',
+                          affiliateUrl: b.affiliateUrl || '',
+                          badgeText: b.badgeText || '',
+                          sortOrder: b.sortOrder,
+                          isFeatured: b.isFeatured,
+                          isActive: b.isActive,
+                        });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="rounded-lg bg-emerald-50 px-3 py-1.5 font-bold text-emerald-700"
+                    >
+                      Edit / Add Affiliate Link
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(b.id, b.name)}
+                      className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}

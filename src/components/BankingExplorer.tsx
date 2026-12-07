@@ -1,0 +1,641 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowUpRight,
+  Building2,
+  Calculator,
+  CheckCircle2,
+  Landmark,
+  MapPin,
+  Percent,
+  Search,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Star,
+  Users,
+  Wallet,
+} from 'lucide-react';
+import type { BankingInstitutionItem } from '@/lib/banking-types';
+
+const BANK_CATEGORIES = [
+  'Public Sector Bank',
+  'Private Bank',
+  'Neo Bank',
+  'Small Finance Bank',
+  'Payments Bank',
+  'Co-operative Bank',
+  'Foreign Bank',
+];
+
+const BALANCE_PRESETS = [50000, 100000, 250000, 500000, 1000000];
+
+function formatInr(amount: number): string {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(Math.round(amount));
+}
+
+function getDomainFavicon(websiteUrl: string | null): string | null {
+  if (!websiteUrl) return null;
+  try {
+    const host = new URL(websiteUrl).hostname.replace(/^www\./i, '');
+    return host
+      ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+export function BankBrandBanner({
+  bank,
+  compact = false,
+}: {
+  bank: BankingInstitutionItem;
+  compact?: boolean;
+}) {
+  const isInitialFavicon = Boolean(
+    bank.logoUrl && bank.logoUrl.includes('google.com/s2/favicons')
+  );
+
+  const [stage, setStage] = useState<'primary' | 'favicon' | 'monogram'>(
+    bank.logoUrl ? (isInitialFavicon ? 'favicon' : 'primary') : 'favicon'
+  );
+
+  const faviconUrl = useMemo(
+    () => (isInitialFavicon ? bank.logoUrl : getDomainFavicon(bank.websiteUrl)),
+    [bank.logoUrl, bank.websiteUrl, isInitialFavicon]
+  );
+
+  const wrapperClass = compact
+    ? 'flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs'
+    : 'group/logo relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 p-6';
+
+  if (stage === 'primary' && bank.logoUrl) {
+    return (
+      <div className={wrapperClass}>
+        <img
+          src={bank.logoUrl}
+          alt={`${bank.name} official logo`}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => {
+            if (faviconUrl) setStage('favicon');
+            else setStage('monogram');
+          }}
+          className="max-h-full max-w-full object-contain transition duration-300 group-hover/logo:scale-[1.03]"
+        />
+      </div>
+    );
+  }
+
+  if (stage === 'favicon' && faviconUrl) {
+    return (
+      <div
+        className={
+          compact
+            ? wrapperClass
+            : 'group/logo relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-sky-50/60 px-4 text-center'
+        }
+      >
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-2 shadow-2xs">
+          <img
+            src={faviconUrl}
+            alt={`${bank.name} icon`}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setStage('monogram')}
+            className="h-full w-full object-contain"
+          />
+        </div>
+        {!compact && (
+          <span className="max-w-[85%] truncate text-xs font-extrabold text-slate-700">
+            {bank.name}
+          </span>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={
+        compact
+          ? 'flex h-20 w-28 shrink-0 items-center justify-center rounded-2xl bg-slate-900 font-mono text-lg font-black text-emerald-400'
+          : 'relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 px-5 text-center text-white'
+      }
+    >
+      <span className="font-mono text-xl font-black tracking-widest text-emerald-400">
+        {bank.name
+          .split(/\s+/)
+          .slice(0, 3)
+          .map((w) => w[0])
+          .join('')
+          .toUpperCase()}
+      </span>
+      {!compact && (
+        <span className="max-w-[85%] truncate text-xs font-bold text-slate-200">
+          {bank.name}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function BankingExplorer({
+  initialBanks,
+  locale,
+}: {
+  initialBanks: BankingInstitutionItem[];
+  locale: string;
+}) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [onlyScheduled, setOnlyScheduled] = useState(false);
+  const [onlyDigital, setOnlyDigital] = useState(false);
+  const [onlyZeroBalance, setOnlyZeroBalance] = useState(false);
+  const [sortBy, setSortBy] = useState<
+    'featured' | 'interest' | 'minBalance' | 'branches' | 'rating'
+  >('featured');
+  const [calcBalance, setCalcBalance] = useState<number>(100000);
+
+  const categoryCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const b of initialBanks) {
+      map.set(b.bankCategory, (map.get(b.bankCategory) || 0) + 1);
+    }
+    return map;
+  }, [initialBanks]);
+
+  const filteredBanks = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+
+    const list = initialBanks.filter((b) => {
+      if (
+        selectedCategory !== 'all' &&
+        b.bankCategory.toLowerCase() !== selectedCategory.toLowerCase()
+      ) {
+        return false;
+      }
+      if (onlyScheduled && !b.isScheduled) return false;
+      if (onlyDigital && !b.isDigitalOnly) return false;
+      if (onlyZeroBalance && !b.isZeroBalance) return false;
+
+      if (q) {
+        const haystack = [
+          b.name,
+          b.bankCategory,
+          b.headOffice,
+          b.heroProductName,
+          b.heroProductSummary || '',
+          b.interestRateLabel,
+          b.minBalanceLabel,
+          ...b.keyHighlights,
+          ...b.productsOffered.map((p) => `${p.category} ${p.name}`),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const sorted = [...list];
+    if (sortBy === 'interest') {
+      sorted.sort((a, b) => b.interestRateMax - a.interestRateMax);
+    } else if (sortBy === 'minBalance') {
+      sorted.sort((a, b) => a.minBalanceAmount - b.minBalanceAmount);
+    } else if (sortBy === 'branches') {
+      sorted.sort((a, b) => b.branchesCount - a.branchesCount);
+    } else if (sortBy === 'rating') {
+      sorted.sort((a, b) => b.rating - a.rating);
+    }
+    return sorted;
+  }, [
+    initialBanks,
+    searchQuery,
+    selectedCategory,
+    onlyScheduled,
+    onlyDigital,
+    onlyZeroBalance,
+    sortBy,
+  ]);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' ||
+    selectedCategory !== 'all' ||
+    onlyScheduled ||
+    onlyDigital ||
+    onlyZeroBalance;
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setOnlyScheduled(false);
+    setOnlyDigital(false);
+    setOnlyZeroBalance(false);
+    setSortBy('featured');
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Interactive Yearly Savings Interest Calculator */}
+      <div className="rounded-2xl border border-emerald-200/90 bg-gradient-to-r from-emerald-50/80 via-white to-sky-50/70 p-4 shadow-xs sm:p-5">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
+              <Calculator className="h-3.5 w-3.5" />
+              <span>Live Yearly Interest Estimator</span>
+            </div>
+            <h2 className="mt-1.5 text-base font-extrabold text-slate-900 sm:text-lg">
+              Compare Estimated Annual Interest on{' '}
+              <span className="text-emerald-700">{formatInr(calcBalance)}</span>
+            </h2>
+            <p className="text-xs text-slate-600">
+              Slide your planned savings balance to see annual interest earnings
+              updated live across every bank card below.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2 sm:min-w-[340px]">
+            <input
+              type="range"
+              min={25000}
+              max={1000000}
+              step={25000}
+              value={calcBalance}
+              onChange={(e) => setCalcBalance(Number(e.target.value))}
+              aria-label="Savings balance calculator"
+              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-emerald-200 accent-emerald-600"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              {BALANCE_PRESETS.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setCalcBalance(preset)}
+                  className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                    calcBalance === preset
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {formatInr(preset)}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Search, Bank Type Pills & Attribute Filters */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+          <div className="relative md:col-span-5">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search bank name, head office city, zero balance, or product..."
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3.5 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          <div className="md:col-span-4">
+            <label htmlFor="bank-category-select" className="sr-only">
+              Bank Category
+            </label>
+            <div className="relative">
+              <Landmark className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <select
+                id="bank-category-select"
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
+              >
+                <option value="all">
+                  All Bank Categories ({initialBanks.length})
+                </option>
+                {BANK_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}s ({categoryCounts.get(cat) || 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="md:col-span-3">
+            <label htmlFor="bank-sort-select" className="sr-only">
+              Sort Banks
+            </label>
+            <select
+              id="bank-sort-select"
+              value={sortBy}
+              onChange={(e) =>
+                setSortBy(
+                  e.target.value as
+                    | 'featured'
+                    | 'interest'
+                    | 'minBalance'
+                    | 'branches'
+                    | 'rating'
+                )
+              }
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
+            >
+              <option value="featured">Sort: Featured &amp; Popular</option>
+              <option value="interest">Sort: Highest Interest Rate</option>
+              <option value="minBalance">Sort: Lowest Min Balance</option>
+              <option value="branches">Sort: Most Branches</option>
+              <option value="rating">Sort: Highest Rating</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Category Pills */}
+        <div className="mt-3.5 flex items-center gap-1.5 overflow-x-auto border-t border-slate-100 pt-3 no-scrollbar">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory('all')}
+            className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold transition ${
+              selectedCategory === 'all'
+                ? 'bg-slate-900 text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            All ({initialBanks.length})
+          </button>
+          {BANK_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition ${
+                selectedCategory === cat
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              {cat}s ({categoryCounts.get(cat) || 0})
+            </button>
+          ))}
+        </div>
+
+        {/* Attribute Filter Toggles */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-slate-500">Quick Filters:</span>
+            <button
+              type="button"
+              onClick={() => setOnlyScheduled((p) => !p)}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
+                onlyScheduled
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>Scheduled Banks Only</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setOnlyZeroBalance((p) => !p)}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
+                onlyZeroBalance
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              <Wallet className="h-3.5 w-3.5" />
+              <span>Zero Balance</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setOnlyDigital((p) => !p)}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
+                onlyDigital
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              <Smartphone className="h-3.5 w-3.5" />
+              <span>Digital-Only / Video KYC</span>
+            </button>
+          </div>
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="font-bold text-orange-600 hover:underline"
+            >
+              Reset Filters
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Results Count */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 sm:text-sm">
+        <p className="font-bold text-slate-800">
+          Showing {filteredBanks.length}{' '}
+          {filteredBanks.length === 1 ? 'bank' : 'banks'}
+        </p>
+        <p className="text-xs text-slate-500">
+          Click any bank card to view full product suite, highlights &amp; bank
+          trivia
+        </p>
+      </div>
+
+      {/* Banks Grid */}
+      {filteredBanks.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+          <p className="text-base font-bold text-slate-900">
+            No banks match your selected filters
+          </p>
+          <p className="mt-1 text-xs text-slate-500">
+            Try clearing your search or toggling off one of the quick filters.
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="mt-4 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+          >
+            Reset All Filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {filteredBanks.map((bank) => {
+            const estYearlyEarnings =
+              (calcBalance * bank.interestRateMax) / 100;
+
+            return (
+              <article
+                key={bank.id}
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-xs transition hover:border-emerald-400 hover:shadow-md ${
+                  bank.isFeatured
+                    ? 'border-emerald-300 ring-1 ring-emerald-100'
+                    : 'border-slate-200'
+                }`}
+              >
+                <div>
+                  {/* Top Category & Scheduled Badges */}
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-md bg-slate-900 px-2 py-0.5 font-bold text-white">
+                        {bank.bankCategory}
+                      </span>
+                      {bank.isScheduled && (
+                        <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                          <CheckCircle2 className="h-3 w-3" />
+                          <span>Scheduled</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-extrabold text-amber-800">
+                      <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                      <span>{bank.rating.toFixed(1)}</span>
+                    </span>
+                  </div>
+
+                  {/* Clickable Logo & Title -> Detail Screen */}
+                  <Link
+                    href={`/${locale}/banking/${bank.slug}`}
+                    className="group block"
+                  >
+                    <BankBrandBanner bank={bank} />
+
+                    <div className="mt-3.5 flex items-start justify-between gap-2">
+                      <div>
+                        <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-emerald-700">
+                          {bank.name}
+                        </h3>
+                        <p className="mt-0.5 flex items-center gap-1 text-xs font-medium text-slate-500">
+                          <MapPin className="h-3 w-3 shrink-0 text-orange-500" />
+                          <span>
+                            HQ: {bank.headOffice}
+                            {bank.foundedYear ? ` • Est. ${bank.foundedYear}` : ''}
+                          </span>
+                        </p>
+                      </div>
+                      {bank.badgeText && (
+                        <span className="shrink-0 rounded-full bg-orange-50 px-2.5 py-0.5 text-[10px] font-extrabold text-orange-700 ring-1 ring-inset ring-orange-200">
+                          {bank.badgeText}
+                        </span>
+                      )}
+                    </div>
+                  </Link>
+
+                  {/* 4 Key Institutional & Account Metrics */}
+                  <dl className="mt-3.5 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs">
+                    <div>
+                      <dt className="flex items-center gap-1 text-[11px] text-slate-400">
+                        <Percent className="h-3 w-3 text-emerald-600" />
+                        <span>Interest Rate</span>
+                      </dt>
+                      <dd className="mt-0.5 font-extrabold text-emerald-700">
+                        {bank.interestRateLabel}
+                      </dd>
+                    </div>
+
+                    <div>
+                      <dt className="flex items-center gap-1 text-[11px] text-slate-400">
+                        <Wallet className="h-3 w-3 text-indigo-600" />
+                        <span>Min Balance</span>
+                      </dt>
+                      <dd className="mt-0.5 truncate font-bold text-slate-800" title={bank.minBalanceLabel}>
+                        {bank.minBalanceAmount === 0
+                          ? '₹0 (Zero Balance)'
+                          : `₹${bank.minBalanceAmount.toLocaleString('en-IN')} AMB`}
+                      </dd>
+                    </div>
+
+                    <div>
+                      <dt className="flex items-center gap-1 text-[11px] text-slate-400">
+                        <Users className="h-3 w-3 text-sky-600" />
+                        <span>Approx. Customers</span>
+                      </dt>
+                      <dd className="mt-0.5 font-bold text-slate-800">
+                        {bank.approxCustomers || '—'}
+                      </dd>
+                    </div>
+
+                    <div>
+                      <dt className="flex items-center gap-1 text-[11px] text-slate-400">
+                        <Building2 className="h-3 w-3 text-orange-500" />
+                        <span>Branches</span>
+                      </dt>
+                      <dd className="mt-0.5 truncate font-bold text-slate-800" title={bank.branchesDisplay || ''}>
+                        {bank.branchesDisplay ||
+                          (bank.branchesCount > 0
+                            ? `${bank.branchesCount.toLocaleString('en-IN')}+`
+                            : '100% Digital')}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  {/* Live Calculator Output Strip */}
+                  <div className="mt-2.5 flex items-center justify-between rounded-xl border border-emerald-200/80 bg-emerald-50/60 px-3 py-2 text-xs">
+                    <span className="font-semibold text-emerald-900">
+                      Est. Yearly Interest:
+                    </span>
+                    <span className="font-black text-emerald-700 tabular-nums">
+                      +{formatInr(estYearlyEarnings)} / yr
+                    </span>
+                  </div>
+
+                  {/* Featured Product Spotlight */}
+                  <div className="mt-3 rounded-xl border border-slate-200/80 bg-white p-3">
+                    <div className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">
+                      <Sparkles className="h-3 w-3" />
+                      <span>Featured Product</span>
+                    </div>
+                    <p className="mt-0.5 text-xs font-extrabold text-slate-900">
+                      {bank.heroProductName}
+                    </p>
+                    {bank.heroProductSummary && (
+                      <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-600">
+                        {bank.heroProductSummary}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Card Actions: Details Screen + Tracked Affiliate Apply CTA */}
+                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3.5">
+                  <Link
+                    href={`/${locale}/banking/${bank.slug}`}
+                    className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
+                  >
+                    View Details
+                  </Link>
+
+                  <a
+                    href={`/go/bank/${bank.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white shadow-2xs transition hover:bg-emerald-700"
+                  >
+                    <span>Open Account</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

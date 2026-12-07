@@ -187,7 +187,27 @@ export default function AdminDashboardHubPage() {
             )}
 
             {/* Primary Backend Management Cards */}
-            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {/* Banking & Savings Affiliate CMS */}
+              <div className="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
+                <div>
+                  <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                    Banking &amp; Savings
+                  </span>
+                  <h2 className="mt-2.5 text-base font-extrabold text-slate-900">
+                    Savings Accounts &amp; Banks
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    Paste savings account affiliate links, update interest rates, hero products, product suites, and bank trivia.
+                  </p>
+                </div>
+                <Link
+                  href={/${locale}/admin/banking}
+                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-emerald-700"
+                >
+                  Open Banking Manager &rarr;
+                </Link>
+              </div>
               {/* 1. Aviation CMS */}
               <div className="flex flex-col justify-between rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5">
                 <div>
