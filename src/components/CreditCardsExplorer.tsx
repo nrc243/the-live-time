@@ -4,14 +4,15 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowUpRight,
-  Award,
   Calculator,
   CheckCircle2,
-  CreditCard,
+  ChevronDown,
+  ChevronUp,
   Gift,
   Globe,
   Search,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   Star,
   TrendingUp,
@@ -71,6 +72,8 @@ export function CreditCardsExplorer({
   const [onlyZeroForex, setOnlyZeroForex] = useState(false);
   const [onlyProfitable, setOnlyProfitable] = useState(false);
   const [plannedAnnualSpend, setPlannedAnnualSpend] = useState<number>(300000);
+  const [showSimulator, setShowSimulator] = useState(false);
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
   const [sortBy, setSortBy] = useState<
     'featured' | 'lowestOffset' | 'lowestFee' | 'rating'
   >('featured');
@@ -176,14 +179,15 @@ export function CreditCardsExplorer({
     });
   }, [initialCards]);
 
-  const hasActiveFilters =
-    searchQuery.trim() !== '' ||
-    selectedUseCase !== 'all' ||
-    selectedPerk !== 'all' ||
-    selectedBank !== 'all' ||
-    onlyLtf ||
-    onlyZeroForex ||
-    onlyProfitable;
+  const activeFilterCount =
+    (selectedUseCase !== 'all' ? 1 : 0) +
+    (selectedPerk !== 'all' ? 1 : 0) +
+    (selectedBank !== 'all' ? 1 : 0) +
+    (onlyLtf ? 1 : 0) +
+    (onlyZeroForex ? 1 : 0) +
+    (onlyProfitable ? 1 : 0);
+
+  const hasActiveFilters = searchQuery.trim() !== '' || activeFilterCount > 0;
 
   const resetFilters = () => {
     setSearchQuery('');
@@ -197,102 +201,64 @@ export function CreditCardsExplorer({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Interactive Annual Spend Break-Even Simulator */}
-      <div className="rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-50/90 via-white to-indigo-50/70 p-4 shadow-xs sm:p-5">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
-              <Calculator className="h-3.5 w-3.5" />
-              <span>Smart Fee-Recovery Math &bull; No Milestone Needed</span>
-            </span>
-            <h2 className="mt-1.5 text-base font-extrabold text-slate-900 sm:text-lg">
-              Test Your Annual Spend:{' '}
-              <span className="text-orange-600">
-                {formatInr(plannedAnnualSpend)} / year
-              </span>{' '}
-              <span className="text-xs font-semibold text-slate-500">
-                (~{formatInr(plannedAnnualSpend / 12)}/mo)
-              </span>
-            </h2>
-            <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
-              Slide your expected yearly card spend. We calculate the exact{' '}
-              <strong className="text-slate-900">Break-Even Spend</strong>{' '}
-              needed to recover each card&apos;s annual fee + 18% GST through
-              regular rewards alone—without chasing high waiver milestones.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-2 lg:min-w-[360px]">
-            <input
-              type="range"
-              min={50000}
-              max={1200000}
-              step={25000}
-              value={plannedAnnualSpend}
-              onChange={(e) => setPlannedAnnualSpend(Number(e.target.value))}
-              aria-label="Your planned annual credit card spend"
-              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-orange-200 accent-orange-600"
-            />
-            <div className="flex flex-wrap items-center justify-between gap-1">
-              {SPEND_PRESETS.map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => setPlannedAnnualSpend(preset)}
-                  className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
-                    plannedAnnualSpend === preset
-                      ? 'bg-orange-600 text-white'
-                      : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
-                  }`}
-                >
-                  {formatInr(preset)}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Requirement & Complimentary Perks Filter Panel */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+    <div className="space-y-4">
+      {/* Compact Single-Bar Controls so Credit Cards appear immediately above the fold */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:p-3.5">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-12">
+          {/* Search */}
+          <div className="relative lg:col-span-4">
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search card name, bank, school fee, govt tax, golf, OTT..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3.5 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none"
+              placeholder="Search card, bank, school fee, golf..."
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
             />
           </div>
 
-          <div className="md:col-span-4">
-            <label htmlFor="card-bank-select" className="sr-only">
-              Issuing Bank
+          {/* Spend Requirement Dropdown */}
+          <div className="lg:col-span-3">
+            <label htmlFor="card-requirement-select" className="sr-only">
+              Spend Requirement
             </label>
-            <div className="relative">
-              <CreditCard className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <select
-                id="card-bank-select"
-                value={selectedBank}
-                onChange={(e) => setSelectedBank(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
-              >
-                <option value="all">
-                  All Issuing Banks ({banks.length})
+            <select
+              id="card-requirement-select"
+              value={selectedUseCase}
+              onChange={(e) => setSelectedUseCase(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
+            >
+              <option value="all">Spend Need: All Categories</option>
+              {REQUIREMENT_USE_CASES.map((uc) => (
+                <option key={uc} value={uc}>
+                  Best for: {uc}
                 </option>
-                {banks.map(([bank, count]) => (
-                  <option key={bank} value={bank}>
-                    {bank} ({count})
-                  </option>
-                ))}
-              </select>
-            </div>
+              ))}
+            </select>
           </div>
 
-          <div className="md:col-span-3">
+          {/* Complimentary Perk Dropdown */}
+          <div className="lg:col-span-3">
+            <label htmlFor="card-perk-select" className="sr-only">
+              Complimentary Benefit
+            </label>
+            <select
+              id="card-perk-select"
+              value={selectedPerk}
+              onChange={(e) => setSelectedPerk(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
+            >
+              <option value="all">Complimentary Perk: Any</option>
+              {COMPLIMENTARY_PERKS.map((perk) => (
+                <option key={perk} value={perk}>
+                  Perk: {perk}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Sort Dropdown */}
+          <div className="lg:col-span-2">
             <label htmlFor="card-sort-select" className="sr-only">
               Sort Credit Cards
             </label>
@@ -308,172 +274,252 @@ export function CreditCardsExplorer({
                     | 'rating'
                 )
               }
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
             >
-              <option value="featured">Sort: Featured &amp; Popular</option>
-              <option value="lowestOffset">
-                Sort: Lowest Break-Even Spend
-              </option>
-              <option value="lowestFee">Sort: Lowest Annual Fee</option>
-              <option value="rating">Sort: Highest Rating</option>
+              <option value="featured">Sort: Featured</option>
+              <option value="lowestOffset">Lowest Break-Even</option>
+              <option value="lowestFee">Lowest Fee</option>
+              <option value="rating">Top Rated</option>
             </select>
           </div>
         </div>
 
-        {/* Spend Requirement Filter Pills */}
-        <div className="mt-3.5 border-t border-slate-100 pt-3">
-          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-            <Award className="h-3.5 w-3.5 text-indigo-600" />
-            <span>Filter by Spend Requirement</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSelectedUseCase('all')}
-              className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-                selectedUseCase === 'all'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
-            >
-              All Requirements
-            </button>
-            {REQUIREMENT_USE_CASES.map((uc) => (
-              <button
-                key={uc}
-                type="button"
-                onClick={() =>
-                  setSelectedUseCase((prev) => (prev === uc ? 'all' : uc))
-                }
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                  selectedUseCase === uc
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                {uc}
-              </button>
-            ))}
-          </div>
-        </div>
+        {/* Single Horizontal Quick-Action Strip */}
+        <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto border-t border-slate-100 pt-2.5 text-xs no-scrollbar">
+          <button
+            type="button"
+            onClick={() => setShowSimulator((p) => !p)}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-bold transition ${
+              showSimulator
+                ? 'bg-orange-600 text-white'
+                : 'bg-orange-50 text-orange-800 ring-1 ring-inset ring-orange-200 hover:bg-orange-100'
+            }`}
+          >
+            <Calculator className="h-3.5 w-3.5" />
+            <span>Spend Simulator ({formatInr(plannedAnnualSpend)}/yr)</span>
+            {showSimulator ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
+          </button>
 
-        {/* Complimentary Benefits Pills */}
-        <div className="mt-3 border-t border-slate-100 pt-3">
-          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-            <Gift className="h-3.5 w-3.5 text-emerald-600" />
-            <span>Filter by Complimentary Benefits</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSelectedPerk('all')}
-              className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-                selectedPerk === 'all'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
-            >
-              Any Perk
-            </button>
-            {COMPLIMENTARY_PERKS.map((perk) => (
-              <button
-                key={perk}
-                type="button"
-                onClick={() =>
-                  setSelectedPerk((prev) => (prev === perk ? 'all' : perk))
-                }
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                  selectedPerk === perk
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-emerald-50/70 text-emerald-900 hover:bg-emerald-100'
-                }`}
-              >
-                {perk}
-              </button>
-            ))}
-          </div>
-        </div>
+          <button
+            type="button"
+            onClick={() => setOnlyLtf((p) => !p)}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 font-bold transition ${
+              onlyLtf
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>Lifetime Free</span>
+          </button>
 
-        {/* Quick Toggles & Reset */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setOnlyProfitable((p) => !p)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
-                onlyProfitable
-                  ? 'bg-orange-600 text-white'
-                  : 'bg-orange-50 text-orange-900 hover:bg-orange-100'
-              }`}
-            >
-              <TrendingUp className="h-3.5 w-3.5" />
-              <span>
-                Pays For Itself at {formatInr(plannedAnnualSpend)} (
-                {profitableCount})
-              </span>
-            </button>
+          <button
+            type="button"
+            onClick={() => setOnlyZeroForex((p) => !p)}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 font-bold transition ${
+              onlyZeroForex
+                ? 'bg-indigo-600 text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            <Globe className="h-3.5 w-3.5" />
+            <span>0% Forex</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setOnlyLtf((p) => !p)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
-                onlyLtf
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Lifetime Free Only</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setOnlyZeroForex((p) => !p)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
-                onlyZeroForex
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
-            >
-              <Globe className="h-3.5 w-3.5" />
-              <span>0% Zero Forex</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowMoreFilters((p) => !p)}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 font-bold transition ${
+              showMoreFilters || selectedBank !== 'all' || onlyProfitable
+                ? 'bg-slate-900 text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>
+              Bank &amp; Pills
+              {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+            </span>
+          </button>
 
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetFilters}
-              className="font-bold text-orange-600 hover:underline"
+              className="ml-auto shrink-0 font-bold text-orange-600 hover:underline"
             >
-              Reset All Filters
+              Reset
             </button>
           )}
         </div>
+
+        {/* Expandable Annual Spend Break-Even Simulator Drawer */}
+        {showSimulator && (
+          <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50/70 p-3.5">
+            <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+              <div>
+                <div className="text-xs font-extrabold text-slate-900 sm:text-sm">
+                  Your Annual Card Spend:{' '}
+                  <span className="text-orange-600">
+                    {formatInr(plannedAnnualSpend)}/yr
+                  </span>{' '}
+                  <span className="text-xs font-normal text-slate-500">
+                    (~{formatInr(plannedAnnualSpend / 12)}/mo)
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[11px] text-slate-600">
+                  See which cards recover their annual fee + GST at your spend
+                  level without needing high waiver milestones.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2 lg:min-w-[360px]">
+                <input
+                  type="range"
+                  min={50000}
+                  max={1200000}
+                  step={25000}
+                  value={plannedAnnualSpend}
+                  onChange={(e) =>
+                    setPlannedAnnualSpend(Number(e.target.value))
+                  }
+                  aria-label="Your planned annual credit card spend"
+                  className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-orange-200 accent-orange-600"
+                />
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  {SPEND_PRESETS.map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setPlannedAnnualSpend(preset)}
+                      className={`rounded-md px-2 py-0.5 text-[11px] font-bold transition ${
+                        plannedAnnualSpend === preset
+                          ? 'bg-orange-600 text-white'
+                          : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {formatInr(preset)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-2.5 border-t border-orange-200/70 pt-2.5">
+              <button
+                type="button"
+                onClick={() => setOnlyProfitable((p) => !p)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  onlyProfitable
+                    ? 'bg-orange-600 text-white'
+                    : 'bg-white text-orange-900 ring-1 ring-inset ring-orange-200 hover:bg-orange-100'
+                }`}
+              >
+                <TrendingUp className="h-3.5 w-3.5" />
+                <span>
+                  Show Only Cards That Pay For Themselves at{' '}
+                  {formatInr(plannedAnnualSpend)} ({profitableCount})
+                </span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Expandable Issuing Bank & Quick Pills Drawer */}
+        {showMoreFilters && (
+          <div className="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-bold text-slate-600">Issuing Bank:</span>
+              <select
+                value={selectedBank}
+                onChange={(e) => setSelectedBank(e.target.value)}
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-bold text-slate-800"
+              >
+                <option value="all">All Banks ({banks.length})</option>
+                {banks.map(([bank, count]) => (
+                  <option key={bank} value={bank}>
+                    {bank} ({count})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <div className="mb-1.5 font-bold text-slate-600">
+                Spend Requirements:
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {REQUIREMENT_USE_CASES.map((uc) => (
+                  <button
+                    key={uc}
+                    type="button"
+                    onClick={() =>
+                      setSelectedUseCase((prev) => (prev === uc ? 'all' : uc))
+                    }
+                    className={`rounded-full px-2.5 py-1 font-semibold transition ${
+                      selectedUseCase === uc
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    {uc}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-1.5 flex items-center gap-1 font-bold text-slate-600">
+                <Gift className="h-3.5 w-3.5 text-emerald-600" />
+                <span>Complimentary Perks:</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {COMPLIMENTARY_PERKS.map((perk) => (
+                  <button
+                    key={perk}
+                    type="button"
+                    onClick={() =>
+                      setSelectedPerk((prev) => (prev === perk ? 'all' : perk))
+                    }
+                    className={`rounded-full px-2.5 py-1 font-semibold transition ${
+                      selectedPerk === perk
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-emerald-50 text-emerald-900 ring-1 ring-inset ring-emerald-200 hover:bg-emerald-100'
+                    }`}
+                  >
+                    {perk}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Results Summary */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 sm:text-sm">
+      {/* Compact Results Status Line */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
         <p className="font-bold text-slate-800">
           Showing {filteredCards.length}{' '}
           {filteredCards.length === 1 ? 'credit card' : 'credit cards'}
         </p>
-        <p className="text-xs text-slate-500">
-          Open any card for its{' '}
-          <strong className="text-slate-700">Reward Spend Calculator</strong>{' '}
-          (Regular, Accelerated &amp; Fast-Track)
+        <p className="text-[11px] text-slate-500">
+          Click <strong className="text-slate-700">View Details</strong> on any
+          card for its interactive Reward Points Spend Calculator
         </p>
       </div>
 
-      {/* Credit Cards Grid */}
+      {/* Credit Cards Grid — Highlighted Immediately Above the Fold */}
       {filteredCards.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <p className="text-base font-bold text-slate-900">
             No credit cards match your selected filters
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            Try increasing your annual spend slider or clearing one of the
-            filter pills.
+            Try resetting your filters or adjusting the annual spend simulator.
           </p>
           <button
             type="button"
@@ -484,7 +530,7 @@ export function CreditCardsExplorer({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredCards.map((card) => {
             const isFeeRecovered =
               card.isLifetimeFree || plannedAnnualSpend >= card.feeOffsetSpend;
@@ -499,7 +545,7 @@ export function CreditCardsExplorer({
             return (
               <article
                 key={card.id}
-                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-xs transition hover:border-indigo-400 hover:shadow-md ${
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-xs transition hover:border-indigo-400 hover:shadow-md sm:p-5 ${
                   card.isFeatured
                     ? 'border-indigo-200 ring-1 ring-indigo-100'
                     : 'border-slate-200'
@@ -507,7 +553,7 @@ export function CreditCardsExplorer({
               >
                 <div>
                   {/* Category & Rating Header */}
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="rounded-md bg-slate-900 px-2.5 py-0.5 font-extrabold text-white">
                         {card.cardCategory}
@@ -532,7 +578,7 @@ export function CreditCardsExplorer({
                   >
                     <CreditCardVisual card={card} />
 
-                    <h3 className="mt-3.5 text-lg font-extrabold text-slate-900 group-hover:text-indigo-700">
+                    <h3 className="mt-3 text-base font-extrabold text-slate-900 group-hover:text-indigo-700 sm:text-lg">
                       {card.name}
                     </h3>
                     <p className="text-xs font-semibold text-slate-500">
@@ -542,18 +588,18 @@ export function CreditCardsExplorer({
                   </Link>
 
                   {/* Prominent "Best used for" Caption */}
-                  <div className="mt-3 rounded-xl border border-indigo-100 bg-indigo-50/70 p-3 text-xs">
+                  <div className="mt-2.5 rounded-xl border border-indigo-100 bg-indigo-50/70 p-2.5 text-xs">
                     <div className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">
                       <Sparkles className="h-3 w-3" />
                       <span>Best used for</span>
                     </div>
-                    <p className="mt-0.5 font-semibold leading-relaxed text-slate-800">
+                    <p className="mt-0.5 line-clamp-2 font-semibold leading-relaxed text-slate-800">
                       {card.bestUsedFor}
                     </p>
                   </div>
 
                   {/* Break-Even Spend Box (Without Milestone) vs Official Waiver */}
-                  <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50/70 p-3 text-xs">
+                  <div className="mt-2.5 rounded-xl border border-orange-200 bg-orange-50/70 p-2.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-extrabold text-orange-900">
                         Break-Even Spend (No Milestone)
@@ -565,7 +611,7 @@ export function CreditCardsExplorer({
                       </span>
                     </div>
 
-                    <div className="mt-2 grid grid-cols-2 gap-2 border-t border-orange-200/70 pt-2 text-[11px]">
+                    <div className="mt-1.5 grid grid-cols-2 gap-2 border-t border-orange-200/70 pt-1.5 text-[11px]">
                       <div>
                         <span className="text-slate-500">Annual Fee:</span>{' '}
                         <strong className="text-slate-900">
@@ -586,35 +632,36 @@ export function CreditCardsExplorer({
                       </div>
                     </div>
 
-                    {/* Live Simulator Verdict for User's Planned Spend */}
-                    <div className="mt-2 border-t border-orange-200/70 pt-1.5 text-[11px]">
-                      {card.isLifetimeFree ? (
-                        <span className="font-bold text-emerald-700">
-                          ✓ ₹0 Fee • ~+{formatInr(annualRewardValue)}/yr base
-                          rewards at your spend
-                        </span>
-                      ) : isFeeRecovered ? (
-                        <span className="font-bold text-emerald-700">
-                          ✓ Fee Recovered at {formatInr(plannedAnnualSpend)}
-                          {netValue > 0 ? ` (+${formatInr(netValue)} net)` : ''}
-                        </span>
-                      ) : (
-                        <span className="font-semibold text-slate-600">
-                          Needs{' '}
-                          <strong className="text-slate-900">
-                            {formatInr(
-                              card.feeOffsetSpend - plannedAnnualSpend
-                            )}
-                          </strong>{' '}
-                          more spend to break even
-                        </span>
-                      )}
-                    </div>
+                    {showSimulator && (
+                      <div className="mt-1.5 border-t border-orange-200/70 pt-1.5 text-[11px]">
+                        {card.isLifetimeFree ? (
+                          <span className="font-bold text-emerald-700">
+                            ✓ ₹0 Fee • ~+{formatInr(annualRewardValue)}/yr base
+                            rewards
+                          </span>
+                        ) : isFeeRecovered ? (
+                          <span className="font-bold text-emerald-700">
+                            ✓ Fee Recovered at {formatInr(plannedAnnualSpend)}
+                            {netValue > 0 ? ` (+${formatInr(netValue)} net)` : ''}
+                          </span>
+                        ) : (
+                          <span className="font-semibold text-slate-600">
+                            Needs{' '}
+                            <strong className="text-slate-900">
+                              {formatInr(
+                                card.feeOffsetSpend - plannedAnnualSpend
+                              )}
+                            </strong>{' '}
+                            more spend to break even
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {/* Complimentary Benefits Chips */}
                   {card.complimentaryBenefits.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-1.5">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {card.complimentaryBenefits.map((perk) => (
                         <span
                           key={perk}
@@ -628,20 +675,20 @@ export function CreditCardsExplorer({
                   )}
                 </div>
 
-                {/* Actions: Spend Calculator Detail Page + Apply */}
-                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3.5">
+                {/* Actions: View Details + Apply Now */}
+                <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
                   <Link
                     href={`/${locale}/credit-cards/${card.slug}`}
-                    className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
+                    className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
                   >
-                    Reward Calculator
+                    View Details
                   </Link>
 
                   <a
                     href={`/go/card/${card.id}`}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center justify-center gap-1 rounded-xl bg-indigo-600 px-3 py-2.5 text-xs font-bold text-white shadow-2xs transition hover:bg-indigo-700"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-indigo-700"
                   >
                     <span>Apply Now</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
