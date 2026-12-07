@@ -120,6 +120,7 @@ export function mapAirlineRow(r: Record<string, unknown>): AviationAirlineItem {
     hubAirports: toStringArray(r.hub_airports),
     loyaltyProgram: r.loyalty_program ? String(r.loyalty_program) : null,
     websiteUrl: r.website_url ? String(r.website_url) : null,
+    logoUrl: r.logo_url ? String(r.logo_url) : null,
     notes: r.notes ? String(r.notes) : null,
     isActive: r.is_active !== false,
     sortOrder: Number(r.sort_order || 0),

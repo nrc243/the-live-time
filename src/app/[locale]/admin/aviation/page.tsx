@@ -112,6 +112,7 @@ export default function AviationAdminManagerPage() {
         hubAirports: '',
         loyaltyProgram: '',
         websiteUrl: '',
+        logoUrl: '',
         notes: '',
         sortOrder: 0,
         isActive: true,
@@ -566,6 +567,10 @@ export default function AviationAdminManagerPage() {
                     <input type="url" placeholder="https://www.airindia.com" value={String(formState.websiteUrl || '')} onChange={(e) => setField('websiteUrl', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
+                    <label className="block text-xs font-bold text-slate-700">Brand Logo URL (HTTPS optional)</label>
+                    <input type="url" placeholder="https://..." value={String(formState.logoUrl || '')} onChange={(e) => setField('logoUrl', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div className="sm:col-span-2">
                     <label className="block text-xs font-bold text-slate-700">Fleet &amp; Route Notes</label>
                     <input type="text" value={String(formState.notes || '')} onChange={(e) => setField('notes', e.target.value)} className={INPUT_CLASS} />
                   </div>
@@ -791,6 +796,7 @@ export default function AviationAdminManagerPage() {
                           hubAirports: item.hubAirports.join(', '),
                           loyaltyProgram: item.loyaltyProgram || '',
                           websiteUrl: item.websiteUrl || '',
+                          logoUrl: item.logoUrl || '',
                           notes: item.notes || '',
                           sortOrder: item.sortOrder,
                           isActive: item.isActive,

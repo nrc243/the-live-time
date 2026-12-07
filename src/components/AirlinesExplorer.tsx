@@ -20,6 +20,63 @@ const ALLIANCE_GROUPS = [
 
 const CARRIER_TYPES = ['Full-Service', 'Low-Cost', 'Hybrid', 'Regional'];
 
+function getDomainFavicon(websiteUrl: string | null): string | null {
+  if (!websiteUrl) return null;
+  try {
+    const host = new URL(websiteUrl).hostname.replace(/^www\./i, '');
+    return host
+      ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function AirlineBrandLogo({ airline }: { airline: AviationAirlineItem }) {
+  const [stage, setStage] = useState<'primary' | 'favicon' | 'monogram'>(
+    airline.logoUrl ? 'primary' : 'favicon'
+  );
+
+  const faviconUrl = useMemo(
+    () => getDomainFavicon(airline.websiteUrl),
+    [airline.websiteUrl]
+  );
+
+  const activeSrc =
+    stage === 'primary'
+      ? airline.logoUrl
+      : stage === 'favicon'
+        ? faviconUrl
+        : null;
+
+  if (!activeSrc) {
+    return (
+      <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-900 font-mono text-sm font-black tracking-wider text-white">
+        {airline.iataCode || airline.name.slice(0, 2).toUpperCase()}
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white p-1.5 shadow-2xs">
+      <img
+        src={activeSrc}
+        alt={`${airline.name} logo`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => {
+          if (stage === 'primary' && faviconUrl) {
+            setStage('favicon');
+          } else {
+            setStage('monogram');
+          }
+        }}
+        className="max-h-full max-w-full object-contain"
+      />
+    </div>
+  );
+}
+
 export function AirlinesExplorer({
   initialAirlines,
 }: {
@@ -162,16 +219,22 @@ export function AirlinesExplorer({
           </span>
         </div>
 
-        <h3 className="mt-2.5 text-lg font-extrabold text-slate-900">
-          {al.name}
-        </h3>
-        <p className="text-xs font-semibold text-slate-500">
-          {al.country}
-          {al.region ? ` • ${al.region}` : ''}
-        </p>
+        {/* Brand Logo + Airline Title */}
+        <div className="mt-3.5 flex items-center gap-3.5">
+          <AirlineBrandLogo airline={al} />
+          <div className="min-w-0">
+            <h3 className="truncate text-base font-extrabold text-slate-900 sm:text-lg">
+              {al.name}
+            </h3>
+            <p className="text-xs font-semibold text-slate-500">
+              {al.country}
+              {al.region ? ` • ${al.region}` : ''}
+            </p>
+          </div>
+        </div>
 
         {al.notes && (
-          <p className="mt-2 text-xs leading-relaxed text-slate-600">
+          <p className="mt-3 text-xs leading-relaxed text-slate-600">
             {al.notes}
           </p>
         )}
@@ -217,10 +280,8 @@ export function AirlinesExplorer({
 
   return (
     <div className="space-y-6">
-      {/* Search, Country & Alliance Filter Controls */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          {/* Search by Name / IATA / Hub */}
           <div className="relative md:col-span-5">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -232,7 +293,6 @@ export function AirlinesExplorer({
             />
           </div>
 
-          {/* Country Filter */}
           <div className="md:col-span-4">
             <label htmlFor="airline-country" className="sr-only">
               Filter by Country
@@ -257,7 +317,6 @@ export function AirlinesExplorer({
             </div>
           </div>
 
-          {/* Alliance Group Filter */}
           <div className="md:col-span-3">
             <label htmlFor="airline-alliance" className="sr-only">
               Filter by Alliance Group
@@ -283,7 +342,6 @@ export function AirlinesExplorer({
           </div>
         </div>
 
-        {/* Alliance Quick Pills */}
         <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3 text-xs">
           <span className="mr-1 font-semibold text-slate-500">Alliance:</span>
           <button
@@ -313,7 +371,6 @@ export function AirlinesExplorer({
           ))}
         </div>
 
-        {/* Carrier Type Filter & Grouping Toggle */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-1 font-semibold text-slate-500">Type:</span>
@@ -365,7 +422,6 @@ export function AirlinesExplorer({
         </div>
       </div>
 
-      {/* Active Result Summary */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 sm:text-sm">
         <p className="font-bold text-slate-800">
           Showing {filteredAirlines.length}{' '}
@@ -375,7 +431,6 @@ export function AirlinesExplorer({
         </p>
       </div>
 
-      {/* Results */}
       {filteredAirlines.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <p className="text-base font-bold text-slate-900">

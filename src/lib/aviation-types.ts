@@ -73,6 +73,7 @@ export interface AviationAirlineItem {
   hubAirports: string[];
   loyaltyProgram: string | null;
   websiteUrl: string | null;
+  logoUrl: string | null;
   notes: string | null;
   isActive: boolean;
   sortOrder: number;

@@ -359,6 +359,9 @@ function buildDbRecord(
     if (!isUpdate || data.websiteUrl !== undefined) {
       base.website_url = validateHttpsUrl(data.websiteUrl);
     }
+    if (!isUpdate || data.logoUrl !== undefined) {
+      base.logo_url = validateHttpsUrl(data.logoUrl);
+    }
     if (!isUpdate || data.notes !== undefined) {
       base.notes = data.notes ? sanitizePlainText(String(data.notes)) : null;
     }
