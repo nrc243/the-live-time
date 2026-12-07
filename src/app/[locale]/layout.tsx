@@ -3,6 +3,7 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
 import { CurrencyProvider } from '@/lib/currency';
 import Script from 'next/script';
 
@@ -28,11 +29,12 @@ export default async function LocaleLayout({
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
 
   return (
-    <div lang={locale} dir={dir} className="min-h-screen">
+    <div lang={locale} dir={dir} className="flex min-h-screen flex-col">
       <NextIntlClientProvider messages={messages}>
         <CurrencyProvider>
           <SiteHeader currentLocale={locale} />
-          {children}
+          <div className="flex-1">{children}</div>
+          <SiteFooter currentLocale={locale} />
           {process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
             <Script
               id="adsense-script"
