@@ -23,6 +23,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
   ),
+  other: {
+    'feedico-site-verification':
+      'e881941749e917aff53974269b35b12114d536114ad05bd1',
+  },
 };
 export default function RootLayout({
   children,
