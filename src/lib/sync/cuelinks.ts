@@ -1,6 +1,3 @@
-import { and, eq } from 'drizzle-orm';
-import { db } from '@/db';
-import { brands, cardBankOffers, offers } from '@/db/schema';
 import { sanitizePlainText, validateOutboundUrl } from '@/lib/security';
 
 const CUELINKS_V3_BASE = 'https://developers.cuelinks.com/pub_api/v3';
@@ -132,6 +129,33 @@ const BANK_PATTERNS: Array<{
   { pattern: /\bmastercard\b/i, label: 'Mastercard', cardType: 'credit_or_debit' },
 ];
 
+function resolveSupabaseRestConfig(): { url: string; key: string } {
+  const explicit =
+    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  let url = '';
+  if (explicit) {
+    url = explicit.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+  } else {
+    const dbUrl = process.env.DATABASE_URL || '';
+    const match = dbUrl.match(/postgres\.([a-z0-9]+)/i);
+    if (match?.[1]) {
+      url = `https://${match[1]}.supabase.co`;
+    }
+  }
+
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    '';
+
+  if (!url || !key) {
+    throw new Error('Supabase URL or API key is missing in environment');
+  }
+
+  return { url, key };
+}
+
 function toSlug(text: string): string {
   return text
     .toLowerCase()
@@ -148,9 +172,9 @@ function normalizePartner(rawCampaignName: string, rawDomain?: string) {
   }
 
   let cleanDomain = rawDomain?.toLowerCase().trim() || '';
-  if (!cleanDomain && rawDomain?.startsWith('http')) {
+  if (cleanDomain.startsWith('http')) {
     try {
-      cleanDomain = new URL(rawDomain).hostname.replace(/^www\./, '');
+      cleanDomain = new URL(cleanDomain).hostname.replace(/^www\./, '');
     } catch {
       cleanDomain = `${baseSlug}.com`;
     }
@@ -187,14 +211,11 @@ function detectBankOffer(text: string) {
 
 function extractMinSpendNote(text: string): string | null {
   const match = text.match(
-    /(?:min(?:imum)?\.?\s*(?:spend|booking|transaction|order)\s*(?:of|:)?\s*(?:rs\.?|inr|₹)\s*[\d,]+)/i
+    /(?:min(?:imum)?\.?\s*(?:spend|booking|transaction|order)\s*(?:of|:)?\s*(?:rs\.?|inr|\u20b9|\$)\s*[\d,]+)/i
   );
   return match ? match[0].trim() : null;
 }
 
-/**
- * Converts a plain merchant URL into a tracked Cuelinks affiliate link via POST /pub_api/v3/links/convert
- */
 async function convertViaCuelinksApi(
   apiKey: string,
   plainUrl: string,
@@ -240,6 +261,13 @@ export async function pullSyncCuelinksOffers(
     throw new Error('CUELINKS_API_KEY is not configured in environment variables');
   }
 
+  const sb = resolveSupabaseRestConfig();
+  const sbHeaders = {
+    apikey: sb.key,
+    Authorization: `Bearer ${sb.key}`,
+    'Content-Type': 'application/json',
+  };
+
   const page = options.page ?? 1;
   const perPage = Math.min(options.perPage ?? 50, 100);
 
@@ -254,14 +282,28 @@ export async function pullSyncCuelinksOffers(
     url.searchParams.set('search_term', options.searchTerm);
   }
 
-  const response = await fetch(url.toString(), {
-    method: 'GET',
-    headers: {
-      Authorization: `Token ${apiKey}`,
-      Accept: 'application/json',
-    },
-    cache: 'no-store',
-  });
+  const [response, brandsRes, offersRes, cardsRes] = await Promise.all([
+    fetch(url.toString(), {
+      method: 'GET',
+      headers: {
+        Authorization: `Token ${apiKey}`,
+        Accept: 'application/json',
+      },
+      cache: 'no-store',
+    }),
+    fetch(`${sb.url}/rest/v1/brands?select=id,slug`, {
+      headers: sbHeaders,
+      cache: 'no-store',
+    }),
+    fetch(
+      `${sb.url}/rest/v1/offers?source_network=eq.cuelinks&select=id,slug,external_offer_id`,
+      { headers: sbHeaders, cache: 'no-store' }
+    ),
+    fetch(
+      `${sb.url}/rest/v1/card_bank_offers?select=id,partner_brand_id,bank_or_network,offer_headline`,
+      { headers: sbHeaders, cache: 'no-store' }
+    ),
+  ]);
 
   if (!response.ok) {
     const errText = await response.text().catch(() => '');
@@ -281,10 +323,45 @@ export async function pullSyncCuelinksOffers(
       ? payload.offers
       : [];
 
+  const brandRows = brandsRes.ok
+    ? ((await brandsRes.json()) as Array<{ id: string; slug: string }>)
+    : [];
+  const existingOfferRows = offersRes.ok
+    ? ((await offersRes.json()) as Array<{
+        id: string;
+        slug: string;
+        external_offer_id: string | null;
+      }>)
+    : [];
+  const existingCardRows = cardsRes.ok
+    ? ((await cardsRes.json()) as Array<{
+        id: string;
+        partner_brand_id: string | null;
+        bank_or_network: string;
+        offer_headline: string;
+      }>)
+    : [];
+
+  const brandBySlug = new Map(brandRows.map((b) => [b.slug, b.id]));
+  const existingSlugByExternalId = new Map(
+    existingOfferRows
+      .filter((o): o is typeof o & { external_offer_id: string } =>
+        Boolean(o.external_offer_id)
+      )
+      .map((o) => [o.external_offer_id, o.slug])
+  );
+  const cardIdByKey = new Map(
+    existingCardRows.map((c) => [
+      `${c.partner_brand_id ?? ''}::${c.bank_or_network}::${c.offer_headline}`,
+      c.id,
+    ])
+  );
+
   let travelMatched = 0;
   let offersSynced = 0;
   let cardOffersSynced = 0;
   let skippedUnapprovedDomain = 0;
+  const nowIso = new Date().toISOString();
 
   for (const raw of rawList) {
     if (!raw.id || !raw.title) continue;
@@ -299,6 +376,7 @@ export async function pullSyncCuelinksOffers(
       rawCampaignName,
       raw.campaign?.domain || raw.campaign?.url
     );
+    if (!partner.slug) continue;
 
     const cleanTitle = sanitizePlainText(raw.title);
     const cleanDesc = sanitizePlainText(
@@ -313,7 +391,6 @@ export async function pullSyncCuelinksOffers(
       raw.tracking_url || raw.affiliate_url || raw.url || '';
     if (!candidateUrl) continue;
 
-    // If Cuelinks returned a non-affiliate merchant URL, convert it to a tracked link
     if (
       !candidateUrl.includes('clnk.in') &&
       !candidateUrl.includes('linksredirect.com')
@@ -325,7 +402,6 @@ export async function pullSyncCuelinksOffers(
       );
     }
 
-    // Rule 1: Validate against allowed_domains before saving
     const safeUrl = await validateOutboundUrl(candidateUrl);
     if (!safeUrl) {
       skippedUnapprovedDomain++;
@@ -338,100 +414,120 @@ export async function pullSyncCuelinksOffers(
         : null;
     const validExpiry =
       parsedExpiry && !Number.isNaN(parsedExpiry.getTime())
-        ? parsedExpiry
+        ? parsedExpiry.toISOString()
         : null;
 
-    // 1. Upsert canonical partner brand (merges "Klook India" -> "klook")
-    let brand = await db.query.brands.findFirst({
-      where: eq(brands.slug, partner.slug),
-    });
-
-    if (!brand) {
-      const [createdBrand] = await db
-        .insert(brands)
-        .values({
-          name: partner.name,
-          slug: partner.slug,
-          domain: partner.domain,
-          brandType: 'merchant',
-        })
-        .returning();
-      brand = createdBrand;
-    }
-
-    // 2. Upsert into offers table
-    const externalOfferId = `cuelinks_${String(raw.id)}`;
-    const existingOffer = await db.query.offers.findFirst({
-      where: and(
-        eq(offers.sourceNetwork, 'cuelinks'),
-        eq(offers.externalOfferId, externalOfferId)
-      ),
-    });
-
-    if (!existingOffer) {
-      await db.insert(offers).values({
-        title: cleanTitle,
-        slug: `cl-${partner.slug}-${String(raw.id)}`,
-        description: cleanDesc || null,
-        offerType: cleanCode ? 'coupon' : 'deal',
-        couponCode: cleanCode,
-        destinationUrl: safeUrl.toString(),
-        brandId: brand.id,
-        sourceNetwork: 'cuelinks',
-        externalOfferId,
-        expiresAt: validExpiry,
-        isVerified: true,
-        isActive: true,
+    // 1. Resolve or upsert canonical partner brand via PostgREST
+    let brandId = brandBySlug.get(partner.slug);
+    if (!brandId) {
+      const brandRes = await fetch(`${sb.url}/rest/v1/brands?on_conflict=slug`, {
+        method: 'POST',
+        headers: {
+          ...sbHeaders,
+          Prefer: 'resolution=merge-duplicates,return=representation',
+        },
+        body: JSON.stringify([
+          {
+            name: partner.name,
+            slug: partner.slug,
+            domain: partner.domain,
+            brand_type: 'merchant',
+            is_active: true,
+            updated_at: nowIso,
+          },
+        ]),
       });
-    } else {
-      await db
-        .update(offers)
-        .set({
-          title: cleanTitle,
-          description: cleanDesc || null,
-          couponCode: cleanCode,
-          destinationUrl: safeUrl.toString(),
-          expiresAt: validExpiry,
-          isActive: true,
-          lastVerifiedAt: new Date(),
-          updatedAt: new Date(),
-        })
-        .where(eq(offers.id, existingOffer.id));
+
+      if (!brandRes.ok) {
+        const errBody = await brandRes.text();
+        throw new Error(`Brand upsert failed for ${partner.slug}: ${errBody}`);
+      }
+
+      const upsertedBrands = (await brandRes.json()) as Array<{ id: string }>;
+      brandId = upsertedBrands[0]?.id;
+      if (!brandId) continue;
+      brandBySlug.set(partner.slug, brandId);
     }
 
+    // 2. Upsert into offers table via PostgREST
+    const externalOfferId = `cuelinks_${String(raw.id)}`;
+    const offerSlug =
+      existingSlugByExternalId.get(externalOfferId) ||
+      `cl-${partner.slug}-${String(raw.id)}`;
+
+    const offerRes = await fetch(`${sb.url}/rest/v1/offers?on_conflict=slug`, {
+      method: 'POST',
+      headers: {
+        ...sbHeaders,
+        Prefer: 'resolution=merge-duplicates,return=minimal',
+      },
+      body: JSON.stringify([
+        {
+          title: cleanTitle,
+          slug: offerSlug,
+          description: cleanDesc || null,
+          offer_type: cleanCode ? 'coupon' : 'deal',
+          coupon_code: cleanCode,
+          destination_url: safeUrl.toString(),
+          brand_id: brandId,
+          source_network: 'cuelinks',
+          external_offer_id: externalOfferId,
+          expires_at: validExpiry,
+          is_verified: true,
+          is_active: true,
+          last_verified_at: nowIso,
+          updated_at: nowIso,
+        },
+      ]),
+    });
+
+    if (!offerRes.ok) {
+      const errBody = await offerRes.text();
+      throw new Error(`Offer upsert failed for ${offerSlug}: ${errBody}`);
+    }
+
+    existingSlugByExternalId.set(externalOfferId, offerSlug);
     offersSynced++;
 
-    // 3. If this is an Indian bank or card network offer, upsert into card_bank_offers
+    // 3. Upsert detected bank/card discounts into card_bank_offers
     const bankMatch = detectBankOffer(`${cleanTitle} ${cleanDesc}`);
     if (bankMatch) {
       const minSpendNote = extractMinSpendNote(`${cleanTitle} ${cleanDesc}`);
-      const existingCardOffer = await db.query.cardBankOffers.findFirst({
-        where: and(
-          eq(cardBankOffers.partnerBrandId, brand.id),
-          eq(cardBankOffers.bankOrNetwork, bankMatch.label),
-          eq(cardBankOffers.offerHeadline, cleanTitle)
-        ),
-      });
+      const cardKey = `${brandId}::${bankMatch.label}::${cleanTitle}`;
+      const existingCardId = cardIdByKey.get(cardKey);
 
-      if (!existingCardOffer) {
-        await db.insert(cardBankOffers).values({
-          partnerBrandId: brand.id,
-          bankOrNetwork: bankMatch.label,
-          cardType: bankMatch.cardType,
-          offerHeadline: cleanTitle,
-          promoCode: cleanCode,
-          minSpendNote,
-          isActive: true,
+      if (existingCardId) {
+        await fetch(`${sb.url}/rest/v1/card_bank_offers?id=eq.${existingCardId}`, {
+          method: 'PATCH',
+          headers: { ...sbHeaders, Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            promo_code: cleanCode,
+            min_spend_note: minSpendNote,
+            is_active: true,
+          }),
         });
       } else {
-        await db
-          .update(cardBankOffers)
-          .set({
-            promoCode: cleanCode,
-            minSpendNote,
-            isActive: true,
-          })
-          .where(eq(cardBankOffers.id, existingCardOffer.id));
+        const cardRes = await fetch(`${sb.url}/rest/v1/card_bank_offers`, {
+          method: 'POST',
+          headers: { ...sbHeaders, Prefer: 'return=representation' },
+          body: JSON.stringify([
+            {
+              partner_brand_id: brandId,
+              bank_or_network: bankMatch.label,
+              card_type: bankMatch.cardType,
+              offer_headline: cleanTitle,
+              promo_code: cleanCode,
+              min_spend_note: minSpendNote,
+              is_active: true,
+            },
+          ]),
+        });
+        if (cardRes.ok) {
+          const createdCards = (await cardRes.json()) as Array<{ id: string }>;
+          if (createdCards[0]?.id) {
+            cardIdByKey.set(cardKey, createdCards[0].id);
+          }
+        }
       }
 
       cardOffersSynced++;
