@@ -23,6 +23,15 @@ export interface LiveComparisonPayload {
   activeOfferCount: number;
 }
 
+function toIsoOrNull(value: unknown): string | null {
+  if (!value) return null;
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value.toISOString();
+  }
+  const parsed = new Date(String(value));
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+}
+
 export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
   await connection();
   const now = new Date();
@@ -43,11 +52,13 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     // Fall back to current request timestamp if sync_checkpoints is empty
   }
 
+  // Query each table independently to avoid duplicate column collapsing in pg_proxy_exec
   const [
     activeAttractions,
-    dealRows,
-    bankOfferRows,
-    activeOffersCountRes,
+    activeDeals,
+    activeBrands,
+    activeOffers,
+    activeBankOffers,
   ] = await Promise.all([
     db
       .select()
@@ -56,39 +67,17 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       .orderBy(desc(attractions.rating), desc(attractions.updatedAt)),
 
     db
-      .select({
-        deal: attractionPartnerDeals,
-        brand: brands,
-        offer: offers,
-      })
+      .select()
       .from(attractionPartnerDeals)
-      .innerJoin(brands, eq(attractionPartnerDeals.brandId, brands.id))
-      .innerJoin(offers, eq(attractionPartnerDeals.offerId, offers.id))
-      .where(
-        and(
-          eq(attractionPartnerDeals.isActive, true),
-          eq(offers.isActive, true),
-          or(isNull(offers.expiresAt), gt(offers.expiresAt, now))
-        )
-      ),
+      .where(eq(attractionPartnerDeals.isActive, true)),
 
     db
-      .select({
-        bankOffer: cardBankOffers,
-        brand: brands,
-      })
-      .from(cardBankOffers)
-      .innerJoin(brands, sql`${cardBankOffers.partnerBrandId} = ${brands.id}`)
-      .where(
-        and(
-          eq(cardBankOffers.isActive, true),
-          or(isNull(cardBankOffers.expiresAt), gt(cardBankOffers.expiresAt, now))
-        )
-      )
-      .orderBy(desc(cardBankOffers.firstSeenAt)),
+      .select()
+      .from(brands)
+      .where(eq(brands.isActive, true)),
 
     db
-      .select({ count: sql<number>`count(*)::int` })
+      .select()
       .from(offers)
       .where(
         and(
@@ -96,51 +85,67 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
           or(isNull(offers.expiresAt), gt(offers.expiresAt, now))
         )
       ),
+
+    db
+      .select()
+      .from(cardBankOffers)
+      .where(
+        and(
+          eq(cardBankOffers.isActive, true),
+          or(isNull(cardBankOffers.expiresAt), gt(cardBankOffers.expiresAt, now))
+        )
+      )
+      .orderBy(desc(cardBankOffers.firstSeenAt)),
   ]);
 
-  const dealsByAttraction = new Map<string, PartnerDealItem[]>();
-  for (const row of dealRows) {
-    const attractionId = row.deal.attractionId;
-    if (!attractionId) continue;
+  const brandById = new Map(activeBrands.map((b) => [b.id, b]));
+  const offerById = new Map(activeOffers.map((o) => [o.id, o]));
 
-    const list = dealsByAttraction.get(attractionId) ?? [];
+  const dealsByAttraction = new Map<string, PartnerDealItem[]>();
+  for (const deal of activeDeals) {
+    if (!deal.attractionId || !deal.brandId || !deal.offerId) continue;
+    const brand = brandById.get(deal.brandId);
+    const offer = offerById.get(deal.offerId);
+    if (!brand || !offer) continue;
+
+    const list = dealsByAttraction.get(deal.attractionId) ?? [];
     list.push({
-      id: row.deal.id,
-      offerId: row.offer.id,
-      partnerName: row.brand.name,
-      partnerSlug: row.brand.slug,
-      ticketTierName: row.deal.ticketTierName,
-      dealPrice: Number(row.deal.dealPrice),
-      originalPrice: row.deal.originalPrice
-        ? Number(row.deal.originalPrice)
-        : null,
-      currency: (row.deal.currency || 'USD').toUpperCase(),
-      couponCode: row.deal.couponCode ?? row.offer.couponCode ?? null,
-      dealSummary: row.deal.dealSummary ?? row.offer.description ?? null,
-      firstSeenAt: row.offer.firstSeenAt.toISOString(),
-      lastVerifiedAt: row.offer.lastVerifiedAt
-        ? row.offer.lastVerifiedAt.toISOString()
-        : null,
-      expiresAt: row.offer.expiresAt ? row.offer.expiresAt.toISOString() : null,
-      clickCount: row.offer.clickCount ?? 0,
+      id: deal.id,
+      offerId: offer.id,
+      partnerName: brand.name,
+      partnerSlug: brand.slug,
+      ticketTierName: deal.ticketTierName,
+      dealPrice: Number(deal.dealPrice),
+      originalPrice: deal.originalPrice ? Number(deal.originalPrice) : null,
+      currency: (deal.currency || 'USD').toUpperCase(),
+      couponCode: deal.couponCode ?? offer.couponCode ?? null,
+      dealSummary: deal.dealSummary ?? offer.description ?? null,
+      firstSeenAt: toIsoOrNull(offer.firstSeenAt) ?? now.toISOString(),
+      lastVerifiedAt: toIsoOrNull(offer.lastVerifiedAt),
+      expiresAt: toIsoOrNull(offer.expiresAt),
+      clickCount: offer.clickCount ?? 0,
     });
-    dealsByAttraction.set(attractionId, list);
+    dealsByAttraction.set(deal.attractionId, list);
   }
 
   const allBankOffers: Array<
     BankOfferItem & { partnerName: string; brandId: string }
   > = [];
-  for (const row of bankOfferRows) {
+  for (const bankOffer of activeBankOffers) {
+    if (!bankOffer.partnerBrandId) continue;
+    const brand = brandById.get(bankOffer.partnerBrandId);
+    if (!brand) continue;
+
     allBankOffers.push({
-      id: row.bankOffer.id,
-      brandId: row.brand.id,
-      partnerSlug: row.brand.slug,
-      partnerName: row.brand.name,
-      bankOrNetwork: row.bankOffer.bankOrNetwork,
-      offerHeadline: row.bankOffer.offerHeadline,
-      promoCode: row.bankOffer.promoCode ?? null,
-      minSpendNote: row.bankOffer.minSpendNote ?? null,
-      firstSeenAt: row.bankOffer.firstSeenAt.toISOString(),
+      id: bankOffer.id,
+      brandId: brand.id,
+      partnerSlug: brand.slug,
+      partnerName: brand.name,
+      bankOrNetwork: bankOffer.bankOrNetwork,
+      offerHeadline: bankOffer.offerHeadline,
+      promoCode: bankOffer.promoCode ?? null,
+      minSpendNote: bankOffer.minSpendNote ?? null,
+      firstSeenAt: toIsoOrNull(bankOffer.firstSeenAt) ?? now.toISOString(),
     });
   }
 
@@ -178,6 +183,6 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     items,
     featuredBankOffers,
     lastSyncedAt,
-    activeOfferCount: activeOffersCountRes[0]?.count ?? 0,
+    activeOfferCount: activeOffers.length,
   };
 }
