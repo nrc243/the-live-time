@@ -113,17 +113,13 @@ export async function GET(
   }
 
   try {
-    await fetch(`${url}/rest/v1/offers?id=eq.${offerId}`, {
-      method: 'PATCH',
+    await fetch(`${url}/rest/v1/rpc/increment_offer_click_count`, {
+      method: 'POST',
       headers: {
         ...headers,
         'Content-Type': 'application/json',
-        Prefer: 'return=minimal',
       },
-      body: JSON.stringify({
-        click_count: Number(offer.click_count ?? 0) + 1,
-        updated_at: new Date().toISOString(),
-      }),
+      body: JSON.stringify({ p_offer_id: offerId }),
     });
   } catch {
     // Do not block outbound partner redirect if click counter update fails
