@@ -11,7 +11,7 @@ export function AviationSubNav({ locale }: { locale: string }) {
     { href: `/${locale}/aviation/articles`, label: 'Articles', exact: false },
     { href: `/${locale}/aviation/aircrafts`, label: 'Aircrafts', exact: false },
     { href: `/${locale}/aviation/lounges`, label: 'Airport Lounges', exact: false },
-    { href: `/${locale}/aviation/airlines`, label: 'Country-wise Airlines', exact: false },
+    { href: `/${locale}/aviation/airlines`, label: 'Airlines', exact: false },
     { href: `/${locale}/aviation/credit-cards`, label: 'Airline Credit Cards', exact: false },
   ];
 

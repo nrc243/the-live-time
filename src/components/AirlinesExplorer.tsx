@@ -1,0 +1,422 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import {
+  Award,
+  ExternalLink,
+  Globe,
+  Plane,
+  Search,
+  ShieldCheck,
+} from 'lucide-react';
+import type { AviationAirlineItem } from '@/lib/aviation-types';
+
+const ALLIANCE_GROUPS = [
+  'Star Alliance',
+  'oneworld',
+  'SkyTeam',
+  'Independent',
+];
+
+const CARRIER_TYPES = ['Full-Service', 'Low-Cost', 'Hybrid', 'Regional'];
+
+export function AirlinesExplorer({
+  initialAirlines,
+}: {
+  initialAirlines: AviationAirlineItem[];
+}) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState('all');
+  const [selectedAlliance, setSelectedAlliance] = useState('all');
+  const [selectedType, setSelectedType] = useState('all');
+  const [groupByCountry, setGroupByCountry] = useState(true);
+
+  const countries = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const al of initialAirlines) {
+      counts.set(al.country, (counts.get(al.country) || 0) + 1);
+    }
+    return Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  }, [initialAirlines]);
+
+  const allianceCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const al of initialAirlines) {
+      const key = al.alliance || 'Independent';
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return counts;
+  }, [initialAirlines]);
+
+  const filteredAirlines = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+
+    return initialAirlines.filter((al) => {
+      if (selectedCountry !== 'all' && al.country !== selectedCountry) {
+        return false;
+      }
+      if (selectedAlliance !== 'all') {
+        const alAlliance = (al.alliance || 'Independent').toLowerCase();
+        if (alAlliance !== selectedAlliance.toLowerCase()) return false;
+      }
+      if (selectedType !== 'all') {
+        if (al.airlineType.toLowerCase() !== selectedType.toLowerCase()) {
+          return false;
+        }
+      }
+      if (q) {
+        const haystack = [
+          al.name,
+          al.iataCode || '',
+          al.icaoCode || '',
+          al.country,
+          al.region || '',
+          al.airlineType,
+          al.alliance || '',
+          al.loyaltyProgram || '',
+          al.notes || '',
+          ...al.hubAirports,
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [
+    initialAirlines,
+    searchQuery,
+    selectedCountry,
+    selectedAlliance,
+    selectedType,
+  ]);
+
+  const groupedByCountry = useMemo(() => {
+    const groups = new Map<string, AviationAirlineItem[]>();
+    for (const al of filteredAirlines) {
+      const list = groups.get(al.country) || [];
+      list.push(al);
+      groups.set(al.country, list);
+    }
+    return Array.from(groups.entries()).sort((a, b) =>
+      a[0].localeCompare(b[0])
+    );
+  }, [filteredAirlines]);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' ||
+    selectedCountry !== 'all' ||
+    selectedAlliance !== 'all' ||
+    selectedType !== 'all';
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setSelectedCountry('all');
+    setSelectedAlliance('all');
+    setSelectedType('all');
+  };
+
+  const getAllianceBadgeStyle = (alliance: string | null) => {
+    const val = (alliance || 'Independent').toLowerCase();
+    if (val === 'star alliance') {
+      return 'bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-200';
+    }
+    if (val === 'oneworld') {
+      return 'bg-sky-50 text-sky-800 ring-1 ring-inset ring-sky-200';
+    }
+    if (val === 'skyteam') {
+      return 'bg-indigo-50 text-indigo-800 ring-1 ring-inset ring-indigo-200';
+    }
+    return 'bg-slate-100 text-slate-600';
+  };
+
+  const renderAirlineCard = (al: AviationAirlineItem) => (
+    <article
+      key={al.id}
+      className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-md"
+    >
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-1.5">
+            {al.iataCode && (
+              <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono font-black text-white">
+                {al.iataCode}
+              </span>
+            )}
+            {al.icaoCode && (
+              <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-slate-600">
+                {al.icaoCode}
+              </span>
+            )}
+            <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700">
+              {al.airlineType}
+            </span>
+          </div>
+
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${getAllianceBadgeStyle(
+              al.alliance
+            )}`}
+          >
+            {al.alliance || 'Independent'}
+          </span>
+        </div>
+
+        <h3 className="mt-2.5 text-lg font-extrabold text-slate-900">
+          {al.name}
+        </h3>
+        <p className="text-xs font-semibold text-slate-500">
+          {al.country}
+          {al.region ? ` • ${al.region}` : ''}
+        </p>
+
+        {al.notes && (
+          <p className="mt-2 text-xs leading-relaxed text-slate-600">
+            {al.notes}
+          </p>
+        )}
+      </div>
+
+      <div className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs">
+        {al.hubAirports.length > 0 && (
+          <div className="flex items-center gap-1.5 text-slate-600">
+            <Plane className="h-3.5 w-3.5 shrink-0 text-orange-500" />
+            <span>
+              <strong className="text-slate-800">Hubs:</strong>{' '}
+              {al.hubAirports.join(', ')}
+            </span>
+          </div>
+        )}
+
+        {al.loyaltyProgram && (
+          <div className="flex items-center gap-1.5 text-slate-600">
+            <Award className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+            <span>
+              <strong className="text-slate-800">Loyalty:</strong>{' '}
+              {al.loyaltyProgram}
+            </span>
+          </div>
+        )}
+
+        {al.websiteUrl && (
+          <div className="pt-1">
+            <a
+              href={al.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-bold text-indigo-600 hover:underline"
+            >
+              <span>Official Website</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+
+  return (
+    <div className="space-y-6">
+      {/* Search, Country & Alliance Filter Controls */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+          {/* Search by Name / IATA / Hub */}
+          <div className="relative md:col-span-5">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search airline name, IATA code (AI, 6E, SQ), hub, or loyalty..."
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3.5 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          {/* Country Filter */}
+          <div className="md:col-span-4">
+            <label htmlFor="airline-country" className="sr-only">
+              Filter by Country
+            </label>
+            <div className="relative">
+              <Globe className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <select
+                id="airline-country"
+                value={selectedCountry}
+                onChange={(e) => setSelectedCountry(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none sm:text-sm"
+              >
+                <option value="all">
+                  All Countries ({countries.length})
+                </option>
+                {countries.map(([country, count]) => (
+                  <option key={country} value={country}>
+                    {country} ({count})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Alliance Group Filter */}
+          <div className="md:col-span-3">
+            <label htmlFor="airline-alliance" className="sr-only">
+              Filter by Alliance Group
+            </label>
+            <div className="relative">
+              <ShieldCheck className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <select
+                id="airline-alliance"
+                value={selectedAlliance}
+                onChange={(e) => setSelectedAlliance(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none sm:text-sm"
+              >
+                <option value="all">
+                  All Alliances ({initialAirlines.length})
+                </option>
+                {ALLIANCE_GROUPS.map((alGroup) => (
+                  <option key={alGroup} value={alGroup}>
+                    {alGroup} ({allianceCounts.get(alGroup) || 0})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* Alliance Quick Pills */}
+        <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3 text-xs">
+          <span className="mr-1 font-semibold text-slate-500">Alliance:</span>
+          <button
+            type="button"
+            onClick={() => setSelectedAlliance('all')}
+            className={`rounded-full px-3 py-1 font-bold transition ${
+              selectedAlliance === 'all'
+                ? 'bg-slate-900 text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            All ({initialAirlines.length})
+          </button>
+          {ALLIANCE_GROUPS.map((alGroup) => (
+            <button
+              key={alGroup}
+              type="button"
+              onClick={() => setSelectedAlliance(alGroup)}
+              className={`rounded-full px-3 py-1 font-semibold transition ${
+                selectedAlliance === alGroup
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              {alGroup} ({allianceCounts.get(alGroup) || 0})
+            </button>
+          ))}
+        </div>
+
+        {/* Carrier Type Filter & Grouping Toggle */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 font-semibold text-slate-500">Type:</span>
+            <button
+              type="button"
+              onClick={() => setSelectedType('all')}
+              className={`rounded-lg px-2.5 py-1 font-semibold transition ${
+                selectedType === 'all'
+                  ? 'bg-indigo-600 text-white'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              Any
+            </button>
+            {CARRIER_TYPES.map((ctype) => (
+              <button
+                key={ctype}
+                type="button"
+                onClick={() => setSelectedType(ctype)}
+                className={`rounded-lg px-2.5 py-1 font-semibold transition ${
+                  selectedType === ctype
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                {ctype}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="font-bold text-orange-600 hover:underline"
+              >
+                Reset Filters
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setGroupByCountry((prev) => !prev)}
+              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-100"
+            >
+              {groupByCountry ? 'View: By Country' : 'View: All Cards'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Active Result Summary */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 sm:text-sm">
+        <p className="font-bold text-slate-800">
+          Showing {filteredAirlines.length}{' '}
+          {filteredAirlines.length === 1 ? 'airline' : 'airlines'} across{' '}
+          {groupedByCountry.length}{' '}
+          {groupedByCountry.length === 1 ? 'country' : 'countries'}
+        </p>
+      </div>
+
+      {/* Results */}
+      {filteredAirlines.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+          <p className="text-base font-bold text-slate-900">
+            No airlines match your current filters
+          </p>
+          <p className="mt-1 text-xs text-slate-500">
+            Try clearing your search query or switching back to All Countries /
+            All Alliances.
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700"
+          >
+            Reset All Filters
+          </button>
+        </div>
+      ) : groupByCountry ? (
+        <div className="space-y-8">
+          {groupedByCountry.map(([country, list]) => (
+            <section key={country}>
+              <div className="mb-3 flex items-center justify-between border-b border-slate-200 pb-2">
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  {country}
+                </h2>
+                <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-xs font-bold text-slate-700">
+                  {list.length} {list.length === 1 ? 'airline' : 'airlines'}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {list.map(renderAirlineCard)}
+              </div>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {filteredAirlines.map(renderAirlineCard)}
+        </div>
+      )}
+    </div>
+  );
+}
