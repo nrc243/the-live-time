@@ -1,6 +1,4 @@
 import { connection } from 'next/server';
-import { sql } from 'drizzle-orm';
-import { db } from '@/db';
 import type {
   AttractionCardItem,
   BankOfferItem,
@@ -50,9 +48,9 @@ interface OfferRow {
   id: string;
   coupon_code: string | null;
   description: string | null;
-  first_seen_at: string | Date | null;
-  last_verified_at: string | Date | null;
-  expires_at: string | Date | null;
+  first_seen_at: string | null;
+  last_verified_at: string | null;
+  expires_at: string | null;
   click_count: number | null;
 }
 
@@ -63,21 +61,57 @@ interface BankOfferRow {
   offer_headline: string;
   promo_code: string | null;
   min_spend_note: string | null;
-  first_seen_at: string | Date | null;
+  first_seen_at: string | null;
 }
 
-function extractRows<T>(result: unknown): T[] {
-  if (Array.isArray(result)) {
-    return result as T[];
+function resolveSupabaseConfig(): { url: string; key: string } {
+  const explicit =
+    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  let url = '';
+  if (explicit) {
+    url = explicit.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+  } else {
+    const dbUrl = process.env.DATABASE_URL || '';
+    const match = dbUrl.match(/postgres\.([a-z0-9]+)/i);
+    if (match?.[1]) {
+      url = `https://${match[1]}.supabase.co`;
+    }
   }
-  if (
-    result &&
-    typeof result === 'object' &&
-    Array.isArray((result as { rows?: unknown }).rows)
-  ) {
-    return (result as { rows: T[] }).rows;
+
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    '';
+
+  if (!url || !key) {
+    throw new Error('Supabase URL or API key is missing in environment');
   }
-  return [];
+
+  return { url, key };
+}
+
+async function fetchRest<T>(
+  url: string,
+  key: string,
+  pathWithQuery: string
+): Promise<T[]> {
+  const res = await fetch(`${url}/rest/v1/${pathWithQuery}`, {
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      Range: '0-999',
+    },
+    cache: 'no-store',
+  });
+
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`PostgREST ${pathWithQuery} failed (${res.status}): ${body}`);
+  }
+
+  const data = await res.json();
+  return Array.isArray(data) ? (data as T[]) : [];
 }
 
 function parseStringArray(value: unknown): string[] {
@@ -95,9 +129,6 @@ function parseStringArray(value: unknown): string[] {
 
 function toIsoOrNull(value: unknown): string | null {
   if (!value) return null;
-  if (value instanceof Date) {
-    return Number.isNaN(value.getTime()) ? null : value.toISOString();
-  }
   const parsed = new Date(String(value));
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
@@ -105,14 +136,18 @@ function toIsoOrNull(value: unknown): string | null {
 export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
   await connection();
   const now = new Date();
+  const nowIso = now.toISOString();
+  const encodedNow = encodeURIComponent(nowIso);
+  const { url, key } = resolveSupabaseConfig();
 
-  let lastSyncedAt = now.toISOString();
+  let lastSyncedAt = nowIso;
   try {
-    const syncRes = await db.execute(
-      sql`SELECT MAX(last_extract_unix) AS max_unix FROM sync_checkpoints`
+    const checkpoints = await fetchRest<{ last_extract_unix?: number | string | null }>(
+      url,
+      key,
+      'sync_checkpoints?select=last_extract_unix&order=last_extract_unix.desc&limit=1'
     );
-    const rows = extractRows<{ max_unix?: string | number | null }>(syncRes);
-    const maxUnix = Number(rows[0]?.max_unix || 0);
+    const maxUnix = Number(checkpoints[0]?.last_extract_unix || 0);
     if (maxUnix > 0) {
       lastSyncedAt = new Date(maxUnix * 1000).toISOString();
     }
@@ -121,48 +156,38 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
   }
 
   const [
-    attractionsRes,
-    dealsRes,
-    brandsRes,
-    offersRes,
-    bankOffersRes,
+    activeAttractions,
+    activeDeals,
+    activeBrands,
+    activeOffers,
+    activeBankOffers,
   ] = await Promise.all([
-    db.execute(sql`
-      SELECT id, name, slug, attraction_type, city, country, rating, ticket_requirements
-      FROM attractions
-      WHERE is_active = true
-      ORDER BY rating DESC NULLS LAST, updated_at DESC
-    `),
-    db.execute(sql`
-      SELECT id, attraction_id, brand_id, offer_id, ticket_tier_name, deal_price, original_price, currency, coupon_code, deal_summary
-      FROM attraction_partner_deals
-      WHERE is_active = true
-    `),
-    db.execute(sql`
-      SELECT id, name, slug
-      FROM brands
-      WHERE is_active = true
-    `),
-    db.execute(sql`
-      SELECT id, coupon_code, description, first_seen_at, last_verified_at, expires_at, click_count
-      FROM offers
-      WHERE is_active = true
-        AND (expires_at IS NULL OR expires_at > NOW())
-    `),
-    db.execute(sql`
-      SELECT id, partner_brand_id, bank_or_network, offer_headline, promo_code, min_spend_note, first_seen_at
-      FROM card_bank_offers
-      WHERE is_active = true
-        AND (expires_at IS NULL OR expires_at > NOW())
-      ORDER BY first_seen_at DESC
-    `),
+    fetchRest<AttractionRow>(
+      url,
+      key,
+      'attractions?is_active=eq.true&select=id,name,slug,attraction_type,city,country,rating,ticket_requirements&order=rating.desc.nullslast,updated_at.desc'
+    ),
+    fetchRest<PartnerDealRow>(
+      url,
+      key,
+      'attraction_partner_deals?is_active=eq.true&select=id,attraction_id,brand_id,offer_id,ticket_tier_name,deal_price,original_price,currency,coupon_code,deal_summary'
+    ),
+    fetchRest<BrandRow>(
+      url,
+      key,
+      'brands?is_active=eq.true&select=id,name,slug'
+    ),
+    fetchRest<OfferRow>(
+      url,
+      key,
+      `offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,coupon_code,description,first_seen_at,last_verified_at,expires_at,click_count`
+    ),
+    fetchRest<BankOfferRow>(
+      url,
+      key,
+      `card_bank_offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,partner_brand_id,bank_or_network,offer_headline,promo_code,min_spend_note,first_seen_at&order=first_seen_at.desc`
+    ),
   ]);
-
-  const activeAttractions = extractRows<AttractionRow>(attractionsRes);
-  const activeDeals = extractRows<PartnerDealRow>(dealsRes);
-  const activeBrands = extractRows<BrandRow>(brandsRes);
-  const activeOffers = extractRows<OfferRow>(offersRes);
-  const activeBankOffers = extractRows<BankOfferRow>(bankOffersRes);
 
   const brandById = new Map(activeBrands.map((b) => [b.id, b]));
   const offerById = new Map(activeOffers.map((o) => [o.id, o]));
@@ -189,7 +214,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       currency: (deal.currency || 'USD').toUpperCase(),
       couponCode: deal.coupon_code ?? offer.coupon_code ?? null,
       dealSummary: deal.deal_summary ?? offer.description ?? null,
-      firstSeenAt: toIsoOrNull(offer.first_seen_at) ?? now.toISOString(),
+      firstSeenAt: toIsoOrNull(offer.first_seen_at) ?? nowIso,
       lastVerifiedAt: toIsoOrNull(offer.last_verified_at),
       expiresAt: toIsoOrNull(offer.expires_at),
       clickCount: Number(offer.click_count ?? 0),
@@ -214,7 +239,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       offerHeadline: bankOffer.offer_headline,
       promoCode: bankOffer.promo_code ?? null,
       minSpendNote: bankOffer.min_spend_note ?? null,
-      firstSeenAt: toIsoOrNull(bankOffer.first_seen_at) ?? now.toISOString(),
+      firstSeenAt: toIsoOrNull(bankOffer.first_seen_at) ?? nowIso,
     });
   }
 
