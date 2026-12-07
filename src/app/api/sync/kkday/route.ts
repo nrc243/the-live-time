@@ -51,8 +51,8 @@ function buildKkdaySearchUrl(attraction: AttractionRecord): string {
 
 async function createTravelpayoutsBatchLinks(
   rawUrls: string[]
-): Promise> {
-  const mapped = new Map<string, string>();
+): Promise<Record<string, string>> {
+  const mapped: Record<string, string> = {};
   const token = process.env.TRAVELPAYOUTS_API_TOKEN;
   const trs = Number(process.env.TRAVELPAYOUTS_TRS);
   const marker = Number(process.env.TRAVELPAYOUTS_MARKER);
@@ -87,7 +87,7 @@ async function createTravelpayoutsBatchLinks(
 
   for (const item of data.result?.links || []) {
     if (item.url && item.partner_url) {
-      mapped.set(item.url, item.partner_url);
+      mapped[item.url] = item.partner_url;
     }
   }
 
@@ -184,7 +184,7 @@ export async function POST(request: Request) {
     const linkMap = await createTravelpayoutsBatchLinks(rawUrls);
     for (const a of batch) {
       const raw = buildKkdaySearchUrl(a);
-      const converted = linkMap.get(raw);
+      const converted = linkMap[raw];
       if (converted) {
         partnerUrlByAttractionId.set(a.id, converted);
       }
