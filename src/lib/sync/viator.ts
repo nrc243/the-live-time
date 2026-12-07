@@ -218,7 +218,7 @@ async function ensureViatorBrandAndDomain(): Promise<{ id: string }> {
       set: { isActive: true },
     });
 
-  const [created] = await db
+  await db
     .insert(brands)
     .values({
       name: 'Viator',
@@ -230,8 +230,17 @@ async function ensureViatorBrandAndDomain(): Promise<{ id: string }> {
     .onConflictDoUpdate({
       target: brands.slug,
       set: { isActive: true, updatedAt: new Date() },
-    })
-    .returning({ id: brands.id });
+    });
+
+  const [created] = await db
+    .select({ id: brands.id })
+    .from(brands)
+    .where(eq(brands.slug, 'viator'))
+    .limit(1);
+
+  if (!created) {
+    throw new Error('Failed to create or retrieve Viator brand record');
+  }
 
   return created;
 }

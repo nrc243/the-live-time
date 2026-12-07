@@ -382,7 +382,7 @@ export async function pullSyncLinkMyDealsOffers(
 
     let brandId = brandBySlug.get(partner.slug);
     if (!brandId) {
-      const [createdBrand] = await db
+      await db
         .insert(brands)
         .values({
           name: partner.name,
@@ -393,16 +393,20 @@ export async function pullSyncLinkMyDealsOffers(
         .onConflictDoUpdate({
           target: brands.slug,
           set: { isActive: true, updatedAt: new Date() },
-        })
-        .returning({ id: brands.id });
-      brandId = createdBrand.id;
+        });
+      const [brandRow] = await db
+        .select({ id: brands.id })
+        .from(brands)
+        .where(eq(brands.slug, partner.slug))
+        .limit(1);
+      if (!brandRow?.id) continue;
+      brandId = brandRow.id;
       brandBySlug.set(partner.slug, brandId);
-      dbWrites++;
+      dbWrites += 2;
     }
-
     const existingOffer = existingOffersMap.get(externalOfferId);
     if (!existingOffer) {
-      const [insertedOffer] = await db
+      await db
         .insert(offers)
         .values({
           title: cleanTitle,
@@ -430,13 +434,12 @@ export async function pullSyncLinkMyDealsOffers(
             lastVerifiedAt: new Date(),
             updatedAt: new Date(),
           },
-        })
-        .returning({ id: offers.id });
+        });
       existingOffersMap.set(externalOfferId, {
-        id: insertedOffer.id,
+        id: '',
         isActive: true,
       });
-    } else {
+    } else if (existingOffer.id) {
       await db
         .update(offers)
         .set({
@@ -451,6 +454,7 @@ export async function pullSyncLinkMyDealsOffers(
         })
         .where(eq(offers.id, existingOffer.id));
     }
+
     offersSynced++;
     dbWrites++;
 
@@ -461,20 +465,17 @@ export async function pullSyncLinkMyDealsOffers(
       const existingCardId = cardOfferIdByKey.get(cardKey);
 
       if (!existingCardId) {
-        const [insertedCard] = await db
-          .insert(cardBankOffers)
-          .values({
-            partnerBrandId: brandId,
-            bankOrNetwork: bankMatch.label,
-            cardType: bankMatch.cardType,
-            offerHeadline: cleanTitle,
-            promoCode: cleanCode,
-            minSpendNote,
-            isActive: true,
-          })
-          .returning({ id: cardBankOffers.id });
-        cardOfferIdByKey.set(cardKey, insertedCard.id);
-      } else {
+        await db.insert(cardBankOffers).values({
+          partnerBrandId: brandId,
+          bankOrNetwork: bankMatch.label,
+          cardType: bankMatch.cardType,
+          offerHeadline: cleanTitle,
+          promoCode: cleanCode,
+          minSpendNote,
+          isActive: true,
+        });
+        cardOfferIdByKey.set(cardKey, 'inserted');
+      } else if (existingCardId !== 'inserted') {
         await db
           .update(cardBankOffers)
           .set({
@@ -484,6 +485,7 @@ export async function pullSyncLinkMyDealsOffers(
           })
           .where(eq(cardBankOffers.id, existingCardId));
       }
+
       cardOffersSynced++;
       dbWrites++;
     }
