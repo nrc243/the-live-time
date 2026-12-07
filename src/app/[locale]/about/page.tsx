@@ -71,8 +71,8 @@ export default async function AboutPage({
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Beyond live attraction comparisons, we share daily insights on
-          aviation, public transit, credit card rewards, and travel tips under{' '}
-          <strong>@the_live_time</strong> on X, Instagram, and Facebook.
+          aviation, public transit, credit card rewards, and travel tips across
+          X, Instagram, Facebook, and YouTube.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">

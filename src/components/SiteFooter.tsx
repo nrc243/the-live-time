@@ -31,7 +31,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               redirect you directly to your chosen platform to complete your
               booking.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs font-semibold text-slate-600">
               <a
                 href="https://x.com/the_live_time"
                 target="_blank"
@@ -49,12 +49,20 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
                 Instagram
               </a>
               <a
-                href="https://facebook.com/the_live_time"
+                href="https://www.facebook.com/thelivetimenews/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-lg bg-slate-100 px-2.5 py-1.5 transition hover:bg-slate-200 hover:text-slate-900"
               >
                 Facebook
+              </a>
+              <a
+                href="https://www.youtube.com/@the_live_time1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-slate-100 px-2.5 py-1.5 transition hover:bg-slate-200 hover:text-slate-900"
+              >
+                YouTube
               </a>
             </div>
           </div>

@@ -106,10 +106,10 @@ export default async function PrivacyPolicyPage({
           <p>
             For privacy questions or data inquiries, email us at{' '}
             <a
-              href="mailto:contact@thelivetime.com"
+              href="mailto:info@thelivetime.com"
               className="font-semibold text-indigo-600 underline"
             >
-              contact@thelivetime.com
+              info@thelivetime.com
             </a>
             .
           </p>

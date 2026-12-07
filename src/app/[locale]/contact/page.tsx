@@ -37,10 +37,10 @@ export default async function ContactPage({
               General inquiries, deal corrections &amp; partnerships
             </p>
             <a
-              href="mailto:contact@thelivetime.com"
+              href="mailto:info@thelivetime.com"
               className="mt-3 inline-block text-sm font-bold text-indigo-600 hover:underline"
             >
-              contact@thelivetime.com
+              info@thelivetime.com
             </a>
           </div>
 
@@ -49,7 +49,7 @@ export default async function ContactPage({
               Official Social Channels
             </h2>
             <p className="mt-1 text-xs text-slate-500">
-              Direct messages &amp; daily updates via @the_live_time
+              Direct messages &amp; daily updates across our official profiles
             </p>
             <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
               <a
@@ -58,7 +58,7 @@ export default async function ContactPage({
                 rel="noopener noreferrer"
                 className="rounded-lg bg-white px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
               >
-                X (Twitter)
+                X (@the_live_time)
               </a>
               <a
                 href="https://instagram.com/the_live_time"
@@ -69,12 +69,20 @@ export default async function ContactPage({
                 Instagram
               </a>
               <a
-                href="https://facebook.com/the_live_time"
+                href="https://www.facebook.com/thelivetimenews/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-lg bg-white px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
               >
                 Facebook
+              </a>
+              <a
+                href="https://www.youtube.com/@the_live_time1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-white px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
+              >
+                YouTube
               </a>
             </div>
           </div>
