@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -18,13 +19,26 @@ interface NavItem {
     | 'navPicks';
   href: string;
   enabled: boolean;
+  children?: Array<{ label: string; href: string }>;
 }
 
 const NAV_ITEMS: NavItem[] = [
   { labelKey: 'navAttractions', href: '/', enabled: true },
   { labelKey: 'navCreditCards', href: '/credit-cards', enabled: false },
   { labelKey: 'navBanking', href: '/banking', enabled: false },
-  { labelKey: 'navAviation', href: '/aviation', enabled: false },
+  {
+    labelKey: 'navAviation',
+    href: '/aviation',
+    enabled: true,
+    children: [
+      { label: 'Aviation Hub', href: '/aviation' },
+      { label: 'Articles', href: '/aviation/articles' },
+      { label: 'Aircrafts', href: '/aviation/aircrafts' },
+      { label: 'Airport Lounges', href: '/aviation/lounges' },
+      { label: 'Country-wise Airlines', href: '/aviation/airlines' },
+      { label: 'Airline Credit Cards', href: '/aviation/credit-cards' },
+    ],
+  },
   { labelKey: 'navPicks', href: '/picks', enabled: true },
 ];
 
@@ -46,6 +60,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
   const pathname = usePathname() || '/';
   const router = useRouter();
   const { currency, setCurrency } = useCurrency();
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   const handleLocaleChange = (nextLocale: string) => {
     const localeCodes = new Set(LOCALES.map((l) => l.code));
@@ -60,7 +75,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
   };
 
   return (
-    <header className="border-b border-slate-200 bg-white">
+    <header className="relative z-30 border-b border-slate-200 bg-white">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href={`/${currentLocale}`}
@@ -94,8 +109,50 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
             }
 
             const isActive =
-              pathname === localizedHref ||
-              (item.href === '/' && pathname === '/');
+              item.href === '/'
+                ? pathname === localizedHref || pathname === '/'
+                : pathname.startsWith(localizedHref);
+
+            if (item.children && item.children.length > 0) {
+              return (
+                <div
+                  key={item.labelKey}
+                  className="relative"
+                  onMouseEnter={() => setOpenMenu(item.labelKey)}
+                  onMouseLeave={() => setOpenMenu(null)}
+                >
+                  <Link
+                    href={localizedHref}
+                    onClick={() => setOpenMenu(null)}
+                    className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                      isActive
+                        ? 'bg-orange-50 text-orange-700'
+                        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>{t(item.labelKey)}</span>
+                    <span className="text-[10px] opacity-70">&#9662;</span>
+                  </Link>
+
+                  {openMenu === item.labelKey && (
+                    <div className="absolute top-full left-0 z-40 w-56 pt-1">
+                      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg">
+                        {item.children.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={`/${currentLocale}${sub.href}`}
+                            onClick={() => setOpenMenu(null)}
+                            className="block px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-indigo-50 hover:text-indigo-700"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            }
 
             return (
               <Link
@@ -142,6 +199,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
           </select>
         </div>
       </div>
+
       {/* Mobile Primary Navigation Strip */}
       <nav
         aria-label="Mobile navigation"
@@ -153,8 +211,9 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
               ? `/${currentLocale}`
               : `/${currentLocale}${item.href}`;
           const isActive =
-            pathname === localizedHref ||
-            (item.href === '/' && pathname === '/');
+            item.href === '/'
+              ? pathname === localizedHref || pathname === '/'
+              : pathname.startsWith(localizedHref);
 
           return (
             <Link

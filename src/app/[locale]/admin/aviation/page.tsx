@@ -1,0 +1,830 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useParams, useSearchParams } from 'next/navigation';
+import { AdminNavBar } from '@/components/AdminNavBar';
+import type {
+  AviationAircraftItem,
+  AviationAirlineItem,
+  AviationArticleItem,
+  AviationCreditCardItem,
+  AviationEntityKey,
+  AviationLoungeItem,
+} from '@/lib/aviation-types';
+
+const INPUT_CLASS =
+  'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20';
+
+const SESSION_KEY = 'tlt_admin_secret';
+
+const TABS: Array<{ key: AviationEntityKey; label: string; publicPath: string }> = [
+  { key: 'articles', label: 'Articles', publicPath: '/aviation/articles' },
+  { key: 'aircrafts', label: 'Aircrafts', publicPath: '/aviation/aircrafts' },
+  { key: 'lounges', label: 'Airport Lounges', publicPath: '/aviation/lounges' },
+  { key: 'airlines', label: 'Country-wise Airlines', publicPath: '/aviation/airlines' },
+  { key: 'credit_cards', label: 'Airline Credit Cards', publicPath: '/aviation/credit-cards' },
+];
+
+export default function AviationAdminManagerPage() {
+  const params = useParams();
+  const searchParams = useSearchParams();
+  const locale = typeof params?.locale === 'string' ? params.locale : 'en';
+
+  const initialTab = (searchParams.get('tab') as AviationEntityKey) || 'articles';
+  const [activeTab, setActiveTab] = useState<AviationEntityKey>(
+    TABS.some((t) => t.key === initialTab) ? initialTab : 'articles'
+  );
+
+  const [secret, setSecret] = useState('');
+  const [unlocked, setUnlocked] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [isError, setIsError] = useState(false);
+
+  const [articles, setArticles] = useState<AviationArticleItem[]>([]);
+  const [aircrafts, setAircrafts] = useState<AviationAircraftItem[]>([]);
+  const [lounges, setLounges] = useState<AviationLoungeItem[]>([]);
+  const [airlines, setAirlines] = useState<AviationAirlineItem[]>([]);
+  const [creditCards, setCreditCards] = useState<AviationCreditCardItem[]>([]);
+
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [formState, setFormState] = useState<Record<string, unknown>>({});
+
+  const setField = (key: string, value: unknown) => {
+    setFormState((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const resetFormForTab = (tab: AviationEntityKey) => {
+    setEditingId(null);
+    if (tab === 'articles') {
+      setFormState({
+        title: '',
+        slug: '',
+        category: 'Aviation Guide',
+        summary: '',
+        content: '',
+        coverImageUrl: '',
+        authorName: 'The Live Time Editorial',
+        readTimeMinutes: 4,
+        tags: '',
+        isFeatured: false,
+        isPublished: true,
+      });
+    } else if (tab === 'aircrafts') {
+      setFormState({
+        modelName: '',
+        slug: '',
+        manufacturer: 'Airbus',
+        bodyType: 'Wide-body',
+        typicalSeats: '',
+        rangeKm: '',
+        cruiseSpeed: '',
+        cabinHighlights: '',
+        notableOperators: '',
+        imageUrl: '',
+        sortOrder: 0,
+        isActive: true,
+      });
+    } else if (tab === 'lounges') {
+      setFormState({
+        loungeName: '',
+        airportCode: '',
+        airportName: '',
+        city: '',
+        country: 'India',
+        terminal: '',
+        accessNetworks: 'Priority Pass, DreamFolks',
+        eligibleCardsNote: '',
+        amenities: 'Hot Buffet, Wi-Fi, Refreshments',
+        operatingHours: '24 Hours',
+        rating: '4.3',
+        sortOrder: 0,
+        isActive: true,
+      });
+    } else if (tab === 'airlines') {
+      setFormState({
+        name: '',
+        iataCode: '',
+        icaoCode: '',
+        country: 'India',
+        region: 'South Asia',
+        airlineType: 'Full-Service',
+        alliance: 'Independent',
+        hubAirports: '',
+        loyaltyProgram: '',
+        websiteUrl: '',
+        notes: '',
+        sortOrder: 0,
+        isActive: true,
+      });
+    } else {
+      setFormState({
+        cardName: '',
+        issuerBank: '',
+        country: 'India',
+        cardNetwork: 'Visa Infinite',
+        airlinePartner: '',
+        annualFee: '',
+        rewardRate: '',
+        loungeBenefit: '',
+        forexMarkup: '',
+        welcomeBenefit: '',
+        highlights: '',
+        applyUrl: '',
+        badgeText: '',
+        sortOrder: 0,
+        isFeatured: false,
+        isActive: true,
+      });
+    }
+  };
+
+  const syncAllFromResponse = (data: Record<string, unknown>) => {
+    if (Array.isArray(data.articles)) setArticles(data.articles as AviationArticleItem[]);
+    if (Array.isArray(data.aircrafts)) setAircrafts(data.aircrafts as AviationAircraftItem[]);
+    if (Array.isArray(data.lounges)) setLounges(data.lounges as AviationLoungeItem[]);
+    if (Array.isArray(data.airlines)) setAirlines(data.airlines as AviationAirlineItem[]);
+    if (Array.isArray(data.creditCards)) setCreditCards(data.creditCards as AviationCreditCardItem[]);
+  };
+
+  const loadAll = async (authSecret: string) => {
+    setLoading(true);
+    setStatusMsg(null);
+    setIsError(false);
+    try {
+      const res = await fetch('/api/admin/aviation', {
+        headers: { Authorization: `Bearer ${authSecret}` },
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setIsError(true);
+        setStatusMsg(data.error || 'Invalid CRON_SECRET.');
+        setUnlocked(false);
+        sessionStorage.removeItem(SESSION_KEY);
+        return;
+      }
+      syncAllFromResponse(data);
+      setUnlocked(true);
+      sessionStorage.setItem(SESSION_KEY, authSecret);
+      resetFormForTab(activeTab);
+    } catch {
+      setIsError(true);
+      setStatusMsg('Failed to connect to Aviation Admin API.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const saved = sessionStorage.getItem(SESSION_KEY);
+    if (saved) {
+      setSecret(saved);
+      loadAll(saved);
+    } else {
+      resetFormForTab(activeTab);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const switchTab = (tab: AviationEntityKey) => {
+    setActiveTab(tab);
+    setStatusMsg(null);
+    setIsError(false);
+    resetFormForTab(tab);
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setStatusMsg(null);
+    setIsError(false);
+
+    try {
+      const res = await fetch('/api/admin/aviation', {
+        method: editingId ? 'PATCH' : 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${secret}`,
+        },
+        body: JSON.stringify({
+          entity: activeTab,
+          ...(editingId ? { id: editingId } : {}),
+          data: formState,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setIsError(true);
+        setStatusMsg(data.error || 'Failed to save record.');
+        return;
+      }
+      syncAllFromResponse(data);
+      setStatusMsg(editingId ? 'Updated successfully!' : 'Added and published!');
+      resetFormForTab(activeTab);
+    } catch {
+      setIsError(true);
+      setStatusMsg('Network error saving record.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id: string, label: string) => {
+    if (!window.confirm(`Delete "${label}" permanently?`)) return;
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `/api/admin/aviation?entity=${activeTab}&id=${encodeURIComponent(id)}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${secret}` },
+        }
+      );
+      const data = await res.json();
+      if (res.ok) {
+        syncAllFromResponse(data);
+        if (editingId === id) resetFormForTab(activeTab);
+        setStatusMsg(`Deleted "${label}".`);
+        setIsError(false);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const currentTabMeta = TABS.find((t) => t.key === activeTab) || TABS[0];
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <AdminNavBar locale={locale} />
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-extrabold text-slate-900">
+              Aviation Backend CMS
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Manage Articles, Aircraft types, Airport Lounges, Country-wise
+              Airlines, and Airline Credit Cards.
+            </p>
+          </div>
+          <Link
+            href={`/${locale}${currentTabMeta.publicPath}`}
+            target="_blank"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+          >
+            View Live {currentTabMeta.label} &rarr;
+          </Link>
+        </div>
+
+        {!unlocked ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              loadAll(secret);
+            }}
+            className="mt-5 flex max-w-xl flex-wrap items-end gap-3"
+          >
+            <div className="flex-1">
+              <label className="block text-xs font-bold text-slate-700">
+                Admin Secret (CRON_SECRET)
+              </label>
+              <input
+                type="password"
+                required
+                placeholder="Paste CRON_SECRET from .env.local"
+                value={secret}
+                onChange={(e) => setSecret(e.target.value)}
+                className={INPUT_CLASS}
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-600"
+            >
+              {loading ? 'Unlocking...' : 'Unlock Aviation CMS'}
+            </button>
+          </form>
+        ) : (
+          <>
+            {/* Entity Sub-Tabs */}
+            <div className="mt-5 flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+              {TABS.map((tab) => {
+                const count =
+                  tab.key === 'articles'
+                    ? articles.length
+                    : tab.key === 'aircrafts'
+                      ? aircrafts.length
+                      : tab.key === 'lounges'
+                        ? lounges.length
+                        : tab.key === 'airlines'
+                          ? airlines.length
+                          : creditCards.length;
+
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => switchTab(tab.key)}
+                    className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                      activeTab === tab.key
+                        ? 'bg-indigo-600 text-white shadow-2xs'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    {tab.label} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Dynamic Form */}
+            <form
+              onSubmit={handleSave}
+              className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-5"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-sm font-extrabold text-slate-900">
+                  {editingId ? `Edit ${currentTabMeta.label}` : `Add New ${currentTabMeta.label}`}
+                </h2>
+                {editingId && (
+                  <button
+                    type="button"
+                    onClick={() => resetFormForTab(activeTab)}
+                    className="text-xs font-bold text-orange-600 hover:underline"
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
+
+              {activeTab === 'articles' && (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Article Title *</label>
+                    <input type="text" required value={String(formState.title || '')} onChange={(e) => setField('title', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Category *</label>
+                    <input type="text" required placeholder="e.g. Airport Guides, Flight Reviews, Miles & Points" value={String(formState.category || '')} onChange={(e) => setField('category', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">URL Slug (auto-generated if blank)</label>
+                    <input type="text" placeholder="my-article-slug" value={String(formState.slug || '')} onChange={(e) => setField('slug', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700">Author</label>
+                      <input type="text" value={String(formState.authorName || '')} onChange={(e) => setField('authorName', e.target.value)} className={INPUT_CLASS} />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700">Read Time (min)</label>
+                      <input type="number" min={1} value={Number(formState.readTimeMinutes || 4)} onChange={(e) => setField('readTimeMinutes', e.target.value)} className={INPUT_CLASS} />
+                    </div>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-slate-700">Short Summary</label>
+                    <input type="text" value={String(formState.summary || '')} onChange={(e) => setField('summary', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-slate-700">Article Content * (Use blank lines for paragraphs and ## for section headings)</label>
+                    <textarea rows={7} required value={String(formState.content || '')} onChange={(e) => setField('content', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Cover Image URL (HTTPS optional)</label>
+                    <input type="url" value={String(formState.coverImageUrl || '')} onChange={(e) => setField('coverImageUrl', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Tags (comma-separated)</label>
+                    <input type="text" placeholder="Lounge Access, Air India, Aviation" value={String(formState.tags || '')} onChange={(e) => setField('tags', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'aircrafts' && (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Aircraft Model Name *</label>
+                    <input type="text" required placeholder="e.g. Airbus A350-900" value={String(formState.modelName || '')} onChange={(e) => setField('modelName', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Manufacturer *</label>
+                    <input type="text" required placeholder="Airbus, Boeing, ATR, Embraer" value={String(formState.manufacturer || '')} onChange={(e) => setField('manufacturer', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Body Type *</label>
+                    <select value={String(formState.bodyType || 'Wide-body')} onChange={(e) => setField('bodyType', e.target.value)} className={INPUT_CLASS}>
+                      <option value="Wide-body">Wide-body</option>
+                      <option value="Narrow-body">Narrow-body</option>
+                      <option value="Regional Turboprop">Regional Turboprop</option>
+                      <option value="Regional Jet">Regional Jet</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Typical Seat Capacity</label>
+                    <input type="text" placeholder="e.g. 300 – 350 seats" value={String(formState.typicalSeats || '')} onChange={(e) => setField('typicalSeats', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Max Range (km)</label>
+                    <input type="number" placeholder="e.g. 15000" value={String(formState.rangeKm ?? '')} onChange={(e) => setField('rangeKm', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Cruise Speed</label>
+                    <input type="text" placeholder="e.g. Mach 0.85 (903 km/h)" value={String(formState.cruiseSpeed || '')} onChange={(e) => setField('cruiseSpeed', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-slate-700">Cabin &amp; Passenger Highlights</label>
+                    <input type="text" value={String(formState.cabinHighlights || '')} onChange={(e) => setField('cabinHighlights', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Notable Airlines (comma-separated)</label>
+                    <input type="text" placeholder="Air India, Singapore Airlines, Qatar Airways" value={String(formState.notableOperators || '')} onChange={(e) => setField('notableOperators', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Image URL (HTTPS optional)</label>
+                    <input type="url" value={String(formState.imageUrl || '')} onChange={(e) => setField('imageUrl', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'lounges' && (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Lounge Name *</label>
+                    <input type="text" required placeholder="e.g. The Lounge (International)" value={String(formState.loungeName || '')} onChange={(e) => setField('loungeName', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700">IATA Code *</label>
+                      <input type="text" required maxLength={4} placeholder="AMD" value={String(formState.airportCode || '')} onChange={(e) => setField('airportCode', e.target.value.toUpperCase())} className={`${INPUT_CLASS} font-mono uppercase`} />
+                    </div>
+                    <div className="col-span-2">
+                      <label className="block text-xs font-bold text-slate-700">Airport Name *</label>
+                      <input type="text" required placeholder="Sardar Vallabhbhai Patel Intl" value={String(formState.airportName || '')} onChange={(e) => setField('airportName', e.target.value)} className={INPUT_CLASS} />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">City *</label>
+                    <input type="text" required placeholder="Ahmedabad" value={String(formState.city || '')} onChange={(e) => setField('city', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Country *</label>
+                    <input type="text" required placeholder="India" value={String(formState.country || '')} onChange={(e) => setField('country', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Terminal / Concourse</label>
+                    <input type="text" placeholder="Terminal 2 (International Departures)" value={String(formState.terminal || '')} onChange={(e) => setField('terminal', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Operating Hours</label>
+                    <input type="text" placeholder="24 Hours" value={String(formState.operatingHours || '')} onChange={(e) => setField('operatingHours', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Access Networks (comma-separated)</label>
+                    <input type="text" placeholder="Priority Pass, DreamFolks, Visa Infinite" value={String(formState.accessNetworks || '')} onChange={(e) => setField('accessNetworks', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Amenities (comma-separated)</label>
+                    <input type="text" placeholder="Hot Buffet, Showers, Wi-Fi" value={String(formState.amenities || '')} onChange={(e) => setField('amenities', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-slate-700">Eligible Cards &amp; Entry Note</label>
+                    <input type="text" value={String(formState.eligibleCardsNote || '')} onChange={(e) => setField('eligibleCardsNote', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'airlines' && (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Airline Name *</label>
+                    <input type="text" required placeholder="e.g. Air India" value={String(formState.name || '')} onChange={(e) => setField('name', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700">IATA Code</label>
+                      <input type="text" maxLength={3} placeholder="AI" value={String(formState.iataCode || '')} onChange={(e) => setField('iataCode', e.target.value.toUpperCase())} className={`${INPUT_CLASS} font-mono uppercase`} />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700">ICAO Code</label>
+                      <input type="text" maxLength={4} placeholder="AIC" value={String(formState.icaoCode || '')} onChange={(e) => setField('icaoCode', e.target.value.toUpperCase())} className={`${INPUT_CLASS} font-mono uppercase`} />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Country *</label>
+                    <input type="text" required placeholder="India" value={String(formState.country || '')} onChange={(e) => setField('country', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Region</label>
+                    <input type="text" placeholder="South Asia, Southeast Asia, Middle East, Europe" value={String(formState.region || '')} onChange={(e) => setField('region', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Carrier Type</label>
+                    <select value={String(formState.airlineType || 'Full-Service')} onChange={(e) => setField('airlineType', e.target.value)} className={INPUT_CLASS}>
+                      <option value="Full-Service">Full-Service</option>
+                      <option value="Low-Cost">Low-Cost</option>
+                      <option value="Hybrid">Hybrid</option>
+                      <option value="Regional">Regional</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Alliance</label>
+                    <select value={String(formState.alliance || 'Independent')} onChange={(e) => setField('alliance', e.target.value)} className={INPUT_CLASS}>
+                      <option value="Independent">Independent</option>
+                      <option value="Star Alliance">Star Alliance</option>
+                      <option value="oneworld">oneworld</option>
+                      <option value="SkyTeam">SkyTeam</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Hub Airports (comma-separated IATA)</label>
+                    <input type="text" placeholder="DEL, BOM, BLR" value={String(formState.hubAirports || '')} onChange={(e) => setField('hubAirports', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Frequent Flyer Program</label>
+                    <input type="text" placeholder="Maharaja Club" value={String(formState.loyaltyProgram || '')} onChange={(e) => setField('loyaltyProgram', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Official / Affiliate URL (HTTPS)</label>
+                    <input type="url" placeholder="https://www.airindia.com" value={String(formState.websiteUrl || '')} onChange={(e) => setField('websiteUrl', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Fleet &amp; Route Notes</label>
+                    <input type="text" value={String(formState.notes || '')} onChange={(e) => setField('notes', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'credit_cards' && (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Credit Card Name *</label>
+                    <input type="text" required placeholder="e.g. Axis Atlas Credit Card" value={String(formState.cardName || '')} onChange={(e) => setField('cardName', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Issuer Bank *</label>
+                    <input type="text" required placeholder="e.g. Axis Bank, HDFC Bank, SBI Card" value={String(formState.issuerBank || '')} onChange={(e) => setField('issuerBank', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Country</label>
+                    <input type="text" value={String(formState.country || 'India')} onChange={(e) => setField('country', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Card Network</label>
+                    <input type="text" placeholder="Visa Infinite, Mastercard World, RuPay Select" value={String(formState.cardNetwork || '')} onChange={(e) => setField('cardNetwork', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Airline / Transfer Partners</label>
+                    <input type="text" placeholder="Air India, KrisFlyer, Qatar Avios" value={String(formState.airlinePartner || '')} onChange={(e) => setField('airlinePartner', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Annual Fee</label>
+                    <input type="text" placeholder="₹5,000 + GST or ₹0 (Lifetime Free)" value={String(formState.annualFee || '')} onChange={(e) => setField('annualFee', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Flight / Travel Reward Rate</label>
+                    <input type="text" placeholder="5 EDGE Miles/₹100 on direct airlines" value={String(formState.rewardRate || '')} onChange={(e) => setField('rewardRate', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Lounge Access Benefit</label>
+                    <input type="text" placeholder="12 Domestic + 6 International Priority Pass/yr" value={String(formState.loungeBenefit || '')} onChange={(e) => setField('loungeBenefit', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Forex Markup</label>
+                    <input type="text" placeholder="0% (Zero Forex) or 1.99%" value={String(formState.forexMarkup || '')} onChange={(e) => setField('forexMarkup', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">Badge Text (optional)</label>
+                    <input type="text" placeholder="Best Airline Transfer" value={String(formState.badgeText || '')} onChange={(e) => setField('badgeText', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-slate-700">Key Highlights (comma-separated)</label>
+                    <input type="text" placeholder="1:2 miles transfer, Guest lounge visits included" value={String(formState.highlights || '')} onChange={(e) => setField('highlights', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-slate-700">Apply / Affiliate Link URL (HTTPS optional)</label>
+                    <input type="url" placeholder="https://..." value={String(formState.applyUrl || '')} onChange={(e) => setField('applyUrl', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
+                  {activeTab === 'articles' ? (
+                    <>
+                      <label className="flex cursor-pointer items-center gap-2">
+                        <input type="checkbox" checked={formState.isPublished !== false} onChange={(e) => setField('isPublished', e.target.checked)} className="h-4 w-4 rounded" />
+                        <span>Published</span>
+                      </label>
+                      <label className="flex cursor-pointer items-center gap-2">
+                        <input type="checkbox" checked={Boolean(formState.isFeatured)} onChange={(e) => setField('isFeatured', e.target.checked)} className="h-4 w-4 rounded" />
+                        <span>Featured</span>
+                      </label>
+                    </>
+                  ) : (
+                    <label className="flex cursor-pointer items-center gap-2">
+                      <input type="checkbox" checked={formState.isActive !== false} onChange={(e) => setField('isActive', e.target.checked)} className="h-4 w-4 rounded" />
+                      <span>Active (Visible on Public Menu)</span>
+                    </label>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-2xs hover:bg-indigo-700"
+                >
+                  {loading ? 'Saving...' : editingId ? 'Update Record' : 'Save Record'}
+                </button>
+              </div>
+            </form>
+
+            {statusMsg && (
+              <div
+                className={`mt-4 rounded-xl border px-4 py-3 text-xs font-semibold ${
+                  isError
+                    ? 'border-rose-200 bg-rose-50 text-rose-800'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                }`}
+              >
+                {statusMsg}
+              </div>
+            )}
+
+            {/* Existing Records List */}
+            <div className="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200">
+              {activeTab === 'articles' &&
+                articles.map((item) => (
+                  <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
+                    <div>
+                      <span className="rounded bg-indigo-50 px-2 py-0.5 font-bold text-indigo-700">{item.category}</span>
+                      <span className="ml-2 font-extrabold text-slate-900 text-sm">{item.title}</span>
+                      <div className="mt-1 text-slate-500">/{item.slug} &bull; {item.readTimeMinutes} min read</div>
+                    </div>
+                    <div className="flex gap-2">
+                      <button type="button" onClick={() => {
+                        setEditingId(item.id);
+                        setFormState({
+                          title: item.title,
+                          slug: item.slug,
+                          category: item.category,
+                          summary: item.summary || '',
+                          content: item.content,
+                          coverImageUrl: item.coverImageUrl || '',
+                          authorName: item.authorName,
+                          readTimeMinutes: item.readTimeMinutes,
+                          tags: item.tags.join(', '),
+                          isFeatured: item.isFeatured,
+                          isPublished: item.isPublished,
+                        });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }} className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700">Edit</button>
+                      <button type="button" onClick={() => handleDelete(item.id, item.title)} className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700">Delete</button>
+                    </div>
+                  </div>
+                ))}
+
+              {activeTab === 'aircrafts' &&
+                aircrafts.map((item) => (
+                  <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
+                    <div>
+                      <span className="rounded bg-slate-100 px-2 py-0.5 font-bold text-slate-700">{item.manufacturer} &bull; {item.bodyType}</span>
+                      <span className="ml-2 font-extrabold text-slate-900 text-sm">{item.modelName}</span>
+                      <div className="mt-1 text-slate-500">{item.typicalSeats || ''} {item.rangeKm ? `• ${item.rangeKm.toLocaleString()} km` : ''}</div>
+                    </div>
+                    <div className="flex gap-2">
+                      <button type="button" onClick={() => {
+                        setEditingId(item.id);
+                        setFormState({
+                          modelName: item.modelName,
+                          slug: item.slug,
+                          manufacturer: item.manufacturer,
+                          bodyType: item.bodyType,
+                          typicalSeats: item.typicalSeats || '',
+                          rangeKm: item.rangeKm ?? '',
+                          cruiseSpeed: item.cruiseSpeed || '',
+                          cabinHighlights: item.cabinHighlights || '',
+                          notableOperators: item.notableOperators.join(', '),
+                          imageUrl: item.imageUrl || '',
+                          sortOrder: item.sortOrder,
+                          isActive: item.isActive,
+                        });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }} className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700">Edit</button>
+                      <button type="button" onClick={() => handleDelete(item.id, item.modelName)} className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700">Delete</button>
+                    </div>
+                  </div>
+                ))}
+
+              {activeTab === 'lounges' &&
+                lounges.map((item) => (
+                  <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
+                    <div>
+                      <span className="rounded bg-amber-100 px-2 py-0.5 font-mono font-extrabold text-amber-900">{item.airportCode}</span>
+                      <span className="ml-2 font-extrabold text-slate-900 text-sm">{item.loungeName}</span>
+                      <div className="mt-1 text-slate-500">{item.city}, {item.country} {item.terminal ? `• ${item.terminal}` : ''}</div>
+                    </div>
+                    <div className="flex gap-2">
+                      <button type="button" onClick={() => {
+                        setEditingId(item.id);
+                        setFormState({
+                          loungeName: item.loungeName,
+                          airportCode: item.airportCode,
+                          airportName: item.airportName,
+                          city: item.city,
+                          country: item.country,
+                          terminal: item.terminal || '',
+                          accessNetworks: item.accessNetworks.join(', '),
+                          eligibleCardsNote: item.eligibleCardsNote || '',
+                          amenities: item.amenities.join(', '),
+                          operatingHours: item.operatingHours || '',
+                          rating: item.rating ?? '',
+                          sortOrder: item.sortOrder,
+                          isActive: item.isActive,
+                        });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }} className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700">Edit</button>
+                      <button type="button" onClick={() => handleDelete(item.id, item.loungeName)} className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700">Delete</button>
+                    </div>
+                  </div>
+                ))}
+
+              {activeTab === 'airlines' &&
+                airlines.map((item) => (
+                  <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
+                    <div>
+                      <span className="rounded bg-indigo-50 px-2 py-0.5 font-bold text-indigo-700">{item.country}</span>
+                      {item.iataCode && <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 font-mono font-bold text-slate-800">{item.iataCode}</span>}
+                      <span className="ml-2 font-extrabold text-slate-900 text-sm">{item.name}</span>
+                      <div className="mt-1 text-slate-500">{item.airlineType} {item.alliance ? `• ${item.alliance}` : ''}</div>
+                    </div>
+                    <div className="flex gap-2">
+                      <button type="button" onClick={() => {
+                        setEditingId(item.id);
+                        setFormState({
+                          name: item.name,
+                          iataCode: item.iataCode || '',
+                          icaoCode: item.icaoCode || '',
+                          country: item.country,
+                          region: item.region || '',
+                          airlineType: item.airlineType,
+                          alliance: item.alliance || '',
+                          hubAirports: item.hubAirports.join(', '),
+                          loyaltyProgram: item.loyaltyProgram || '',
+                          websiteUrl: item.websiteUrl || '',
+                          notes: item.notes || '',
+                          sortOrder: item.sortOrder,
+                          isActive: item.isActive,
+                        });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }} className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700">Edit</button>
+                      <button type="button" onClick={() => handleDelete(item.id, item.name)} className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700">Delete</button>
+                    </div>
+                  </div>
+                ))}
+
+              {activeTab === 'credit_cards' &&
+                creditCards.map((item) => (
+                  <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
+                    <div>
+                      <span className="rounded bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700">{item.issuerBank}</span>
+                      <span className="ml-2 font-extrabold text-slate-900 text-sm">{item.cardName}</span>
+                      <div className="mt-1 text-slate-500">{item.annualFee || ''} {item.forexMarkup ? `• Forex: ${item.forexMarkup}` : ''}</div>
+                    </div>
+                    <div className="flex gap-2">
+                      <button type="button" onClick={() => {
+                        setEditingId(item.id);
+                        setFormState({
+                          cardName: item.cardName,
+                          issuerBank: item.issuerBank,
+                          country: item.country,
+                          cardNetwork: item.cardNetwork || '',
+                          airlinePartner: item.airlinePartner || '',
+                          annualFee: item.annualFee || '',
+                          rewardRate: item.rewardRate || '',
+                          loungeBenefit: item.loungeBenefit || '',
+                          forexMarkup: item.forexMarkup || '',
+                          welcomeBenefit: item.welcomeBenefit || '',
+                          highlights: item.highlights.join(', '),
+                          applyUrl: item.applyUrl || '',
+                          badgeText: item.badgeText || '',
+                          sortOrder: item.sortOrder,
+                          isFeatured: item.isFeatured,
+                          isActive: item.isActive,
+                        });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }} className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700">Edit</button>
+                      <button type="button" onClick={() => handleDelete(item.id, item.cardName)} className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700">Delete</button>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}

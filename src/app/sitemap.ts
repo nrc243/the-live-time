@@ -6,6 +6,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const routes = [
     '',
+    '/aviation',
+    '/aviation/articles',
+    '/aviation/aircrafts',
+    '/aviation/lounges',
+    '/aviation/airlines',
+    '/aviation/credit-cards',
     '/picks',
     '/about',
     '/privacy-policy',
