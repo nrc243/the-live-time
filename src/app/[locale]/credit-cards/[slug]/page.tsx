@@ -152,7 +152,7 @@ export default async function CreditCardDetailPage({
             <div className="rounded-xl bg-orange-50/80 p-3.5 ring-1 ring-inset ring-orange-200">
               <dt className="flex items-center gap-1 text-xs font-bold text-orange-800">
                 <Target className="h-3.5 w-3.5 text-orange-600" />
-                <span>Fee-Offset Spend</span>
+                <span>Break-Even Spend</span>
               </dt>
               <dd className="mt-1 text-sm font-black text-orange-900">
                 {card.isLifetimeFree
@@ -187,7 +187,7 @@ export default async function CreditCardDetailPage({
         <section className="rounded-2xl border border-orange-200 bg-orange-50/70 p-6 shadow-xs sm:p-7">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
             <Percent className="h-3.5 w-3.5" />
-            <span>USP Analysis &bull; Fee Recovery Without Milestone</span>
+            <span>Smart Fee-Recovery Math &bull; Without Milestone</span>
           </div>
           <h2 className="mt-2.5 text-lg font-extrabold text-slate-900 sm:text-xl">
             How to Offset the Annual Fee on {card.name}
@@ -285,7 +285,7 @@ export default async function CreditCardDetailPage({
                     {rel.name}
                   </div>
                   <div className="mt-1 text-xs text-slate-500">
-                    Fee-Offset Spend:{' '}
+                    Break-Even Spend:{' '}
                     {rel.isLifetimeFree
                       ? '₹0 (LTF)'
                       : `₹${rel.feeOffsetSpend.toLocaleString('en-IN')}`}
