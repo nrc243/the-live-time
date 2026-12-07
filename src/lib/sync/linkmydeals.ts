@@ -111,22 +111,22 @@ const BANK_PATTERNS: Array<{
   label: string;
   cardType: 'credit' | 'debit' | 'credit_or_debit';
 }> = [
-    { pattern: /\bhdfc\b/i, label: 'HDFC Bank Cards', cardType: 'credit_or_debit' },
-    { pattern: /\bicici\b/i, label: 'ICICI Bank Cards', cardType: 'credit_or_debit' },
-    { pattern: /\bsbi\b/i, label: 'SBI Card', cardType: 'credit' },
-    { pattern: /\baxis\b/i, label: 'Axis Bank Cards', cardType: 'credit_or_debit' },
-    { pattern: /\b(amex|american express)\b/i, label: 'American Express Cards', cardType: 'credit' },
-    { pattern: /\bidfc\b/i, label: 'IDFC FIRST Bank Cards', cardType: 'credit_or_debit' },
-    { pattern: /\bau\s*(bank|small finance|ixigo)\b/i, label: 'AU Bank Cards', cardType: 'credit_or_debit' },
-    { pattern: /\bindusind\b/i, label: 'IndusInd Bank Cards', cardType: 'credit_or_debit' },
-    { pattern: /\brbl\b/i, label: 'RBL Bank Cards', cardType: 'credit_or_debit' },
-    { pattern: /\bfederal\b/i, label: 'Federal Bank Cards', cardType: 'credit_or_debit' },
-    { pattern: /\bkotak\b/i, label: 'Kotak Mahindra Bank Cards', cardType: 'credit_or_debit' },
-    { pattern: /\byes\s*bank\b/i, label: 'Yes Bank Cards', cardType: 'credit_or_debit' },
-    { pattern: /\brupay\b/i, label: 'RuPay Credit/Debit Cards', cardType: 'credit_or_debit' },
-    { pattern: /\bvisa\b/i, label: 'Visa Cards', cardType: 'credit_or_debit' },
-    { pattern: /\bmastercard\b/i, label: 'Mastercard', cardType: 'credit_or_debit' },
-  ];
+  { pattern: /\bhdfc\b/i, label: 'HDFC Bank Cards', cardType: 'credit_or_debit' },
+  { pattern: /\bicici\b/i, label: 'ICICI Bank Cards', cardType: 'credit_or_debit' },
+  { pattern: /\bsbi\b/i, label: 'SBI Card', cardType: 'credit' },
+  { pattern: /\baxis\b/i, label: 'Axis Bank Cards', cardType: 'credit_or_debit' },
+  { pattern: /\b(amex|american express)\b/i, label: 'American Express Cards', cardType: 'credit' },
+  { pattern: /\bidfc\b/i, label: 'IDFC FIRST Bank Cards', cardType: 'credit_or_debit' },
+  { pattern: /\bau\s*(bank|small finance|ixigo)\b/i, label: 'AU Bank Cards', cardType: 'credit_or_debit' },
+  { pattern: /\bindusind\b/i, label: 'IndusInd Bank Cards', cardType: 'credit_or_debit' },
+  { pattern: /\brbl\b/i, label: 'RBL Bank Cards', cardType: 'credit_or_debit' },
+  { pattern: /\bfederal\b/i, label: 'Federal Bank Cards', cardType: 'credit_or_debit' },
+  { pattern: /\bkotak\b/i, label: 'Kotak Mahindra Bank Cards', cardType: 'credit_or_debit' },
+  { pattern: /\byes\s*bank\b/i, label: 'Yes Bank Cards', cardType: 'credit_or_debit' },
+  { pattern: /\brupay\b/i, label: 'RuPay Credit/Debit Cards', cardType: 'credit_or_debit' },
+  { pattern: /\bvisa\b/i, label: 'Visa Cards', cardType: 'credit_or_debit' },
+  { pattern: /\bmastercard\b/i, label: 'Mastercard', cardType: 'credit_or_debit' },
+];
 
 function toSlug(text: string): string {
   return text
@@ -245,7 +245,7 @@ export async function pullSyncLinkMyDealsOffers(
 
   const rawList = Array.isArray(payload.offers) ? payload.offers : [];
   const startOffset = Math.max(0, options.startOffset ?? 0);
-  const maxOperations = Math.max(1, options.maxOperations ?? 20);
+  const maxBatchItems = Math.min(25, Math.max(1, options.maxOperations ?? 25));
 
   if (startOffset >= rawList.length) {
     return {
@@ -260,7 +260,7 @@ export async function pullSyncLinkMyDealsOffers(
     };
   }
 
-  // Preload reference tables once (4 subrequests total instead of 4+ per offer)
+  // Preload reference tables once (4 subrequests total)
   const [domainRows, brandRows, existingOfferRows, existingCardRows] =
     await Promise.all([
       db
@@ -309,6 +309,7 @@ export async function pullSyncLinkMyDealsOffers(
       activeDomains.add(requiredDomain);
     }
   }
+
   const brandBySlug = new Map(brandRows.map((b) => [b.slug, b.id]));
   const existingOffersMap = new Map(
     existingOfferRows
@@ -324,16 +325,51 @@ export async function pullSyncLinkMyDealsOffers(
     ])
   );
 
+  // 1. Pre-insert all missing brands for upcoming slice in 2 queries total
+  const missingBrands = new Map<string, typeof brands.$inferInsert>();
+  const lookaheadEnd = Math.min(rawList.length, startOffset + maxBatchItems * 3);
+  for (let i = startOffset; i < lookaheadEnd; i++) {
+    const item = rawList[i];
+    if (!item?.lmd_id || !item?.title || item.status === 'suspended') continue;
+    if (!options.includeAllCategories && !isTravelOffer(item)) continue;
+    const partner = normalizeStore(item.store || 'partner');
+    if (partner.slug && !brandBySlug.has(partner.slug) && !missingBrands.has(partner.slug)) {
+      missingBrands.set(partner.slug, {
+        name: partner.name,
+        slug: partner.slug,
+        domain: partner.domain,
+        brandType: 'merchant',
+      });
+    }
+  }
+
+  if (missingBrands.size > 0) {
+    await db
+      .insert(brands)
+      .values(Array.from(missingBrands.values()))
+      .onConflictDoNothing({ target: brands.slug });
+
+    const refreshedBrands = await db
+      .select({ id: brands.id, slug: brands.slug })
+      .from(brands);
+    for (const b of refreshedBrands) {
+      brandBySlug.set(b.slug, b.id);
+    }
+  }
+
   let matched = 0;
   let offersSynced = 0;
   let offersDeactivated = 0;
   let cardOffersSynced = 0;
   let skippedUnapprovedDomain = 0;
-  let dbWrites = 0;
+  let processedItems = 0;
   let cursor = startOffset;
 
+  const newOffersBatch = new Map<string, typeof offers.$inferInsert>();
+  const newCardOffersBatch: Array<typeof cardBankOffers.$inferInsert> = [];
+
   for (; cursor < rawList.length; cursor++) {
-    if (dbWrites >= maxOperations) break;
+    if (processedItems >= maxBatchItems) break;
 
     const raw = rawList[cursor];
     if (!raw.lmd_id || !raw.title) continue;
@@ -349,7 +385,7 @@ export async function pullSyncLinkMyDealsOffers(
           .where(eq(offers.id, existingSuspended.id));
         existingSuspended.isActive = false;
         offersDeactivated++;
-        dbWrites++;
+        processedItems++;
       }
       continue;
     }
@@ -374,71 +410,33 @@ export async function pullSyncLinkMyDealsOffers(
       continue;
     }
 
+    const brandId = brandBySlug.get(partner.slug);
+    if (!brandId) continue;
+
     const parsedExpiry = raw.end_date ? new Date(raw.end_date) : null;
     const validExpiry =
       parsedExpiry && !Number.isNaN(parsedExpiry.getTime())
         ? parsedExpiry
         : null;
 
-    let brandId = brandBySlug.get(partner.slug);
-    if (!brandId) {
-      await db
-        .insert(brands)
-        .values({
-          name: partner.name,
-          slug: partner.slug,
-          domain: partner.domain,
-          brandType: 'merchant',
-        })
-        .onConflictDoUpdate({
-          target: brands.slug,
-          set: { isActive: true, updatedAt: new Date() },
-        });
-      const [brandRow] = await db
-        .select({ id: brands.id })
-        .from(brands)
-        .where(eq(brands.slug, partner.slug))
-        .limit(1);
-      if (!brandRow?.id) continue;
-      brandId = brandRow.id;
-      brandBySlug.set(partner.slug, brandId);
-      dbWrites += 2;
-    }
     const existingOffer = existingOffersMap.get(externalOfferId);
     if (!existingOffer) {
-      await db
-        .insert(offers)
-        .values({
-          title: cleanTitle,
-          slug: `lmd-${partner.slug}-${String(raw.lmd_id)}`,
-          description: cleanDesc || null,
-          offerType: cleanCode ? 'coupon' : 'deal',
-          couponCode: cleanCode,
-          destinationUrl: safeUrl.toString(),
-          brandId,
-          sourceNetwork: 'linkmydeals',
-          externalOfferId,
-          expiresAt: validExpiry,
-          isVerified: true,
-          isActive: true,
-        })
-        .onConflictDoUpdate({
-          target: offers.slug,
-          set: {
-            title: cleanTitle,
-            description: cleanDesc || null,
-            couponCode: cleanCode,
-            destinationUrl: safeUrl.toString(),
-            expiresAt: validExpiry,
-            isActive: true,
-            lastVerifiedAt: new Date(),
-            updatedAt: new Date(),
-          },
-        });
-      existingOffersMap.set(externalOfferId, {
-        id: '',
+      const offerSlug = `lmd-${partner.slug}-${String(raw.lmd_id)}`;
+      newOffersBatch.set(offerSlug, {
+        title: cleanTitle,
+        slug: offerSlug,
+        description: cleanDesc || null,
+        offerType: cleanCode ? 'coupon' : 'deal',
+        couponCode: cleanCode,
+        destinationUrl: safeUrl.toString(),
+        brandId,
+        sourceNetwork: 'linkmydeals',
+        externalOfferId,
+        expiresAt: validExpiry,
+        isVerified: true,
         isActive: true,
       });
+      existingOffersMap.set(externalOfferId, { id: '', isActive: true });
     } else if (existingOffer.id) {
       await db
         .update(offers)
@@ -456,7 +454,7 @@ export async function pullSyncLinkMyDealsOffers(
     }
 
     offersSynced++;
-    dbWrites++;
+    processedItems++;
 
     const bankMatch = detectBankOffer(`${cleanTitle} ${cleanDesc}`);
     if (bankMatch) {
@@ -465,7 +463,7 @@ export async function pullSyncLinkMyDealsOffers(
       const existingCardId = cardOfferIdByKey.get(cardKey);
 
       if (!existingCardId) {
-        await db.insert(cardBankOffers).values({
+        newCardOffersBatch.push({
           partnerBrandId: brandId,
           bankOrNetwork: bankMatch.label,
           cardType: bankMatch.cardType,
@@ -474,8 +472,8 @@ export async function pullSyncLinkMyDealsOffers(
           minSpendNote,
           isActive: true,
         });
-        cardOfferIdByKey.set(cardKey, 'inserted');
-      } else if (existingCardId !== 'inserted') {
+        cardOfferIdByKey.set(cardKey, 'queued');
+      } else if (existingCardId !== 'queued') {
         await db
           .update(cardBankOffers)
           .set({
@@ -487,8 +485,19 @@ export async function pullSyncLinkMyDealsOffers(
       }
 
       cardOffersSynced++;
-      dbWrites++;
     }
+  }
+
+  // 2. Flush all new offers and bank card offers in 2 single batch queries
+  if (newOffersBatch.size > 0) {
+    await db
+      .insert(offers)
+      .values(Array.from(newOffersBatch.values()))
+      .onConflictDoNothing({ target: offers.slug });
+  }
+
+  if (newCardOffersBatch.length > 0) {
+    await db.insert(cardBankOffers).values(newCardOffersBatch);
   }
 
   const hasMore = cursor < rawList.length;
