@@ -135,6 +135,14 @@ function toSlug(text: string): string {
     .replace(/(^-|-$)/g, '');
 }
 
+function chunkArray<T>(items: T[], size: number): T[][] {
+  const chunks: T[][] = [];
+  for (let i = 0; i < items.length; i += size) {
+    chunks.push(items.slice(i, i + size));
+  }
+  return chunks;
+}
+
 function normalizeStore(rawStore: string) {
   const cleanedDomain = rawStore
     .toLowerCase()
@@ -224,18 +232,25 @@ export async function pullSyncLinkMyDealsOffers(
     cache: 'no-store',
   });
 
+  const rawBody = await response.text();
+
   if (!response.ok) {
-    const errText = await response.text().catch(() => '');
     throw new Error(
-      `LinkMyDeals API returned HTTP ${response.status}: ${errText.slice(0, 200)}`
+      `LinkMyDeals API returned HTTP ${response.status}: ${rawBody.slice(0, 200)}`
     );
   }
 
-  const payload = (await response.json()) as {
+  let payload: {
     result?: boolean;
     error?: string;
     offers?: RawLmdOffer[];
   };
+
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    throw new Error(`LinkMyDeals feed notice: ${rawBody.slice(0, 200)}`);
+  }
 
   if (payload.result === false) {
     throw new Error(
@@ -245,7 +260,7 @@ export async function pullSyncLinkMyDealsOffers(
 
   const rawList = Array.isArray(payload.offers) ? payload.offers : [];
   const startOffset = Math.max(0, options.startOffset ?? 0);
-  const maxBatchItems = Math.min(25, Math.max(1, options.maxOperations ?? 25));
+  const maxBatchItems = Math.min(60, Math.max(1, options.maxOperations ?? 60));
 
   if (startOffset >= rawList.length) {
     return {
@@ -325,14 +340,18 @@ export async function pullSyncLinkMyDealsOffers(
     ])
   );
 
-  // 1. Pre-insert all missing brands for upcoming slice in 2 queries total
+  // 1. Pre-insert all missing travel brands across the full feed using small 4-param queries
   const missingBrands = new Map<string, typeof brands.$inferInsert>();
   for (let i = startOffset; i < rawList.length; i++) {
     const item = rawList[i];
     if (!item?.lmd_id || !item?.title || item.status === 'suspended') continue;
     if (!options.includeAllCategories && !isTravelOffer(item)) continue;
     const partner = normalizeStore(item.store || 'partner');
-    if (partner.slug && !brandBySlug.has(partner.slug) && !missingBrands.has(partner.slug)) {
+    if (
+      partner.slug &&
+      !brandBySlug.has(partner.slug) &&
+      !missingBrands.has(partner.slug)
+    ) {
       missingBrands.set(partner.slug, {
         name: partner.name,
         slug: partner.slug,
@@ -343,10 +362,12 @@ export async function pullSyncLinkMyDealsOffers(
   }
 
   if (missingBrands.size > 0) {
-    await db
-      .insert(brands)
-      .values(Array.from(missingBrands.values()))
-      .onConflictDoNothing({ target: brands.slug });
+    for (const brandRow of missingBrands.values()) {
+      await db
+        .insert(brands)
+        .values(brandRow)
+        .onConflictDoNothing({ target: brands.slug });
+    }
 
     const refreshedBrands = await db
       .select({ id: brands.id, slug: brands.slug })
@@ -487,16 +508,20 @@ export async function pullSyncLinkMyDealsOffers(
     }
   }
 
-  // 2. Flush all new offers and bank card offers in 2 single batch queries
+  // 2. Flush new offers and bank card offers in small 4-row chunks
   if (newOffersBatch.size > 0) {
-    await db
-      .insert(offers)
-      .values(Array.from(newOffersBatch.values()))
-      .onConflictDoNothing({ target: offers.slug });
+    for (const chunk of chunkArray(Array.from(newOffersBatch.values()), 4)) {
+      await db
+        .insert(offers)
+        .values(chunk)
+        .onConflictDoNothing({ target: offers.slug });
+    }
   }
 
   if (newCardOffersBatch.length > 0) {
-    await db.insert(cardBankOffers).values(newCardOffersBatch);
+    for (const chunk of chunkArray(newCardOffersBatch, 4)) {
+      await db.insert(cardBankOffers).values(chunk);
+    }
   }
 
   const hasMore = cursor < rawList.length;
