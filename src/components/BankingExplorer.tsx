@@ -59,22 +59,27 @@ export function BankBrandBanner({
   bank: BankingInstitutionItem;
   compact?: boolean;
 }) {
-  const isInitialFavicon = Boolean(
-    bank.logoUrl && bank.logoUrl.includes('google.com/s2/favicons')
+  const isSquareIconSource = Boolean(
+    bank.logoUrl &&
+      (bank.logoUrl.includes('google.com/s2/favicons') ||
+        bank.logoUrl.includes('unavatar.io'))
   );
 
   const [stage, setStage] = useState<'primary' | 'favicon' | 'monogram'>(
-    bank.logoUrl ? (isInitialFavicon ? 'favicon' : 'primary') : 'favicon'
+    bank.logoUrl ? (isSquareIconSource ? 'favicon' : 'primary') : 'favicon'
   );
 
   const faviconUrl = useMemo(
-    () => (isInitialFavicon ? bank.logoUrl : getDomainFavicon(bank.websiteUrl)),
-    [bank.logoUrl, bank.websiteUrl, isInitialFavicon]
+    () =>
+      isSquareIconSource
+        ? bank.logoUrl
+        : getDomainFavicon(bank.websiteUrl),
+    [bank.logoUrl, bank.websiteUrl, isSquareIconSource]
   );
 
   const wrapperClass = compact
     ? 'flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs'
-    : 'group/logo relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 p-6';
+    : 'group/logo relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white px-7 py-5 shadow-2xs';
 
   if (stage === 'primary' && bank.logoUrl) {
     return (
@@ -88,7 +93,7 @@ export function BankBrandBanner({
             if (faviconUrl) setStage('favicon');
             else setStage('monogram');
           }}
-          className="max-h-full max-w-full object-contain transition duration-300 group-hover/logo:scale-[1.03]"
+          className="max-h-20 w-auto max-w-[82%] object-contain transition duration-300 group-hover/logo:scale-[1.03]"
         />
       </div>
     );
@@ -100,21 +105,21 @@ export function BankBrandBanner({
         className={
           compact
             ? wrapperClass
-            : 'group/logo relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-sky-50/60 px-4 text-center'
+            : 'group/logo relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/70 to-emerald-50/40 px-4 text-center'
         }
       >
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-2 shadow-2xs">
+        <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-xs">
           <img
             src={faviconUrl}
-            alt={`${bank.name} icon`}
+            alt={`${bank.name} logo`}
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setStage('monogram')}
-            className="h-full w-full object-contain"
+            className="h-full w-full object-contain transition duration-300 group-hover/logo:scale-105"
           />
         </div>
         {!compact && (
-          <span className="max-w-[85%] truncate text-xs font-extrabold text-slate-700">
+          <span className="max-w-[85%] truncate text-sm font-extrabold tracking-tight text-slate-800">
             {bank.name}
           </span>
         )}
@@ -146,7 +151,6 @@ export function BankBrandBanner({
     </div>
   );
 }
-
 export function BankingExplorer({
   initialBanks,
   locale,
