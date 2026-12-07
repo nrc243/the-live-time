@@ -1,10 +1,11 @@
-import { notFound } from 'next/navigation';
+﻿import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { SiteHeader } from '@/components/SiteHeader';
 import { CurrencyProvider } from '@/lib/currency';
 import Script from 'next/script';
+import { GoogleAnalytics } from '@next/third-parties/google';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -33,9 +34,12 @@ export default async function LocaleLayout({
         <CurrencyProvider>
           <SiteHeader currentLocale={locale} />
           {children}
+          {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+            <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+          )}
           {process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
             <Script
-              id="google-adsense-init"
+              id="adsense-script"
               async
               strategy="afterInteractive"
               src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
