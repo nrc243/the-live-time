@@ -137,6 +137,25 @@ export function AttractionComparisonExplorer({
       [offerId]: (prev[offerId] ?? 0) + 1,
     }));
   };
+
+  const totalCompareGoClicks = useMemo(() => {
+    const baseByOffer = new Map<string, number>();
+    for (const item of items) {
+      for (const deal of item.partnerDeals) {
+        if (!baseByOffer.has(deal.offerId)) {
+          baseByOffer.set(deal.offerId, Number(deal.clickCount ?? 0));
+        }
+      }
+    }
+    let total = 0;
+    for (const count of baseByOffer.values()) {
+      total += count;
+    }
+    for (const extra of Object.values(localClicks)) {
+      total += extra;
+    }
+    return total;
+  }, [items, localClicks]);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedBanks, setSelectedBanks] = useState<string[]>([]);
   const [onlyWithPromo, setOnlyWithPromo] = useState(false);
@@ -805,6 +824,26 @@ export function AttractionComparisonExplorer({
             })
           )}
         </section>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-slate-50/90 px-4 py-3.5 text-xs text-slate-600 sm:px-5 sm:text-sm">
+        <div className="flex items-center gap-2 font-medium text-slate-700">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 ring-1 ring-inset ring-indigo-100">
+            <TrendingUp className="h-4 w-4" />
+          </span>
+          <span>
+            Overall <strong className="font-semibold text-slate-900">Compare &amp; Go</strong> redirects across{' '}
+            <strong className="font-semibold text-slate-900">{items.length.toLocaleString()}</strong> attractions
+          </span>
+        </div>
+        <div className="inline-flex items-baseline gap-1.5 rounded-xl bg-white px-3 py-1.5 font-bold text-slate-900 ring-1 ring-inset ring-slate-200/90 tabular-nums">
+          <span className="text-base text-indigo-600 sm:text-lg">
+            {totalCompareGoClicks.toLocaleString()}
+          </span>
+          <span className="text-xs font-medium text-slate-500">
+            {totalCompareGoClicks === 1 ? 'click' : 'clicks'}
+          </span>
+        </div>
       </div>
     </div>
   );
