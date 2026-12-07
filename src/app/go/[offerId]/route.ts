@@ -57,7 +57,7 @@ export async function GET(
 
   const [offerRes, domainsRes] = await Promise.all([
     fetch(
-      `${url}/rest/v1/offers?id=eq.${offerId}&is_active=eq.true&select=id,destination_url,click_count&limit=1`,
+      `${url}/rest/v1/offers?id=eq.${offerId}&is_active=eq.true&select=id,destination_url&limit=1`,
       { headers, cache: 'no-store' }
     ),
     fetch(
@@ -73,7 +73,6 @@ export async function GET(
   const offers = (await offerRes.json()) as Array<{
     id: string;
     destination_url: string | null;
-    click_count: number | null;
   }>;
   const allowedDomains = (await domainsRes.json()) as Array<{
     domain: string | null;
