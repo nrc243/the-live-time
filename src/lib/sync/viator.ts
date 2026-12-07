@@ -1,13 +1,3 @@
-import { and, eq } from 'drizzle-orm';
-import { db } from '@/db';
-import {
-  allowedDomains,
-  attractions,
-  attractionPartnerDeals,
-  brands,
-  offers,
-} from '@/db/schema';
-
 export type AttractionCategorySlug =
   | 'theme_park'
   | 'landmark'
@@ -85,6 +75,65 @@ interface ViatorProduct {
       fromPriceBeforeDiscount?: number;
     };
   };
+}
+
+interface SupabaseRestConfig {
+  url: string;
+  key: string;
+}
+
+function resolveSupabaseRestConfig(): SupabaseRestConfig {
+  const explicit =
+    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  let url = '';
+  if (explicit) {
+    url = explicit.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+  } else {
+    const dbUrl = process.env.DATABASE_URL || '';
+    const match = dbUrl.match(/postgres\.([a-z0-9]+)/i);
+    if (match?.[1]) {
+      url = `https://${match[1]}.supabase.co`;
+    }
+  }
+
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    '';
+
+  if (!url || !key) {
+    throw new Error('Supabase URL or API key is missing in environment');
+  }
+
+  return { url, key };
+}
+
+async function sbRequest<T>(
+  sb: SupabaseRestConfig,
+  path: string,
+  init: RequestInit = {}
+): Promise<T> {
+  const res = await fetch(`${sb.url}/rest/v1/${path}`, {
+    ...init,
+    headers: {
+      apikey: sb.key,
+      Authorization: `Bearer ${sb.key}`,
+      'Content-Type': 'application/json',
+      ...(init.headers || {}),
+    },
+    cache: 'no-store',
+  });
+
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw new Error(
+      `Supabase PostgREST ${init.method || 'GET'} ${path} failed (${res.status}): ${body.slice(0, 240)}`
+    );
+  }
+
+  const text = await res.text();
+  return (text ? JSON.parse(text) : null) as T;
 }
 
 function slugify(text: string): string {
@@ -195,54 +244,58 @@ function formatDurationRequirement(
   return `Estimated experience duration: ~${mins} mins`;
 }
 
-async function ensureViatorBrandAndDomain(): Promise<{ id: string }> {
-  const existing = await db
-    .select({ id: brands.id })
-    .from(brands)
-    .where(eq(brands.slug, 'viator'))
-    .limit(1);
+async function ensureViatorBrandAndDomain(
+  sb: SupabaseRestConfig
+): Promise<{ id: string }> {
+  const existing = await sbRequest<Array<{ id: string }>>(
+    sb,
+    'brands?slug=eq.viator&select=id&limit=1'
+  );
 
-  if (existing[0]) {
+  if (existing?.[0]?.id) {
     return existing[0];
   }
 
-  await db
-    .insert(allowedDomains)
-    .values({
-      domain: 'viator.com',
-      partnerName: 'Viator',
-      isActive: true,
-    })
-    .onConflictDoUpdate({
-      target: allowedDomains.domain,
-      set: { isActive: true },
-    });
+  await sbRequest<null>(sb, 'allowed_domains?on_conflict=domain', {
+    method: 'POST',
+    headers: {
+      Prefer: 'resolution=merge-duplicates,return=minimal',
+    },
+    body: JSON.stringify([
+      {
+        domain: 'viator.com',
+        partner_name: 'Viator',
+        is_active: true,
+      },
+    ]),
+  });
 
-  await db
-    .insert(brands)
-    .values({
-      name: 'Viator',
-      slug: 'viator',
-      brandType: 'merchant',
-      domain: 'viator.com',
-      isActive: true,
-    })
-    .onConflictDoUpdate({
-      target: brands.slug,
-      set: { isActive: true, updatedAt: new Date() },
-    });
+  const created = await sbRequest<Array<{ id: string }>>(
+    sb,
+    'brands?on_conflict=slug&select=id',
+    {
+      method: 'POST',
+      headers: {
+        Prefer: 'resolution=merge-duplicates,return=representation',
+      },
+      body: JSON.stringify([
+        {
+          name: 'Viator',
+          slug: 'viator',
+          brand_type: 'merchant',
+          domain: 'viator.com',
+          is_active: true,
+          updated_at: new Date().toISOString(),
+        },
+      ]),
+    }
+  );
 
-  const [created] = await db
-    .select({ id: brands.id })
-    .from(brands)
-    .where(eq(brands.slug, 'viator'))
-    .limit(1);
-
-  if (!created) {
+  if (!created?.[0]?.id) {
     throw new Error('Failed to create or retrieve Viator brand record');
   }
 
-  return created;
+  return created[0];
 }
 
 async function fetchViatorProductsForDestination(
@@ -301,7 +354,8 @@ export async function pullSyncViatorDestination(
     };
   }
 
-  const viatorBrand = await ensureViatorBrandAndDomain();
+  const sb = resolveSupabaseRestConfig();
+  const viatorBrand = await ensureViatorBrandAndDomain(sb);
 
   const pageOffset =
     typeof options === 'number'
@@ -325,7 +379,7 @@ export async function pullSyncViatorDestination(
   );
   const products = Array.isArray(payload?.products) ? payload.products : [];
 
-  const now = new Date();
+  const nowIso = new Date().toISOString();
   let syncedOffers = 0;
   let updatedDeals = 0;
   const skipReasons = { noPrice: 0, noAttraction: 0, noOffer: 0 };
@@ -335,8 +389,8 @@ export async function pullSyncViatorDestination(
 
     const fromPrice = Number(
       product.pricing?.extraChargesSummary?.fromPrice ??
-      product.pricing?.summary?.fromPrice ??
-      0
+        product.pricing?.summary?.fromPrice ??
+        0
     );
     if (!Number.isFinite(fromPrice) || fromPrice <= 0) {
       skipReasons.noPrice += 1;
@@ -345,8 +399,8 @@ export async function pullSyncViatorDestination(
 
     const beforeDiscount = Number(
       product.pricing?.extraChargesSummary?.fromPriceBeforeDiscount ??
-      product.pricing?.summary?.fromPriceBeforeDiscount ??
-      0
+        product.pricing?.summary?.fromPriceBeforeDiscount ??
+        0
     );
 
     const hasFreeCancellation = Boolean(
@@ -361,10 +415,10 @@ export async function pullSyncViatorDestination(
     const dealSummary = [
       'Instant mobile voucher',
       hasFreeCancellation ? 'Free cancellation' : null,
-      isGroupPriced ? 'From price • Varies by group size' : null,
+      isGroupPriced ? 'From price \u2022 Varies by group size' : null,
     ]
       .filter(Boolean)
-      .join(' • ');
+      .join(' \u2022 ');
 
     const durationReq = formatDurationRequirement(product.duration);
     const ticketRequirements = [
@@ -387,127 +441,118 @@ export async function pullSyncViatorDestination(
       product.productCode
     );
 
-    await db
-      .insert(attractions)
-      .values({
-        name: product.title.trim(),
-        slug: attractionSlug,
-        attractionType: inferAttractionType(
-          product.title,
-          target.attractionType ||
-          target.categorySlug ||
-          target.defaultCategory
-        ),
-        city: target.city,
-        country: target.country,
-        rating: ratingValue,
-        ticketRequirements,
-        externalAttractionId: product.productCode,
-        isActive: true,
-        createdAt: now,
-        updatedAt: now,
-      })
-      .onConflictDoUpdate({
-        target: attractions.slug,
-        set: {
-          name: product.title.trim(),
-          externalAttractionId: product.productCode,
-          ...(ratingValue ? { rating: ratingValue } : {}),
-          ticketRequirements,
-          isActive: true,
-          updatedAt: now,
+    const attractionRows = await sbRequest<Array<{ id: string }>>(
+      sb,
+      'attractions?on_conflict=slug&select=id',
+      {
+        method: 'POST',
+        headers: {
+          Prefer: 'resolution=merge-duplicates,return=representation',
         },
-      });
+        body: JSON.stringify([
+          {
+            name: product.title.trim(),
+            slug: attractionSlug,
+            attraction_type: inferAttractionType(
+              product.title,
+              target.attractionType ||
+                target.categorySlug ||
+                target.defaultCategory
+            ),
+            city: target.city,
+            country: target.country,
+            ...(ratingValue ? { rating: ratingValue } : {}),
+            ticket_requirements: ticketRequirements,
+            external_attraction_id: product.productCode,
+            is_active: true,
+            updated_at: nowIso,
+          },
+        ]),
+      }
+    );
 
-    const [attraction] = await db
-      .select({ id: attractions.id })
-      .from(attractions)
-      .where(eq(attractions.slug, attractionSlug))
-      .limit(1);
-
-    if (!attraction) {
+    const attraction = attractionRows?.[0];
+    if (!attraction?.id) {
       skipReasons.noAttraction += 1;
       continue;
     }
 
-    await db
-      .insert(offers)
-      .values({
-        title: product.title.trim(),
-        slug: offerSlug,
-        description: dealSummary,
-        destinationUrl,
-        brandId: viatorBrand.id,
-        sourceNetwork: 'viator',
-        externalOfferId,
-        isVerified: true,
-        isActive: true,
-        firstSeenAt: now,
-        lastVerifiedAt: now,
-      })
-      .onConflictDoUpdate({
-        target: offers.slug,
-        set: {
-          title: product.title.trim(),
-          description: dealSummary,
-          destinationUrl,
-          isActive: true,
-          isVerified: true,
-          lastVerifiedAt: now,
-          updatedAt: now,
+    const offerRows = await sbRequest<Array<{ id: string }>>(
+      sb,
+      'offers?on_conflict=slug&select=id',
+      {
+        method: 'POST',
+        headers: {
+          Prefer: 'resolution=merge-duplicates,return=representation',
         },
-      });
+        body: JSON.stringify([
+          {
+            title: product.title.trim(),
+            slug: offerSlug,
+            description: dealSummary,
+            destination_url: destinationUrl,
+            brand_id: viatorBrand.id,
+            source_network: 'viator',
+            external_offer_id: externalOfferId,
+            is_verified: true,
+            is_active: true,
+            last_verified_at: nowIso,
+            updated_at: nowIso,
+          },
+        ]),
+      }
+    );
 
-    const [offer] = await db
-      .select({ id: offers.id })
-      .from(offers)
-      .where(eq(offers.slug, offerSlug))
-      .limit(1);
-
-    if (!offer) {
+    const offer = offerRows?.[0];
+    if (!offer?.id) {
       skipReasons.noOffer += 1;
       continue;
     }
     syncedOffers += 1;
 
-    const [existingDeal] = await db
-      .select({ id: attractionPartnerDeals.id })
-      .from(attractionPartnerDeals)
-      .where(
-        and(
-          eq(attractionPartnerDeals.attractionId, attraction.id),
-          eq(attractionPartnerDeals.brandId, viatorBrand.id)
-        )
-      )
-      .limit(1);
+    const existingDeals = await sbRequest<Array<{ id: string }>>(
+      sb,
+      `attraction_partner_deals?attraction_id=eq.${encodeURIComponent(String(attraction.id))}&brand_id=eq.${encodeURIComponent(String(viatorBrand.id))}&select=id&limit=1`
+    );
 
     const formattedOriginal =
       beforeDiscount > fromPrice ? beforeDiscount.toFixed(2) : null;
 
-    if (existingDeal) {
-      await db
-        .update(attractionPartnerDeals)
-        .set({
-          offerId: offer.id,
-          dealPrice: fromPrice.toFixed(2),
-          originalPrice: formattedOriginal,
-          currency: returnedCurrency,
-          dealSummary,
-          isActive: true,
-          updatedAt: now,
-        })
-        .where(eq(attractionPartnerDeals.id, existingDeal.id));
+    if (existingDeals?.[0]?.id) {
+      await sbRequest<null>(
+        sb,
+        `attraction_partner_deals?id=eq.${encodeURIComponent(String(existingDeals[0].id))}`,
+        {
+          method: 'PATCH',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            offer_id: offer.id,
+            deal_price: fromPrice.toFixed(2),
+            original_price: formattedOriginal,
+            currency: returnedCurrency,
+            deal_summary: dealSummary,
+            is_active: true,
+            updated_at: nowIso,
+          }),
+        }
+      );
     } else {
-      await db.insert(attractionPartnerDeals).values({
-        attractionId: attraction.id,
-        brandId: viatorBrand.id,
-        offerId: offer.id,
-        ticketTierName: 'Standard Admission / Experience Pass',
-        dealPrice: fromPrice.toFixed(2),
-        originalPrice: formattedOriginal,
-        currency: returnedCurrency,
-        dealSummary,
-        isActive: true,
+      await sbRequest<null>(sb, 'attraction_partner_deals', {
+        method: 'POST',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify([
+          {
+            attraction_id: attraction.id,
+            brand_id: viatorBrand.id,
+            offer_id: offer.id,
+            ticket_tier_name: 'Standard Admission / Experience Pass',
+            deal_price: fromPrice.toFixed(2),
+            original_price: formattedOriginal,
+            currency: returnedCurrency,
+            deal_summary: dealSummary,
+            is_active: true,
+          },
+        ]),
       });
     }
 
