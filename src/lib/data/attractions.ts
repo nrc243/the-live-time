@@ -67,7 +67,30 @@ interface BankOfferRow {
 }
 
 function extractRows<T>(result: unknown): T[] {
-  return ((result as { rows?: T[] })?.rows ?? []) as T[];
+  if (Array.isArray(result)) {
+    return result as T[];
+  }
+  if (
+    result &&
+    typeof result === 'object' &&
+    Array.isArray((result as { rows?: unknown }).rows)
+  ) {
+    return (result as { rows: T[] }).rows;
+  }
+  return [];
+}
+
+function parseStringArray(value: unknown): string[] {
+  if (Array.isArray(value)) return value.map(String);
+  if (typeof value === 'string' && value.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
 }
 
 function toIsoOrNull(value: unknown): string | null {
@@ -216,9 +239,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
         attr.rating !== null && attr.rating !== undefined
           ? String(attr.rating)
           : null,
-      ticketRequirements: Array.isArray(attr.ticket_requirements)
-        ? attr.ticket_requirements
-        : [],
+      ticketRequirements: parseStringArray(attr.ticket_requirements),
       partnerDeals,
       bankOffers: matchingBankOffers,
     });
