@@ -982,23 +982,34 @@ export function DestinationSpotlightGrid({
 
     for (const item of items) {
       if (!item.partnerDeals.length) continue;
-      const lowestDeal = item.partnerDeals.reduce((min, d) =>
-        d.dealPrice < min.dealPrice ? d : min
+      const pricedDeals = item.partnerDeals.filter(
+        (d) => typeof d.dealPrice === 'number' && d.dealPrice > 0
       );
+      const lowestDeal =
+        pricedDeals.length > 0
+          ? pricedDeals.reduce((min, d) =>
+              (d.dealPrice ?? Infinity) < (min.dealPrice ?? Infinity) ? d : min
+            )
+          : null;
+      const lowestPrice =
+        typeof lowestDeal?.dealPrice === 'number' ? lowestDeal.dealPrice : null;
       const existing = map.get(item.city);
       if (!existing) {
         map.set(item.city, {
           city: item.city,
           country: item.country,
           count: 1,
-          minPrice: lowestDeal.dealPrice,
-          currency: lowestDeal.currency,
+          minPrice: lowestPrice ?? 0,
+          currency: lowestDeal?.currency ?? 'USD',
         });
       } else {
         existing.count += 1;
-        if (lowestDeal.dealPrice < existing.minPrice) {
-          existing.minPrice = lowestDeal.dealPrice;
-          existing.currency = lowestDeal.currency;
+        if (
+          lowestPrice !== null &&
+          (existing.minPrice === 0 || lowestPrice < existing.minPrice)
+        ) {
+          existing.minPrice = lowestPrice;
+          existing.currency = lowestDeal?.currency ?? existing.currency;
         }
       }
     }
