@@ -327,8 +327,7 @@ export async function pullSyncLinkMyDealsOffers(
 
   // 1. Pre-insert all missing brands for upcoming slice in 2 queries total
   const missingBrands = new Map<string, typeof brands.$inferInsert>();
-  const lookaheadEnd = Math.min(rawList.length, startOffset + maxBatchItems * 3);
-  for (let i = startOffset; i < lookaheadEnd; i++) {
+  for (let i = startOffset; i < rawList.length; i++) {
     const item = rawList[i];
     if (!item?.lmd_id || !item?.title || item.status === 'suspended') continue;
     if (!options.includeAllCategories && !isTravelOffer(item)) continue;
