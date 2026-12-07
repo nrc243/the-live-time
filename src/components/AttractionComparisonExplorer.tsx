@@ -1,12 +1,19 @@
-'use client';
+﻿'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCurrency } from '@/lib/currency';
 import { FreshnessBadge } from './FreshnessBadge';
 import { AdBanner } from './AdBanner';
 import { PartnerLogo } from './PartnerLogo';
-import { TrendingUp } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  Flame,
+  MapPin,
+  Star,
+  TrendingUp,
+} from 'lucide-react';
 
 export interface PartnerDealItem {
   id: string;
@@ -71,17 +78,27 @@ const INDIAN_BANKS = [
   'RuPay',
 ];
 
+const INFEED_AD_SLOTS = [
+  process.env.NEXT_PUBLIC_ADSENSE_SLOT_INFEED_1 || '8408951865',
+  process.env.NEXT_PUBLIC_ADSENSE_SLOT_INFEED_2,
+  process.env.NEXT_PUBLIC_ADSENSE_SLOT_INFEED_3,
+].filter((slot): slot is string => Boolean(slot));
+
 function decodeText(raw?: string | null): string {
   if (!raw) return '';
   return raw
+    .replace(/\u00e2\u20ac\u00a2/g, '\u2022')
+    .replace(/\u00e2\u20ac\u201c/g, '\u2013')
+    .replace(/\u00e2\u20ac\u201d/g, '\u2014')
+    .replace(/\u00e2\u201a\u00b9/g, '\u20b9')
     .replace(/&amp;/gi, '&')
     .replace(/&quot;/gi, '"')
     .replace(/&#039;|&apos;/gi, "'")
-    .replace(/&ndash;/gi, '–')
-    .replace(/&mdash;/gi, '—')
+    .replace(/&ndash;/gi, '\u2013')
+    .replace(/&mdash;/gi, '\u2014')
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>')
-    .replace(/\s+-\s+/g, ' • ')
+    .replace(/\s+-\s+/g, ' \u2022 ')
     .trim();
 }
 
@@ -288,13 +305,13 @@ export function AttractionComparisonExplorer({
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
           </span>
           <span className="font-semibold text-slate-900">{t('liveFeed')}</span>
-          <span>•</span>
+          <span>{'\u2022'}</span>
           <span suppressHydrationWarning>
             {t('verifiedAt', { time: formattedTime })}
           </span>
           {typeof activeOfferCount === 'number' && activeOfferCount > 0 && (
             <>
-              <span>•</span>
+              <span>{'\u2022'}</span>
               <span className="font-medium text-emerald-700">
                 {t('activeCount', { count: activeOfferCount })}
               </span>
@@ -339,17 +356,18 @@ export function AttractionComparisonExplorer({
         </div>
       )}
 
-      {/* 3. Klook-Style Sticky Category & Destination Pill Bar */}
+      {/* 3. Sticky Category & Destination Pill Bar */}
       <div className="sticky top-0 z-20 -mx-4 mb-6 border-b border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur-sm sm:mx-0 sm:rounded-xl sm:border">
         <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
           {CATEGORY_IDS.map((catId) => (
             <button
               key={catId}
               onClick={() => setSelectedCategory(catId)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${selectedCategory === catId
-                ? 'bg-orange-500 text-white shadow-xs'
-                : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100'
-                }`}
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                selectedCategory === catId
+                  ? 'bg-orange-500 text-white shadow-xs'
+                  : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100'
+              }`}
             >
               {tCat(catId)}
             </button>
@@ -359,10 +377,11 @@ export function AttractionComparisonExplorer({
         <div className="mt-2 flex items-center gap-2 overflow-x-auto pt-1 no-scrollbar">
           <button
             onClick={() => setSelectedCity('all')}
-            className={`shrink-0 rounded-lg px-3 py-1 text-xs font-medium transition ${selectedCity === 'all'
-              ? 'bg-slate-900 text-white'
-              : 'bg-white text-slate-600 hover:bg-slate-100'
-              }`}
+            className={`shrink-0 rounded-lg px-3 py-1 text-xs font-medium transition ${
+              selectedCity === 'all'
+                ? 'bg-slate-900 text-white'
+                : 'bg-white text-slate-600 hover:bg-slate-100'
+            }`}
           >
             {t('allDestinations', { count: validItems.length })}
           </button>
@@ -370,10 +389,11 @@ export function AttractionComparisonExplorer({
             <button
               key={city}
               onClick={() => setSelectedCity(city)}
-              className={`shrink-0 rounded-lg px-3 py-1 text-xs font-medium transition ${selectedCity === city
-                ? 'bg-slate-900 text-white'
-                : 'bg-white text-slate-600 hover:bg-slate-100'
-                }`}
+              className={`shrink-0 rounded-lg px-3 py-1 text-xs font-medium transition ${
+                selectedCity === city
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-white text-slate-600 hover:bg-slate-100'
+              }`}
             >
               {city} ({count})
             </button>
@@ -381,7 +401,7 @@ export function AttractionComparisonExplorer({
         </div>
       </div>
 
-      {/* 4. Klook-Style 2-Column Layout: Left Filter Sidebar + Right Comparison Feed */}
+      {/* 4. 2-Column Layout: Left Filter Sidebar + Right Comparison Feed */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <aside className="space-y-5 lg:col-span-3">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
@@ -395,20 +415,20 @@ export function AttractionComparisonExplorer({
                 onlyExpiringSoon ||
                 freeCancellationOnly ||
                 instantVoucherOnly) && (
-                  <button
-                    onClick={() => {
-                      setSelectedBanks([]);
-                      setOnlyWithPromo(false);
-                      setOnlyNewToday(false);
-                      setOnlyExpiringSoon(false);
-                      setFreeCancellationOnly(false);
-                      setInstantVoucherOnly(false);
-                    }}
-                    className="text-xs font-semibold text-orange-600 hover:underline"
-                  >
-                    {t('reset')}
-                  </button>
-                )}
+                <button
+                  onClick={() => {
+                    setSelectedBanks([]);
+                    setOnlyWithPromo(false);
+                    setOnlyNewToday(false);
+                    setOnlyExpiringSoon(false);
+                    setFreeCancellationOnly(false);
+                    setInstantVoucherOnly(false);
+                  }}
+                  className="text-xs font-semibold text-orange-600 hover:underline"
+                >
+                  {t('reset')}
+                </button>
+              )}
             </div>
             <div className="space-y-2.5 text-xs text-slate-700">
               <label className="flex cursor-pointer items-center gap-2">
@@ -470,10 +490,11 @@ export function AttractionComparisonExplorer({
                   <button
                     key={bank}
                     onClick={() => toggleBank(bank)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${active
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                      }`}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                      active
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
                   >
                     {bank}
                   </button>
@@ -481,7 +502,14 @@ export function AttractionComparisonExplorer({
               })}
             </div>
           </div>
-          <AdBanner slotId="1111111111" format="vertical" minHeight={250} />
+
+          {process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR && (
+            <AdBanner
+              slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR}
+              instanceId="sidebar"
+              format="vertical"
+            />
+          )}
         </aside>
 
         {/* Right Comparison Cards Column */}
@@ -528,235 +556,253 @@ export function AttractionComparisonExplorer({
                 (sum, deal) => sum + getPartnerClicks(deal),
                 0
               );
+              const adBatchIndex = Math.floor(index / 10);
+              const infeedSlotId =
+                INFEED_AD_SLOTS[adBatchIndex % INFEED_AD_SLOTS.length];
+
               return (
-                <article
-                  key={attraction.id}
-                  className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-orange-300 hover:shadow-md"
-                >
-                  {/* Top Metadata & Freshness Row */}
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs">
-                        <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
-                          <span className="text-orange-500">📍</span>
-                          {attraction.city}, {attraction.country}
-                        </span>
-                        {attraction.rating && (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-bold text-amber-700 ring-1 ring-inset ring-amber-200/80">
-                            ★ {attraction.rating}
+                <Fragment key={attraction.id}>
+                  <article className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-orange-300 hover:shadow-md">
+                    {/* Top Metadata & Freshness Row */}
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
+                            <MapPin className="h-3.5 w-3.5 text-orange-500" />
+                            {attraction.city}, {attraction.country}
                           </span>
-                        )}
-                        <span
-                          title="Total outbound partner clicks for this attraction"
-                          className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600"
-                        >
-                          <TrendingUp className="h-3.5 w-3.5 text-indigo-600" />
-                          {totalAttractionClicks.toLocaleString('en-IN')}{' '}
-                          {totalAttractionClicks === 1 ? 'click' : 'clicks'}
-                        </span>
-                        {totalClicks >= 5 && (
-                          <span className="rounded-md bg-orange-50 px-2 py-0.5 font-semibold text-orange-700 ring-1 ring-inset ring-orange-200/70">
-                            🔥 {t('travelersCompared', { count: totalClicks })}
+                          {attraction.rating && (
+                            <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-bold text-amber-700 ring-1 ring-inset ring-amber-200/80">
+                              <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                              {attraction.rating}
+                            </span>
+                          )}
+                          <span
+                            title="Total outbound partner clicks for this attraction"
+                            className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600"
+                          >
+                            <TrendingUp className="h-3.5 w-3.5 text-indigo-600" />
+                            {totalAttractionClicks.toLocaleString('en-IN')}{' '}
+                            {totalAttractionClicks === 1 ? 'click' : 'clicks'}
                           </span>
-                        )}
+                          {totalClicks >= 5 && (
+                            <span className="inline-flex items-center gap-1 rounded-md bg-orange-50 px-2 py-0.5 font-semibold text-orange-700 ring-1 ring-inset ring-orange-200/70">
+                              <Flame className="h-3.5 w-3.5 text-orange-500" />
+                              {t('travelersCompared', { count: totalClicks })}
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+                          {decodeText(attraction.name)}
+                        </h3>
                       </div>
-                      <h3 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
-                        {decodeText(attraction.name)}
-                      </h3>
+
+                      {sortedDeals[0] && (
+                        <FreshnessBadge
+                          firstSeenAt={sortedDeals[0].firstSeenAt}
+                          lastVerifiedAt={sortedDeals[0].lastVerifiedAt}
+                        />
+                      )}
                     </div>
 
-                    {sortedDeals[0] && (
-                      <FreshnessBadge
-                        firstSeenAt={sortedDeals[0].firstSeenAt}
-                        lastVerifiedAt={sortedDeals[0].lastVerifiedAt}
-                      />
+                    {/* Ticket Requirement Checkmark Pills */}
+                    {attraction.ticketRequirements.length > 0 && (
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        {attraction.ticketRequirements
+                          .slice(0, 3)
+                          .map((req, idx) => (
+                            <span
+                              key={idx}
+                              className="inline-flex items-center gap-1 rounded-md bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200/80"
+                            >
+                              <Check className="h-3 w-3 text-emerald-600" />
+                              {decodeText(req)}
+                            </span>
+                          ))}
+                      </div>
                     )}
-                  </div>
 
-                  {/* Ticket Requirement Checkmark Pills */}
-                  {attraction.ticketRequirements.length > 0 && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {attraction.ticketRequirements
-                        .slice(0, 3)
-                        .map((req, idx) => (
+                    {/* Stackable Card Offers Banner */}
+                    {attraction.bankOffers.length > 0 && (
+                      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50/70 px-3 py-2 text-xs">
+                        <span className="font-bold text-indigo-900">
+                          {t('cardOffersLabel')}
+                        </span>
+                        {attraction.bankOffers.slice(0, 3).map((bo) => (
                           <span
-                            key={idx}
-                            className="inline-flex items-center gap-1 rounded-md bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200/80"
+                            key={bo.id}
+                            className="inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-0.5 font-medium text-indigo-800 shadow-2xs ring-1 ring-indigo-200"
                           >
-                            <span className="text-emerald-600">✓</span>
-                            {decodeText(req)}
+                            <span>
+                              {bo.bankOrNetwork}: {decodeText(bo.offerHeadline)}
+                            </span>
+                            {bo.promoCode && (
+                              <button
+                                onClick={() => handleCopy(bo.promoCode!)}
+                                className="rounded bg-indigo-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white hover:bg-indigo-700"
+                              >
+                                {copiedCode === bo.promoCode
+                                  ? t('copied')
+                                  : bo.promoCode}
+                              </button>
+                            )}
                           </span>
                         ))}
-                    </div>
-                  )}
+                      </div>
+                    )}
 
-                  {/* Stackable Card Offers Banner */}
-                  {attraction.bankOffers.length > 0 && (
-                    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50/70 px-3 py-2 text-xs">
-                      <span className="font-bold text-indigo-900">
-                        {t('cardOffersLabel')}
-                      </span>
-                      {attraction.bankOffers.slice(0, 3).map((bo) => (
-                        <span
-                          key={bo.id}
-                          className="inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-0.5 font-medium text-indigo-800 shadow-2xs ring-1 ring-indigo-200"
-                        >
-                          <span>
-                            {bo.bankOrNetwork}: {decodeText(bo.offerHeadline)}
-                          </span>
-                          {bo.promoCode && (
-                            <button
-                              onClick={() => handleCopy(bo.promoCode!)}
-                              className="rounded bg-indigo-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white hover:bg-indigo-700"
-                            >
-                              {copiedCode === bo.promoCode
-                                ? t('copied')
-                                : bo.promoCode}
-                            </button>
-                          )}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                    {/* Partner Price Comparison Rows */}
+                    <div className="mt-4 divide-y divide-slate-200/70 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/40">
+                      {sortedDeals.map((deal) => {
+                        const isBest = deal.dealPrice === lowestPrice;
+                        const hasDiscount =
+                          typeof deal.originalPrice === 'number' &&
+                          deal.originalPrice > deal.dealPrice;
+                        const discountPercent = hasDiscount
+                          ? Math.round(
+                              ((deal.originalPrice! - deal.dealPrice) /
+                                deal.originalPrice!) *
+                                100
+                            )
+                          : 0;
+                        const savingsAmount = hasDiscount
+                          ? deal.originalPrice! - deal.dealPrice
+                          : 0;
+                        const hoursLeft = deal.expiresAt
+                          ? Math.floor(
+                              (new Date(deal.expiresAt).getTime() - nowMs) /
+                                3_600_000
+                            )
+                          : null;
 
-                  {/* Partner Price Comparison Rows */}
-                  <div className="mt-4 divide-y divide-slate-200/70 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/40">
-                    {sortedDeals.map((deal) => {
-                      const isBest = deal.dealPrice === lowestPrice;
-                      const hasDiscount =
-                        typeof deal.originalPrice === 'number' &&
-                        deal.originalPrice > deal.dealPrice;
-                      const discountPercent = hasDiscount
-                        ? Math.round(
-                          ((deal.originalPrice! - deal.dealPrice) /
-                            deal.originalPrice!) *
-                          100
-                        )
-                        : 0;
-                      const savingsAmount = hasDiscount
-                        ? deal.originalPrice! - deal.dealPrice
-                        : 0;
-                      const partnerClicks = getPartnerClicks(deal);
-                      const hoursLeft = deal.expiresAt
-                        ? Math.floor(
-                          (new Date(deal.expiresAt).getTime() - nowMs) /
-                          3_600_000
-                        )
-                        : null;
-
-                      return (
-                        <div
-                          key={deal.id}
-                          className={`relative flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition ${isBest
-                            ? 'bg-gradient-to-r from-emerald-50/65 via-white to-orange-50/35'
-                            : 'bg-white hover:bg-slate-50/80'
+                        return (
+                          <div
+                            key={deal.id}
+                            className={`relative flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition ${
+                              isBest
+                                ? 'bg-gradient-to-r from-emerald-50/65 via-white to-orange-50/35'
+                                : 'bg-white hover:bg-slate-50/80'
                             }`}
-                        >
-                          {isBest && (
-                            <span
-                              className="absolute inset-y-0 left-0 w-1 bg-emerald-500"
-                              aria-hidden="true"
-                            />
-                          )}
+                          >
+                            {isBest && (
+                              <span
+                                className="absolute inset-y-0 left-0 w-1 bg-emerald-500"
+                                aria-hidden="true"
+                              />
+                            )}
 
-                          {/* Partner Logo + Name + Ticket Tier */}
-                          <div className="flex min-w-0 flex-1 items-center gap-3">
-                            <PartnerLogo
-                              slug={deal.partnerSlug}
-                              name={deal.partnerName}
-                            />
+                            {/* Partner Logo + Name + Ticket Tier */}
+                            <div className="flex min-w-0 flex-1 items-center gap-3">
+                              <PartnerLogo
+                                slug={deal.partnerSlug}
+                                name={deal.partnerName}
+                              />
 
-                            <div className="min-w-0 flex-1">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-sm font-extrabold text-slate-900">
-                                  {deal.partnerName}
-                                </span>
-                                {isBest && (
-                                  <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-2xs">
-                                    {t('bestPrice')}
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="text-sm font-extrabold text-slate-900">
+                                    {deal.partnerName}
                                   </span>
-                                )}
-                                {hoursLeft !== null &&
-                                  hoursLeft >= 0 &&
-                                  hoursLeft < 48 && (
-                                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
-                                      {t('endsInHours', { hours: hoursLeft })}
+                                  {isBest && (
+                                    <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-2xs">
+                                      {t('bestPrice')}
                                     </span>
                                   )}
-                                {deal.couponCode && (
-                                  <button
-                                    onClick={() => handleCopy(deal.couponCode!)}
-                                    className="rounded border border-dashed border-orange-400 bg-orange-50 px-2 py-0.5 font-mono text-[11px] font-bold text-orange-700 hover:bg-orange-100"
-                                  >
-                                    {copiedCode === deal.couponCode
-                                      ? t('copied')
-                                      : t('codeLabel', { code: deal.couponCode })}
-                                  </button>
+                                  {hoursLeft !== null &&
+                                    hoursLeft >= 0 &&
+                                    hoursLeft < 48 && (
+                                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                                        {t('endsInHours', { hours: hoursLeft })}
+                                      </span>
+                                    )}
+                                  {deal.couponCode && (
+                                    <button
+                                      onClick={() =>
+                                        handleCopy(deal.couponCode!)
+                                      }
+                                      className="rounded border border-dashed border-orange-400 bg-orange-50 px-2 py-0.5 font-mono text-[11px] font-bold text-orange-700 hover:bg-orange-100"
+                                    >
+                                      {copiedCode === deal.couponCode
+                                        ? t('copied')
+                                        : t('codeLabel', {
+                                            code: deal.couponCode,
+                                          })}
+                                    </button>
+                                  )}
+                                </div>
+
+                                <p className="mt-0.5 truncate text-xs text-slate-600">
+                                  <span className="font-semibold text-slate-700">
+                                    {decodeText(deal.ticketTierName)}
+                                  </span>
+                                  {deal.dealSummary
+                                    ? ` \u2022 ${decodeText(deal.dealSummary)}`
+                                    : ''}
+                                </p>
+                              </div>
+                            </div>
+
+                            {/* Highlighted Discounted Price + Redirect CTA */}
+                            <div className="flex items-center gap-3.5">
+                              <div className="text-right">
+                                {hasDiscount && (
+                                  <div className="mb-0.5 flex flex-wrap items-center justify-end gap-1.5">
+                                    <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                                      {discountPercent > 0
+                                        ? `SAVE ${formatPrice(savingsAmount, deal.currency)} \u2022 ${discountPercent}% OFF`
+                                        : `SAVE ${formatPrice(savingsAmount, deal.currency)}`}
+                                    </span>
+                                    <span className="text-xs font-medium text-slate-400 line-through">
+                                      {formatPrice(
+                                        deal.originalPrice!,
+                                        deal.currency
+                                      )}
+                                    </span>
+                                  </div>
+                                )}
+
+                                <div
+                                  className={`inline-flex items-baseline rounded-lg px-2 py-0.5 text-lg font-black tracking-tight tabular-nums ${
+                                    hasDiscount || isBest
+                                      ? 'bg-emerald-50/90 text-emerald-700 ring-1 ring-inset ring-emerald-200/80'
+                                      : 'text-slate-900'
+                                  }`}
+                                >
+                                  {formatPrice(deal.dealPrice, deal.currency)}
+                                </div>
+                                {deal.currency.toUpperCase() !== currency && (
+                                  <div className="mt-0.5 text-[10px] font-medium text-slate-400">
+                                    {deal.currency.toUpperCase()}{' '}
+                                    {deal.dealPrice.toFixed(2)} {'\u2022'} Est.{' '}
+                                    {currency}
+                                  </div>
                                 )}
                               </div>
-
-                              <p className="mt-0.5 truncate text-xs text-slate-600">
-                                <span className="font-semibold text-slate-700">
-                                  {decodeText(deal.ticketTierName)}
-                                </span>
-                                {deal.dealSummary
-                                  ? ` • ${decodeText(deal.dealSummary)}`
-                                  : ''}
-                              </p>
-                            </div>
-                          </div>
-
-                          {/* Highlighted Discounted Price + Redirect CTA */}
-                          <div className="flex items-center gap-3.5">
-                            <div className="text-right">
-                              {hasDiscount && (
-                                <div className="mb-0.5 flex flex-wrap items-center justify-end gap-1.5">
-                                  <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold- text-emerald-800">
-                                    {discountPercent > 0
-                                      ? `SAVE ${formatPrice(savingsAmount, deal.currency)} • ${discountPercent}% OFF`
-                                      : `SAVE ${formatPrice(savingsAmount, deal.currency)}`}
-                                  </span>
-                                  <span className="text-xs font-medium text-slate-400 line-through">
-                                    {formatPrice(
-                                      deal.originalPrice!,
-                                      deal.currency
-                                    )}
-                                  </span>
-                                </div>
-                              )}
-
-                              <div
-                                className={`inline-flex items-baseline rounded-lg px-2 py-0.5 text-lg font-black tracking-tight tabular-nums ${hasDiscount || isBest
-                                  ? 'bg-emerald-50/90- text-emerald-700 ring-1- ring-inset ring-emerald-200/80'
-                                  : 'text-slate-900'
-                                  }`}
+                              <a
+                                href={`/go/${deal.offerId}`}
+                                target="_blank"
+                                rel="noopener noreferrer sponsored"
+                                onClick={() => handlePartnerClick(deal.offerId)}
+                                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
                               >
-                                {formatPrice(deal.dealPrice, deal.currency)}
-                              </div>
-                              {deal.currency.toUpperCase() !== currency && (
-                                <div className="mt-0.5 text-[10px] font-medium text-slate-400">
-                                  {deal.currency.toUpperCase()} {deal.dealPrice.toFixed(2)} • Est. {currency}
-                                </div>
-                              )}
+                                <span>Compare &amp; Go</span>
+                                <ArrowRight className="h-4 w-4" />
+                              </a>
                             </div>
-                            <a
-                              href={`/go/${deal.offerId}`}
-                              target="_blank"
-                              rel="noopener noreferrer sponsored"
-                              onClick={() => handlePartnerClick(deal.offerId)}
-                              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
-                            >
-                              Compare &amp; Go →
-                            </a>
                           </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                        );
+                      })}
+                    </div>
+                  </article>
+
                   {(index + 1) % 10 === 0 && (
-                    <AdBanner slotId="2222222222" format="horizontal" minHeight={100} />
+                    <AdBanner
+                      slotId={infeedSlotId}
+                      instanceId={`infeed-${index}`}
+                      format="auto"
+                    />
                   )}
-                </article>
+                </Fragment>
               );
             })
           )}
