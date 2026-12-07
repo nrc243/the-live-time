@@ -32,47 +32,76 @@ function getDomainFavicon(websiteUrl: string | null): string | null {
   }
 }
 
-function AirlineBrandLogo({ airline }: { airline: AviationAirlineItem }) {
+function AirlineBrandBanner({ airline }: { airline: AviationAirlineItem }) {
+  const isInitialFavicon = Boolean(
+    airline.logoUrl && airline.logoUrl.includes('google.com/s2/favicons')
+  );
+
   const [stage, setStage] = useState<'primary' | 'favicon' | 'monogram'>(
-    airline.logoUrl ? 'primary' : 'favicon'
+    airline.logoUrl
+      ? isInitialFavicon
+        ? 'favicon'
+        : 'primary'
+      : 'favicon'
   );
 
   const faviconUrl = useMemo(
-    () => getDomainFavicon(airline.websiteUrl),
-    [airline.websiteUrl]
+    () =>
+      isInitialFavicon
+        ? airline.logoUrl
+        : getDomainFavicon(airline.websiteUrl),
+    [airline.logoUrl, airline.websiteUrl, isInitialFavicon]
   );
 
-  const activeSrc =
-    stage === 'primary'
-      ? airline.logoUrl
-      : stage === 'favicon'
-        ? faviconUrl
-        : null;
-
-  if (!activeSrc) {
+  if (stage === 'primary' && airline.logoUrl) {
     return (
-      <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-900 font-mono text-sm font-black tracking-wider text-white">
-        {airline.iataCode || airline.name.slice(0, 2).toUpperCase()}
+      <div className="group/logo relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-indigo-50/40 p-6">
+        <img
+          src={airline.logoUrl}
+          alt={`${airline.name} brand logo`}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => {
+            if (faviconUrl) {
+              setStage('favicon');
+            } else {
+              setStage('monogram');
+            }
+          }}
+          className="max-h-full max-w-full object-contain transition duration-300 group-hover/logo:scale-[1.03]"
+        />
+      </div>
+    );
+  }
+
+  if (stage === 'favicon' && faviconUrl) {
+    return (
+      <div className="group/logo relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-sky-50/60 px-5 text-center">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-2.5 shadow-xs">
+          <img
+            src={faviconUrl}
+            alt={`${airline.name} icon`}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setStage('monogram')}
+            className="h-full w-full object-contain transition duration-300 group-hover/logo:scale-105"
+          />
+        </div>
+        <span className="max-w-[85%] truncate text-xs font-extrabold tracking-wide text-slate-700">
+          {airline.name}
+        </span>
       </div>
     );
   }
 
   return (
-    <div className="flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white p-1.5 shadow-2xs">
-      <img
-        src={activeSrc}
-        alt={`${airline.name} logo`}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        onError={() => {
-          if (stage === 'primary' && faviconUrl) {
-            setStage('favicon');
-          } else {
-            setStage('monogram');
-          }
-        }}
-        className="max-h-full max-w-full object-contain"
-      />
+    <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 px-5 text-center text-white">
+      <span className="font-mono text-2xl font-black tracking-widest text-orange-400">
+        {airline.iataCode || airline.name.slice(0, 3).toUpperCase()}
+      </span>
+      <span className="max-w-[85%] truncate text-xs font-bold text-slate-200">
+        {airline.name}
+      </span>
     </div>
   );
 }
@@ -193,7 +222,7 @@ export function AirlinesExplorer({
       className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-md"
     >
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-1.5">
             {al.iataCode && (
               <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono font-black text-white">
@@ -219,22 +248,19 @@ export function AirlinesExplorer({
           </span>
         </div>
 
-        {/* Brand Logo + Airline Title */}
-        <div className="mt-3.5 flex items-center gap-3.5">
-          <AirlineBrandLogo airline={al} />
-          <div className="min-w-0">
-            <h3 className="truncate text-base font-extrabold text-slate-900 sm:text-lg">
-              {al.name}
-            </h3>
-            <p className="text-xs font-semibold text-slate-500">
-              {al.country}
-              {al.region ? ` • ${al.region}` : ''}
-            </p>
-          </div>
-        </div>
+        {/* Full-Width 16:9 Brand Showcase Banner */}
+        <AirlineBrandBanner airline={al} />
+
+        <h3 className="mt-3.5 text-lg font-extrabold text-slate-900">
+          {al.name}
+        </h3>
+        <p className="text-xs font-semibold text-slate-500">
+          {al.country}
+          {al.region ? ` • ${al.region}` : ''}
+        </p>
 
         {al.notes && (
-          <p className="mt-3 text-xs leading-relaxed text-slate-600">
+          <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
             {al.notes}
           </p>
         )}
