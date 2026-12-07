@@ -34,6 +34,7 @@ export interface AviationAircraftItem {
   cruiseSpeed: string | null;
   cabinHighlights: string | null;
   notableOperators: string[];
+  operatingCountries: string[];
   imageUrl: string | null;
   isActive: boolean;
   sortOrder: number;

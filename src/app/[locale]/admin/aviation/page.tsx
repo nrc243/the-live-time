@@ -78,6 +78,7 @@ export default function AviationAdminManagerPage() {
         cruiseSpeed: '',
         cabinHighlights: '',
         notableOperators: '',
+        operatingCountries: '',
         imageUrl: '',
         sortOrder: 0,
         isActive: true,
@@ -444,10 +445,14 @@ export default function AviationAdminManagerPage() {
                     <input type="text" value={String(formState.cabinHighlights || '')} onChange={(e) => setField('cabinHighlights', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Notable Airlines (comma-separated)</label>
+                    <label className="block text-xs font-bold text-slate-700">Operating Airlines (comma-separated)</label>
                     <input type="text" placeholder="Air India, Singapore Airlines, Qatar Airways" value={String(formState.notableOperators || '')} onChange={(e) => setField('notableOperators', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
+                    <label className="block text-xs font-bold text-slate-700">Operating Countries (comma-separated)</label>
+                    <input type="text" placeholder="India, Singapore, United States, United Kingdom" value={String(formState.operatingCountries || '')} onChange={(e) => setField('operatingCountries', e.target.value)} className={INPUT_CLASS} />
+                  </div>
+                  <div className="sm:col-span-2">
                     <label className="block text-xs font-bold text-slate-700">Image URL (HTTPS optional)</label>
                     <input type="url" value={String(formState.imageUrl || '')} onChange={(e) => setField('imageUrl', e.target.value)} className={INPUT_CLASS} />
                   </div>
@@ -712,6 +717,7 @@ export default function AviationAdminManagerPage() {
                           cruiseSpeed: item.cruiseSpeed || '',
                           cabinHighlights: item.cabinHighlights || '',
                           notableOperators: item.notableOperators.join(', '),
+                          operatingCountries: (item.operatingCountries || []).join(', '),
                           imageUrl: item.imageUrl || '',
                           sortOrder: item.sortOrder,
                           isActive: item.isActive,

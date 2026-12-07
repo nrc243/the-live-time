@@ -74,6 +74,7 @@ export function mapAircraftRow(r: Record<string, unknown>): AviationAircraftItem
     cruiseSpeed: r.cruise_speed ? String(r.cruise_speed) : null,
     cabinHighlights: r.cabin_highlights ? String(r.cabin_highlights) : null,
     notableOperators: toStringArray(r.notable_operators),
+    operatingCountries: toStringArray(r.operating_countries),
     imageUrl: r.image_url ? String(r.image_url) : null,
     isActive: r.is_active !== false,
     sortOrder: Number(r.sort_order || 0),

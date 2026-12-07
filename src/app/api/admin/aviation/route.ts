@@ -251,6 +251,9 @@ function buildDbRecord(
     if (!isUpdate || data.notableOperators !== undefined) {
       base.notable_operators = parseList(data.notableOperators);
     }
+    if (!isUpdate || data.operatingCountries !== undefined) {
+      base.operating_countries = parseList(data.operatingCountries);
+    }
     if (!isUpdate || data.imageUrl !== undefined) {
       base.image_url = validateHttpsUrl(data.imageUrl);
     }
