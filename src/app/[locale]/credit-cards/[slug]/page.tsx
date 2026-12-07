@@ -1,0 +1,307 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowUpRight,
+  CheckCircle2,
+  Gift,
+  Globe,
+  Percent,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Target,
+  Wallet,
+} from 'lucide-react';
+import {
+  getPublicCreditCardBySlug,
+  getPublicCreditCards,
+} from '@/lib/data/credit-cards';
+import { CreditCardVisual } from '@/components/CreditCardVisual';
+import { CardRewardCalculator } from '@/components/CardRewardCalculator';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const card = await getPublicCreditCardBySlug(slug);
+  if (!card) return { title: 'Credit Card Not Found | The Live Time' };
+  return {
+    title: `${card.name} Review (2026) — Fee-Offset Spend, Reward Calculator & Perks | The Live Time`,
+    description: `${card.name} (${card.issuerBank}): Best used for ${card.bestUsedFor}. Annual fee: ₹${card.annualFee} + GST. Calculate exact spend needed to earn rewards.`,
+  };
+}
+
+export default async function CreditCardDetailPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+
+  const [card, allCards] = await Promise.all([
+    getPublicCreditCardBySlug(slug),
+    getPublicCreditCards(),
+  ]);
+
+  if (!card) notFound();
+
+  const relatedCards = allCards
+    .filter((c) => c.id !== card.id && c.cardCategory === card.cardCategory)
+    .slice(0, 3);
+
+  const updatedDateFormatted = new Date(card.lastVerifiedAt).toLocaleDateString(
+    'en-IN',
+    {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }
+  );
+
+  return (
+    <main className="min-h-screen bg-slate-50">
+      <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <div>
+          <Link
+            href={`/${locale}/credit-cards`}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:underline"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to All Credit Cards</span>
+          </Link>
+        </div>
+
+        {/* Top Card Header & Official Visual */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <CreditCardVisual card={card} large />
+            </div>
+
+            <div className="space-y-4 md:col-span-7">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="rounded-md bg-slate-900 px-2.5 py-0.5 font-extrabold text-white">
+                  {card.cardCategory}
+                </span>
+                {card.isLifetimeFree && (
+                  <span className="rounded-md bg-emerald-50 px-2.5 py-0.5 font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                    Lifetime Free (₹0)
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2.5 py-0.5 font-extrabold text-amber-800">
+                  <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                  <span>{card.rating.toFixed(1)} / 5</span>
+                </span>
+              </div>
+
+              <div>
+                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                  {card.name}
+                </h1>
+                <p className="mt-1 text-xs font-semibold text-slate-500 sm:text-sm">
+                  Issued by {card.issuerBank} &bull; Network: {card.cardNetwork}
+                </p>
+              </div>
+
+              {/* Best Used For Banner */}
+              <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 text-xs sm:text-sm">
+                <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Best used for</span>
+                </div>
+                <p className="mt-1 font-bold text-slate-900">
+                  {card.bestUsedFor}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={`/go/card/${card.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-indigo-700"
+                >
+                  <span>Apply on Official Partner Portal</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* 4 Key Fee & Forex Metrics */}
+          <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-6 sm:grid-cols-4">
+            <div className="rounded-xl bg-slate-50 p-3.5">
+              <dt className="flex items-center gap-1 text-xs text-slate-500">
+                <Wallet className="h-3.5 w-3.5 text-slate-700" />
+                <span>Joining / Annual Fee</span>
+              </dt>
+              <dd className="mt-1 text-sm font-extrabold text-slate-900">
+                {card.annualFee === 0
+                  ? '₹0 (Lifetime Free)'
+                  : `₹${card.annualFee.toLocaleString('en-IN')} + GST`}
+              </dd>
+            </div>
+
+            <div className="rounded-xl bg-orange-50/80 p-3.5 ring-1 ring-inset ring-orange-200">
+              <dt className="flex items-center gap-1 text-xs font-bold text-orange-800">
+                <Target className="h-3.5 w-3.5 text-orange-600" />
+                <span>Fee-Offset Spend</span>
+              </dt>
+              <dd className="mt-1 text-sm font-black text-orange-900">
+                {card.isLifetimeFree
+                  ? '₹0 (No Fee)'
+                  : `₹${card.feeOffsetSpend.toLocaleString('en-IN')}`}
+              </dd>
+            </div>
+
+            <div className="rounded-xl bg-slate-50 p-3.5">
+              <dt className="flex items-center gap-1 text-xs text-slate-500">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                <span>Official Waiver Spend</span>
+              </dt>
+              <dd className="mt-1 text-xs font-extrabold text-slate-900">
+                {card.feeWaiverLabel}
+              </dd>
+            </div>
+
+            <div className="rounded-xl bg-slate-50 p-3.5">
+              <dt className="flex items-center gap-1 text-xs text-slate-500">
+                <Globe className="h-3.5 w-3.5 text-sky-600" />
+                <span>Forex Markup</span>
+              </dt>
+              <dd className="mt-1 text-sm font-extrabold text-slate-900">
+                {card.forexMarkup}
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        {/* USP Breakdown: How to Offset Annual Fee Without Milestone */}
+        <section className="rounded-2xl border border-orange-200 bg-orange-50/70 p-6 shadow-xs sm:p-7">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+            <Percent className="h-3.5 w-3.5" />
+            <span>USP Analysis &bull; Fee Recovery Without Milestone</span>
+          </div>
+          <h2 className="mt-2.5 text-lg font-extrabold text-slate-900 sm:text-xl">
+            How to Offset the Annual Fee on {card.name}
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
+            {card.feeOffsetExplanation}
+          </p>
+        </section>
+
+        {/* Interactive Reward Points Spend Calculator */}
+        <CardRewardCalculator card={card} />
+
+        {/* Complimentary Benefits Breakdown */}
+        {card.complimentaryDetails.length > 0 && (
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+            <div className="flex items-center gap-2">
+              <Gift className="h-5 w-5 text-emerald-600" />
+              <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
+                Complimentary Privileges &amp; Lifestyle Perks
+              </h2>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {card.complimentaryDetails.map((perk, idx) => (
+                <div
+                  key={`${perk.title}-${idx}`}
+                  className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-4"
+                >
+                  <span className="rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                    {perk.type}
+                  </span>
+                  <h3 className="mt-2 text-sm font-extrabold text-slate-900">
+                    {perk.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    {perk.details}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Key Features & Exclusions */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs md:col-span-7">
+            <h2 className="text-lg font-extrabold text-slate-900">
+              Verified Key Features &amp; Reward Structure
+            </h2>
+            <ul className="mt-4 space-y-3">
+              {card.keyFeatures.map((feat) => (
+                <li
+                  key={feat}
+                  className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-700 sm:text-sm"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6 shadow-xs md:col-span-5">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-900">
+              <AlertTriangle className="h-3.5 w-3.5" />
+              <span>Important Exclusions &amp; Caps</span>
+            </div>
+            <h2 className="mt-3 text-base font-extrabold text-slate-900">
+              Good to Know Before You Swipe
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
+              {card.exclusionsNotes ||
+                'Standard bank exclusions apply on fuel, rent, wallet loads, and cash advances.'}
+            </p>
+          </section>
+        </div>
+
+        {/* Related Cards */}
+        {relatedCards.length > 0 && (
+          <section className="border-t border-slate-200 pt-6">
+            <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">
+              Similar {card.cardCategory} Credit Cards
+            </h2>
+            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {relatedCards.map((rel) => (
+                <Link
+                  key={rel.id}
+                  href={`/${locale}/credit-cards/${rel.slug}`}
+                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs transition hover:border-indigo-400"
+                >
+                  <div className="text-xs font-bold text-indigo-700">
+                    {rel.issuerBank}
+                  </div>
+                  <div className="mt-1 text-sm font-extrabold text-slate-900">
+                    {rel.name}
+                  </div>
+                  <div className="mt-1 text-xs text-slate-500">
+                    Fee-Offset Spend:{' '}
+                    {rel.isLifetimeFree
+                      ? '₹0 (LTF)'
+                      : `₹${rel.feeOffsetSpend.toLocaleString('en-IN')}`}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Bottom Last Updated Caption */}
+        <div className="border-t border-slate-200 pt-4 text-center text-xs text-slate-500">
+          Card terms, fees, caps, and reward rules last verified &amp; updated
+          on <strong className="text-slate-700">{updatedDateFormatted}</strong>.
+        </div>
+      </div>
+    </main>
+  );
+}

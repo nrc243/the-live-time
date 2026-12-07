@@ -1,0 +1,145 @@
+import { connection } from 'next/server';
+import type {
+  CardComplimentaryDetail,
+  CreditCardItem,
+} from '@/lib/credit-card-types';
+
+export function resolveCardsSupabaseConfig(): { url: string; key: string } {
+  const explicit =
+    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  let url = '';
+  if (explicit) {
+    url = explicit.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+  } else {
+    const dbUrl = process.env.DATABASE_URL || '';
+    const match = dbUrl.match(/postgres\.([a-z0-9]+)/i);
+    if (match?.[1]) {
+      url = `https://${match[1]}.supabase.co`;
+    }
+  }
+
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    '';
+
+  if (!url || !key) {
+    throw new Error('Supabase URL or API key is missing in environment');
+  }
+
+  return { url, key };
+}
+
+function toStringArray(val: unknown): string[] {
+  return Array.isArray(val) ? val.map(String).filter(Boolean) : [];
+}
+
+function toComplimentaryArray(val: unknown): CardComplimentaryDetail[] {
+  if (!Array.isArray(val)) return [];
+  const list: CardComplimentaryDetail[] = [];
+  for (const item of val) {
+    if (!item || typeof item !== 'object') continue;
+    const rec = item as Record<string, unknown>;
+    const title = String(rec.title || '').trim();
+    if (!title) continue;
+    list.push({
+      type: String(rec.type || 'Benefit').trim(),
+      title,
+      details: String(rec.details || '').trim(),
+    });
+  }
+  return list;
+}
+
+export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
+  return {
+    id: String(r.id || ''),
+    name: String(r.name || ''),
+    slug: String(r.slug || ''),
+    issuerBank: String(r.issuer_bank || ''),
+    cardNetwork: String(r.card_network || 'Visa'),
+    cardCategory: String(r.card_category || 'Travel & Miles'),
+    bestUsedFor: String(r.best_used_for || ''),
+    useCases: toStringArray(r.use_cases),
+    complimentaryBenefits: toStringArray(r.complimentary_benefits),
+    joiningFee: Number(r.joining_fee || 0),
+    annualFee: Number(r.annual_fee || 0),
+    annualFeeWithGst: Number(r.annual_fee_with_gst || 0),
+    feeWaiverSpend: Number(r.fee_waiver_spend || 0),
+    feeWaiverLabel: String(r.fee_waiver_label || 'Lifetime Free'),
+    isLifetimeFree: Boolean(r.is_lifetime_free),
+    forexMarkup: String(r.forex_markup || '3.5% + GST'),
+    feeOffsetSpend: Number(r.fee_offset_spend || 0),
+    feeOffsetExplanation: String(r.fee_offset_explanation || ''),
+    rewardUnitName: String(r.reward_unit_name || 'Reward Points'),
+    pointValueInr: Number(r.point_value_inr || 0.5),
+    baseSpendUnit: Math.max(1, Number(r.base_spend_unit || 150)),
+    basePointsPerUnit: Math.max(0.01, Number(r.base_points_per_unit || 4)),
+    baseEarnLabel: String(r.base_earn_label || ''),
+    acceleratedSpendUnit: Math.max(1, Number(r.accelerated_spend_unit || 150)),
+    acceleratedPointsPerUnit: Math.max(
+      0.01,
+      Number(r.accelerated_points_per_unit || 20)
+    ),
+    acceleratedEarnLabel: String(r.accelerated_earn_label || ''),
+    fastTrackWays: toStringArray(r.fast_track_ways),
+    keyFeatures: toStringArray(r.key_features),
+    complimentaryDetails: toComplimentaryArray(r.complimentary_details),
+    exclusionsNotes: r.exclusions_notes ? String(r.exclusions_notes) : null,
+    rating: Number(r.rating || 4.5),
+    imageUrl: r.image_url ? String(r.image_url) : null,
+    officialUrl: r.official_url ? String(r.official_url) : null,
+    affiliateUrl: r.affiliate_url ? String(r.affiliate_url) : null,
+    clickCount: Number(r.click_count || 0),
+    isFeatured: Boolean(r.is_featured),
+    isActive: r.is_active !== false,
+    sortOrder: Number(r.sort_order || 0),
+    lastVerifiedAt: String(
+      r.last_verified_at || r.updated_at || new Date().toISOString()
+    ),
+    createdAt: String(r.created_at || new Date().toISOString()),
+    updatedAt: String(r.updated_at || new Date().toISOString()),
+  };
+}
+
+export async function getPublicCreditCards(): Promise<CreditCardItem[]> {
+  await connection();
+  const { url, key } = resolveCardsSupabaseConfig();
+  const res = await fetch(
+    `${url}/rest/v1/credit_cards?is_active=eq.true&select=*&order=is_featured.desc,sort_order.asc,name.asc`,
+    {
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        Range: '0-499',
+      },
+      cache: 'no-store',
+    }
+  );
+  if (!res.ok) return [];
+  const data = await res.json();
+  return Array.isArray(data)
+    ? (data as Array<Record<string, unknown>>).map(mapCreditCardRow)
+    : [];
+}
+
+export async function getPublicCreditCardBySlug(
+  slug: string
+): Promise<CreditCardItem | null> {
+  await connection();
+  const { url, key } = resolveCardsSupabaseConfig();
+  const res = await fetch(
+    `${url}/rest/v1/credit_cards?slug=eq.${encodeURIComponent(slug)}&is_active=eq.true&select=*&limit=1`,
+    {
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+      },
+      cache: 'no-store',
+    }
+  );
+  if (!res.ok) return null;
+  const rows = (await res.json()) as Array<Record<string, unknown>>;
+  return rows[0] ? mapCreditCardRow(rows[0]) : null;
+}
