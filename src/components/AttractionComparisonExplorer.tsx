@@ -3,7 +3,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCurrency } from '@/lib/currency';
-import { FreshnessBadge } from './FreshnessBadge';
 import { AdBanner } from './AdBanner';
 import { PartnerLogo } from './PartnerLogo';
 import {
@@ -99,6 +98,19 @@ const INDIAN_BANKS = [
   'RuPay',
 ];
 
+const USD_DIVISORS: Record<string, number> = {
+  USD: 1,
+  INR: 93.0,
+  EUR: 0.94,
+  GBP: 0.79,
+  SGD: 1.35,
+  AED: 3.67,
+  JPY: 155,
+  VND: 25450,
+  THB: 34.5,
+  MYR: 4.45,
+};
+
 const INFEED_AD_SLOTS = [
   process.env.NEXT_PUBLIC_ADSENSE_SLOT_INFEED_1 || '8408951865',
   process.env.NEXT_PUBLIC_ADSENSE_SLOT_INFEED_2,
@@ -131,6 +143,14 @@ function buildCouponTickets(
 ): ParsedCouponTicket[] {
   const tickets: ParsedCouponTicket[] = [];
   const seenCodes = new Set<string>();
+
+  const dealByPartnerSlug = new Map<string, PartnerDealItem>();
+  for (const d of attraction.partnerDeals) {
+    if (!dealByPartnerSlug.has(d.partnerSlug)) {
+      dealByPartnerSlug.set(d.partnerSlug, d);
+    }
+  }
+  const fallbackDeal = attraction.partnerDeals[0] ?? null;
 
   const parseDiscountFromText = (text: string) => {
     const pctMatch = text.match(/(\d{1,2}(?:\.\d+)?)\s*%/);
@@ -218,17 +238,23 @@ function buildCouponTickets(
     if (seenCodes.has(key)) continue;
     seenCodes.add(key);
 
+    const targetDeal =
+      dealByPartnerSlug.get(bo.partnerSlug) ?? fallbackDeal;
+    if (!targetDeal) continue;
+
     const headlineText = decodeText(bo.offerHeadline);
     const parsed = parseDiscountFromText(headlineText);
     const condition =
       decodeText(bo.minSpendNote) ||
-      headlineText.match(/(?:min(?:imum)?\s*(?:spend|order|booking)[^.;,\n]*)/i)?.[0] ||
+      headlineText.match(
+        /(?:min(?:imum)?\s*(?:spend|order|booking)[^.;,\n]*)/i
+      )?.[0] ||
       null;
 
     tickets.push({
       key,
-      offerId: bo.id,
-      providerName: `${bo.partnerSlug.toUpperCase()} (${bo.bankOrNetwork})`,
+      offerId: targetDeal.offerId,
+      providerName: `${targetDeal.partnerName} (${bo.bankOrNetwork})`,
       providerSlug: bo.partnerSlug,
       code,
       discountLabel: parsed.discountLabel,
@@ -237,7 +263,7 @@ function buildCouponTickets(
       baseCurrency: benchmarkCurrency,
       conditionNote: condition,
       expiryLabel: null,
-      redirectHref: `/go/${bo.id}?attraction=${encodeURIComponent(attraction.slug)}`,
+      redirectHref: `/go/${targetDeal.offerId}?attraction=${encodeURIComponent(attraction.slug)}`,
     });
   }
 
@@ -464,7 +490,7 @@ export function AttractionComparisonExplorer({
   return (
     <div
       id="compare-feed"
-      className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 overflow-x-hidden"
+      className="mx-auto max-w-7xl overflow-x-hidden px-4 py-6 sm:px-6 lg:px-8"
     >
       {/* 1. Live Sync Pulse Bar */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 shadow-xs">
@@ -739,13 +765,13 @@ export function AttractionComparisonExplorer({
               const benchmarkCurrency = (
                 viatorOrBestDeal?.currency || 'USD'
               ).toUpperCase();
+              const rawUsdBenchmark =
+                typeof benchmarkPrice === 'number' && benchmarkPrice > 0
+                  ? benchmarkPrice / (USD_DIVISORS[benchmarkCurrency] ?? 1)
+                  : null;
               const isOverridden = Boolean(viatorOrBestDeal?.isManualOverride);
               const showViatorCaption =
                 Boolean(viatorOrBestDeal?.isViatorBenchmark) && !isOverridden;
-
-              const lowestPrice = sortedDeals.find(
-                (d) => typeof d.dealPrice === 'number' && d.dealPrice > 0
-              )?.dealPrice;
 
               const totalClicks = sortedDeals.reduce(
                 (sum, d) => sum + (d.clickCount || 0),
@@ -763,6 +789,23 @@ export function AttractionComparisonExplorer({
                 locale
               );
 
+              const updatedIso =
+                viatorOrBestDeal?.lastVerifiedAt ||
+                sortedDeals[0]?.lastVerifiedAt ||
+                sortedDeals[0]?.firstSeenAt ||
+                lastSyncedAt;
+              const updatedAtLabel = new Date(updatedIso).toLocaleDateString(
+                locale,
+                {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric',
+                }
+              );
+
+              const primaryRedirectDeal =
+                viatorOrBestDeal ?? sortedDeals[0] ?? null;
+
               const adBatchIndex = Math.floor(index / 10);
               const infeedSlotId =
                 INFEED_AD_SLOTS[adBatchIndex % INFEED_AD_SLOTS.length];
@@ -770,7 +813,7 @@ export function AttractionComparisonExplorer({
               return (
                 <Fragment key={attraction.id}>
                   <article className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-xs transition hover:border-orange-300 hover:shadow-md sm:p-5">
-                    {/* Top Metadata, Benchmark Price & Freshness Row */}
+                    {/* Top Metadata, Benchmark Price & Micro Updated Caption */}
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0 flex-1">
                         <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs">
@@ -811,7 +854,7 @@ export function AttractionComparisonExplorer({
                         )}
                       </div>
 
-                      {/* Base / Benchmark Price Box + Freshness */}
+                      {/* Base / Benchmark Price Box + Micro Updated Caption */}
                       <div className="flex shrink-0 flex-row items-center justify-between gap-3 sm:flex-col sm:items-end sm:justify-start">
                         {typeof benchmarkPrice === 'number' &&
                         benchmarkPrice > 0 ? (
@@ -819,9 +862,9 @@ export function AttractionComparisonExplorer({
                             <div className="text-base font-black text-slate-900 tabular-nums sm:text-lg">
                               {formatPrice(benchmarkPrice, benchmarkCurrency)}
                             </div>
-                            {currency !== 'USD' && (
+                            {currency !== 'USD' && rawUsdBenchmark !== null && (
                               <div className="text-[11px] font-semibold text-slate-500 tabular-nums">
-                                ${benchmarkPrice.toFixed(2)} USD
+                                ${rawUsdBenchmark.toFixed(2)} USD
                               </div>
                             )}
                             {showViatorCaption && (
@@ -832,12 +875,12 @@ export function AttractionComparisonExplorer({
                           </div>
                         ) : null}
 
-                        {sortedDeals[0] && (
-                          <FreshnessBadge
-                            firstSeenAt={sortedDeals[0].firstSeenAt}
-                            lastVerifiedAt={sortedDeals[0].lastVerifiedAt}
-                          />
-                        )}
+                        <span
+                          suppressHydrationWarning
+                          className="text-[11px] font-medium text-slate-400"
+                        >
+                          Updated at: {updatedAtLabel}
+                        </span>
                       </div>
                     </div>
 
@@ -859,12 +902,12 @@ export function AttractionComparisonExplorer({
                     )}
 
                     {/* Applicable Coupon Codes Sorted by Max Discount (Ticket Design) */}
-                    {couponTickets.length > 0 && (
+                    {couponTickets.length > 0 ? (
                       <div className="mt-3.5 rounded-xl border border-dashed border-orange-300 bg-orange-50/45 p-3">
                         <div className="mb-2 flex items-center justify-between gap-2">
                           <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-900">
                             <Tag className="h-3.5 w-3.5 text-orange-600" />
-                            Applicable Promo Codes (Highest Savings First)
+                            Applicable Promo Codes
                           </span>
                           <span className="text-[11px] font-medium text-orange-700">
                             {couponTickets.length} available
@@ -892,11 +935,12 @@ export function AttractionComparisonExplorer({
                                       <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
                                         {ticket.discountLabel}
                                       </span>
-                                      {tIdx === 0 && ticket.discountScore > 0 && (
-                                        <span className="rounded bg-orange-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                                          MAX OFF
-                                        </span>
-                                      )}
+                                      {tIdx === 0 &&
+                                        ticket.discountScore > 0 && (
+                                          <span className="rounded bg-orange-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                                            MAX OFF
+                                          </span>
+                                        )}
                                     </div>
                                   </div>
                                 </div>
@@ -957,7 +1001,9 @@ export function AttractionComparisonExplorer({
                                     href={ticket.redirectHref}
                                     target="_blank"
                                     rel="noopener noreferrer sponsored"
-                                    onClick={() => handlePartnerClick(ticket.offerId)}
+                                    onClick={() =>
+                                      handlePartnerClick(ticket.offerId)
+                                    }
                                     className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-slate-800"
                                   >
                                     <span>Book</span>
@@ -969,203 +1015,25 @@ export function AttractionComparisonExplorer({
                           ))}
                         </div>
                       </div>
-                    )}
-
-                    {/* Stackable Card Offers Banner */}
-                    {attraction.bankOffers.length > 0 && (
-                      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50/70 px-3 py-2 text-xs">
-                        <span className="font-bold text-indigo-900">
-                          {t('cardOffersLabel')}
+                    ) : primaryRedirectDeal ? (
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                        <span className="text-xs text-slate-500">
+                          No active promo code • Check live partner rate
                         </span>
-                        {attraction.bankOffers.slice(0, 3).map((bo) => (
-                          <span
-                            key={bo.id}
-                            className="flex w-full flex-wrap items-center justify-between gap-1.5 rounded-md bg-white px-2.5 py-1 font-medium text-indigo-800 shadow-2xs ring-1 ring-indigo-200 sm:inline-flex sm:w-auto sm:py-0.5"
-                          >
-                            <span>
-                              {bo.bankOrNetwork}: {decodeText(bo.offerHeadline)}
-                            </span>
-                            {bo.promoCode && (
-                              <button
-                                type="button"
-                                onClick={() => handleCopy(bo.promoCode!)}
-                                className="rounded bg-indigo-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white hover:bg-indigo-700"
-                              >
-                                {copiedCode === bo.promoCode
-                                  ? t('copied')
-                                  : bo.promoCode}
-                              </button>
-                            )}
-                          </span>
-                        ))}
+                        <a
+                          href={`/go/${primaryRedirectDeal.offerId}?attraction=${encodeURIComponent(attraction.slug)}`}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored"
+                          onClick={() =>
+                            handlePartnerClick(primaryRedirectDeal.offerId)
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                        >
+                          <span>Book Ticket</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </a>
                       </div>
-                    )}
-
-                    {/* Partner Price Comparison Rows */}
-                    <div className="mt-4 divide-y divide-slate-200/70 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/40">
-                      {sortedDeals.map((deal) => {
-                        const hasPrice =
-                          typeof deal.dealPrice === 'number' &&
-                          deal.dealPrice > 0;
-                        const isBest =
-                          hasPrice && deal.dealPrice === lowestPrice;
-                        const hasDiscount =
-                          hasPrice &&
-                          typeof deal.originalPrice === 'number' &&
-                          deal.originalPrice > deal.dealPrice!;
-                        const discountPercent = hasDiscount
-                          ? Math.round(
-                              ((deal.originalPrice! - deal.dealPrice!) /
-                                deal.originalPrice!) *
-                                100
-                            )
-                          : 0;
-                        const savingsAmount = hasDiscount
-                          ? deal.originalPrice! - deal.dealPrice!
-                          : 0;
-                        const hoursLeft = deal.expiresAt
-                          ? Math.floor(
-                              (new Date(deal.expiresAt).getTime() - nowMs) /
-                                3_600_000
-                            )
-                          : null;
-
-                        return (
-                          <div
-                            key={deal.id}
-                            className={`relative flex flex-col gap-3 px-3.5 py-3 transition sm:flex-row sm:items-center sm:justify-between sm:px-4 ${
-                              isBest
-                                ? 'bg-gradient-to-r from-emerald-50/65 via-white to-orange-50/35'
-                                : 'bg-white hover:bg-slate-50/80'
-                            }`}
-                          >
-                            {isBest && (
-                              <span
-                                className="absolute inset-y-0 left-0 w-1 bg-emerald-500"
-                                aria-hidden="true"
-                              />
-                            )}
-
-                            {/* Partner Logo + Name + Ticket Tier */}
-                            <div className="flex w-full min-w-0 flex-1 items-start gap-2.5 sm:w-auto sm:items-center sm:gap-3">
-                              <PartnerLogo
-                                slug={deal.partnerSlug}
-                                name={deal.partnerName}
-                              />
-
-                              <div className="min-w-0 flex-1">
-                                <div className="flex flex-wrap items-center gap-2">
-                                  <span className="text-sm font-extrabold text-slate-900">
-                                    {deal.partnerName}
-                                  </span>
-                                  {isBest && (
-                                    <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-2xs">
-                                      {t('bestPrice')}
-                                    </span>
-                                  )}
-                                  {hoursLeft !== null &&
-                                    hoursLeft >= 0 &&
-                                    hoursLeft < 48 && (
-                                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
-                                        {t('endsInHours', { hours: hoursLeft })}
-                                      </span>
-                                    )}
-                                  {deal.couponCode && (
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        handleCopy(deal.couponCode!)
-                                      }
-                                      className="rounded border border-dashed border-orange-400 bg-orange-50 px-2 py-0.5 font-mono text-[11px] font-bold text-orange-700 hover:bg-orange-100"
-                                    >
-                                      {copiedCode === deal.couponCode
-                                        ? t('copied')
-                                        : t('codeLabel', {
-                                            code: deal.couponCode,
-                                          })}
-                                    </button>
-                                  )}
-                                </div>
-
-                                <p className="mt-0.5 line-clamp-2 text-xs text-slate-600 sm:truncate">
-                                  <span className="font-semibold text-slate-700">
-                                    {decodeText(deal.ticketTierName)}
-                                  </span>
-                                  {deal.dealSummary
-                                    ? ` \u2022 ${decodeText(deal.dealSummary)}`
-                                    : ''}
-                                </p>
-                              </div>
-                            </div>
-
-                            {/* Highlighted Discounted Price + Redirect CTA */}
-                            <div className="flex w-full items-center justify-between gap-3 border-t border-slate-100 pt-2.5 sm:w-auto sm:justify-end sm:border-t-0 sm:pt-0">
-                              <div className="text-left sm:text-right">
-                                {hasDiscount && (
-                                  <div className="mb-0.5 flex flex-wrap items-center justify-end gap-1.5">
-                                    <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
-                                      {discountPercent > 0
-                                        ? `SAVE ${formatPrice(savingsAmount, deal.currency)} \u2022 ${discountPercent}% OFF`
-                                        : `SAVE ${formatPrice(savingsAmount, deal.currency)}`}
-                                    </span>
-                                    <span className="text-xs font-medium text-slate-400 line-through">
-                                      {formatPrice(
-                                        deal.originalPrice!,
-                                        deal.currency
-                                      )}
-                                    </span>
-                                  </div>
-                                )}
-
-                                {hasPrice ? (
-                                  <>
-                                    <div
-                                      className={`inline-flex items-baseline rounded-lg px-2 py-0.5 text-lg font-black tracking-tight tabular-nums ${
-                                        hasDiscount || isBest
-                                          ? 'bg-emerald-50/90 text-emerald-700 ring-1 ring-inset ring-emerald-200/80'
-                                          : 'text-slate-900'
-                                      }`}
-                                    >
-                                      {formatPrice(
-                                        deal.dealPrice!,
-                                        deal.currency
-                                      )}
-                                    </div>
-                                    {deal.currency.toUpperCase() !==
-                                      currency && (
-                                      <div className="mt-0.5 text-[10px] font-medium text-slate-400">
-                                        {deal.currency.toUpperCase()}{' '}
-                                        {deal.dealPrice!.toFixed(2)}{' '}
-                                        {'\u2022'} Est. {currency}
-                                      </div>
-                                    )}
-                                  </>
-                                ) : (
-                                  <>
-                                    <div className="inline-flex items-center rounded-lg bg-teal-50/90 px-2.5 py-1 text-xs font-extrabold text-teal-800 ring-1 ring-inset ring-teal-200/80">
-                                      Check Live Price
-                                    </div>
-                                    <div className="mt-0.5 text-[10px] font-medium text-slate-400">
-                                      Live partner rate
-                                    </div>
-                                  </>
-                                )}
-                              </div>
-                              <a
-                                href={`/go/${deal.offerId}?attraction=${encodeURIComponent(attraction.slug)}`}
-                                target="_blank"
-                                rel="noopener noreferrer sponsored"
-                                onClick={() => handlePartnerClick(deal.offerId)}
-                                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 sm:px-4 sm:py-2.5 sm:text-sm"
-                              >
-                                <span>Compare &amp; Go</span>
-                                <ArrowRight className="h-4 w-4" />
-                              </a>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
+                    ) : null}
                   </article>
 
                   {(index + 1) % 10 === 0 && (
