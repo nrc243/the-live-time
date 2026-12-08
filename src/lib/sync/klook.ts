@@ -38,7 +38,12 @@ function matchesList(value: string | null | undefined, allowed?: string[]): bool
 
 export async function syncKlookCampaigns(
   campaigns: KlookCampaignInput[]
-): Promise<{ syncedOffers: number; updatedDeals: number; clearedDeals: number }> {
+): Promise<{
+  syncedOffers: number;
+  updatedDeals: number;
+  createdDeals: number;
+  clearedDeals: number;
+}> {
   const now = new Date();
 
   const klookBrand = await db.query.brands.findFirst({
@@ -50,7 +55,11 @@ export async function syncKlookCampaigns(
   }
 
   const activeCampaigns: Array<
-    KlookCampaignInput & { normalizedCode: string; parsedExpiry: Date | null }
+    KlookCampaignInput & {
+      offerId: string;
+      normalizedCode: string;
+      parsedExpiry: Date | null;
+    }
   > = [];
 
   let syncedOffers = 0;
@@ -66,6 +75,8 @@ export async function syncKlookCampaigns(
     const candidateUrl = raw.affiliateUrl?.trim() || 'https://www.klook.com/';
     const safeUrl = await validateOutboundUrl(candidateUrl);
     const destinationUrl = safeUrl ? safeUrl.toString() : 'https://www.klook.com/';
+    const cleanTitle = raw.title?.trim() || `Klook Promo (${normalizedCode})`;
+    const cleanSummary = raw.summaryNote?.trim() || null;
 
     const existingOffer = await db.query.offers.findFirst({
       where: or(
@@ -77,13 +88,16 @@ export async function syncKlookCampaigns(
       ),
     });
 
+    let offerId: string;
+
     if (existingOffer) {
+      offerId = existingOffer.id;
       await db
         .update(offers)
         .set({
-          title: raw.title.trim() || `Klook Promo (${normalizedCode})`,
+          title: cleanTitle,
           slug,
-          description: raw.summaryNote?.trim() || null,
+          description: cleanSummary,
           couponCode: normalizedCode,
           destinationUrl,
           sourceNetwork: 'klook',
@@ -96,55 +110,118 @@ export async function syncKlookCampaigns(
         })
         .where(eq(offers.id, existingOffer.id));
     } else {
-      await db.insert(offers).values({
-        title: raw.title.trim() || `Klook Promo (${normalizedCode})`,
-        slug,
-        description: raw.summaryNote?.trim() || null,
-        couponCode: normalizedCode,
-        destinationUrl,
-        brandId: klookBrand.id,
-        sourceNetwork: 'klook',
-        externalOfferId: slug,
-        isVerified: true,
-        isActive: !isExpired,
-        firstSeenAt: now,
-        lastVerifiedAt: now,
-        expiresAt: parsedExpiry,
+      const [inserted] = await db
+        .insert(offers)
+        .values({
+          title: cleanTitle,
+          slug,
+          description: cleanSummary,
+          couponCode: normalizedCode,
+          destinationUrl,
+          brandId: klookBrand.id,
+          sourceNetwork: 'klook',
+          externalOfferId: slug,
+          isVerified: true,
+          isActive: !isExpired,
+          firstSeenAt: now,
+          lastVerifiedAt: now,
+          expiresAt: parsedExpiry,
+        })
+        .returning({ id: offers.id });
+      offerId = inserted.id;
+    }
+
+    syncedOffers += 1;
+
+    if (!isExpired) {
+      activeCampaigns.push({
+        ...raw,
+        offerId,
+        normalizedCode,
+        parsedExpiry,
       });
     }
   }
 
-  // Match active Klook campaign codes to eligible Klook attraction deals
-  const klookDeals = await db
+  // Also load any existing active Klook offers from DB so saving one campaign doesn't clear others
+  const existingActiveOffers = await db
     .select({
-      dealId: attractionPartnerDeals.id,
-      currentCode: attractionPartnerDeals.couponCode,
-      currentSummary: attractionPartnerDeals.dealSummary,
-      ticketTierName: attractionPartnerDeals.ticketTierName,
-      attractionName: attractions.name,
-      city: attractions.city,
-      country: attractions.country,
-      attractionType: attractions.attractionType,
+      id: offers.id,
+      title: offers.title,
+      couponCode: offers.couponCode,
+      description: offers.description,
+      expiresAt: offers.expiresAt,
     })
-    .from(attractionPartnerDeals)
-    .innerJoin(attractions, eq(attractionPartnerDeals.attractionId, attractions.id))
+    .from(offers)
     .where(
       and(
-        eq(attractionPartnerDeals.brandId, klookBrand.id),
-        eq(attractionPartnerDeals.isActive, true)
+        eq(offers.brandId, klookBrand.id),
+        eq(offers.isActive, true),
+        isNotNull(offers.couponCode)
       )
     );
 
+  const seenCodes = new Set(activeCampaigns.map((c) => c.normalizedCode));
+  for (const row of existingActiveOffers) {
+    const code = row.couponCode?.trim().toUpperCase();
+    if (!code || seenCodes.has(code)) continue;
+    if (row.expiresAt && new Date(row.expiresAt) <= now) continue;
+    seenCodes.add(code);
+    activeCampaigns.push({
+      code,
+      title: row.title || `Klook Promo (${code})`,
+      summaryNote: row.description || undefined,
+      offerId: row.id,
+      normalizedCode: code,
+      parsedExpiry: row.expiresAt ? new Date(row.expiresAt) : null,
+    });
+  }
+
+  // Load all active attractions and existing Klook partner deals
+  const [allAttractions, existingKlookDeals] = await Promise.all([
+    db
+      .select({
+        id: attractions.id,
+        name: attractions.name,
+        city: attractions.city,
+        country: attractions.country,
+        attractionType: attractions.attractionType,
+      })
+      .from(attractions)
+      .where(eq(attractions.isActive, true)),
+    db
+      .select({
+        dealId: attractionPartnerDeals.id,
+        attractionId: attractionPartnerDeals.attractionId,
+        currentCode: attractionPartnerDeals.couponCode,
+        currentSummary: attractionPartnerDeals.dealSummary,
+        ticketTierName: attractionPartnerDeals.ticketTierName,
+      })
+      .from(attractionPartnerDeals)
+      .where(
+        and(
+          eq(attractionPartnerDeals.brandId, klookBrand.id),
+          eq(attractionPartnerDeals.isActive, true)
+        )
+      ),
+  ]);
+
+  const dealByAttractionId = new Map(
+    existingKlookDeals.map((d) => [d.attractionId, d])
+  );
+
   let updatedDeals = 0;
+  let createdDeals = 0;
   let clearedDeals = 0;
 
-  for (const deal of klookDeals) {
-    const searchableText = `${deal.attractionName} ${deal.ticketTierName}`.toLowerCase();
+  for (const attr of allAttractions) {
+    const existingDeal = dealByAttractionId.get(attr.id);
+    const searchableText = `${attr.name} ${existingDeal?.ticketTierName || ''}`.toLowerCase();
 
     const matched = activeCampaigns.find((camp) => {
-      if (!matchesList(deal.country, camp.targetCountries)) return false;
-      if (!matchesList(deal.city, camp.targetCities)) return false;
-      if (!matchesList(deal.attractionType, camp.targetCategories)) return false;
+      if (!matchesList(attr.country, camp.targetCountries)) return false;
+      if (!matchesList(attr.city, camp.targetCities)) return false;
+      if (!matchesList(attr.attractionType, camp.targetCategories)) return false;
 
       const exclusions =
         camp.excludedKeywords !== undefined
@@ -158,31 +235,53 @@ export async function syncKlookCampaigns(
     });
 
     if (matched) {
-      if (deal.currentCode !== matched.normalizedCode) {
-        await db
-          .update(attractionPartnerDeals)
-          .set({
-            couponCode: matched.normalizedCode,
-            dealSummary: matched.summaryNote?.trim() || deal.currentSummary,
-            updatedAt: now,
-          })
-          .where(eq(attractionPartnerDeals.id, deal.dealId));
-        updatedDeals += 1;
+      if (existingDeal) {
+        if (
+          existingDeal.currentCode !== matched.normalizedCode ||
+          (matched.summaryNote && existingDeal.currentSummary !== matched.summaryNote.trim())
+        ) {
+          await db
+            .update(attractionPartnerDeals)
+            .set({
+              offerId: matched.offerId,
+              couponCode: matched.normalizedCode,
+              dealSummary: matched.summaryNote?.trim() || existingDeal.currentSummary,
+              updatedAt: now,
+            })
+            .where(eq(attractionPartnerDeals.id, existingDeal.dealId));
+          updatedDeals += 1;
+        }
+      } else {
+        await db.insert(attractionPartnerDeals).values({
+          attractionId: attr.id,
+          brandId: klookBrand.id,
+          offerId: matched.offerId,
+          ticketTierName: 'Standard Admission & Activity Pass',
+          dealPrice: '0',
+          currency: 'USD',
+          couponCode: matched.normalizedCode,
+          dealSummary:
+            matched.summaryNote?.trim() ||
+            matched.title ||
+            'Apply Klook promo code at checkout',
+          isActive: true,
+          updatedAt: now,
+        });
+        createdDeals += 1;
       }
-    } else if (deal.currentCode) {
-      // Clear codes that no longer match an active campaign
+    } else if (existingDeal?.currentCode) {
       await db
         .update(attractionPartnerDeals)
         .set({
           couponCode: null,
           updatedAt: now,
         })
-        .where(eq(attractionPartnerDeals.id, deal.dealId));
+        .where(eq(attractionPartnerDeals.id, existingDeal.dealId));
       clearedDeals += 1;
     }
   }
 
-  return { syncedOffers, updatedDeals, clearedDeals };
+  return { syncedOffers, updatedDeals, createdDeals, clearedDeals };
 }
 
 export async function getActiveKlookCampaigns() {
@@ -242,9 +341,6 @@ export async function revokeKlookCampaignCode(code: string): Promise<void> {
     );
 }
 
-/**
- * Optional automated feed sync for cron (`mode=fast`) once KLOOK_FEED_URL is added to .env
- */
 export async function pullSyncKlookFeed(): Promise<{
   syncedOffers: number;
   updatedDeals: number;
@@ -274,6 +370,6 @@ export async function pullSyncKlookFeed(): Promise<{
   const result = await syncKlookCampaigns(list);
   return {
     syncedOffers: result.syncedOffers,
-    updatedDeals: result.updatedDeals,
+    updatedDeals: result.updatedDeals + result.createdDeals,
   };
 }
