@@ -1,31 +1,58 @@
-name: The Live Time - Automated Deal & Catalog Sync
+name: Periodic Affiliate & Deals Sync
+
 on:
   schedule:
-    # Every 6 hours (4x/day): Cuelinks + LinkMyDeals incremental + 5 rotating Viator cities
-    - cron: '15 */6 * * *'
-    # Twice daily (every 12 hours): Feedico Free-tier sync
-    - cron: '45 */12 * * *'
-    # Weekly Sunday 03:00 UTC: Full LinkMyDeals reconciliation
-    - cron: '0 3 * * 0'
+    # Runs every 2 hours (12 runs/day -> ~2-3 runs/provider/day across 5 round-robin slices)
+    - cron: '0 */2 * * *'
   workflow_dispatch:
+    inputs:
+      provider:
+        description: 'Optional provider override (leave blank for automatic round-robin)'
+        required: false
+        default: ''
+        type: choice
+        options:
+          - ''
+          - feedico
+          - cuelinks_cat
+          - cuelinks_search
+          - linkmydeals
+          - viator
+
+concurrency:
+  group: sync-deals-production
+  cancel-in-progress: false
 
 jobs:
-  sync:
+  sync-slice:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
-      - name: Determine Sync Mode
-        id: mode
+      - name: Trigger round-robin sync slice on thelivetime.com
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          PROVIDER_OVERRIDE: ${{ github.event.inputs.provider }}
         run: |
-          if [ "${{ github.event.schedule }}" = "45 */12 * * *" ]; then
-            echo "endpoint=https://thelivetime.com/api/cron/sync-deals?mode=feedico" >> $GITHUB_OUTPUT
-          elif [ "${{ github.event.schedule }}" = "0 3 * * 0" ]; then
-            echo "endpoint=https://thelivetime.com/api/cron/sync-deals?mode=coupons&full=1" >> $GITHUB_OUTPUT
-          else
-            echo "endpoint=https://thelivetime.com/api/cron/sync-deals?mode=fast" >> $GITHUB_OUTPUT
+          if [ -z "$CRON_SECRET" ]; then
+            echo "ERROR: CRON_SECRET repository secret is not set."
+            exit 1
           fi
 
-      - name: Execute Sync
-        run: |
-          curl --fail --silent --show-error --max-time 60 \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
-            "${{ steps.mode.outputs.endpoint }}"
+          URL="https://thelivetime.com/api/cron/sync-deals"
+          if [ -n "$PROVIDER_OVERRIDE" ]; then
+            URL="${URL}?provider=${PROVIDER_OVERRIDE}"
+          fi
+
+          HTTP_STATUS=$(curl -sS -w "%{http_code}" -o /tmp/sync_response.json \
+            --max-time 45 \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Accept: application/json" \
+            "$URL")
+
+          cat /tmp/sync_response.json
+          echo ""
+          echo "HTTP Status: ${HTTP_STATUS}"
+
+          if [ "$HTTP_STATUS" -ge 400 ]; then
+            exit 1
+          fi

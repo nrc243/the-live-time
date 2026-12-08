@@ -11,6 +11,7 @@ export function AdminNavBar({ locale }: { locale: string }) {
     { href: `/${locale}/admin/aviation`, label: 'Aviation CMS', exact: false },
     { href: `/${locale}/admin/picks`, label: 'Affiliate Picks', exact: false },
     { href: `/${locale}/admin/klook`, label: 'Klook Campaigns', exact: false },
+    { href: `/${locale}/admin/attractions`, label: 'Attractions', exact: false },
   ];
 
   return (

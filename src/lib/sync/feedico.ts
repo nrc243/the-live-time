@@ -1,543 +1,505 @@
-import { sanitizePlainText, validateOutboundUrl } from '@/lib/security';
+import { resolveCardsSupabaseConfig } from '@/lib/data/credit-cards';
 
-const DEFAULT_FEEDICO_URL = 'https://api.feedico.com/v1/offers';
-
-export interface FeedicoSyncOptions {
+export interface FeedicoPullOptions {
   page?: number;
   limit?: number;
   updatedSinceUnix?: number;
   includeAllCategories?: boolean;
 }
 
-export interface FeedicoSyncSummary {
-  fetched: number;
-  matched: number;
+export interface FeedicoPullSummary {
   offersSynced: number;
   offersDeactivated: number;
   cardOffersSynced: number;
-  skippedUnapprovedDomain: number;
 }
 
-interface RawFeedicoOffer {
-  id?: string | number;
-  offer_id?: string | number;
-  merchant?: string;
-  store?: string;
-  brand?: string;
-  merchant_domain?: string;
-  domain?: string;
-  title?: string;
-  description?: string;
-  terms?: string;
-  code?: string | null;
-  coupon_code?: string | null;
-  url?: string;
-  affiliate_url?: string;
-  tracking_url?: string;
-  deep_link?: string;
-  status?: string;
-  end_date?: string | null;
-  expires_at?: string | null;
-  category?: string;
-  categories?: string | string[];
-  goUrl?: string;
-  go_url?: string;
+export interface FeedicoSyncOptions {
+  endpoint?: 'coupons' | 'products' | 'both';
+  limit?: number;
+  maxPages?: number;
 }
 
-interface SupabaseRestConfig {
-  url: string;
-  key: string;
+export interface FeedicoSyncSummary {
+  ok: boolean;
+  couponsFetched: number;
+  couponsUpserted: number;
+  productsFetched: number;
+  productsUpserted: number;
+  pagesProcessed: number;
+  errors: string[];
 }
 
-const TRAVEL_KEYWORDS = [
-  'klook',
-  'thrillophilia',
-  'headout',
-  'tiqets',
-  'viator',
-  'getyourguide',
-  'makemytrip',
-  'easemytrip',
-  'cleartrip',
-  'goibibo',
-  'yatra',
-  'agoda',
-  'booking.com',
-  'ixigo',
-  'bookmyshow',
-  'attraction',
-  'theme park',
-  'museum',
-  'sightseeing',
-  'tour',
-  'activity',
-  'activities',
-  'travel',
-];
+function resolveFeedicoBaseUrl(): string {
+  const raw = (process.env.FEEDICO_API_BASE_URL || '').trim();
+  const base = (raw || 'https://partner.feedico.io').replace(/\/+$/, '');
+  return base.replace(/\/api$/i, '');
+}
 
-const PARTNER_ALIAS_MAP: Record<
-  string,
-  { slug: string; name: string; domain: string }
-> = {
-  klook: { slug: 'klook', name: 'Klook', domain: 'klook.com' },
-  tiqets: { slug: 'tiqets', name: 'Tiqets', domain: 'tiqets.com' },
-  viator: { slug: 'viator', name: 'Viator', domain: 'viator.com' },
-  getyourguide: {
-    slug: 'getyourguide',
-    name: 'GetYourGuide',
-    domain: 'getyourguide.com',
-  },
-  thrillophilia: {
-    slug: 'thrillophilia',
-    name: 'Thrillophilia',
-    domain: 'thrillophilia.com',
-  },
-  headout: { slug: 'headout', name: 'Headout', domain: 'headout.com' },
-  makemytrip: {
-    slug: 'makemytrip',
-    name: 'MakeMyTrip',
-    domain: 'makemytrip.com',
-  },
-  easemytrip: {
-    slug: 'easemytrip',
-    name: 'EaseMyTrip',
-    domain: 'easemytrip.com',
-  },
-  cleartrip: { slug: 'cleartrip', name: 'Cleartrip', domain: 'cleartrip.com' },
-  goibibo: { slug: 'goibibo', name: 'Goibibo', domain: 'goibibo.com' },
-  yatra: { slug: 'yatra', name: 'Yatra', domain: 'yatra.com' },
-  bookmyshow: {
-    slug: 'bookmyshow',
-    name: 'BookMyShow',
-    domain: 'bookmyshow.com',
-  },
-};
+function buildPartnerCatalogUrl(resource: 'coupons' | 'products'): string {
+  return `${resolveFeedicoBaseUrl()}/api/catalog/${resource}`;
+}
 
-const BANK_PATTERNS: Array<{
-  pattern: RegExp;
-  label: string;
-  cardType: 'credit' | 'debit' | 'credit_or_debit';
-}> = [
-  { pattern: /\bhdfc\b/i, label: 'HDFC Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bicici\b/i, label: 'ICICI Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bsbi\b/i, label: 'SBI Card', cardType: 'credit' },
-  { pattern: /\baxis\b/i, label: 'Axis Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\b(amex|american express)\b/i, label: 'American Express Cards', cardType: 'credit' },
-  { pattern: /\bidfc\b/i, label: 'IDFC FIRST Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bau\s*(bank|small finance|ixigo)\b/i, label: 'AU Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bindusind\b/i, label: 'IndusInd Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\brbl\b/i, label: 'RBL Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bfederal\b/i, label: 'Federal Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bkotak\b/i, label: 'Kotak Mahindra Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\byes\s*bank\b/i, label: 'Yes Bank Cards', cardType: 'credit_or_debit' },
-  { pattern: /\brupay\b/i, label: 'RuPay Credit/Debit Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bvisa\b/i, label: 'Visa Cards', cardType: 'credit_or_debit' },
-  { pattern: /\bmastercard\b/i, label: 'Mastercard', cardType: 'credit_or_debit' },
-];
-
-function resolveSupabaseRestConfig(): SupabaseRestConfig {
-  const explicit =
-    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  let url = '';
-  if (explicit) {
-    url = explicit.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
-  } else {
-    const dbUrl = process.env.DATABASE_URL || '';
-    const match = dbUrl.match(/postgres\.([a-z0-9]+)/i);
-    if (match?.[1]) {
-      url = `https://${match[1]}.supabase.co`;
-    }
+function getFeedicoKey(): string {
+  const key = process.env.FEEDICO_API_KEY?.trim();
+  if (!key) {
+    throw new Error('FEEDICO_API_KEY is not configured in environment');
   }
-
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_SECRET_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    '';
-
-  if (!url || !key) {
-    throw new Error('Supabase URL or API key is missing in environment');
-  }
-
-  return { url, key };
+  return key;
 }
 
-async function sbRequest<T>(
-  sb: SupabaseRestConfig,
-  path: string,
-  init: RequestInit = {}
-): Promise<T> {
-  const res = await fetch(`${sb.url}/rest/v1/${path}`, {
-    ...init,
-    headers: {
-      apikey: sb.key,
-      Authorization: `Bearer ${sb.key}`,
-      'Content-Type': 'application/json',
-      ...(init.headers || {}),
-    },
-    cache: 'no-store',
-  });
-
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new Error(
-      `Supabase PostgREST ${init.method || 'GET'} ${path} failed (${res.status}): ${body.slice(0, 240)}`
-    );
-  }
-
-  const text = await res.text();
-  return (text ? JSON.parse(text) : null) as T;
-}
-
-function toSlug(text: string): string {
-  return text
+function toSlug(raw: string, fallbackPrefix: string): string {
+  const clean = raw
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
+    .replace(/(^-|-$)/g, '')
+    .slice(0, 110);
+  return clean || `${fallbackPrefix}-${Date.now()}`;
 }
 
-function normalizeMerchant(rawMerchant: string, rawDomain?: string) {
-  const domainSource = (rawDomain || rawMerchant)
-    .toLowerCase()
-    .replace(/^https?:\/\//, '')
-    .replace(/^www\./, '')
-    .split('/')[0]
-    .trim();
-
-  const brandBase = domainSource.includes('.')
-    ? domainSource.split('.')[0]
-    : toSlug(rawMerchant);
-
-  if (PARTNER_ALIAS_MAP[brandBase]) {
-    return PARTNER_ALIAS_MAP[brandBase];
+function safeHttps(raw: unknown): string | null {
+  if (!raw || typeof raw !== 'string') return null;
+  try {
+    const u = new URL(raw.trim());
+    if (u.protocol !== 'https:' || u.username || u.password) return null;
+    return u.toString();
+  } catch {
+    return null;
   }
-
-  const displayName =
-    rawMerchant && !rawMerchant.includes('.')
-      ? sanitizePlainText(rawMerchant)
-      : brandBase.charAt(0).toUpperCase() + brandBase.slice(1);
-
-  return {
-    slug: toSlug(brandBase),
-    name: displayName,
-    domain: domainSource.includes('.') ? domainSource : `${brandBase}.com`,
-  };
 }
 
-function isTravelOffer(item: RawFeedicoOffer): boolean {
-  const cats = Array.isArray(item.categories)
-    ? item.categories.join(' ')
-    : item.categories || item.category || '';
-
-  const haystack =
-    `${item.merchant || ''} ${item.store || ''} ${item.brand || ''} ${item.title || ''} ${item.description || ''} ${cats}`.toLowerCase();
-
-  return TRAVEL_KEYWORDS.some((kw) => haystack.includes(kw));
-}
-
-function detectBankOffer(text: string) {
-  for (const entry of BANK_PATTERNS) {
-    if (entry.pattern.test(text)) {
-      return entry;
-    }
+function parseNumericPrice(raw: unknown): number | null {
+  if (typeof raw === 'number' && Number.isFinite(raw) && raw > 0) return raw;
+  if (typeof raw === 'string') {
+    const cleaned = raw.replace(/[^0-9.]/g, '');
+    if (!cleaned) return null;
+    const num = Number(cleaned);
+    return Number.isFinite(num) && num > 0 ? num : null;
   }
   return null;
 }
 
-function extractMinSpendNote(text: string): string | null {
-  const match = text.match(
-    /(?:min(?:imum)?\.?\s*(?:spend|booking|transaction|order)\s*(?:of|:)?\s*(?:rs\.?|inr|\u20b9|\$)\s*[\d,]+)/i
-  );
-  return match ? match[0].trim() : null;
+function extractRecords(
+  payload: unknown,
+  keys: string[]
+): Array<Record<string, unknown>> {
+  if (Array.isArray(payload)) {
+    return payload.filter((x): x is Record<string, unknown> =>
+      Boolean(x && typeof x === 'object')
+    );
+  }
+  if (!payload || typeof payload !== 'object') return [];
+  const rec = payload as Record<string, unknown>;
+  for (const k of keys) {
+    if (Array.isArray(rec[k])) {
+      return (rec[k] as unknown[]).filter((x): x is Record<string, unknown> =>
+        Boolean(x && typeof x === 'object')
+      );
+    }
+  }
+  return [];
 }
 
-export async function pullSyncFeedicoOffers(
-  options: FeedicoSyncOptions = {}
-): Promise<FeedicoSyncSummary> {
-  const apiKey = process.env.FEEDICO_API_KEY?.trim();
-  if (!apiKey) {
-    throw new Error(
-      'FEEDICO_API_KEY is not configured in environment variables'
-    );
-  }
-
-  const sb = resolveSupabaseRestConfig();
-  const baseUrl = (
-    process.env.FEEDICO_API_BASE_URL || DEFAULT_FEEDICO_URL
-  ).trim();
-
-  const url = new URL(baseUrl);
-  url.searchParams.set('api_key', apiKey);
-  url.searchParams.set('format', 'json');
-  if (options.page) {
-    url.searchParams.set('page', String(options.page));
-  }
-  if (options.limit) {
-    url.searchParams.set('limit', String(Math.min(options.limit, 250)));
-  }
-  if (options.updatedSinceUnix) {
-    url.searchParams.set('updated_since', String(options.updatedSinceUnix));
-  }
-
-  const response = await fetch(url.toString(), {
-    method: 'GET',
+async function fetchFeedicoPage(
+  apiKey: string,
+  resource: 'coupons' | 'products',
+  bodyPayload: Record<string, unknown>
+): Promise<{ records: Array<Record<string, unknown>>; hasMore: boolean }> {
+  const url = buildPartnerCatalogUrl(resource);
+  const res = await fetch(url, {
+    method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
-      'X-API-Key': apiKey,
+      'Content-Type': 'application/json',
       Accept: 'application/json',
     },
-    cache: 'no-store',
+    body: JSON.stringify(bodyPayload),
+    signal: AbortSignal.timeout(15000),
   });
 
-  if (!response.ok) {
-    const errText = await response.text().catch(() => '');
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
     throw new Error(
-      `Feedico API returned HTTP ${response.status}: ${errText.slice(0, 200)}`
+      `Feedico ${resource} (${url}) failed (${res.status}): ${errText.slice(0, 240)}`
     );
   }
 
-  const rawText = await response.text(); if (rawText.trimStart().startsWith("<")) { throw new Error("Feedico endpoint returned HTML instead of JSON (API feed not active yet)"); } const payload = JSON.parse(rawText) as {
-    status?: boolean | string;
-    error?: string;
-    message?: string;
-    data?: RawFeedicoOffer[];
-    offers?: RawFeedicoOffer[];
-    coupons?: RawFeedicoOffer[];
-  };
-
-  if (payload.status === false || payload.status === 'error') {
-    throw new Error(
-      `Feedico API error: ${payload.error || payload.message || 'Unknown error'}`
-    );
-  }
-
-  const rawList: RawFeedicoOffer[] = Array.isArray(payload.offers)
-    ? payload.offers
-    : Array.isArray(payload.data)
-      ? payload.data
-      : Array.isArray(payload.coupons)
-        ? payload.coupons
-        : [];
-
-  let matched = 0;
-  let offersSynced = 0;
-  let offersDeactivated = 0;
-  let cardOffersSynced = 0;
-  let skippedUnapprovedDomain = 0;
-  const brandCache = new Map<string, string>();
-
-  for (const raw of rawList) {
-    const rawId = raw.id ?? raw.offer_id;
-    if (!rawId || !raw.title) continue;
-
-    const externalOfferId = `feedico_${String(rawId)}`;
-    const statusLower = (raw.status || '').toLowerCase();
-
-    // Deactivate expired or suspended offers
-    if (
-      statusLower === 'suspended' ||
-      statusLower === 'expired' ||
-      statusLower === 'inactive'
-    ) {
-      const deactivated = await sbRequest<Array<{ id: string }>>(
-        sb,
-        `offers?source_network=eq.feedico&external_offer_id=eq.${encodeURIComponent(externalOfferId)}&is_active=eq.true&select=id`,
-        {
-          method: 'PATCH',
-          headers: { Prefer: 'return=representation' },
-          body: JSON.stringify({
-            is_active: false,
-            updated_at: new Date().toISOString(),
-          }),
-        }
-      );
-
-      if (Array.isArray(deactivated) && deactivated.length > 0) {
-        offersDeactivated += deactivated.length;
-      }
-      continue;
-    }
-
-    if (!options.includeAllCategories && !isTravelOffer(raw)) continue;
-    matched++;
-
-    const partner = normalizeMerchant(
-      raw.merchant || raw.store || raw.brand || 'partner',
-      raw.merchant_domain || raw.domain
-    );
-
-    const cleanTitle = sanitizePlainText(raw.title);
-    const cleanDesc = sanitizePlainText(raw.description || raw.terms || '');
-    const rawCode = raw.code || raw.coupon_code || null;
-    const cleanCode = rawCode
-      ? sanitizePlainText(rawCode).toUpperCase()
-      : null;
-
-    const candidateUrl =
-      raw.goUrl ||
-      raw.go_url ||
-      raw.affiliate_url ||
-      raw.tracking_url ||
-      raw.deep_link ||
-      raw.url ||
-      '';
-    if (!candidateUrl) continue;
-
-    // Validate HTTPS + allowed_domains before persisting
-    const safeUrl = await validateOutboundUrl(candidateUrl);
-    if (!safeUrl) {
-      skippedUnapprovedDomain++;
-      continue;
-    }
-
-    const expiryRaw = raw.end_date || raw.expires_at;
-    const parsedExpiry = expiryRaw ? new Date(expiryRaw) : null;
-    const validExpiry =
-      parsedExpiry && !Number.isNaN(parsedExpiry.getTime())
-        ? parsedExpiry
+  const json = await res.json();
+  const preferredKeys =
+    resource === 'coupons'
+      ? ['coupons', 'items', 'data', 'results']
+      : ['products', 'items', 'data', 'results'];
+  const records = extractRecords(json, preferredKeys);
+  const recObj =
+    json && typeof json === 'object' ? (json as Record<string, unknown>) : {};
+  const meta =
+    recObj.meta && typeof recObj.meta === 'object'
+      ? (recObj.meta as Record<string, unknown>)
+      : recObj.pagination && typeof recObj.pagination === 'object'
+        ? (recObj.pagination as Record<string, unknown>)
         : null;
 
-    // 1. Resolve or upsert canonical partner brand
-    let brandId = brandCache.get(partner.slug);
-    if (!brandId) {
-      const existingBrands = await sbRequest<Array<{ id: string }>>(
-        sb,
-        `brands?slug=eq.${encodeURIComponent(partner.slug)}&select=id&limit=1`
-      );
-      if (existingBrands?.[0]?.id) {
-        brandId = existingBrands[0].id;
-      } else {
-        const createdBrands = await sbRequest<Array<{ id: string }>>(
-          sb,
-          'brands?on_conflict=slug&select=id',
-          {
-            method: 'POST',
-            headers: {
-              Prefer: 'resolution=merge-duplicates,return=representation',
-            },
-            body: JSON.stringify([
-              {
-                name: partner.name,
-                slug: partner.slug,
-                domain: partner.domain,
-                brand_type: 'merchant',
-              },
-            ]),
-          }
-        );
-        brandId = createdBrands?.[0]?.id;
-      }
+  const limit = Number(bodyPayload.limit ?? 10);
+  const hasMore =
+    Boolean(
+      recObj.hasMore ?? recObj.has_more ?? meta?.hasMore ?? meta?.has_more
+    ) || records.length >= limit;
 
-      if (!brandId) {
-        throw new Error(`Failed to resolve brand ID for slug: ${partner.slug}`);
-      }
-      brandCache.set(partner.slug, brandId);
+  return { records, hasMore };
+}
+
+async function resolveDefaultBrandId(
+  url: string,
+  key: string
+): Promise<string | null> {
+  const res = await fetch(
+    `${url}/rest/v1/brands?is_active=eq.true&select=id,slug&limit=1`,
+    {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      cache: 'no-store',
     }
+  );
+  if (!res.ok) return null;
+  const rows = (await res.json()) as Array<{ id: string }>;
+  return rows[0]?.id ?? null;
+}
 
-    // 2. Upsert into offers table
-    const existingOffers = await sbRequest<Array<{ id: string }>>(
-      sb,
-      `offers?source_network=eq.feedico&external_offer_id=eq.${encodeURIComponent(externalOfferId)}&select=id&limit=1`
-    );
+function detectBankOrNetwork(text: string): string | null {
+  const banks = [
+    'HDFC Bank',
+    'ICICI Bank',
+    'SBI Card',
+    'Axis Bank',
+    'American Express',
+    'IDFC FIRST',
+    'AU Bank',
+    'IndusInd',
+    'Kotak',
+    'HSBC',
+    'Standard Chartered',
+    'RBL Bank',
+    'YES Bank',
+    'RuPay',
+    'Visa',
+    'Mastercard',
+  ];
+  const lower = text.toLowerCase();
+  for (const bank of banks) {
+    if (lower.includes(bank.toLowerCase())) return bank;
+  }
+  return null;
+}
 
-    const nowIso = new Date().toISOString();
-    const expiryIso = validExpiry ? validExpiry.toISOString() : null;
+async function upsertOfferFromFeedico(
+  sbUrl: string,
+  sbKey: string,
+  defaultBrandId: string | null,
+  item: Record<string, unknown>
+): Promise<{ synced: boolean; deactivated: boolean; cardOfferSynced: boolean }> {
+  const merchant = String(item.merchantName || item.merchant || '').trim();
+  const rawTitle = String(
+    item.title || item.name || item.offerTitle || 'Feedico Deal'
+  ).trim();
+  const displayTitle = merchant && !rawTitle.toLowerCase().includes(merchant.toLowerCase())
+    ? `${merchant}: ${rawTitle}`
+    : rawTitle;
+  const code =
+    String(item.code || item.couponCode || item.coupon_code || '')
+      .trim()
+      .toUpperCase() || null;
+  const extId = String(item.id || item.goSlug || item.uuid || code || rawTitle).trim();
+  const slug = toSlug(`feedico-${extId}`, 'feedico-offer');
+  const destUrl =
+    safeHttps(item.goUrl) ||
+    safeHttps(item.go_url) ||
+    safeHttps(item.websiteUrl) ||
+    safeHttps(item.url) ||
+    'https://partner.feedico.io';
 
-    if (!existingOffers?.[0]?.id) {
-      await sbRequest<null>(sb, 'offers', {
-        method: 'POST',
-        headers: { Prefer: 'return=minimal' },
-        body: JSON.stringify([
-          {
-            title: cleanTitle,
-            slug: `fdo-${partner.slug}-${String(rawId)}`,
-            description: cleanDesc || null,
-            offer_type: cleanCode ? 'coupon' : 'deal',
-            coupon_code: cleanCode,
-            destination_url: safeUrl.toString(),
-            brand_id: brandId,
-            source_network: 'feedico',
-            external_offer_id: externalOfferId,
-            expires_at: expiryIso,
-            is_verified: true,
-            is_active: true,
-          },
-        ]),
-      });
-    } else {
-      await sbRequest<null>(
-        sb,
-        `offers?id=eq.${encodeURIComponent(String(existingOffers[0].id))}`,
+  const nowIso = new Date().toISOString();
+  const expiresRaw = item.endsAt || item.expiresAt || item.expires_at || null;
+  const parsedExpiry =
+    expiresRaw && !Number.isNaN(new Date(String(expiresRaw)).getTime())
+      ? new Date(String(expiresRaw))
+      : null;
+  const isExpired = parsedExpiry !== null && parsedExpiry.getTime() <= Date.now();
+  const statusStr = String(item.status || '').toLowerCase();
+  const isDeactivated =
+    isExpired || statusStr === 'inactive' || statusStr === 'expired';
+
+  const descriptionParts = [
+    item.description ? String(item.description).trim() : '',
+    item.terms ? `Terms: ${String(item.terms).trim()}` : '',
+  ].filter(Boolean);
+
+  const row: Record<string, unknown> = {
+    title: displayTitle.slice(0, 240),
+    slug,
+    description: descriptionParts.length ? descriptionParts.join(' • ').slice(0, 1000) : null,
+    coupon_code: code,
+    destination_url: destUrl,
+    source_network: 'feedico',
+    external_offer_id: extId.slice(0, 180),
+    is_verified: true,
+    is_active: !isDeactivated,
+    last_verified_at: nowIso,
+    expires_at: parsedExpiry ? parsedExpiry.toISOString() : null,
+    updated_at: nowIso,
+  };
+  if (defaultBrandId) {
+    row.brand_id = defaultBrandId;
+  }
+
+  const res = await fetch(`${sbUrl}/rest/v1/offers?on_conflict=slug`, {
+    method: 'POST',
+    headers: {
+      apikey: sbKey,
+      Authorization: `Bearer ${sbKey}`,
+      'Content-Type': 'application/json',
+      Prefer: 'resolution=merge-duplicates,return=minimal',
+    },
+    body: JSON.stringify([row]),
+  });
+
+  let cardOfferSynced = false;
+  const bank = detectBankOrNetwork(
+    `${displayTitle} ${String(item.description || '')}`
+  );
+  if (res.ok && !isDeactivated && bank && defaultBrandId) {
+    const cardRes = await fetch(`${sbUrl}/rest/v1/card_bank_offers`, {
+      method: 'POST',
+      headers: {
+        apikey: sbKey,
+        Authorization: `Bearer ${sbKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify([
         {
-          method: 'PATCH',
-          headers: { Prefer: 'return=minimal' },
-          body: JSON.stringify({
-            title: cleanTitle,
-            description: cleanDesc || null,
-            coupon_code: cleanCode,
-            destination_url: safeUrl.toString(),
-            expires_at: expiryIso,
-            is_active: true,
-            last_verified_at: nowIso,
-            updated_at: nowIso,
-          }),
-        }
-      );
-    }
-
-    offersSynced++;
-
-    // 3. Attach detected bank/card discounts to card_bank_offers
-    const bankMatch = detectBankOffer(`${cleanTitle} ${cleanDesc}`);
-    if (bankMatch) {
-      const minSpendNote = extractMinSpendNote(`${cleanTitle} ${cleanDesc}`);
-      const existingCardOffers = await sbRequest<Array<{ id: string }>>(
-        sb,
-        `card_bank_offers?partner_brand_id=eq.${encodeURIComponent(String(brandId))}&bank_or_network=eq.${encodeURIComponent(bankMatch.label)}&offer_headline=eq.${encodeURIComponent(cleanTitle)}&select=id&limit=1`
-      );
-
-      if (!existingCardOffers?.[0]?.id) {
-        await sbRequest<null>(sb, 'card_bank_offers', {
-          method: 'POST',
-          headers: { Prefer: 'return=minimal' },
-          body: JSON.stringify([
-            {
-              partner_brand_id: brandId,
-              bank_or_network: bankMatch.label,
-              card_type: bankMatch.cardType,
-              offer_headline: cleanTitle,
-              promo_code: cleanCode,
-              min_spend_note: minSpendNote,
-              is_active: true,
-            },
-          ]),
-        });
-      } else {
-        await sbRequest<null>(
-          sb,
-          `card_bank_offers?id=eq.${encodeURIComponent(String(existingCardOffers[0].id))}`,
-          {
-            method: 'PATCH',
-            headers: { Prefer: 'return=minimal' },
-            body: JSON.stringify({
-              promo_code: cleanCode,
-              min_spend_note: minSpendNote,
-              is_active: true,
-            }),
-          }
-        );
-      }
-
-      cardOffersSynced++;
-    }
+          partner_brand_id: defaultBrandId,
+          bank_or_network: bank,
+          offer_headline: displayTitle.slice(0, 220),
+          promo_code: code,
+          min_spend_note: item.minOrder ? `Min order: ${String(item.minOrder)}` : null,
+          is_active: true,
+          first_seen_at: nowIso,
+          expires_at: parsedExpiry ? parsedExpiry.toISOString() : null,
+        },
+      ]),
+    });
+    cardOfferSynced = cardRes.ok;
   }
 
   return {
-    fetched: rawList.length,
-    matched,
-    offersSynced,
-    offersDeactivated,
-    cardOffersSynced,
-    skippedUnapprovedDomain,
+    synced: res.ok && !isDeactivated,
+    deactivated: res.ok && isDeactivated,
+    cardOfferSynced,
   };
+}
+
+async function upsertProductPickFromFeedico(
+  sbUrl: string,
+  sbKey: string,
+  item: Record<string, unknown>
+): Promise<boolean> {
+  const title = String(item.title || item.name || '').trim();
+  if (!title) return false;
+
+  const numericPrice = parseNumericPrice(
+    item.price ?? item.salePrice ?? item.sale_price ?? item.amount
+  );
+  const currency = String(item.currency || 'INR').toUpperCase().slice(0, 8);
+  const destUrl =
+    safeHttps(item.goUrl) ||
+    safeHttps(item.go_url) ||
+    safeHttps(item.websiteUrl) ||
+    safeHttps(item.url) ||
+    'https://partner.feedico.io';
+  const imgUrl =
+    safeHttps(item.imageUrl) ||
+    safeHttps(item.image_url) ||
+    safeHttps(item.logoUrl) ||
+    safeHttps(item.image) ||
+    null;
+
+  const nowIso = new Date().toISOString();
+  const row: Record<string, unknown> = {
+    title: title.slice(0, 240),
+    category: String(item.category || 'General').slice(0, 80),
+    merchant_name: String(
+      item.merchantName || item.merchant || item.store || item.brand || 'Feedico'
+    ).slice(0, 120),
+    description: item.description ? String(item.description).slice(0, 1000) : null,
+    badge_text: 'Feedico',
+    price_label: numericPrice
+      ? `${currency} ${numericPrice.toLocaleString('en-IN')}`
+      : null,
+    numeric_price: numericPrice,
+    currency,
+    image_url: imgUrl,
+    destination_url: destUrl,
+    is_active: true,
+    updated_at: nowIso,
+  };
+
+  const res = await fetch(`${sbUrl}/rest/v1/affiliate_picks`, {
+    method: 'POST',
+    headers: {
+      apikey: sbKey,
+      Authorization: `Bearer ${sbKey}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal',
+    },
+    body: JSON.stringify([row]),
+  });
+
+  return res.ok;
+}
+
+async function recordSyncCheckpoint(
+  sbUrl: string,
+  sbKey: string,
+  provider: string,
+  recordsCount: number
+): Promise<void> {
+  const unixNow = Math.floor(Date.now() / 1000);
+  await fetch(`${sbUrl}/rest/v1/sync_checkpoints?on_conflict=provider`, {
+    method: 'POST',
+    headers: {
+      apikey: sbKey,
+      Authorization: `Bearer ${sbKey}`,
+      'Content-Type': 'application/json',
+      Prefer: 'resolution=merge-duplicates,return=minimal',
+    },
+    body: JSON.stringify([
+      {
+        provider,
+        last_extract_unix: unixNow,
+        last_records_count: recordsCount,
+        updated_at: new Date().toISOString(),
+      },
+    ]),
+  }).catch(() => {});
+}
+
+export async function pullSyncFeedicoOffers(
+  options: FeedicoPullOptions = {}
+): Promise<FeedicoPullSummary> {
+  const apiKey = getFeedicoKey();
+  const { url: sbUrl, key: sbKey } = resolveCardsSupabaseConfig();
+
+  const page = Math.max(1, Number(options.page ?? 1));
+  const limit = Math.min(50, Math.max(1, Number(options.limit ?? 10)));
+  const bodyPayload: Record<string, unknown> = { page, limit };
+  if (options.updatedSinceUnix) {
+    bodyPayload.updatedSince = options.updatedSinceUnix;
+  }
+
+  const { records } = await fetchFeedicoPage(
+    apiKey,
+    'coupons',
+    bodyPayload
+  );
+
+  const defaultBrandId = await resolveDefaultBrandId(sbUrl, sbKey);
+  const summary: FeedicoPullSummary = {
+    offersSynced: 0,
+    offersDeactivated: 0,
+    cardOffersSynced: 0,
+  };
+
+  for (const rec of records) {
+    const res = await upsertOfferFromFeedico(sbUrl, sbKey, defaultBrandId, rec);
+    if (res.synced) summary.offersSynced += 1;
+    if (res.deactivated) summary.offersDeactivated += 1;
+    if (res.cardOfferSynced) summary.cardOffersSynced += 1;
+  }
+
+  return summary;
+}
+
+export async function syncFeedicoBatch(
+  options: FeedicoSyncOptions = {}
+): Promise<FeedicoSyncSummary> {
+  const apiKey = getFeedicoKey();
+  const { url: sbUrl, key: sbKey } = resolveCardsSupabaseConfig();
+
+  const endpoint = options.endpoint ?? 'both';
+  const limit = Math.min(50, Math.max(1, Number(options.limit ?? 10)));
+  const maxPages = Math.min(20, Math.max(1, Number(options.maxPages ?? 1)));
+
+  const summary: FeedicoSyncSummary = {
+    ok: true,
+    couponsFetched: 0,
+    couponsUpserted: 0,
+    productsFetched: 0,
+    productsUpserted: 0,
+    pagesProcessed: 0,
+    errors: [],
+  };
+
+  const defaultBrandId = await resolveDefaultBrandId(sbUrl, sbKey);
+
+  if (endpoint === 'coupons' || endpoint === 'both') {
+    for (let page = 1; page <= maxPages; page += 1) {
+      try {
+        const { records, hasMore } = await fetchFeedicoPage(
+          apiKey,
+          'coupons',
+          { page, limit }
+        );
+        summary.pagesProcessed += 1;
+        summary.couponsFetched += records.length;
+
+        for (const rec of records) {
+          const res = await upsertOfferFromFeedico(
+            sbUrl,
+            sbKey,
+            defaultBrandId,
+            rec
+          );
+          if (res.synced) summary.couponsUpserted += 1;
+        }
+
+        if (!hasMore || records.length === 0) break;
+      } catch (err) {
+        summary.ok = false;
+        summary.errors.push(err instanceof Error ? err.message : String(err));
+        break;
+      }
+    }
+  }
+
+  if (endpoint === 'products' || endpoint === 'both') {
+    for (let page = 1; page <= maxPages; page += 1) {
+      try {
+        const { records, hasMore } = await fetchFeedicoPage(
+          apiKey,
+          'products',
+          { page, limit }
+        );
+        summary.pagesProcessed += 1;
+        summary.productsFetched += records.length;
+
+        for (const rec of records) {
+          const ok = await upsertProductPickFromFeedico(sbUrl, sbKey, rec);
+          if (ok) summary.productsUpserted += 1;
+        }
+
+        if (!hasMore || records.length === 0) break;
+      } catch (err) {
+        summary.ok = false;
+        summary.errors.push(err instanceof Error ? err.message : String(err));
+        break;
+      }
+    }
+  }
+
+  await recordSyncCheckpoint(
+    sbUrl,
+    sbKey,
+    'feedico',
+    summary.couponsUpserted + summary.productsUpserted
+  );
+
+  return summary;
 }

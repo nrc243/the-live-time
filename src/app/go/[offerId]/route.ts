@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function resolveSupabaseConfig(): { url: string; key: string } {
+function resolveSupabaseConfig(): { url: string; key: string } | null {
   const explicit =
     process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   let url = '';
@@ -24,10 +24,20 @@ function resolveSupabaseConfig(): { url: string; key: string } {
     '';
 
   if (!url || !key) {
-    throw new Error('Supabase URL or API key is missing in environment');
+    return null;
   }
 
   return { url, key };
+}
+
+function buildFallbackUrl(request: Request): URL {
+  const reqUrl = new URL(request.url);
+  const attractionSlug = (reqUrl.searchParams.get('attraction') || '').trim();
+  const target = new URL('/#compare-feed', reqUrl.origin);
+  if (attractionSlug && /^[a-z0-9-]+$/i.test(attractionSlug)) {
+    target.searchParams.set('attraction', attractionSlug);
+  }
+  return target;
 }
 
 export async function GET(
@@ -35,6 +45,7 @@ export async function GET(
   context: { params: Promise<{ offerId: string }> }
 ) {
   const { offerId } = await context.params;
+  const fallbackUrl = buildFallbackUrl(request);
 
   // Ignore Next.js link prefetch requests so counts reflect real user clicks
   const isPrefetch =
@@ -46,84 +57,95 @@ export async function GET(
   }
 
   if (!UUID_RE.test(offerId)) {
-    return NextResponse.redirect(new URL('/', request.url), 302);
+    return NextResponse.redirect(fallbackUrl, 302);
   }
 
-  const { url, key } = resolveSupabaseConfig();
+  const config = resolveSupabaseConfig();
+  if (!config) {
+    return NextResponse.redirect(fallbackUrl, 302);
+  }
+
+  const { url, key } = config;
   const headers = {
     apikey: key,
     Authorization: `Bearer ${key}`,
   };
 
-  const [offerRes, domainsRes] = await Promise.all([
-    fetch(
-      `${url}/rest/v1/offers?id=eq.${offerId}&is_active=eq.true&select=id,destination_url&limit=1`,
-      { headers, cache: 'no-store' }
-    ),
-    fetch(
-      `${url}/rest/v1/allowed_domains?is_active=eq.true&select=domain`,
-      { headers, cache: 'no-store' }
-    ),
-  ]);
-
-  if (!offerRes.ok || !domainsRes.ok) {
-    return NextResponse.redirect(new URL('/', request.url), 302);
-  }
-
-  const offers = (await offerRes.json()) as Array<{
-    id: string;
-    destination_url: string | null;
-  }>;
-  const allowedDomains = (await domainsRes.json()) as Array<{
-    domain: string | null;
-  }>;
-
-  const offer = offers[0];
-  if (!offer?.destination_url) {
-    return NextResponse.redirect(new URL('/', request.url), 302);
-  }
-
-  let parsedUrl: URL;
   try {
-    parsedUrl = new URL(offer.destination_url);
-  } catch {
-    return NextResponse.redirect(new URL('/', request.url), 302);
-  }
+    const [offerRes, domainsRes] = await Promise.all([
+      fetch(
+        `${url}/rest/v1/offers?id=eq.${offerId}&is_active=eq.true&select=id,destination_url&limit=1`,
+        { headers, cache: 'no-store' }
+      ),
+      fetch(
+        `${url}/rest/v1/allowed_domains?is_active=eq.true&select=domain`,
+        { headers, cache: 'no-store' }
+      ),
+    ]);
 
-  if (
-    parsedUrl.protocol !== 'https:' ||
-    parsedUrl.username ||
-    parsedUrl.password
-  ) {
-    return NextResponse.redirect(new URL('/', request.url), 302);
-  }
+    if (!offerRes.ok || !domainsRes.ok) {
+      return NextResponse.redirect(fallbackUrl, 302);
+    }
 
-  const host = parsedUrl.hostname.toLowerCase().replace(/\.$/, '');
-  const isAllowed = allowedDomains.some((row) => {
-    const allowed = String(row.domain || '')
-      .trim()
-      .toLowerCase()
-      .replace(/^\*\./, '')
-      .replace(/\.$/, '');
-    return allowed.length > 0 && (host === allowed || host.endsWith(`.${allowed}`));
-  });
+    const offers = (await offerRes.json()) as Array<{
+      id: string;
+      destination_url: string | null;
+    }>;
+    const allowedDomains = (await domainsRes.json()) as Array<{
+      domain: string | null;
+    }>;
 
-  if (!isAllowed) {
-    return NextResponse.redirect(new URL('/', request.url), 302);
-  }
+    const offer = offers[0];
+    if (!offer?.destination_url) {
+      return NextResponse.redirect(fallbackUrl, 302);
+    }
 
-  try {
-    await fetch(`${url}/rest/v1/rpc/increment_offer_click_count`, {
-      method: 'POST',
-      headers: {
-        ...headers,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ p_offer_id: offerId }),
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(offer.destination_url);
+    } catch {
+      return NextResponse.redirect(fallbackUrl, 302);
+    }
+
+    if (
+      parsedUrl.protocol !== 'https:' ||
+      parsedUrl.username ||
+      parsedUrl.password
+    ) {
+      return NextResponse.redirect(fallbackUrl, 302);
+    }
+
+    const host = parsedUrl.hostname.toLowerCase().replace(/\.$/, '');
+    const isAllowed = allowedDomains.some((row) => {
+      const allowed = String(row.domain || '')
+        .trim()
+        .toLowerCase()
+        .replace(/^\*\./, '')
+        .replace(/\.$/, '');
+      return (
+        allowed.length > 0 && (host === allowed || host.endsWith(`.${allowed}`))
+      );
     });
-  } catch {
-    // Do not block outbound partner redirect if click counter update fails
-  }
 
-  return NextResponse.redirect(parsedUrl.toString(), 302);
+    if (!isAllowed) {
+      return NextResponse.redirect(fallbackUrl, 302);
+    }
+
+    try {
+      await fetch(`${url}/rest/v1/rpc/increment_offer_click_count`, {
+        method: 'POST',
+        headers: {
+          ...headers,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ p_offer_id: offerId }),
+      });
+    } catch {
+      // Do not block outbound partner redirect if click counter update fails
+    }
+
+    return NextResponse.redirect(parsedUrl.toString(), 302);
+  } catch {
+    return NextResponse.redirect(fallbackUrl, 302);
+  }
 }

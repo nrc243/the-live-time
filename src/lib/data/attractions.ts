@@ -21,6 +21,7 @@ interface AttractionRow {
   attraction_type: string;
   city: string;
   country: string;
+  description: string | null;
   rating: string | number | null;
   ticket_requirements: unknown;
 }
@@ -30,6 +31,7 @@ interface PartnerDealRow {
   attraction_id: string;
   brand_id: string;
   offer_id: string;
+  partner_type?: string | null;
   ticket_tier_name: string;
   deal_price: string | number | null;
   original_price: string | number | null;
@@ -46,6 +48,7 @@ interface BrandRow {
 
 interface OfferRow {
   id: string;
+  title?: string | null;
   coupon_code: string | null;
   description: string | null;
   first_seen_at: string | null;
@@ -165,12 +168,12 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     fetchRest<AttractionRow>(
       url,
       key,
-      'attractions?is_active=eq.true&select=id,name,slug,attraction_type,city,country,rating,ticket_requirements&order=rating.desc.nullslast,updated_at.desc'
+      'attractions?is_active=eq.true&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements&order=rating.desc.nullslast,updated_at.desc'
     ),
     fetchRest<PartnerDealRow>(
       url,
       key,
-      'attraction_partner_deals?is_active=eq.true&select=id,attraction_id,brand_id,offer_id,ticket_tier_name,deal_price,original_price,currency,coupon_code,deal_summary'
+      'attraction_partner_deals?is_active=eq.true&select=id,attraction_id,brand_id,offer_id,partner_type,ticket_tier_name,deal_price,original_price,currency,coupon_code,deal_summary'
     ),
     fetchRest<BrandRow>(
       url,
@@ -180,7 +183,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     fetchRest<OfferRow>(
       url,
       key,
-      `offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,coupon_code,description,first_seen_at,last_verified_at,expires_at,click_count`
+      `offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,title,coupon_code,description,first_seen_at,last_verified_at,expires_at,click_count`
     ),
     fetchRest<BankOfferRow>(
       url,
@@ -199,12 +202,21 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     const offer = offerById.get(deal.offer_id);
     if (!brand || !offer) continue;
 
+    const partnerSlugLower = brand.slug.toLowerCase();
+    const isViator = partnerSlugLower.includes('viator');
+    const isManualOverride =
+      !isViator &&
+      (String(deal.partner_type || '').toLowerCase() === 'manual' ||
+        String(deal.deal_summary || '').toLowerCase().includes('manual'));
+
     const list = dealsByAttraction.get(deal.attraction_id) ?? [];
     list.push({
       id: deal.id,
       offerId: offer.id,
       partnerName: brand.name,
       partnerSlug: brand.slug,
+      isViatorBenchmark: isViator,
+      isManualOverride,
       ticketTierName: deal.ticket_tier_name,
       dealPrice:
         deal.deal_price !== null &&
@@ -219,7 +231,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
           : null,
       currency: (deal.currency || 'USD').toUpperCase(),
       couponCode: deal.coupon_code ?? offer.coupon_code ?? null,
-      dealSummary: deal.deal_summary ?? offer.description ?? null,
+      dealSummary: deal.deal_summary ?? offer.description ?? offer.title ?? null,
       firstSeenAt: toIsoOrNull(offer.first_seen_at) ?? nowIso,
       lastVerifiedAt: toIsoOrNull(offer.last_verified_at),
       expiresAt: toIsoOrNull(offer.expires_at),
@@ -266,6 +278,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       attractionType: attr.attraction_type,
       city: attr.city,
       country: attr.country,
+      description: attr.description ?? null,
       rating:
         attr.rating !== null && attr.rating !== undefined
           ? String(attr.rating)

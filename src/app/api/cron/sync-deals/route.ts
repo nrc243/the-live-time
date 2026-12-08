@@ -324,7 +324,7 @@ export async function GET(request: Request) {
         const cp = await getCheckpoint(sb, 'feedico');
         const page = cp.page_offset || 1;
 
-        const res = await pullSyncFeedicoOffers({ page, limit: 40 });
+        const res = await pullSyncFeedicoOffers({ page, limit: 10 });
         const nextPage = page >= 3 ? 1 : page + 1;
         await saveCheckpoint(sb, 'feedico', 0, nextPage, null);
 
