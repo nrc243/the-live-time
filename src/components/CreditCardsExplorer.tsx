@@ -597,6 +597,7 @@ export function CreditCardsExplorer({
                   {/* Clickable Card Visual + Title */}
                   <Link
                     href={`/${locale}/credit-cards/${card.slug}`}
+                    onClick={() => recordDetailClick(`card:${card.id}`)}
                     className="group block"
                   >
                     <CreditCardVisual card={card} />
@@ -702,6 +703,7 @@ export function CreditCardsExplorer({
                 <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
                   <Link
                     href={`/${locale}/credit-cards/${card.slug}`}
+                    onClick={() => recordDetailClick(`card:${card.id}`)}
                     className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
                   >
                     View Details

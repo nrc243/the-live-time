@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Star, Eye } from 'lucide-react';
+import { Eye, Star } from 'lucide-react';
 import type { AviationCreditCardItem } from '@/lib/aviation-types';
 
 export function AirlineCreditCardsGrid({
@@ -12,19 +12,31 @@ export function AirlineCreditCardsGrid({
   const [detailClicks, setDetailClicks] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem('tlt_detail_clicks_v1') || '{}'
-      );
-      if (saved && typeof saved === 'object') setDetailClicks(saved);
-    } catch {
-      // ignore
-    }
+    const syncClicks = () => {
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem('tlt_detail_clicks_v1') || '{}'
+        );
+        if (saved && typeof saved === 'object') setDetailClicks(saved);
+      } catch {
+        // ignore
+      }
+    };
+    syncClicks();
+    window.addEventListener('storage', syncClicks);
+    window.addEventListener('focus', syncClicks);
+    return () => {
+      window.removeEventListener('storage', syncClicks);
+      window.removeEventListener('focus', syncClicks);
+    };
   }, []);
 
   const recordDetailClick = (id: string) => {
     setDetailClicks((prev) => {
-      const next = { ...prev, [`airline-card:${id}`]: (prev[`airline-card:${id}`] || 0) + 1 };
+      const next = {
+        ...prev,
+        [`airline-card:${id}`]: (prev[`airline-card:${id}`] || 0) + 1,
+      };
       try {
         localStorage.setItem('tlt_detail_clicks_v1', JSON.stringify(next));
       } catch {
@@ -59,7 +71,13 @@ export function AirlineCreditCardsGrid({
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300" title="Detail views"><span>{detailClicks[`airline-card:${card.id}`] ?? 0}</span><Eye className="h-3 w-3" /></span>
+                <span
+                  className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300"
+                  title="Detail views"
+                >
+                  <span>{detailClicks[`airline-card:${card.id}`] ?? 0}</span>
+                  <Eye className="h-3 w-3" />
+                </span>
                 <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                   <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
                   <span>{card.isFeatured ? '4.8' : '4.5'}</span>

@@ -675,6 +675,7 @@ export function BankingExplorer({
                   {/* Clickable Logo & Title -> Detail Screen */}
                   <Link
                     href={`/${locale}/banking/${bank.slug}`}
+                    onClick={() => recordDetailClick(`bank:${bank.id}`)}
                     className="group block"
                   >
                     <BankBrandBanner bank={bank} />
@@ -779,6 +780,7 @@ export function BankingExplorer({
                 <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3.5">
                   <Link
                     href={`/${locale}/banking/${bank.slug}`}
+                    onClick={() => recordDetailClick(`bank:${bank.id}`)}
                     className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
                   >
                     View Details
