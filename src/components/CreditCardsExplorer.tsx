@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -74,6 +74,28 @@ export function CreditCardsExplorer({
   const [plannedAnnualSpend, setPlannedAnnualSpend] = useState<number>(300000);
   const [showSimulator, setShowSimulator] = useState(false);
   const [showMoreFilters, setShowMoreFilters] = useState(false);
+  const [detailClicks, setDetailClicks] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('tlt_detail_clicks_v1') || '{}');
+      if (saved && typeof saved === 'object') setDetailClicks(saved);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const recordDetailClick = (key: string) => {
+    setDetailClicks((prev) => {
+      const next = { ...prev, [key]: (prev[key] || 0) + 1 };
+      try {
+        localStorage.setItem('tlt_detail_clicks_v1', JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
   const [sortBy, setSortBy] = useState<
     'featured' | 'lowestOffset' | 'lowestFee' | 'rating'
   >('featured');
@@ -565,10 +587,15 @@ export function CreditCardsExplorer({
                       )}
                     </div>
 
-                    <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-extrabold text-amber-800">
-                      <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
-                      <span>{card.rating.toFixed(1)}</span>
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="inline-flex items-center rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300">
+                        {detailClicks[`card:${card.id}`] ?? 0} detail views
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                        <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                        <span>{card.rating.toFixed(1)}</span>
+                      </span>
+                    </div>
                   </div>
 
                   {/* Clickable Card Visual + Title */}
