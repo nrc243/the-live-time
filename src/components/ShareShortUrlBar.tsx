@@ -14,7 +14,8 @@ export function ShareShortUrlBar({
   shortUrl,
   canonicalPath,
 }: ShareShortUrlBarProps) {
-  const [copied, setCopied] = useState(false);
+  const [copiedShortIcon, setCopiedShortIcon] = useState(false);
+  const [copiedUrlBtn, setCopiedUrlBtn] = useState(false);
 
   const shareUrl = shortUrl.startsWith('http')
     ? shortUrl
@@ -29,14 +30,24 @@ export function ShareShortUrlBar({
   const encodedUrl = encodeURIComponent(fallbackShareUrl);
   const encodedTitle = encodeURIComponent(title);
 
-  const handleCopy = async () => {
+  const writeClipboard = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(fallbackShareUrl);
+      await navigator.clipboard.writeText(text);
     } catch {
       // Clipboard blocked fallback
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleCopyShortIcon = async () => {
+    await writeClipboard(fallbackShareUrl);
+    setCopiedShortIcon(true);
+    setTimeout(() => setCopiedShortIcon(false), 2000);
+  };
+
+  const handleCopyUrlButton = async () => {
+    await writeClipboard(fallbackShareUrl);
+    setCopiedUrlBtn(true);
+    setTimeout(() => setCopiedUrlBtn(false), 2000);
   };
 
   const handleNativeShare = async () => {
@@ -52,29 +63,32 @@ export function ShareShortUrlBar({
         // Cancelled
       }
     }
-    handleCopy();
+    handleCopyUrlButton();
   };
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <a
-        href={fallbackShareUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open short URL (${fallbackShareUrl})`}
-        title={fallbackShareUrl}
+      <button
+        type="button"
+        onClick={handleCopyShortIcon}
+        aria-label={`Copy short URL (${fallbackShareUrl})`}
+        title={copiedShortIcon ? `Copied ${fallbackShareUrl}` : `Copy short URL (${fallbackShareUrl})`}
         className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-700 transition hover:bg-orange-600 hover:text-white"
       >
-        <Link2 className="h-3.5 w-3.5" />
-      </a>
+        {copiedShortIcon ? (
+          <Check className="h-3.5 w-3.5 text-emerald-600 group-hover:text-white" />
+        ) : (
+          <Link2 className="h-3.5 w-3.5" />
+        )}
+      </button>
 
       <button
         type="button"
-        onClick={handleCopy}
+        onClick={handleCopyUrlButton}
         title={`Copy URL (${fallbackShareUrl})`}
         className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 text-[11px] font-bold text-white transition hover:bg-orange-600"
       >
-        {copied ? (
+        {copiedUrlBtn ? (
           <>
             <Check className="h-3 w-3 text-emerald-400" />
             <span>Copied</span>
