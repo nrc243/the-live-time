@@ -63,35 +63,38 @@ export function TheLiveTimeLogo({
 }
 
 interface NavItem {
-  labelKey:
+  id: string;
+  labelKey?:
     | 'navAttractions'
     | 'navCreditCards'
     | 'navBanking'
     | 'navAviation'
     | 'navPicks';
+  label?: string;
   href: string;
   enabled: boolean;
   children?: Array<{ label: string; href: string }>;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { labelKey: 'navAttractions', href: '/attractions', enabled: true },
-  { labelKey: 'navCreditCards', href: '/credit-cards', enabled: true },
-  { labelKey: 'navBanking', href: '/banking', enabled: true },
+  { id: 'attractions', labelKey: 'navAttractions', href: '/attractions', enabled: true },
+  { id: 'credit-cards', labelKey: 'navCreditCards', href: '/credit-cards', enabled: true },
+  { id: 'banking', labelKey: 'navBanking', href: '/banking', enabled: true },
   {
+    id: 'aviation',
     labelKey: 'navAviation',
     href: '/aviation',
     enabled: true,
     children: [
       { label: 'Aviation Hub', href: '/aviation' },
-      { label: 'Articles', href: '/aviation/articles' },
       { label: 'Aircrafts', href: '/aviation/aircrafts' },
-      { labelKey: 'navAviation' as unknown as string, href: '/aviation/lounges' } as unknown as { label: string; href: string },
+      { label: 'Airport Lounges', href: '/aviation/lounges' },
       { label: 'Airlines', href: '/aviation/airlines' },
       { label: 'Airline Credit Cards', href: '/aviation/credit-cards' },
-    ].map((c, i) => (i === 3 ? { label: 'Airport Lounges', href: '/aviation/lounges' } : c)),
+    ],
   },
-  { labelKey: 'navPicks', href: '/picks', enabled: true },
+  { id: 'articles', label: 'Articles', href: '/aviation/articles', enabled: true },
+  { id: 'picks', labelKey: 'navPicks', href: '/picks', enabled: true },
 ];
 
 const LOCALES = [
@@ -164,10 +167,10 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
             if (!item.enabled) {
               return (
                 <span
-                  key={item.labelKey}
+                  key={item.id}
                   className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-400"
                 >
-                  <span>{t(item.labelKey)}</span>
+                  <span>{item.labelKey ? t(item.labelKey) : item.label}</span>
                   <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">
                     {t('badgeSoon')}
                   </span>
@@ -178,14 +181,14 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
             const isActive =
               item.href === '/'
                 ? pathname === localizedHref || pathname === '/'
-                : pathname.startsWith(localizedHref);
+                : item.href === '/aviation' ? pathname.startsWith(localizedHref) && !pathname.startsWith(`/${currentLocale}/aviation/articles`) : pathname.startsWith(localizedHref);
 
             if (item.children && item.children.length > 0) {
               return (
                 <div
-                  key={item.labelKey}
+                  key={item.id}
                   className="relative"
-                  onMouseEnter={() => setOpenMenu(item.labelKey)}
+                  onMouseEnter={() => setOpenMenu(item.id)}
                   onMouseLeave={() => setOpenMenu(null)}
                 >
                   <Link
@@ -193,15 +196,15 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
                     onClick={() => setOpenMenu(null)}
                     className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                       isActive
-                        ? 'bg-orange-50 text-orange-700 dark:bg-indigo-950/80 dark:text-sky-300'
+                        ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-sky-300'
                         : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                     }`}
                   >
-                    <span>{t(item.labelKey)}</span>
+                    <span>{item.labelKey ? t(item.labelKey) : item.label}</span>
                     <span className="text-[10px] opacity-70">&#9662;</span>
                   </Link>
 
-                  {openMenu === item.labelKey && (
+                  {openMenu === item.id && (
                     <div className="absolute top-full left-0 z-40 w-56 pt-1">
                       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-900">
                         {item.children.map((sub) => (
@@ -209,7 +212,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
                             key={sub.href}
                             href={`/${currentLocale}${sub.href}`}
                             onClick={() => setOpenMenu(null)}
-                            className="block px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-indigo-50 hover:text-indigo-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-sky-300"
+                            className="block px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-sky-300"
                           >
                             {sub.label}
                           </Link>
@@ -223,15 +226,15 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
 
             return (
               <Link
-                key={item.labelKey}
+                key={item.id}
                 href={localizedHref}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   isActive
-                    ? 'bg-orange-50 text-orange-700 dark:bg-indigo-950/80 dark:text-sky-300'
+                    ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-sky-300'
                     : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                 }`}
               >
-                {t(item.labelKey)}
+                {item.labelKey ? t(item.labelKey) : item.label}
               </Link>
             );
           })}
@@ -296,19 +299,19 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
           const isActive =
             item.href === '/'
               ? pathname === localizedHref || pathname === '/'
-              : pathname.startsWith(localizedHref);
+              : item.href === '/aviation' ? pathname.startsWith(localizedHref) && !pathname.startsWith(`/${currentLocale}/aviation/articles`) : pathname.startsWith(localizedHref);
 
           return (
             <Link
-              key={item.labelKey}
+              key={item.id}
               href={localizedHref}
               className={`shrink-0 rounded-lg px-3 py-1 text-xs font-semibold transition ${
                 isActive
-                  ? 'bg-orange-50 text-orange-700 dark:bg-indigo-950/80 dark:text-sky-300'
+                  ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-sky-300'
                   : 'bg-slate-50 text-slate-700 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300'
               }`}
             >
-              {t(item.labelKey)}
+              {item.labelKey ? t(item.labelKey) : item.label}
             </Link>
           );
         })}
