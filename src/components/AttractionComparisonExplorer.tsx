@@ -922,7 +922,8 @@ export function AttractionComparisonExplorer({
                     )}
 
                     {/* Applicable Coupon Codes Sorted by Max Discount (Ticket Design) */}
-                    {couponTickets.length > 0 ? (
+                    <>
+{couponTickets.length > 0 ? (
                       <div className="mt-3.5 rounded-xl border border-dashed border-orange-300 bg-orange-50/45 p-3">
                         <div className="mb-2 flex items-center justify-between gap-2">
                           <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-900">
@@ -1035,7 +1036,8 @@ export function AttractionComparisonExplorer({
                           ))}
                         </div>
                       </div>
-                    )
+                    ) : null
+</>
 
                     {otaOptions.length > 0 && (
                       <div className="mt-3.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
