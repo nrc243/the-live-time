@@ -448,6 +448,19 @@ export function AttractionComparisonExplorer({
           );
           return latestB - latestA;
         }
+        const clicksA = a.partnerDeals.reduce(
+          (sum, d) => sum + Number(d.clickCount || 0),
+          0
+        );
+        const clicksB = b.partnerDeals.reduce(
+          (sum, d) => sum + Number(d.clickCount || 0),
+          0
+        );
+
+        if (clicksB !== clicksA) {
+          return clicksB - clicksA;
+        }
+
         const scoreA =
           a.partnerDeals.length * 10 +
           a.bankOffers.length * 5 +
