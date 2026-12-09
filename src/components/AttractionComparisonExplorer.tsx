@@ -17,7 +17,8 @@ import {
   Star,
   Tag,
   TrendingUp,
-, MousePointerClick } from 'lucide-react';
+  MousePointerClick,
+} from 'lucide-react';
 
 export interface PartnerDealItem {
   id: string;
@@ -1120,36 +1121,6 @@ export function AttractionComparisonExplorer({
           <span className="text-xs font-medium text-slate-500">
             {totalCompareGoClicks === 1 ? 'click' : 'clicks'}
           </span>
-        </div>
-      </div>
-      {/* Live Sync Pulse Status (Unboxed Bottom Strip) */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-3 text-xs text-slate-500">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-          <span className="relative flex h-2 w-2">
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          <span className="font-medium text-slate-700">{t('liveFeed')}</span>
-          <span>{'\u2022'}</span>
-          <span suppressHydrationWarning>
-            {t('verifiedAt', { time: formattedTime })}
-          </span>
-          {typeof activeOfferCount === 'number' && activeOfferCount > 0 && (
-            <>
-              <span>{'\u2022'}</span>
-              <span className="font-medium text-emerald-700/90">
-                {t('activeCount', { count: activeOfferCount })}
-              </span>
-            </>
-            <span>{'\u2022'}</span>
-            <span
-              title="Total Compare & Go clicks"
-              className="inline-flex items-center gap-1 font-medium text-slate-600 tabular-nums"
-            >
-              <MousePointerClick className="h-3.5 w-3.5 text-indigo-600" />
-              <span>{totalCompareGoClicks.toLocaleString()}</span>
-              <span>{totalCompareGoClicks === 1 ? 'click' : 'clicks'}</span>
-            </span>
-          )}
         </div>
         <span className="text-xs text-slate-500">
           {t('redirectNotice')}
