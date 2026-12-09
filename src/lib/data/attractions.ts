@@ -101,14 +101,32 @@ function isTravelOtaBrand(slug: string, name: string): boolean {
   return TRAVEL_OTA_HINTS.some((hint) => blob.includes(hint));
 }
 
+const INDIA_ONLY_OTA_SLUGS = [
+  'yatra',
+  'makemytrip',
+  'mmt',
+  'goibibo',
+  'cleartrip',
+  'easemytrip',
+];
+
 function isAttractionEligibleForOffer(
   attractionName: string,
   partnerSlug: string,
-  offerTitle: string
+  offerTitle: string,
+  attractionCountry = ''
 ): boolean {
   const attrLower = attractionName.toLowerCase();
   const slugLower = partnerSlug.toLowerCase();
   const titleLower = offerTitle.toLowerCase();
+  const countryLower = attractionCountry.trim().toLowerCase();
+
+  if (
+    INDIA_ONLY_OTA_SLUGS.some((ota) => slugLower.includes(ota)) &&
+    countryLower !== 'india'
+  ) {
+    return false;
+  }
 
   if (
     /\b(flight|flights|domestic flight|international flight|airfare|bus ticket|train ticket|cab)\b/i.test(
@@ -378,7 +396,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       if (existingKeys.has(key)) continue;
 
       const offerLabel = `${offer.title || ''} ${offer.description || ''}`;
-      if (!isAttractionEligibleForOffer(attr.name, brand.slug, offerLabel)) {
+      if (!isAttractionEligibleForOffer(attr.name, brand.slug, offerLabel, attr.country)) {
         continue;
       }
 
@@ -416,7 +434,8 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
         !isAttractionEligibleForOffer(
           attr.name,
           bo.partnerSlug,
-          bo.offerHeadline
+          bo.offerHeadline,
+          attr.country
         )
       ) {
         continue;
@@ -450,7 +469,8 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
           isAttractionEligibleForOffer(
             attr.name,
             bo.partnerSlug,
-            bo.offerHeadline
+            bo.offerHeadline,
+            attr.country
           )
       )
       .slice(0, 4)
