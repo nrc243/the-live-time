@@ -934,9 +934,9 @@ export function AttractionComparisonExplorer({
                             return (
                               <div
                                 key={ticket.key}
-                                className="flex w-[268px] shrink-0 flex-col justify-between gap-1.5 rounded-xl border-2 border-dashed border-orange-300 bg-white p-2.5 shadow-2xs sm:w-[304px]"
+                                className="flex w-[272px] shrink-0 flex-col justify-between gap-2 rounded-xl border-2 border-dashed border-orange-300 bg-white p-2.5 shadow-2xs sm:w-[312px]"
                               >
-                                <div className="flex items-start justify-between gap-1.5">
+                                <div className="flex items-start justify-between gap-2.5">
                                   <div className="flex min-w-0 items-center gap-2">
                                     <PartnerLogo
                                       slug={ticket.providerSlug}
@@ -951,12 +951,6 @@ export function AttractionComparisonExplorer({
                                         <span className="shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
                                           {ticket.discountLabel}
                                         </span>
-                                        {tIdx === 0 &&
-                                          ticket.discountScore > 0 && (
-                                            <span className="shrink-0 rounded bg-orange-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                                              MAX OFF
-                                            </span>
-                                          )}
                                       </div>
                                     </div>
                                   </div>
