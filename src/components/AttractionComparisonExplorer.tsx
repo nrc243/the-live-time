@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCurrency } from '@/lib/currency';
@@ -864,8 +866,19 @@ export function AttractionComparisonExplorer({
                         </div>
 
                         <h3 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
-                          {decodeText(attraction.name)}
+                          <Link
+                            href={`/${locale}/attractions/${encodeURIComponent(attraction.slug)}`}
+                            className="transition hover:text-orange-600 hover:underline hover:underline-offset-4"
+                          >
+                            {decodeText(attraction.name)}
+                          </Link>
                         </h3>
+
+                        {attraction.description && (
+                          <p className="mt-1 line-clamp-2 text-xs leading-snug text-slate-600">
+                            {decodeText(attraction.description)}
+                          </p>
+                        )}
                       </div>
 
                       {/* Base / Benchmark Price Box + Micro Updated Caption */}

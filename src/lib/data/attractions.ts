@@ -505,3 +505,251 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     activeOfferCount: activeOffers.length,
   };
 }
+export interface PublicTransportStop {
+  mode: string;
+  stationOrStop: string;
+  walkOrRideTime?: string;
+}
+
+export interface PlatformRatingItem {
+  source: string;
+  score: string;
+  scale?: string;
+  reviewsCount?: string;
+}
+
+export interface AttractionDetailItem extends AttractionCardItem {
+  address: string | null;
+  openingHours: string[];
+  closures: string[];
+  publicTransport: PublicTransportStop[];
+  platformRatings: PlatformRatingItem[];
+}
+
+interface ExtendedAttractionRow extends AttractionRow {
+  address?: string | null;
+  opening_hours?: unknown;
+  closures?: unknown;
+  public_transport?: unknown;
+  ratings?: unknown;
+}
+
+function parseTransportList(value: unknown): PublicTransportStop[] {
+  const rawList = Array.isArray(value)
+    ? value
+    : typeof value === 'string' && value.startsWith('[')
+      ? (() => {
+          try {
+            const p = JSON.parse(value);
+            return Array.isArray(p) ? p : [];
+          } catch {
+            return [];
+          }
+        })()
+      : [];
+
+  return rawList.flatMap((entry): PublicTransportStop[] => {
+    if (!entry || typeof entry !== 'object') return [];
+    const obj = entry as Record<string, unknown>;
+    const stationOrStop = String(obj.stationOrStop ?? obj.stop ?? obj.name ?? '').trim();
+    if (!stationOrStop) return [];
+    return [
+      {
+        mode: String(obj.mode ?? obj.type ?? 'Transit').trim(),
+        stationOrStop,
+        walkOrRideTime: obj.walkOrRideTime
+          ? String(obj.walkOrRideTime).trim()
+          : obj.duration
+            ? String(obj.duration).trim()
+            : undefined,
+      },
+    ];
+  });
+}
+
+function parseRatingsList(
+  value: unknown,
+  fallbackRating: string | number | null
+): PlatformRatingItem[] {
+  const rawList = Array.isArray(value)
+    ? value
+    : typeof value === 'string' && value.startsWith('[')
+      ? (() => {
+          try {
+            const p = JSON.parse(value);
+            return Array.isArray(p) ? p : [];
+          } catch {
+            return [];
+          }
+        })()
+      : [];
+
+  const parsed: PlatformRatingItem[] = rawList.flatMap((entry): PlatformRatingItem[] => {
+    if (!entry || typeof entry !== 'object') return [];
+    const obj = entry as Record<string, unknown>;
+    const score = String(obj.score ?? obj.rating ?? '').trim();
+    if (!score) return [];
+    return [
+      {
+        source: String(obj.source ?? obj.platform ?? 'Rating').trim(),
+        score,
+        scale: obj.scale ? String(obj.scale).trim() : '5.0',
+        reviewsCount: obj.reviewsCount
+          ? String(obj.reviewsCount).trim()
+          : obj.reviews_count
+            ? String(obj.reviews_count).trim()
+            : undefined,
+      },
+    ];
+  });
+
+  if (parsed.length > 0) return parsed;
+  if (fallbackRating !== null && fallbackRating !== undefined && String(fallbackRating).trim() !== '') {
+    return [{ source: 'Overall Rating', score: String(fallbackRating), scale: '5.0' }];
+  }
+  return [];
+}
+
+export async function getAttractionBySlug(
+  slug: string
+): Promise<AttractionDetailItem | null> {
+  await connection();
+  const cleanSlug = slug.trim();
+  if (!cleanSlug) return null;
+
+  const { url, key } = resolveSupabaseConfig();
+  const encodedSlug = encodeURIComponent(cleanSlug);
+  const nowIso = new Date().toISOString();
+  const encodedNow = encodeURIComponent(nowIso);
+
+  const extendedQuery = `attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements,address,opening_hours,closures,public_transport,ratings&limit=1`;
+  const basicQuery = `attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements&limit=1`;
+
+  const rows = await fetchRest<ExtendedAttractionRow>(url, key, extendedQuery).catch(
+    () => fetchRest<ExtendedAttractionRow>(url, key, basicQuery)
+  );
+
+  const attr = rows[0];
+  if (!attr) return null;
+
+  const [deals, brands, offers, bankOffers] = await Promise.all([
+    fetchRest<PartnerDealRow>(
+      url,
+      key,
+      `attraction_partner_deals?is_active=eq.true&attraction_id=eq.${encodeURIComponent(attr.id)}&select=id,attraction_id,brand_id,offer_id,partner_type,ticket_tier_name,deal_price,original_price,currency,coupon_code,deal_summary`
+    ),
+    fetchRest<BrandRow>(url, key, 'brands?is_active=eq.true&select=id,name,slug'),
+    fetchRest<OfferRow>(
+      url,
+      key,
+      `offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,brand_id,title,coupon_code,description,first_seen_at,last_verified_at,expires_at,click_count`
+    ).catch(() =>
+      fetchRest<OfferRow>(
+        url,
+        key,
+        `offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,title,coupon_code,description,first_seen_at,last_verified_at,expires_at,click_count`
+      )
+    ),
+    fetchRest<BankOfferRow>(
+      url,
+      key,
+      `card_bank_offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,partner_brand_id,bank_or_network,offer_headline,promo_code,min_spend_note,first_seen_at&order=first_seen_at.desc`
+    ),
+  ]);
+
+  const brandById = new Map(brands.map((b) => [b.id, b]));
+  const offerById = new Map(offers.map((o) => [o.id, o]));
+
+  const partnerDeals: PartnerDealItem[] = [];
+  for (const deal of deals) {
+    const brand = brandById.get(deal.brand_id);
+    const offer = offerById.get(deal.offer_id);
+    if (!brand || !offer) continue;
+
+    const isViator = brand.slug.toLowerCase().includes('viator');
+    const isManualOverride =
+      !isViator &&
+      (String(deal.partner_type || '').toLowerCase() === 'manual' ||
+        String(deal.deal_summary || '').toLowerCase().includes('manual'));
+
+    partnerDeals.push({
+      id: deal.id,
+      offerId: offer.id,
+      partnerName: brand.name,
+      partnerSlug: brand.slug,
+      isViatorBenchmark: isViator,
+      isManualOverride,
+      ticketTierName: deal.ticket_tier_name,
+      dealPrice:
+        deal.deal_price !== null &&
+        deal.deal_price !== undefined &&
+        deal.deal_price !== '' &&
+        !Number.isNaN(Number(deal.deal_price))
+          ? Number(deal.deal_price)
+          : null,
+      originalPrice:
+        deal.original_price !== null && deal.original_price !== undefined
+          ? Number(deal.original_price)
+          : null,
+      currency: (deal.currency || 'USD').toUpperCase(),
+      couponCode: deal.coupon_code ?? offer.coupon_code ?? null,
+      dealSummary: deal.deal_summary ?? offer.description ?? offer.title ?? null,
+      firstSeenAt: toIsoOrNull(offer.first_seen_at) ?? nowIso,
+      lastVerifiedAt: toIsoOrNull(offer.last_verified_at),
+      expiresAt: toIsoOrNull(offer.expires_at),
+      clickCount: Number(offer.click_count ?? 0),
+    });
+  }
+
+  const partnerSlugs = new Set(partnerDeals.map((d) => d.partnerSlug));
+  const matchingBankOffers: BankOfferItem[] = bankOffers
+    .flatMap((bo): BankOfferItem[] => {
+      const brand = bo.partner_brand_id ? brandById.get(bo.partner_brand_id) : undefined;
+      if (!brand || !partnerSlugs.has(brand.slug)) return [];
+      return [
+        {
+          id: bo.id,
+          partnerSlug: brand.slug,
+          bankOrNetwork: bo.bank_or_network,
+          offerHeadline: bo.offer_headline,
+          promoCode: bo.promo_code ?? null,
+          minSpendNote: bo.min_spend_note ?? null,
+          firstSeenAt: toIsoOrNull(bo.first_seen_at) ?? nowIso,
+        },
+      ];
+    })
+    .slice(0, 4);
+
+  const rawHours = attr.opening_hours;
+  const openingHours = Array.isArray(rawHours)
+    ? rawHours.map(String)
+    : typeof rawHours === 'string' && rawHours.trim().length > 0
+      ? rawHours.startsWith('[')
+        ? parseStringArray(rawHours)
+        : rawHours.split(/\r?\n|\s*\|\s*/).map((s) => s.trim()).filter(Boolean)
+      : [];
+
+  const closures = parseStringArray(attr.closures);
+
+  return {
+    id: attr.id,
+    name: attr.name,
+    slug: attr.slug,
+    attractionType: attr.attraction_type,
+    city: attr.city,
+    country: attr.country,
+    description: attr.description ?? null,
+    rating:
+      attr.rating !== null && attr.rating !== undefined
+        ? String(attr.rating)
+        : null,
+    ticketRequirements: parseStringArray(attr.ticket_requirements),
+    partnerDeals,
+    bankOffers: matchingBankOffers,
+    address: attr.address ? String(attr.address) : null,
+    openingHours,
+    closures,
+    publicTransport: parseTransportList(attr.public_transport),
+    platformRatings: parseRatingsList(attr.ratings, attr.rating),
+  };
+}
