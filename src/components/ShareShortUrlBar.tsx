@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Copy, Share2 } from 'lucide-react';
+import { Check, Copy, Link2, Share2 } from 'lucide-react';
 
 interface ShareShortUrlBarProps {
   title: string;
@@ -57,10 +57,21 @@ export function ShareShortUrlBar({
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
+      <a
+        href={fallbackShareUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open short URL (${fallbackShareUrl})`}
+        title={fallbackShareUrl}
+        className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-700 transition hover:bg-orange-600 hover:text-white"
+      >
+        <Link2 className="h-3.5 w-3.5" />
+      </a>
+
       <button
         type="button"
         onClick={handleCopy}
-        title="Copy short link"
+        title={`Copy URL (${fallbackShareUrl})`}
         className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 text-[11px] font-bold text-white transition hover:bg-orange-600"
       >
         {copied ? (
@@ -71,7 +82,7 @@ export function ShareShortUrlBar({
         ) : (
           <>
             <Copy className="h-3 w-3" />
-            <span>Copy Link</span>
+            <span>Copy URL</span>
           </>
         )}
       </button>
