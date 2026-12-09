@@ -161,6 +161,14 @@ export function HomeEditorialLanding({
     } catch {
       // ignore storage access issues
     }
+    const onThemeEvent = (e: Event) => {
+      const detail = (e as CustomEvent<'light' | 'dark'>).detail;
+      if (detail === 'dark' || detail === 'light') {
+        setTheme(detail);
+      }
+    };
+    window.addEventListener('tlt:theme-change', onThemeEvent);
+    return () => window.removeEventListener('tlt:theme-change', onThemeEvent);
   }, []);
 
   const toggleTheme = (next: 'light' | 'dark') => {

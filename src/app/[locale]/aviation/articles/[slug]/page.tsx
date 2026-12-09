@@ -65,7 +65,7 @@ export default async function AviationArticleDetailPage({
   const blocks = article.content.split(/\n{2,}/).filter(Boolean);
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-slate-50 dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
       <AviationSubNav locale={locale} />
       <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -85,7 +85,7 @@ export default async function AviationArticleDetailPage({
           />
         </div>
 
-        <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
+        <div className="mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-6 shadow-xs sm:p-10">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded-full bg-indigo-50 px-3 py-1 font-bold text-indigo-700">
               {article.category}
@@ -95,12 +95,12 @@ export default async function AviationArticleDetailPage({
             </span>
           </div>
 
-          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             {article.title}
           </h1>
 
           {article.summary && (
-            <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
               {article.summary}
             </p>
           )}
@@ -118,7 +118,7 @@ export default async function AviationArticleDetailPage({
               block.startsWith('## ') ? (
                 <h2
                   key={idx}
-                  className="pt-2 text-lg font-extrabold text-slate-900 sm:text-xl"
+                  className="pt-2 text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl"
                 >
                   {block.replace(/^##\s+/, '')}
                 </h2>
@@ -133,7 +133,7 @@ export default async function AviationArticleDetailPage({
               {article.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600"
+                  className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300"
                 >
                   #{tag}
                 </span>

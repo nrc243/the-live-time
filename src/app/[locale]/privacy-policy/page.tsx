@@ -16,13 +16,13 @@ export default async function PrivacyPolicyPage({
   setRequestLocale(locale);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <article className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-600 shadow-xs sm:p-10">
+    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 dark:bg-[#0b1120] dark:text-slate-100">
+      <article className="space-y-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300 shadow-xs sm:p-10">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
             Last Updated: December 2026
           </span>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             Privacy Policy
           </h1>
           <p className="mt-3">
@@ -33,7 +33,7 @@ export default async function PrivacyPolicyPage({
         </div>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
             1. Information We Collect
           </h2>
           <p>
@@ -47,7 +47,7 @@ export default async function PrivacyPolicyPage({
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
             2. Analytics &amp; Performance Measurement
           </h2>
           <p>
@@ -68,7 +68,7 @@ export default async function PrivacyPolicyPage({
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
             3. Advertising &amp; Google AdSense Cookies
           </h2>
           <p>
@@ -90,7 +90,7 @@ export default async function PrivacyPolicyPage({
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
             4. Third-Party Partner Redirects
           </h2>
           <p>
@@ -102,7 +102,7 @@ export default async function PrivacyPolicyPage({
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-900">5. Contact</h2>
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">5. Contact</h2>
           <p>
             For privacy questions or data inquiries, email us at{' '}
             <a

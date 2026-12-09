@@ -17,15 +17,15 @@ export default async function AboutPage({
   setRequestLocale(locale);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
+    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 dark:bg-[#0b1120] dark:text-slate-100">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-6 shadow-xs sm:p-10">
         <span className="inline-flex rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700 ring-1 ring-inset ring-orange-200">
           About The Live Time
         </span>
-        <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Transparent Attraction Price &amp; Card Offer Comparison
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
           <strong>The Live Time</strong> (<code>thelivetime.com</code>) is an
           independent travel and personal finance comparison platform built to
           help travelers find the best ticket prices and stackable bank or
@@ -34,31 +34,31 @@ export default async function AboutPage({
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4">
-            <h2 className="text-sm font-bold text-slate-900">
+          <div className="rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#0b1120]/70 p-4">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               1. Side-by-Side Rates
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               We aggregate live ticket tiers and starting rates across major
               authorized booking platforms including Klook, Viator, and KKday
               in one clean view.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4">
-            <h2 className="text-sm font-bold text-slate-900">
+          <div className="rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#0b1120]/70 p-4">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               2. Bank &amp; Card Savings
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               We surface active promo codes and bank card offers alongside
               partner prices so you can maximize rewards and instant checkout
               discounts.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4">
-            <h2 className="text-sm font-bold text-slate-900">
+          <div className="rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#0b1120]/70 p-4">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               3. Direct Redirection
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               We never take direct bookings or add hidden markups. Clicking{' '}
               <strong>Compare &amp; Go</strong> sends you straight to your
               preferred partner platform.
@@ -66,10 +66,10 @@ export default async function AboutPage({
           </div>
         </div>
 
-        <h2 className="mt-8 text-lg font-bold text-slate-900">
+        <h2 className="mt-8 text-lg font-bold text-slate-900 dark:text-white">
           Follow Our Updates
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
           Beyond live attraction comparisons, we share daily insights on
           aviation, public transit, credit card rewards, and travel tips across
           X, Instagram, Facebook, and YouTube.
@@ -84,7 +84,7 @@ export default async function AboutPage({
           </Link>
           <Link
             href={`/${locale}/contact`}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:bg-[#0b1120]"
           >
             Get in Touch
           </Link>

@@ -58,18 +58,18 @@ export default async function AviationHubPage({
   ];
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-slate-50 dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
       <AviationSubNav locale={locale} />
 
-      <section className="border-b border-slate-200 bg-gradient-to-b from-sky-50/70 via-white to-white">
+      <section className="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-sky-50/70 via-white to-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <span className="inline-flex rounded-full bg-sky-100/80 px-3 py-1 text-xs font-bold text-sky-800 ring-1 ring-inset ring-sky-600/20">
             The Live Time &bull; Aviation &amp; Miles Portal
           </span>
-          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Aviation Guides, Fleet Specs, Lounges &amp; Airline Cards
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
             Everything frequent flyers need in one place: editorial flight
             guides, aircraft comparisons, airport lounge access rules,
             country-wise airlines, and airline reward cards.
@@ -84,7 +84,7 @@ export default async function AviationHubPage({
             <Link
               key={sec.href}
               href={sec.href}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-md"
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -95,10 +95,10 @@ export default async function AviationHubPage({
                     &rarr;
                   </span>
                 </div>
-                <h2 className="mt-3 text-lg font-extrabold text-slate-900 group-hover:text-indigo-600">
+                <h2 className="mt-3 text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600">
                   {sec.title}
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   {sec.desc}
                 </p>
               </div>
@@ -113,7 +113,7 @@ export default async function AviationHubPage({
         {data.articles.length > 0 && (
           <section>
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-extrabold text-slate-900">
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
                 Latest Aviation Articles
               </h2>
               <Link
@@ -128,17 +128,17 @@ export default async function AviationHubPage({
                 <Link
                   key={art.id}
                   href={`/${locale}/aviation/articles/${art.slug}`}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-300"
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-5 shadow-xs transition hover:border-indigo-300"
                 >
                   <div>
                     <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700">
                       {art.category}
                     </span>
-                    <h3 className="mt-2.5 text-base font-extrabold text-slate-900">
+                    <h3 className="mt-2.5 text-base font-extrabold text-slate-900 dark:text-white">
                       {art.title}
                     </h3>
                     {art.summary && (
-                      <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600">
+                      <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                         {art.summary}
                       </p>
                     )}

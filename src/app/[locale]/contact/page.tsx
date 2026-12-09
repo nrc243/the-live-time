@@ -16,23 +16,23 @@ export default async function ContactPage({
   setRequestLocale(locale);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
+    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 dark:bg-[#0b1120] dark:text-slate-100">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-6 shadow-xs sm:p-10">
         <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 ring-1 ring-inset ring-indigo-200">
           Contact &amp; Support
         </span>
-        <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Contact The Live Time
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
           Have a question about an attraction listing, want to report an
           expired promo code, or interested in a brand partnership? Reach out
           using any of the channels below.
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
-            <h2 className="text-sm font-bold text-slate-900">Email Support</h2>
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b1120]/70 p-5">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Email Support</h2>
             <p className="mt-1 text-xs text-slate-500">
               General inquiries, deal corrections &amp; partnerships
             </p>
@@ -44,8 +44,8 @@ export default async function ContactPage({
             </a>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
-            <h2 className="text-sm font-bold text-slate-900">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b1120]/70 p-5">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               Official Social Channels
             </h2>
             <p className="mt-1 text-xs text-slate-500">
@@ -56,7 +56,7 @@ export default async function ContactPage({
                 href="https://x.com/the_live_time"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-white px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
+                className="rounded-lg bg-white dark:bg-[#0d1528] px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
               >
                 X (@the_live_time)
               </a>
@@ -64,7 +64,7 @@ export default async function ContactPage({
                 href="https://instagram.com/the_live_time"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-white px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
+                className="rounded-lg bg-white dark:bg-[#0d1528] px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
               >
                 Instagram
               </a>
@@ -72,7 +72,7 @@ export default async function ContactPage({
                 href="https://www.facebook.com/thelivetimenews/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-white px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
+                className="rounded-lg bg-white dark:bg-[#0d1528] px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
               >
                 Facebook
               </a>
@@ -80,7 +80,7 @@ export default async function ContactPage({
                 href="https://www.youtube.com/@the_live_time1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-white px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
+                className="rounded-lg bg-white dark:bg-[#0d1528] px-2.5 py-1.5 text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100"
               >
                 YouTube
               </a>

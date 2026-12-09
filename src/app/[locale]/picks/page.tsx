@@ -24,16 +24,16 @@ export default async function AffiliatePicksPage({ params }: LocalePageProps) {
   setRequestLocale(locale);
 
   return (
-    <main className="min-h-screen bg-slate-50">
-      <section className="border-b border-slate-200 bg-gradient-to-b from-indigo-50/70 via-white to-white">
+    <main className="min-h-screen bg-slate-50 dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
+      <section className="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-indigo-50/70 via-white to-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <span className="inline-flex items-center rounded-full bg-indigo-100/80 px-3 py-1 text-xs font-bold text-indigo-800 ring-1 ring-inset ring-indigo-600/20">
             The Live Time &bull; Handpicked Recommendations
           </span>
-          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Affiliate Picks &amp; Travel Essentials
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
             Category-wise travel gear, eSIMs, financial tools, and verified
             partner offers tested and recommended for smarter trips.
           </p>

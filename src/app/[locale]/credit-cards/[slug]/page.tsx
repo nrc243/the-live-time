@@ -72,7 +72,7 @@ export default async function CreditCardDetailPage({
   );
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-slate-50 dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -93,7 +93,7 @@ export default async function CreditCardDetailPage({
         </div>
 
 {/* Top Card Header & Official Visual */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-6 shadow-xs sm:p-8">
           <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
             <div className="md:col-span-5">
               <CreditCardVisual card={card} large />
@@ -116,7 +116,7 @@ export default async function CreditCardDetailPage({
               </div>
 
               <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                   {card.name}
                 </h1>
                 <p className="mt-1 text-xs font-semibold text-slate-500 sm:text-sm">
@@ -130,7 +130,7 @@ export default async function CreditCardDetailPage({
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Best used for</span>
                 </div>
-                <p className="mt-1 font-bold text-slate-900">
+                <p className="mt-1 font-bold text-slate-900 dark:text-white">
                   {card.bestUsedFor}
                 </p>
               </div>
@@ -151,12 +151,12 @@ export default async function CreditCardDetailPage({
 
           {/* 4 Key Fee & Forex Metrics */}
           <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-6 sm:grid-cols-4">
-            <div className="rounded-xl bg-slate-50 p-3.5">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#0b1120] p-3.5">
               <dt className="flex items-center gap-1 text-xs text-slate-500">
                 <Wallet className="h-3.5 w-3.5 text-slate-700" />
                 <span>Joining / Annual Fee</span>
               </dt>
-              <dd className="mt-1 text-sm font-extrabold text-slate-900">
+              <dd className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
                 {card.annualFee === 0
                   ? '₹0 (Lifetime Free)'
                   : `₹${card.annualFee.toLocaleString('en-IN')} + GST`}
@@ -175,22 +175,22 @@ export default async function CreditCardDetailPage({
               </dd>
             </div>
 
-            <div className="rounded-xl bg-slate-50 p-3.5">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#0b1120] p-3.5">
               <dt className="flex items-center gap-1 text-xs text-slate-500">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                 <span>Official Waiver Spend</span>
               </dt>
-              <dd className="mt-1 text-xs font-extrabold text-slate-900">
+              <dd className="mt-1 text-xs font-extrabold text-slate-900 dark:text-white">
                 {card.feeWaiverLabel}
               </dd>
             </div>
 
-            <div className="rounded-xl bg-slate-50 p-3.5">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#0b1120] p-3.5">
               <dt className="flex items-center gap-1 text-xs text-slate-500">
                 <Globe className="h-3.5 w-3.5 text-sky-600" />
                 <span>Forex Markup</span>
               </dt>
-              <dd className="mt-1 text-sm font-extrabold text-slate-900">
+              <dd className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
                 {card.forexMarkup}
               </dd>
             </div>
@@ -203,7 +203,7 @@ export default async function CreditCardDetailPage({
             <Percent className="h-3.5 w-3.5" />
             <span>Smart Fee-Recovery Math &bull; Without Milestone</span>
           </div>
-          <h2 className="mt-2.5 text-lg font-extrabold text-slate-900 sm:text-xl">
+          <h2 className="mt-2.5 text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
             How to Offset the Annual Fee on {card.name}
           </h2>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
@@ -212,11 +212,11 @@ export default async function CreditCardDetailPage({
         </section>
 
         {/* Reward Point Redemption Strategy & Official Transfer Partners */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-6 shadow-xs sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Coins className="h-5 w-5 text-indigo-600" />
-              <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
                 Reward Point Redemption Strategy
               </h2>
             </div>
@@ -235,10 +235,10 @@ export default async function CreditCardDetailPage({
                 {card.redemptionOptions.map((opt, idx) => (
                   <div
                     key={`${opt.channel}-${idx}`}
-                    className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-4"
+                    className="rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0b1120]/70 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-extrabold text-slate-900">
+                      <span className="text-sm font-extrabold text-slate-900 dark:text-white">
                         {opt.channel}
                       </span>
                       {opt.valueLabel && (
@@ -248,7 +248,7 @@ export default async function CreditCardDetailPage({
                       )}
                     </div>
                     {opt.notes && (
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                         {opt.notes}
                       </p>
                     )}
@@ -269,9 +269,9 @@ export default async function CreditCardDetailPage({
             </div>
 
             {card.transferPartners.length > 0 ? (
-              <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+              <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-[11px] font-bold uppercase text-slate-500">
+                  <thead className="bg-slate-50 dark:bg-[#0b1120] text-[11px] font-bold uppercase text-slate-500">
                     <tr>
                       <th className="px-4 py-2.5">Programme / Hotel Chain</th>
                       <th className="px-4 py-2.5">Type</th>
@@ -279,20 +279,20 @@ export default async function CreditCardDetailPage({
                       <th className="px-4 py-2.5">Notes</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200 bg-white">
+                  <tbody className="divide-y divide-slate-200 bg-white dark:bg-[#0d1528]">
                     {card.transferPartners.map((tp, idx) => (
                       <tr key={`${tp.program}-${idx}`}>
-                        <td className="px-4 py-3 font-extrabold text-slate-900">
+                        <td className="px-4 py-3 font-extrabold text-slate-900 dark:text-white">
                           {tp.program}
                         </td>
-                        <td className="px-4 py-3 text-slate-600">{tp.type}</td>
+                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{tp.type}</td>
                         <td className="px-4 py-3">
                           <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2.5 py-1 font-mono text-xs font-black text-indigo-800">
                             <ArrowLeftRight className="h-3 w-3" />
                             <span>{tp.ratio}</span>
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-slate-600">
+                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
                           {tp.notes}
                         </td>
                       </tr>
@@ -301,7 +301,7 @@ export default async function CreditCardDetailPage({
                 </table>
               </div>
             ) : (
-              <p className="mt-2 rounded-xl bg-slate-50 p-3.5 text-xs text-slate-600">
+              <p className="mt-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] p-3.5 text-xs text-slate-600 dark:text-slate-300">
                 No direct airline or hotel point transfer partners on this card
                 (redeemable via direct cashback or issuer reward options
                 above).
@@ -315,10 +315,10 @@ export default async function CreditCardDetailPage({
 
         {/* Complimentary Benefits Breakdown */}
         {card.complimentaryDetails.length > 0 && (
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-6 shadow-xs sm:p-8">
             <div className="flex items-center gap-2">
               <Gift className="h-5 w-5 text-emerald-600" />
-              <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
                 Complimentary Privileges &amp; Lifestyle Perks
               </h2>
             </div>
@@ -332,10 +332,10 @@ export default async function CreditCardDetailPage({
                   <span className="rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
                     {perk.type}
                   </span>
-                  <h3 className="mt-2 text-sm font-extrabold text-slate-900">
+                  <h3 className="mt-2 text-sm font-extrabold text-slate-900 dark:text-white">
                     {perk.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                     {perk.details}
                   </p>
                 </div>
@@ -346,8 +346,8 @@ export default async function CreditCardDetailPage({
 
         {/* Key Features & Exclusions */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs md:col-span-7">
-            <h2 className="text-lg font-extrabold text-slate-900">
+          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-6 shadow-xs md:col-span-7">
+            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
               Verified Key Features &amp; Reward Structure
             </h2>
             <ul className="mt-4 space-y-3">
@@ -368,7 +368,7 @@ export default async function CreditCardDetailPage({
               <AlertTriangle className="h-3.5 w-3.5" />
               <span>Important Exclusions &amp; Caps</span>
             </div>
-            <h2 className="mt-3 text-base font-extrabold text-slate-900">
+            <h2 className="mt-3 text-base font-extrabold text-slate-900 dark:text-white">
               Good to Know Before You Swipe
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
@@ -380,8 +380,8 @@ export default async function CreditCardDetailPage({
 
         {/* Related Cards */}
         {relatedCards.length > 0 && (
-          <section className="border-t border-slate-200 pt-6">
-            <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">
+          <section className="border-t border-slate-200 dark:border-slate-800 pt-6">
+            <h2 className="text-base font-extrabold text-slate-900 dark:text-white sm:text-lg">
               Similar {card.cardCategory} Credit Cards
             </h2>
             <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -389,12 +389,12 @@ export default async function CreditCardDetailPage({
                 <Link
                   key={rel.id}
                   href={`/${locale}/credit-cards/${rel.slug}`}
-                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs transition hover:border-indigo-400"
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-4 shadow-2xs transition hover:border-indigo-400"
                 >
                   <div className="text-xs font-bold text-indigo-700">
                     {rel.issuerBank}
                   </div>
-                  <div className="mt-1 text-sm font-extrabold text-slate-900">
+                  <div className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
                     {rel.name}
                   </div>
                   <div className="mt-1 text-xs text-slate-500">
@@ -410,7 +410,7 @@ export default async function CreditCardDetailPage({
         )}
 
         {/* Bottom Last Updated Caption */}
-        <div className="border-t border-slate-200 pt-4 text-center text-xs text-slate-500">
+        <div className="border-t border-slate-200 dark:border-slate-800 pt-4 text-center text-xs text-slate-500">
           Card terms, fees, caps, and reward rules last verified &amp; updated
           on <strong className="text-slate-700">{updatedDateFormatted}</strong>.
         </div>
