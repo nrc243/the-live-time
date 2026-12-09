@@ -305,7 +305,7 @@ export function AffiliatePicksExplorer({
               target="_blank"
               rel="noopener noreferrer sponsored"
               onClick={() => handleTrackClick(pick.id)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
             >
               <span>Check Deal</span>
               <ArrowRight className="h-3.5 w-3.5" />

@@ -25,7 +25,7 @@ export default async function AirportLoungesPage({
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6">
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
-            Airport Lounges Directory ({lounges.length})
+            Airport Lounges Directory
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
             Search by airport IATA code, terminal, country, city, or eligible

@@ -342,7 +342,7 @@ export function CreditCardsExplorer({
             onClick={() => setOnlyZeroForex((p) => !p)}
             className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 font-bold transition ${
               onlyZeroForex
-                ? 'bg-indigo-600 text-white'
+                ? 'bg-blue-600 text-white'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
@@ -482,7 +482,7 @@ export function CreditCardsExplorer({
                     }
                     className={`rounded-full px-2.5 py-1 font-semibold transition ${
                       selectedUseCase === uc
-                        ? 'bg-indigo-600 text-white'
+                        ? 'bg-blue-600 text-white'
                         : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -544,7 +544,7 @@ export function CreditCardsExplorer({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700"
+            className="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
           >
             Reset All Filters
           </button>
@@ -713,7 +713,7 @@ export function CreditCardsExplorer({
                     href={`/go/card/${card.id}`}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center justify-center gap-1 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-indigo-700"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl bg-blue-600 px-3 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-blue-700"
                   >
                     <span>Apply Now</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />

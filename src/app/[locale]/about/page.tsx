@@ -78,7 +78,7 @@ export default async function AboutPage({
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href={`/${locale}`}
-            className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
           >
             Explore Live Attraction Deals
           </Link>

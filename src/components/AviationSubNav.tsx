@@ -29,7 +29,7 @@ export function AviationSubNav({ locale }: { locale: string }) {
               href={item.href}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                 isActive
-                  ? 'bg-indigo-600 text-white shadow-2xs'
+                  ? 'bg-blue-600 text-white shadow-2xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >

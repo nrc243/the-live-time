@@ -391,7 +391,7 @@ export function HomeEditorialLanding({
                 </select>
                 <Link
                   href={`/${locale}/credit-cards`}
-                  className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700"
+                  className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
                 >
                   <span>Explore Bank Cards</span>
                   <ArrowRight className="h-3.5 w-3.5" />

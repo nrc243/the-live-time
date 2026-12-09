@@ -26,7 +26,7 @@ export default async function CreditCardsHubPage({
           <div className="flex flex-col justify-between gap-2 md:flex-row md:items-end">
             <div>
               <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
-                Best Credit Cards &amp; Fee-Recovery Finder ({cards.length})
+                Best Credit Cards &amp; Fee-Recovery Finder
               </h1>
               <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
                 Compare verified 2026 cards and see the exact{' '}

@@ -260,7 +260,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
               onClick={() => setThemeMode('dark')}
               className={`inline-flex items-center gap-1 rounded-full px-2 py-1 transition ${
                 isDark
-                  ? 'bg-indigo-600 text-white shadow-2xs'
+                  ? 'bg-blue-600 text-white shadow-2xs'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >

@@ -228,7 +228,7 @@ export function LandingClient({
               <ul className="mt-2.5 grid grid-cols-1 gap-2 text-xs leading-relaxed text-slate-600 sm:grid-cols-2 lg:grid-cols-3">
                 {attraction.ticketRequirements.map((req, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
                     <span>{req}</span>
                   </li>
                 ))}
@@ -334,7 +334,7 @@ export function LandingClient({
                       href={`/go/${deal.offerId}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-600"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-600"
                     >
                       {tAttr('continueTo', { partner: deal.partnerName })}
                       <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -489,7 +489,7 @@ export function LandingClient({
                   onClick={() => setSelectedCategory(key)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold leading-relaxed transition ${
                     active
-                      ? 'bg-indigo-600 text-white shadow-xs'
+                      ? 'bg-blue-600 text-white shadow-xs'
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-700'
                   }`}
                 >
@@ -589,7 +589,7 @@ export function LandingClient({
                 setPromoOnly(false);
                 setSearchQuery('');
               }}
-              className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+              className="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
             >
               {tFilters('resetFilters')}
             </button>

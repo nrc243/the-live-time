@@ -405,7 +405,7 @@ export function AirlinesExplorer({
               onClick={() => setSelectedType('all')}
               className={`rounded-lg px-2.5 py-1 font-semibold transition ${
                 selectedType === 'all'
-                  ? 'bg-indigo-600 text-white'
+                  ? 'bg-blue-600 text-white'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -418,7 +418,7 @@ export function AirlinesExplorer({
                 onClick={() => setSelectedType(ctype)}
                 className={`rounded-lg px-2.5 py-1 font-semibold transition ${
                   selectedType === ctype
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-blue-600 text-white'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -469,7 +469,7 @@ export function AirlinesExplorer({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700"
+            className="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
           >
             Reset All Filters
           </button>

@@ -22,7 +22,7 @@ export default async function AviationArticlesPage({
     <main className="min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
-          Aviation Articles &amp; Guides ({articles.length})
+          Aviation Articles &amp; Guides
         </h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
           Editorial insights on airlines, airport lounges, fleet tech, and miles

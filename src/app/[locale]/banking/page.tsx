@@ -27,7 +27,7 @@ export default async function BankingHubPage({
             The Live Time &bull; Banking &amp; Savings Comparison
           </span>
           <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            Compare Savings Accounts &amp; Indian Banks ({banks.length})
+            Compare Savings Accounts &amp; Indian Banks
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
             Filter Public Sector, Private, Neo Banks, Small Finance, Payments,

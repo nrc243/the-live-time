@@ -512,7 +512,7 @@ export function AttractionComparisonExplorer({
       {/* 2. Live Trending Bank & Card Offers Strip */}
       {featuredBankOffers.length > 0 && (
         <div className="mb-5 flex items-center gap-2.5 overflow-x-auto rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-2.5 no-scrollbar">
-          <span className="shrink-0 rounded-md bg-indigo-600 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+          <span className="shrink-0 rounded-md bg-blue-600 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
             {t('liveBankOffers')}
           </span>
           {featuredBankOffers.map((bo) => (
@@ -684,7 +684,7 @@ export function AttractionComparisonExplorer({
                     onClick={() => toggleBank(bank)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                       active
-                        ? 'bg-indigo-600 text-white'
+                        ? 'bg-blue-600 text-white'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >

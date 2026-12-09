@@ -44,7 +44,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
   return (
     <section className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] p-6 shadow-xs sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 dark:text-indigo-300 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 dark:text-indigo-300 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
           <Calculator className="h-3.5 w-3.5" />
           <span>Interactive Spend-to-Reward Calculator</span>
         </div>
@@ -84,7 +84,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
                 onClick={() => setTargetRewards(preset)}
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                   targetRewards === preset
-                    ? 'bg-indigo-600 dark:text-indigo-300 text-white'
+                    ? 'bg-blue-600 dark:text-indigo-300 text-white'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
                 }`}
               >

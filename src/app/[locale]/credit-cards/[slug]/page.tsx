@@ -140,7 +140,7 @@ export default async function CreditCardDetailPage({
                   href={`/go/card/${card.id}`}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 dark:text-indigo-300 px-6 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-indigo-700"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 dark:text-indigo-300 px-6 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-blue-700"
                 >
                   <span>Apply on Official Partner Portal</span>
                   <ArrowUpRight className="h-4 w-4" />
