@@ -1,9 +1,21 @@
 'use client';
 
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 export function SiteFooter({ currentLocale }: { currentLocale: string }) {
+  const [clickCount, setClickCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const custom = e as CustomEvent<number>;
+      if (typeof custom.detail === 'number') setClickCount(custom.detail);
+    };
+    window.addEventListener('tlt:total-clicks', handler);
+    return () => window.removeEventListener('tlt:total-clicks', handler);
+  }, []);
   const pathname = usePathname();
   if (pathname?.includes('/admin') || pathname?.includes('/login')) {
     return null;
@@ -141,7 +153,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
             destination booking site.
           </p>
           <p className="mt-2 font-medium text-slate-500">
-            &copy; {year} The Live Time (thelivetime.com). All rights reserved.
+            &copy; {year} The Live Time (thelivetime.com). All rights reserved.{typeof clickCount === 'number' ? ` · ${clickCount.toLocaleString()} ${clickCount === 1 ? 'click' : 'clicks'}` : ''}
           </p>
         </div>
       </div>
