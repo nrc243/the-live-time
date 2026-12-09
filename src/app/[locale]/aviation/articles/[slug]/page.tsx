@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { setRequestLocale } from 'next-intl/server';
@@ -5,6 +6,48 @@ import { getPublicArticleBySlug } from '@/lib/data/aviation';
 import { AviationSubNav } from '@/components/AviationSubNav';
 import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
 import { formatShortUrl, getShortInfoBySlug } from '@/lib/short-urls';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const [article, shortInfo] = await Promise.all([
+    getPublicArticleBySlug(slug),
+    getShortInfoBySlug('article', slug, locale),
+  ]);
+  if (!article) {
+    return { title: 'Article Not Found | The Live Time' };
+  }
+  const title = `${article.title} | The Live Time`;
+  const description =
+    article.summary?.slice(0, 180) ||
+    article.content.slice(0, 180);
+  const url = shortInfo
+    ? `https://${shortInfo.shortUrl}`
+    : `https://thelivetime.com/${locale}/aviation/articles/${encodeURIComponent(slug)}`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: 'The Live Time',
+      type: 'article',
+      ...(article.coverImageUrl ? { images: [article.coverImageUrl] } : {}),
+    },
+    twitter: {
+      card: article.coverImageUrl ? 'summary_large_image' : 'summary',
+      site: '@the_live_time',
+      title,
+      description,
+      ...(article.coverImageUrl ? { images: [article.coverImageUrl] } : {}),
+    },
+  };
+}
 
 export default async function AviationArticleDetailPage({
   params,
@@ -77,7 +120,7 @@ export default async function AviationArticleDetailPage({
 
           <ShareShortUrlBar
   title={article.title}
-  shortUrl={shortInfo?.shortUrl || formatShortUrl(`r/${slug}`)}
+  shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/aviation/articles/${encodeURIComponent(slug)}`}
   canonicalPath={`/${locale}/aviation/articles/${encodeURIComponent(slug)}`}
 />
 

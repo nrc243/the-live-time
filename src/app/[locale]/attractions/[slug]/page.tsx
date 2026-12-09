@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -36,6 +37,46 @@ function formatAttractionType(rawType: string): string {
     .filter(Boolean)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const [attraction, shortInfo] = await Promise.all([
+    getAttractionBySlug(slug),
+    getShortInfoBySlug('attraction', slug, locale),
+  ]);
+  if (!attraction) {
+    return { title: 'Attraction Not Found | The Live Time' };
+  }
+  const title = `${attraction.name} (${attraction.city}, ${attraction.country}) — Ticket Deals & Promo Codes | The Live Time`;
+  const description =
+    attraction.description?.slice(0, 180) ||
+    `Compare live ticket prices, promo codes, and bank offers for ${attraction.name} in ${attraction.city}.`;
+  const url = shortInfo
+    ? `https://${shortInfo.shortUrl}`
+    : `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(slug)}`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: 'The Live Time',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary',
+      site: '@the_live_time',
+      title,
+      description,
+    },
+  };
 }
 
 export default async function AttractionDetailPage({
@@ -161,7 +202,7 @@ export default async function AttractionDetailPage({
 
       <ShareShortUrlBar
   title={attraction.name}
-  shortUrl={shortInfo?.shortUrl || formatShortUrl(`a/${slug}`)}
+  shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(slug)}`}
   canonicalPath={`/${locale}/attractions/${encodeURIComponent(slug)}`}
 />
 

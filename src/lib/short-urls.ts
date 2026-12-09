@@ -6,13 +6,28 @@ export interface ShortEntityInfo {
   number: number;
   shortCode: string;
   slug: string;
+  title: string;
+  description: string;
+  imageUrl?: string | null;
   canonicalPath: string;
   shortUrl: string;
 }
 
-interface SlugRow {
+interface EntityRow {
   id: string;
-  slug: string | null;
+  slug?: string | null;
+  name?: string | null;
+  title?: string | null;
+  description?: string | null;
+  summary?: string | null;
+  city?: string | null;
+  country?: string | null;
+  issuer_bank?: string | null;
+  best_used_for?: string | null;
+  interest_rate_label?: string | null;
+  bank_category?: string | null;
+  cover_image_url?: string | null;
+  image_url?: string | null;
 }
 
 function getSupabaseConfig(): { url: string; key: string } | null {
@@ -29,14 +44,11 @@ function getSupabaseConfig(): { url: string; key: string } | null {
   return { url: url.replace(/\/+$/, ''), key };
 }
 
-async function fetchOrderedSlugRows(
-  table: string,
-  extraFilter = ''
-): Promise<SlugRow[]> {
+async function fetchOrderedRows(table: string, selectCols: string): Promise<EntityRow[]> {
   const cfg = getSupabaseConfig();
   if (!cfg) return [];
 
-  const query = `${table}?is_active=eq.true${extraFilter}&select=id,slug&order=id.asc`;
+  const query = `${table}?is_active=eq.true&select=${selectCols}&order=id.asc`;
   const res = await fetch(`${cfg.url}/rest/v1/${query}`, {
     headers: {
       apikey: cfg.key,
@@ -46,8 +58,54 @@ async function fetchOrderedSlugRows(
   }).catch(() => null);
 
   if (!res || !res.ok) return [];
-  const data = (await res.json().catch(() => [])) as SlugRow[];
+  const data = (await res.json().catch(() => [])) as EntityRow[];
   return Array.isArray(data) ? data.filter((r) => Boolean(r.slug)) : [];
+}
+
+function buildPreviewMeta(type: ShortEntityType, row: EntityRow): {
+  title: string;
+  description: string;
+  imageUrl: string | null;
+} {
+  const rawTitle = (row.name || row.title || 'The Live Time').trim();
+  if (type === 'attraction') {
+    const place = [row.city, row.country].filter(Boolean).join(', ');
+    return {
+      title: place ? `${rawTitle} (${place}) — Ticket Deals & Promo Codes | The Live Time` : `${rawTitle} | The Live Time`,
+      description:
+        row.description?.trim() ||
+        `Compare live ticket prices, Klook & Viator promo codes, and bank discounts for ${rawTitle}.`,
+      imageUrl: row.image_url || row.cover_image_url || null,
+    };
+  }
+  if (type === 'bank') {
+    return {
+      title: `${rawTitle} — Savings Rates, Products & Offers | The Live Time`,
+      description:
+        [row.bank_category, row.interest_rate_label, row.description]
+          .filter(Boolean)
+          .join(' • ') || `Explore ${rawTitle} savings interest rates, minimum balance, and banking perks.`,
+      imageUrl: row.image_url || null,
+    };
+  }
+  if (type === 'card') {
+    return {
+      title: `${rawTitle} — Rewards, Fee Waiver & Perks | The Live Time`,
+      description:
+        [row.issuer_bank, row.best_used_for, row.description]
+          .filter(Boolean)
+          .join(' • ') || `Compare ${rawTitle} reward rates, annual fee offset spend, and travel perks.`,
+      imageUrl: row.image_url || null,
+    };
+  }
+  return {
+    title: `${rawTitle} | The Live Time`,
+    description:
+      row.summary?.trim() ||
+      row.description?.trim() ||
+      `Read ${rawTitle} on The Live Time.`,
+    imageUrl: row.cover_image_url || row.image_url || null,
+  };
 }
 
 export function buildCanonicalPath(
@@ -68,45 +126,63 @@ export function buildCanonicalPath(
   }
 }
 
-export function formatShortUrl(shortCode: string, origin?: string): string {
-  const base = (origin || process.env.NEXT_PUBLIC_SITE_URL || 'https://thelivetime.com')
+export function formatShortUrl(shortCode: string): string {
+  const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://thelivetime.com')
     .replace(/^https?:\/\/(www\.)?/i, '')
     .replace(/\/+$/, '');
   return `${base}/${shortCode}`;
 }
+
+const ENTITY_CONFIG: Record<
+  ShortEntityType,
+  { prefix: 'a' | 'b' | 'c' | 'r'; table: string; select: string }
+> = {
+  attraction: {
+    prefix: 'a',
+    table: 'attractions',
+    select: 'id,slug,name,description,city,country',
+  },
+  bank: {
+    prefix: 'b',
+    table: 'banking_institutions',
+    select: 'id,slug,name,bank_category,interest_rate_label',
+  },
+  card: {
+    prefix: 'c',
+    table: 'credit_cards',
+    select: 'id,slug,name,issuer_bank,best_used_for',
+  },
+  article: {
+    prefix: 'r',
+    table: 'articles',
+    select: 'id,slug,title,summary,cover_image_url',
+  },
+};
 
 export async function getShortInfoBySlug(
   type: ShortEntityType,
   slug: string,
   locale = 'en'
 ): Promise<ShortEntityInfo | null> {
-  const prefixMap: Record<ShortEntityType, 'a' | 'b' | 'c' | 'r'> = {
-    attraction: 'a',
-    bank: 'b',
-    card: 'c',
-    article: 'r',
-  };
-  const tableMap: Record<ShortEntityType, string> = {
-    attraction: 'attractions',
-    bank: 'banking_institutions',
-    card: 'credit_cards',
-    article: 'articles',
-  };
-
-  const rows = await fetchOrderedSlugRows(tableMap[type]);
+  const cfg = ENTITY_CONFIG[type];
+  const rows = await fetchOrderedRows(cfg.table, cfg.select);
   const index = rows.findIndex((r) => r.slug === slug);
   if (index === -1) return null;
 
+  const row = rows[index];
   const number = index + 1;
-  const prefix = prefixMap[type];
-  const shortCode = `${prefix}${number}`;
+  const shortCode = `${cfg.prefix}${number}`;
+  const meta = buildPreviewMeta(type, row);
 
   return {
     type,
-    prefix,
+    prefix: cfg.prefix,
     number,
     shortCode,
     slug,
+    title: meta.title,
+    description: meta.description,
+    imageUrl: meta.imageUrl,
     canonicalPath: buildCanonicalPath(type, slug, locale),
     shortUrl: formatShortUrl(shortCode),
   };
@@ -129,17 +205,14 @@ export async function resolveShortCode(
     c: 'card',
     r: 'article',
   };
-  const tableMap: Record<'a' | 'b' | 'c' | 'r', string> = {
-    a: 'attractions',
-    b: 'banking_institutions',
-    c: 'credit_cards',
-    r: 'articles',
-  };
 
   const type = typeMap[prefix];
-  const rows = await fetchOrderedSlugRows(tableMap[prefix]);
+  const cfg = ENTITY_CONFIG[type];
+  const rows = await fetchOrderedRows(cfg.table, cfg.select);
   const row = rows[num - 1];
   if (!row?.slug) return null;
+
+  const meta = buildPreviewMeta(type, row);
 
   return {
     type,
@@ -147,6 +220,9 @@ export async function resolveShortCode(
     number: num,
     shortCode: `${prefix}${num}`,
     slug: row.slug,
+    title: meta.title,
+    description: meta.description,
+    imageUrl: meta.imageUrl,
     canonicalPath: buildCanonicalPath(type, row.slug, locale),
     shortUrl: formatShortUrl(`${prefix}${num}`),
   };

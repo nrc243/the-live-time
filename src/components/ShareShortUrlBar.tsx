@@ -1,14 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  Check,
-  Copy,
-  Link2,
-  MessageCircle,
-  Send,
-  Share2,
-} from 'lucide-react';
+import { Check, Copy, Share2 } from 'lucide-react';
 
 interface ShareShortUrlBarProps {
   title: string;
@@ -21,35 +14,29 @@ export function ShareShortUrlBar({
   shortUrl,
   canonicalPath,
 }: ShareShortUrlBarProps) {
-  const [copiedShort, setCopiedShort] = useState(false);
-  const [copiedFull, setCopiedFull] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const fullShortHref = shortUrl.startsWith('http')
+  const shareUrl = shortUrl.startsWith('http')
     ? shortUrl
     : `https://${shortUrl}`;
 
-  const fullCanonicalUrl =
-    typeof window !== 'undefined' && canonicalPath
+  const fallbackShareUrl =
+    typeof window !== 'undefined' && canonicalPath && shortUrl.includes('/undefined')
       ? `${window.location.origin}${canonicalPath}`
-      : fullShortHref;
+      : shareUrl;
 
-  const shareText = `${title} — ${fullShortHref}`;
-  const encodedText = encodeURIComponent(shareText);
-  const encodedUrl = encodeURIComponent(fullShortHref);
+  const encodedText = encodeURIComponent(`${title} — ${fallbackShareUrl}`);
+  const encodedUrl = encodeURIComponent(fallbackShareUrl);
+  const encodedTitle = encodeURIComponent(title);
 
-  const copyToClipboard = async (text: string, which: 'short' | 'full') => {
+  const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(fallbackShareUrl);
     } catch {
-      // Fallback ignored if clipboard permissions are blocked
+      // Clipboard blocked fallback
     }
-    if (which === 'short') {
-      setCopiedShort(true);
-      setTimeout(() => setCopiedShort(false), 2000);
-    } else {
-      setCopiedFull(true);
-      setTimeout(() => setCopiedFull(false), 2000);
-    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleNativeShare = async () => {
@@ -58,103 +45,121 @@ export function ShareShortUrlBar({
         await navigator.share({
           title,
           text: title,
-          url: fullShortHref,
+          url: fallbackShareUrl,
         });
+        return;
       } catch {
-        // User cancelled native share sheet
+        // Cancelled
       }
-    } else {
-      copyToClipboard(fullShortHref, 'short');
     }
+    handleCopy();
   };
 
   return (
-    <div className="mt-4 flex flex-col gap-2.5 rounded-2xl border border-slate-200/90 bg-slate-50/75 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-bold text-slate-800">
-          <Link2 className="h-3.5 w-3.5 text-orange-600" />
-          <span>{shortUrl}</span>
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-2xs">
+      <button
+        type="button"
+        onClick={handleCopy}
+        title="Copy short link"
+        className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-orange-600"
+      >
+        {copied ? (
+          <>
+            <Check className="h-3.5 w-3.5 text-emerald-400" />
+            <span>Link Copied</span>
+          </>
+        ) : (
+          <>
+            <Copy className="h-3.5 w-3.5" />
+            <span>Copy Link</span>
+          </>
+        )}
+      </button>
+
+      <div className="flex items-center gap-1.5">
+        <span className="mr-1 hidden text-[11px] font-semibold text-slate-400 sm:inline">
+          Share
         </span>
 
-        <button
-          type="button"
-          onClick={() => copyToClipboard(fullShortHref, 'short')}
-          className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-bold text-white transition hover:bg-orange-600"
-        >
-          {copiedShort ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Copied</span>
-            </>
-          ) : (
-            <>
-              <Copy className="h-3.5 w-3.5" />
-              <span>Copy Short Link</span>
-            </>
-          )}
-        </button>
-
-        {canonicalPath && (
-          <button
-            type="button"
-            onClick={() => copyToClipboard(fullCanonicalUrl, 'full')}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
-          >
-            <span>{copiedFull ? 'Full URL Copied' : 'Copy Full URL'}</span>
-          </button>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        {/* X (Twitter) */}
         <a
           href={`https://twitter.com/intent/tweet?text=${encodedText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-800 transition hover:border-slate-300 hover:bg-slate-100"
+          aria-label="Share on X"
+          title="Share on X"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-800 transition hover:border-slate-900 hover:bg-slate-900 hover:text-white"
         >
-          X
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
         </a>
+
+        {/* WhatsApp */}
         <a
           href={`https://wa.me/?text=${encodedText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-bold text-emerald-800 transition hover:bg-emerald-100"
+          aria-label="Share on WhatsApp"
+          title="Share on WhatsApp"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
         >
-          <MessageCircle className="h-3 w-3" />
-          <span>WhatsApp</span>
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z" />
+          </svg>
         </a>
+
+        {/* Telegram */}
         <a
-          href={`https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(title)}`}
+          href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 font-bold text-sky-800 transition hover:bg-sky-100"
+          aria-label="Share on Telegram"
+          title="Share on Telegram"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-700 transition hover:bg-sky-600 hover:text-white"
         >
-          <Send className="h-3 w-3" />
-          <span>Telegram</span>
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+          </svg>
         </a>
+
+        {/* LinkedIn */}
         <a
           href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 font-bold text-blue-800 transition hover:bg-blue-100"
+          aria-label="Share on LinkedIn"
+          title="Share on LinkedIn"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700 transition hover:bg-blue-700 hover:text-white"
         >
-          LinkedIn
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
         </a>
+
+        {/* Facebook */}
         <a
           href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-700 transition hover:bg-slate-100"
+          aria-label="Share on Facebook"
+          title="Share on Facebook"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 transition hover:bg-indigo-600 hover:text-white"
         >
-          Facebook
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+            <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+          </svg>
         </a>
+
+        {/* Mobile Native Share */}
         <button
           type="button"
           onClick={handleNativeShare}
-          className="inline-flex items-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1 font-bold text-orange-800 transition hover:bg-orange-100 sm:hidden"
+          aria-label="More share options"
+          title="More share options"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-orange-200 bg-orange-50 text-orange-700 transition hover:bg-orange-600 hover:text-white sm:hidden"
         >
-          <Share2 className="h-3 w-3" />
-          <span>Share</span>
+          <Share2 className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>

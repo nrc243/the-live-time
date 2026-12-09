@@ -75,7 +75,7 @@ export default async function BankDetailPage({
 
         <ShareShortUrlBar
   title={bank.name}
-  shortUrl={shortInfo?.shortUrl || formatShortUrl(`b/${slug}`)}
+  shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/banking/${encodeURIComponent(slug)}`}
   canonicalPath={`/${locale}/banking/${encodeURIComponent(slug)}`}
 />
 

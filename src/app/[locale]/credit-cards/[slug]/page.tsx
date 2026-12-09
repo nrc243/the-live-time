@@ -86,7 +86,7 @@ export default async function CreditCardDetailPage({
 
         <ShareShortUrlBar
   title={card.name}
-  shortUrl={shortInfo?.shortUrl || formatShortUrl(`c/${slug}`)}
+  shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`}
   canonicalPath={`/${locale}/credit-cards/${encodeURIComponent(slug)}`}
 />
 
