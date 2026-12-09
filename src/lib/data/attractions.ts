@@ -110,7 +110,6 @@ function isAttractionEligibleForOffer(
   const slugLower = partnerSlug.toLowerCase();
   const titleLower = offerTitle.toLowerCase();
 
-  // Skip flight-only or bus/train-only coupons on attraction cards
   if (
     /\b(flight|flights|domestic flight|international flight|airfare|bus ticket|train ticket|cab)\b/i.test(
       titleLower
@@ -123,9 +122,7 @@ function isAttractionEligibleForOffer(
   }
 
   if (slugLower.includes('klook')) {
-    if (
-      KLOOK_EXCLUSION_KEYWORDS.some((kw) => attrLower.includes(kw))
-    ) {
+    if (KLOOK_EXCLUSION_KEYWORDS.some((kw) => attrLower.includes(kw))) {
       return false;
     }
   }
@@ -250,6 +247,12 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       url,
       key,
       `offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,brand_id,title,coupon_code,description,first_seen_at,last_verified_at,expires_at,click_count`
+    ).catch(() =>
+      fetchRest<OfferRow>(
+        url,
+        key,
+        `offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,title,coupon_code,description,first_seen_at,last_verified_at,expires_at,click_count`
+      )
     ),
     fetchRest<BankOfferRow>(
       url,
@@ -261,11 +264,11 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
   const brandById = new Map(activeBrands.map((b) => [b.id, b]));
   const offerById = new Map(activeOffers.map((o) => [o.id, o]));
 
-  // Collect global OTA coupon offers (Klook, MakeMyTrip, Yatra, Booking.com, KKday, etc.)
-  const globalOtaCouponOffers: Array<{
-    offer: OfferRow;
-    brand: BrandRow;
-  }> = [];
+  // Keep up to 1 best promo code per travel OTA brand (max 8 OTAs) so cards stay fast & lightweight
+  const globalOtaByBrandSlug = new Map<
+    string,
+    { offer: OfferRow; brand: BrandRow }
+  >();
   const defaultOfferByBrandSlug = new Map<string, OfferRow>();
 
   for (const offer of activeOffers) {
@@ -278,10 +281,17 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       defaultOfferByBrandSlug.set(brand.slug, offer);
     }
 
-    if (offer.coupon_code && offer.coupon_code.trim().length > 0) {
-      globalOtaCouponOffers.push({ offer, brand });
+    if (
+      offer.coupon_code &&
+      offer.coupon_code.trim().length > 0 &&
+      !globalOtaByBrandSlug.has(brand.slug) &&
+      globalOtaByBrandSlug.size < 8
+    ) {
+      globalOtaByBrandSlug.set(brand.slug, { offer, brand });
     }
   }
+
+  const globalOtaCouponOffers = Array.from(globalOtaByBrandSlug.values());
 
   const dealsByAttraction = new Map<string, PartnerDealItem[]>();
   for (const deal of activeDeals) {
@@ -361,7 +371,6 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       )
     );
 
-    // Merge global OTA coupon offers (Klook, MakeMyTrip, Yatra, Booking.com, etc.)
     for (const { offer, brand } of globalOtaCouponOffers) {
       const code = (offer.coupon_code || '').trim().toUpperCase();
       if (!code) continue;
@@ -375,13 +384,13 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
 
       existingKeys.add(key);
       mergedDeals.push({
-        id: `global-${attr.id}-${offer.id}`,
+        id: `g-${attr.slug}-${brand.slug}`,
         offerId: offer.id,
         partnerName: brand.name,
         partnerSlug: brand.slug,
         isViatorBenchmark: false,
         isManualOverride: false,
-        ticketTierName: offer.title || `${brand.name} Promo Offer`,
+        ticketTierName: offer.title || `${brand.name} Promo`,
         dealPrice: null,
         originalPrice: null,
         currency: 'USD',
@@ -394,8 +403,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       });
     }
 
-    // Ensure bank offers whose partner has an active OTA offer can also attach cleanly
-    for (const bo of allBankOffers) {
+    for (const bo of allBankOffers.slice(0, 6)) {
       if (!bo.promoCode) continue;
       const hasPartnerDeal = mergedDeals.some(
         (d) => d.partnerSlug === bo.partnerSlug
@@ -415,7 +423,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       }
 
       mergedDeals.push({
-        id: `bank-link-${attr.id}-${bo.id}`,
+        id: `b-${attr.slug}-${bo.partnerSlug}`,
         offerId: fallbackOffer.id,
         partnerName: bo.partnerName,
         partnerSlug: bo.partnerSlug,
@@ -445,6 +453,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
             bo.offerHeadline
           )
       )
+      .slice(0, 4)
       .map(({ brandId: _brandId, ...rest }) => rest);
 
     items.push({
