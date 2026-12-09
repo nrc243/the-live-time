@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Check, Copy, Link2, Share2 } from 'lucide-react';
+import { Check, Link2, Share2 } from 'lucide-react';
 import type { ShortEntityType } from '@/lib/short-urls';
 
 interface ShareShortUrlBarProps {
@@ -20,7 +20,6 @@ export function ShareShortUrlBar({
   slug,
 }: ShareShortUrlBarProps) {
   const [copiedShortIcon, setCopiedShortIcon] = useState(false);
-  const [copiedUrlBtn, setCopiedUrlBtn] = useState(false);
   const [resolvedShortUrl, setResolvedShortUrl] = useState<string | null>(null);
 
   const initialShortUrl = shortUrl.startsWith('http')
@@ -98,13 +97,6 @@ export function ShareShortUrlBar({
     setTimeout(() => setCopiedShortIcon(false), 2000);
   };
 
-  const handleCopyUrlButton = async () => {
-    const urlToCopy = await resolveShortLinkIfNeeded();
-    await writeClipboard(urlToCopy);
-    setCopiedUrlBtn(true);
-    setTimeout(() => setCopiedUrlBtn(false), 2000);
-  };
-
   const handleNativeShare = async () => {
     const urlToShare = await resolveShortLinkIfNeeded();
     if (typeof navigator !== 'undefined' && navigator.share) {
@@ -120,8 +112,8 @@ export function ShareShortUrlBar({
       }
     }
     await writeClipboard(urlToShare);
-    setCopiedUrlBtn(true);
-    setTimeout(() => setCopiedUrlBtn(false), 2000);
+    setCopiedShortIcon(true);
+    setTimeout(() => setCopiedShortIcon(false), 2000);
   };
 
   const encodedText = encodeURIComponent(`${title} — ${activeShortUrl}`);
@@ -145,25 +137,6 @@ export function ShareShortUrlBar({
           <Check className="h-3.5 w-3.5 text-emerald-600" />
         ) : (
           <Link2 className="h-3.5 w-3.5" />
-        )}
-      </button>
-
-      <button
-        type="button"
-        onClick={handleCopyUrlButton}
-        title={`Copy short URL (${activeShortUrl})`}
-        className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 text-[11px] font-bold text-white transition hover:bg-orange-600"
-      >
-        {copiedUrlBtn ? (
-          <>
-            <Check className="h-3 w-3 text-emerald-400" />
-            <span>Copied</span>
-          </>
-        ) : (
-          <>
-            <Copy className="h-3 w-3" />
-            <span>Copy URL</span>
-          </>
         )}
       </button>
 
