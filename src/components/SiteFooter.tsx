@@ -153,7 +153,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
             destination booking site.
           </p>
           <p className="mt-2 font-medium text-slate-500">
-            &copy; {year} The Live Time (thelivetime.com). All rights reserved.{typeof clickCount === 'number' ? ` - \uD83D\uDD17 ${clickCount.toLocaleString()} ${clickCount === 1 ? 'Click' : 'Clicks'}` : ''}
+            &copy; {year} The Live Time (thelivetime.com). All rights reserved.{typeof clickCount === 'number' ? ` - 🔗 ${clickCount.toLocaleString()} ${clickCount === 1 ? 'Click' : 'Clicks'}` : ''}
           </p>
         </div>
       </div>
