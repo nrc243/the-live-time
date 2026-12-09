@@ -17,7 +17,7 @@ import {
   Star,
   Tag,
   TrendingUp,
-} from 'lucide-react';
+, MousePointerClick } from 'lucide-react';
 
 export interface PartnerDealItem {
   id: string;
@@ -1140,6 +1140,15 @@ export function AttractionComparisonExplorer({
                 {t('activeCount', { count: activeOfferCount })}
               </span>
             </>
+            <span>{'\u2022'}</span>
+            <span
+              title="Total Compare & Go clicks"
+              className="inline-flex items-center gap-1 font-medium text-slate-600 tabular-nums"
+            >
+              <MousePointerClick className="h-3.5 w-3.5 text-indigo-600" />
+              <span>{totalCompareGoClicks.toLocaleString()}</span>
+              <span>{totalCompareGoClicks === 1 ? 'click' : 'clicks'}</span>
+            </span>
           )}
         </div>
         <span className="text-xs text-slate-500">
