@@ -25,6 +25,8 @@ import {
 } from '@/lib/data/credit-cards';
 import { CreditCardVisual } from '@/components/CreditCardVisual';
 import { CardRewardCalculator } from '@/components/CardRewardCalculator';
+import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
+import { formatShortUrl, getShortInfoBySlug } from '@/lib/short-urls';
 
 export async function generateMetadata({
   params,
@@ -48,9 +50,10 @@ export default async function CreditCardDetailPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const [card, allCards] = await Promise.all([
+  const [card, allCards, shortInfo] = await Promise.all([
     getPublicCreditCardBySlug(slug),
     getPublicCreditCards(),
+    getShortInfoBySlug('card', slug, locale),
   ]);
 
   if (!card) notFound();
@@ -80,6 +83,12 @@ export default async function CreditCardDetailPage({
             <span>Back to All Credit Cards</span>
           </Link>
         </div>
+
+        <ShareShortUrlBar
+          title={card.name}
+          shortUrl={shortInfo?.shortUrl || formatShortUrl(c/\)}
+          canonicalPath={//credit-cards/}
+        />
 
         {/* Top Card Header & Official Visual */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">

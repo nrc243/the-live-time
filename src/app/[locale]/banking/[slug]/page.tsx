@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { getPublicBankBySlug, getPublicBanks } from '@/lib/data/banking';
 import { BankBrandBanner } from '@/components/BankingExplorer';
+import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
+import { formatShortUrl, getShortInfoBySlug } from '@/lib/short-urls';
 
 export async function generateMetadata({
   params,
@@ -42,9 +44,10 @@ export default async function BankDetailPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const [bank, allBanks] = await Promise.all([
+  const [bank, allBanks, shortInfo] = await Promise.all([
     getPublicBankBySlug(slug),
     getPublicBanks(),
+    getShortInfoBySlug('bank', slug, locale),
   ]);
 
   if (!bank) notFound();
@@ -69,6 +72,12 @@ export default async function BankDetailPage({
             <span>Back to All Banks &amp; Savings Comparison</span>
           </Link>
         </div>
+
+        <ShareShortUrlBar
+          title={bank.name}
+          shortUrl={shortInfo?.shortUrl || formatShortUrl(/\)}
+          canonicalPath={//banking/}
+        />
 
         {/* Institutional Header Card */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">

@@ -3,12 +3,17 @@ import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 
 const intlMiddleware = createMiddleware(routing);
+const SHORT_CODE_REGEX = /^\/(a|b|c|r)\d+$/i;
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Keep /go/[id] and /api/* completely outside locale rewriting
-  if (pathname.startsWith('/go') || pathname.startsWith('/api')) {
+  // Keep /go/[id], /api/*, and short URLs (/a1, /b101, /c1, /r1) outside locale rewriting
+  if (
+    pathname.startsWith('/go') ||
+    pathname.startsWith('/api') ||
+    SHORT_CODE_REGEX.test(pathname)
+  ) {
     return NextResponse.next();
   }
 

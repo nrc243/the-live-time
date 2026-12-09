@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { setRequestLocale } from 'next-intl/server';
 import { getPublicArticleBySlug } from '@/lib/data/aviation';
 import { AviationSubNav } from '@/components/AviationSubNav';
+import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
+import { formatShortUrl, getShortInfoBySlug } from '@/lib/short-urls';
 
 export default async function AviationArticleDetailPage({
   params,
@@ -11,7 +13,10 @@ export default async function AviationArticleDetailPage({
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const article = await getPublicArticleBySlug(slug);
+  const [article, shortInfo] = await Promise.all([
+    getPublicArticleBySlug(slug),
+    getShortInfoBySlug('article', slug, locale),
+  ]);
   if (!article) notFound();
 
   const blocks = article.content.split(/\n{2,}/).filter(Boolean);
@@ -69,6 +74,12 @@ export default async function AviationArticleDetailPage({
               )
             )}
           </div>
+
+          <ShareShortUrlBar
+            title={article.title}
+            shortUrl={shortInfo?.shortUrl || formatShortUrl(/\)}
+            canonicalPath={//aviation/articles/}
+          />
 
           {article.tags.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">

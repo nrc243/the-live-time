@@ -11,6 +11,8 @@ import {
   Train,
 } from 'lucide-react';
 import { AttractionBookingSection } from '@/components/AttractionBookingSection';
+import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
+import { formatShortUrl, getShortInfoBySlug } from '@/lib/short-urls';
 import { AttractionPriceBadge } from '@/components/AttractionPriceBadge';
 import { getAttractionBySlug } from '@/lib/data/attractions';
 
@@ -42,7 +44,7 @@ export default async function AttractionDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const attraction = await getAttractionBySlug(slug);
+  const [attraction, shortInfo] = await Promise.all([getAttractionBySlug(slug), getShortInfoBySlug('attraction', slug, locale)]);
 
   if (!attraction) {
     notFound();
@@ -156,6 +158,12 @@ export default async function AttractionDetailPage({
           )}
         </div>
       </section>
+
+      <ShareShortUrlBar
+        title={attraction.name}
+        shortUrl={shortInfo?.shortUrl || formatShortUrl(/\)}
+        canonicalPath={//attractions/}
+      />
 
       {/* Coupon Codes & Compare & Book Across OTAs */}
       <AttractionBookingSection
