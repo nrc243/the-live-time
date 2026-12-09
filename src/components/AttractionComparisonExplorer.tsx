@@ -923,8 +923,8 @@ export function AttractionComparisonExplorer({
 
                     {/* Applicable Coupon Codes Sorted by Max Discount (Ticket Design) */}
                     {couponTickets.length > 0 ? (
-                      <div className="mt-3.5 rounded-xl border border-dashed border-orange-300 bg-orange-50/45 p-3">
-                        <div className="mb-2 flex items-center justify-between gap-2">
+                      <div className="mt-2.5 rounded-xl border border-dashed border-orange-300 bg-orange-50/45 p-2.5">
+                        <div className="mb-1.5 flex items-center justify-between gap-2">
                           <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-900">
                             <Tag className="h-3.5 w-3.5 text-orange-600" />
                             Applicable Promo Codes
@@ -934,112 +934,128 @@ export function AttractionComparisonExplorer({
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                          {couponTickets.map((ticket, tIdx) => (
-                            <div
-                              key={ticket.key}
-                              className="relative flex flex-col justify-between gap-2 rounded-xl border-2 border-dashed border-orange-300 bg-white p-3 shadow-2xs"
-                            >
-                              <div className="flex items-start justify-between gap-2">
-                                <div className="flex min-w-0 items-center gap-2">
-                                  <PartnerLogo
-                                    slug={ticket.providerSlug}
-                                    name={ticket.providerName}
-                                    size="sm"
-                                  />
-                                  <div className="min-w-0">
-                                    <div className="truncate text-xs font-bold text-slate-900">
-                                      {ticket.providerName}
-                                    </div>
-                                    <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
-                                      <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
-                                        {ticket.discountLabel}
-                                      </span>
-                                      {tIdx === 0 &&
-                                        ticket.discountScore > 0 && (
-                                          <span className="rounded bg-orange-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                                            MAX OFF
-                                          </span>
-                                        )}
+                        <div className="flex flex-nowrap gap-2.5 overflow-x-auto pb-1">
+                          {couponTickets.map((ticket, tIdx) => {
+                            const normalizedCondition = ticket.conditionNote
+                              ? decodeText(ticket.conditionNote)
+                                  .replace(/([.!?])([A-Za-z])/g, '$1 $2')
+                                  .replace(/\s+/g, ' ')
+                                  .trim()
+                              : '';
+                            const titleLower = (attraction.name || '').toLowerCase();
+                            const mentionsOtherAttraction =
+                              /universal studios/i.test(normalizedCondition) &&
+                              !titleLower.includes('universal');
+                            const safeCondition = mentionsOtherAttraction
+                              ? ''
+                              : normalizedCondition;
+
+                            return (
+                              <div
+                                key={ticket.key}
+                                className="flex w-[280px] shrink-0 flex-col justify-between gap-1.5 rounded-xl border-2 border-dashed border-orange-300 bg-white p-2.5 shadow-2xs sm:w-[300px]"
+                              >
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="flex min-w-0 items-center gap-2">
+                                    <PartnerLogo
+                                      slug={ticket.providerSlug}
+                                      name={ticket.providerName}
+                                      size="sm"
+                                    />
+                                    <div className="min-w-0">
+                                      <div className="truncate text-xs font-bold text-slate-900">
+                                        {ticket.providerName}
+                                      </div>
+                                      <div className="mt-0.5 flex flex-nowrap items-center gap-1">
+                                        <span className="shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                                          {ticket.discountLabel}
+                                        </span>
+                                        {tIdx === 0 &&
+                                          ticket.discountScore > 0 && (
+                                            <span className="shrink-0 rounded bg-orange-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                                              MAX OFF
+                                            </span>
+                                          )}
+                                      </div>
                                     </div>
                                   </div>
-                                </div>
 
-                                <button
-                                  type="button"
-                                  onClick={() => handleCopy(ticket.code)}
-                                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-orange-300 bg-orange-50 px-2 py-1 font-mono text-xs font-extrabold text-orange-800 transition hover:bg-orange-100"
-                                >
-                                  {copiedCode === ticket.code ? (
-                                    <>
-                                      <Check className="h-3 w-3 text-emerald-600" />
-                                      <span>{t('copied')}</span>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Copy className="h-3 w-3" />
-                                      <span>{ticket.code}</span>
-                                    </>
-                                  )}
-                                </button>
-                              </div>
-
-                              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-2 text-[11px]">
-                                <div>
-                                  {typeof ticket.estimatedPriceInBase ===
-                                    'number' &&
-                                  ticket.estimatedPriceInBase > 0 ? (
-                                    <span className="font-bold text-slate-800">
-                                      Est. after code:{' '}
-                                      <span className="text-emerald-700">
-                                        {formatPrice(
-                                          ticket.estimatedPriceInBase,
-                                          ticket.baseCurrency
-                                        )}
-                                      </span>
-                                    </span>
-                                  ) : (
-                                    <span className="font-medium text-slate-500">
-                                      Apply code at checkout
-                                    </span>
-                                  )}
-                                  {ticket.conditionNote && (
-                                    <div className="text-[10px] text-amber-800">
-                                      {ticket.conditionNote}
-                                    </div>
-                                  )}
-                                </div>
-
-                                <div className="flex items-center gap-2">
-                                  {ticket.expiryLabel && (
-                                    <span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-500">
-                                      <CalendarClock className="h-3 w-3" />
-                                      Exp: {ticket.expiryLabel}
-                                    </span>
-                                  )}
-                                  <a
-                                    href={ticket.redirectHref}
-                                    target="_blank"
-                                    rel="noopener noreferrer sponsored"
-                                    onClick={() =>
-                                      handlePartnerClick(ticket.offerId)
-                                    }
-                                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-slate-800"
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopy(ticket.code)}
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-orange-300 bg-orange-50 px-2 py-1 font-mono text-[11px] font-extrabold text-orange-800 transition hover:bg-orange-100"
                                   >
-                                    <span>Book</span>
-                                    <ArrowRight className="h-3 w-3" />
-                                  </a>
+                                    {copiedCode === ticket.code ? (
+                                      <>
+                                        <Check className="h-3 w-3 text-emerald-600" />
+                                        <span>{t('copied')}</span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <Copy className="h-3 w-3" />
+                                        <span>{ticket.code}</span>
+                                      </>
+                                    )}
+                                  </button>
+                                </div>
+
+                                <div className="flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-1.5 text-[11px]">
+                                  <div className="min-w-0">
+                                    {typeof ticket.estimatedPriceInBase ===
+                                      'number' &&
+                                    ticket.estimatedPriceInBase > 0 ? (
+                                      <span className="font-bold text-slate-800 tabular-nums">
+                                        Est. after code:{' '}
+                                        <span className="text-emerald-700">
+                                          {formatPrice(
+                                            ticket.estimatedPriceInBase,
+                                            ticket.baseCurrency
+                                          )}
+                                        </span>
+                                      </span>
+                                    ) : (
+                                      <span className="font-medium text-slate-500">
+                                        Apply code at checkout
+                                      </span>
+                                    )}
+                                    {safeCondition && (
+                                      <div className="line-clamp-1 text-[10px] text-amber-800">
+                                        {safeCondition}
+                                      </div>
+                                    )}
+                                  </div>
+
+                                  <div className="flex shrink-0 items-center gap-1.5">
+                                    {ticket.expiryLabel && (
+                                      <span className="hidden items-center gap-0.5 text-[10px] font-medium text-slate-500 sm:inline-flex">
+                                        <CalendarClock className="h-3 w-3" />
+                                        {ticket.expiryLabel}
+                                      </span>
+                                    )}
+                                    <a
+                                      href={ticket.redirectHref}
+                                      target="_blank"
+                                      rel="noopener noreferrer sponsored"
+                                      onClick={() =>
+                                        handlePartnerClick(ticket.offerId)
+                                      }
+                                      className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2 py-1 text-[11px] font-bold text-white hover:bg-slate-800"
+                                    >
+                                      <span>Book</span>
+                                      <ArrowRight className="h-3 w-3" />
+                                    </a>
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
                     ) : null}
 
                     {otaOptions.length > 0 && (
-                      <div className="mt-3.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-                        <div className="mb-2 flex items-center justify-between gap-2">
+                      <div className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-2.5">
+                        <div className="mb-1.5 flex items-center justify-between gap-2">
                           <span className="text-xs font-bold text-slate-800">
                             Compare &amp; Book Across OTAs
                           </span>
@@ -1048,49 +1064,63 @@ export function AttractionComparisonExplorer({
                             {otaOptions.length === 1 ? 'partner' : 'partners'}
                           </span>
                         </div>
-                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                          {otaOptions.map((deal) => (
-                            <div
-                              key={deal.id}
-                              className="flex items-center justify-between gap-2 rounded-lg border border-slate-200/90 bg-white px-3 py-2 shadow-2xs"
-                            >
-                              <div className="flex min-w-0 items-center gap-2">
-                                <PartnerLogo
-                                  slug={deal.partnerSlug}
-                                  name={deal.partnerName}
-                                  size="sm"
-                                />
-                                <div className="min-w-0">
-                                  <div className="truncate text-xs font-bold text-slate-900">
-                                    {deal.partnerName}
-                                  </div>
-                                  <div className="text-[11px] font-semibold text-slate-600 tabular-nums">
-                                    {typeof deal.dealPrice === 'number' &&
-                                    deal.dealPrice > 0
-                                      ? formatPrice(
-                                          deal.dealPrice,
-                                          (deal.currency || 'USD').toUpperCase()
-                                        )
-                                      : decodeText(
-                                          deal.dealSummary ||
-                                            deal.ticketTierName ||
-                                            'Check live rate'
-                                        )}
+                        <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1">
+                          {otaOptions.map((deal) => {
+                            const rawSummary = decodeText(
+                              deal.dealSummary ||
+                                deal.ticketTierName ||
+                                'Check live rate'
+                            )
+                              .replace(/([.!?])([A-Za-z])/g, '$1 $2')
+                              .replace(/\s+/g, ' ')
+                              .trim();
+                            const titleLower = (attraction.name || '').toLowerCase();
+                            const isUnrelatedCopy =
+                              /universal studios/i.test(rawSummary) &&
+                              !titleLower.includes('universal');
+                            const fallbackLabel = isUnrelatedCopy
+                              ? 'Compare packages & live rate'
+                              : rawSummary;
+
+                            return (
+                              <div
+                                key={deal.id}
+                                className="flex w-[250px] shrink-0 items-center justify-between gap-2 rounded-lg border border-slate-200/90 bg-white px-2.5 py-2 shadow-2xs sm:w-[270px]"
+                              >
+                                <div className="flex min-w-0 items-center gap-2">
+                                  <PartnerLogo
+                                    slug={deal.partnerSlug}
+                                    name={deal.partnerName}
+                                    size="sm"
+                                  />
+                                  <div className="min-w-0">
+                                    <div className="truncate text-xs font-bold text-slate-900">
+                                      {deal.partnerName}
+                                    </div>
+                                    <div className="line-clamp-1 text-[11px] font-semibold text-slate-600 tabular-nums">
+                                      {typeof deal.dealPrice === 'number' &&
+                                      deal.dealPrice > 0
+                                        ? `${formatPrice(
+                                            deal.dealPrice,
+                                            (deal.currency || 'USD').toUpperCase()
+                                          )} ${(deal.currency || 'USD').toUpperCase()}`
+                                        : fallbackLabel}
+                                    </div>
                                   </div>
                                 </div>
+                                <a
+                                  href={`/go/${deal.offerId}?attraction=${encodeURIComponent(attraction.slug)}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer sponsored"
+                                  onClick={() => handlePartnerClick(deal.offerId)}
+                                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-slate-800"
+                                >
+                                  <span>Book</span>
+                                  <ArrowRight className="h-3 w-3" />
+                                </a>
                               </div>
-                              <a
-                                href={`/go/${deal.offerId}?attraction=${encodeURIComponent(attraction.slug)}`}
-                                target="_blank"
-                                rel="noopener noreferrer sponsored"
-                                onClick={() => handlePartnerClick(deal.offerId)}
-                                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-slate-800"
-                              >
-                                <span>Book</span>
-                                <ArrowRight className="h-3 w-3" />
-                              </a>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
                     )}
