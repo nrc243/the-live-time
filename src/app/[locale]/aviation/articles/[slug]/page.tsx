@@ -76,10 +76,10 @@ export default async function AviationArticleDetailPage({
           </div>
 
           <ShareShortUrlBar
-            title={article.title}
-            shortUrl={shortInfo?.shortUrl || formatShortUrl(/\)}
-            canonicalPath={//aviation/articles/}
-          />
+  title={article.title}
+  shortUrl={shortInfo?.shortUrl || formatShortUrl(`r/${slug}`)}
+  canonicalPath={`/${locale}/aviation/articles/${encodeURIComponent(slug)}`}
+/>
 
           {article.tags.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">

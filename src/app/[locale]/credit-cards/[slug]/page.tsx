@@ -85,10 +85,10 @@ export default async function CreditCardDetailPage({
         </div>
 
         <ShareShortUrlBar
-          title={card.name}
-          shortUrl={shortInfo?.shortUrl || formatShortUrl(c/\)}
-          canonicalPath={//credit-cards/}
-        />
+  title={card.name}
+  shortUrl={shortInfo?.shortUrl || formatShortUrl(`c/${slug}`)}
+  canonicalPath={`/${locale}/credit-cards/${encodeURIComponent(slug)}`}
+/>
 
         {/* Top Card Header & Official Visual */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">

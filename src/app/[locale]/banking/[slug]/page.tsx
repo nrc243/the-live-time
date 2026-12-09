@@ -74,10 +74,10 @@ export default async function BankDetailPage({
         </div>
 
         <ShareShortUrlBar
-          title={bank.name}
-          shortUrl={shortInfo?.shortUrl || formatShortUrl(/\)}
-          canonicalPath={//banking/}
-        />
+  title={bank.name}
+  shortUrl={shortInfo?.shortUrl || formatShortUrl(`b/${slug}`)}
+  canonicalPath={`/${locale}/banking/${encodeURIComponent(slug)}`}
+/>
 
         {/* Institutional Header Card */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">

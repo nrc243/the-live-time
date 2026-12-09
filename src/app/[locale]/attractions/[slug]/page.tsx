@@ -160,10 +160,10 @@ export default async function AttractionDetailPage({
       </section>
 
       <ShareShortUrlBar
-        title={attraction.name}
-        shortUrl={shortInfo?.shortUrl || formatShortUrl(/\)}
-        canonicalPath={//attractions/}
-      />
+  title={attraction.name}
+  shortUrl={shortInfo?.shortUrl || formatShortUrl(`a/${slug}`)}
+  canonicalPath={`/${locale}/attractions/${encodeURIComponent(slug)}`}
+/>
 
       {/* Coupon Codes & Compare & Book Across OTAs */}
       <AttractionBookingSection
