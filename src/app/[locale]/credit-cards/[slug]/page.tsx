@@ -74,7 +74,7 @@ export default async function CreditCardDetailPage({
   return (
     <main className="min-h-screen bg-slate-50">
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
-        <div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href={`/${locale}/credit-cards`}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:underline"
@@ -82,15 +82,15 @@ export default async function CreditCardDetailPage({
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to All Credit Cards</span>
           </Link>
+
+          <ShareShortUrlBar
+            title={card.name}
+            shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`}
+            canonicalPath={`/${locale}/credit-cards/${encodeURIComponent(slug)}`}
+          />
         </div>
 
-        <ShareShortUrlBar
-  title={card.name}
-  shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`}
-  canonicalPath={`/${locale}/credit-cards/${encodeURIComponent(slug)}`}
-/>
-
-        {/* Top Card Header & Official Visual */}
+{/* Top Card Header & Official Visual */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
           <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
             <div className="md:col-span-5">

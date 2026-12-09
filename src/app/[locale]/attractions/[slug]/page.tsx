@@ -135,7 +135,7 @@ export default async function AttractionDetailPage({
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
-      <div className="mb-4">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <Link
           href={`/${locale}`}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-orange-600"
@@ -143,6 +143,12 @@ export default async function AttractionDetailPage({
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to attractions comparison</span>
         </Link>
+
+        <ShareShortUrlBar
+          title={attraction.name}
+          shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(slug)}`}
+          canonicalPath={`/${locale}/attractions/${encodeURIComponent(slug)}`}
+        />
       </div>
 
       {/* Top Header Card */}
@@ -200,13 +206,7 @@ export default async function AttractionDetailPage({
         </div>
       </section>
 
-      <ShareShortUrlBar
-  title={attraction.name}
-  shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(slug)}`}
-  canonicalPath={`/${locale}/attractions/${encodeURIComponent(slug)}`}
-/>
-
-      {/* Coupon Codes & Compare & Book Across OTAs */}
+{/* Coupon Codes & Compare & Book Across OTAs */}
       <AttractionBookingSection
         attractionName={attraction.name}
         partnerDeals={attraction.partnerDeals}

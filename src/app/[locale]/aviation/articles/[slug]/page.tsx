@@ -68,12 +68,20 @@ export default async function AviationArticleDetailPage({
     <main className="min-h-screen bg-slate-50">
       <AviationSubNav locale={locale} />
       <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
-        <Link
-          href={`/${locale}/aviation/articles`}
-          className="text-xs font-bold text-indigo-600 hover:underline"
-        >
-          &larr; Back to All Articles
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href={`/${locale}/aviation/articles`}
+            className="text-xs font-bold text-indigo-600 hover:underline"
+          >
+            &larr; Back to All Articles
+          </Link>
+
+          <ShareShortUrlBar
+            title={article.title}
+            shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/aviation/articles/${encodeURIComponent(slug)}`}
+            canonicalPath={`/${locale}/aviation/articles/${encodeURIComponent(slug)}`}
+          />
+        </div>
 
         <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
           <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -118,13 +126,7 @@ export default async function AviationArticleDetailPage({
             )}
           </div>
 
-          <ShareShortUrlBar
-  title={article.title}
-  shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/aviation/articles/${encodeURIComponent(slug)}`}
-  canonicalPath={`/${locale}/aviation/articles/${encodeURIComponent(slug)}`}
-/>
-
-          {article.tags.length > 0 && (
+{article.tags.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
               {article.tags.map((tag) => (
                 <span

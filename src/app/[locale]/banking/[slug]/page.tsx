@@ -62,8 +62,8 @@ export default async function BankDetailPage({
   return (
     <main className="min-h-screen bg-slate-50">
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <div>
+        {/* Breadcrumb & Share Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href={`/${locale}/banking`}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline"
@@ -71,15 +71,15 @@ export default async function BankDetailPage({
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to All Banks &amp; Savings Comparison</span>
           </Link>
+
+          <ShareShortUrlBar
+            title={bank.name}
+            shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/banking/${encodeURIComponent(slug)}`}
+            canonicalPath={`/${locale}/banking/${encodeURIComponent(slug)}`}
+          />
         </div>
 
-        <ShareShortUrlBar
-  title={bank.name}
-  shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/banking/${encodeURIComponent(slug)}`}
-  canonicalPath={`/${locale}/banking/${encodeURIComponent(slug)}`}
-/>
-
-        {/* Institutional Header Card */}
+{/* Institutional Header Card */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
