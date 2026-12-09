@@ -518,7 +518,20 @@ export interface PlatformRatingItem {
   reviewsCount?: string;
 }
 
+export interface AttractionAboutDetails {
+  history?: string;
+  locatedIn?: string;
+  opened?: string;
+  area?: string;
+  suggestedDuration?: string;
+  whatToExpect?: string;
+  tips: string[];
+  trivia: string[];
+  ratingSource?: string;
+}
+
 export interface AttractionDetailItem extends AttractionCardItem {
+  aboutDetails: AttractionAboutDetails;
   address: string | null;
   openingHours: string[];
   closures: string[];
@@ -532,6 +545,7 @@ interface ExtendedAttractionRow extends AttractionRow {
   closures?: unknown;
   public_transport?: unknown;
   ratings?: unknown;
+  about_details?: unknown;
 }
 
 function parseTransportList(value: unknown): PublicTransportStop[] {
@@ -622,7 +636,7 @@ export async function getAttractionBySlug(
   const nowIso = new Date().toISOString();
   const encodedNow = encodeURIComponent(nowIso);
 
-  const extendedQuery = `attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements,address,opening_hours,closures,public_transport,ratings&limit=1`;
+  const extendedQuery = `attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements,address,opening_hours,closures,public_transport,ratings,about_details&limit=1`;
   const basicQuery = `attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements&limit=1`;
 
   const rows = await fetchRest<ExtendedAttractionRow>(url, key, extendedQuery).catch(
@@ -751,5 +765,59 @@ export async function getAttractionBySlug(
     closures,
     publicTransport: parseTransportList(attr.public_transport),
     platformRatings: parseRatingsList(attr.ratings, attr.rating),
+    aboutDetails: (() => {
+      const rawAbout =
+        typeof attr.about_details === 'string'
+          ? (() => {
+              try {
+                return JSON.parse(attr.about_details);
+              } catch {
+                return null;
+              }
+            })()
+          : attr.about_details;
+      const obj =
+        rawAbout && typeof rawAbout === 'object'
+          ? (rawAbout as Record<string, unknown>)
+          : {};
+      return {
+        history:
+          typeof obj.history === 'string' && obj.history.trim()
+            ? obj.history.trim()
+            : undefined,
+        locatedIn:
+          typeof obj.locatedIn === 'string' && obj.locatedIn.trim()
+            ? obj.locatedIn.trim()
+            : undefined,
+        opened:
+          typeof obj.opened === 'string' && obj.opened.trim()
+            ? obj.opened.trim()
+            : undefined,
+        area:
+          typeof obj.area === 'string' && obj.area.trim()
+            ? obj.area.trim()
+            : undefined,
+        suggestedDuration:
+          typeof obj.suggestedDuration === 'string' && obj.suggestedDuration.trim()
+            ? obj.suggestedDuration.trim()
+            : typeof obj.suggested_duration === 'string' && obj.suggested_duration.trim()
+              ? obj.suggested_duration.trim()
+              : undefined,
+        whatToExpect:
+          typeof obj.whatToExpect === 'string' && obj.whatToExpect.trim()
+            ? obj.whatToExpect.trim()
+            : typeof obj.what_to_expect === 'string' && obj.what_to_expect.trim()
+              ? obj.what_to_expect.trim()
+              : undefined,
+        tips: parseStringArray(obj.tips),
+        trivia: parseStringArray(obj.trivia),
+        ratingSource:
+          typeof obj.ratingSource === 'string' && obj.ratingSource.trim()
+            ? obj.ratingSource.trim()
+            : typeof obj.rating_source === 'string' && obj.rating_source.trim()
+              ? obj.rating_source.trim()
+              : 'Google',
+      };
+    })(),
   };
 }
