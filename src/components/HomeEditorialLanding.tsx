@@ -1030,8 +1030,10 @@ export function HomeEditorialLanding({
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-9">
               {trendingAttractions.map((item) => {
-                const bestOffer = item.offers[0];
-                const promo = bestOffer?.promoCode || 'LIVE2026';
+                const topDeal = item.partnerDeals[0];
+                const topBank = item.bankOffers[0];
+                const promo = topDeal?.couponCode || topBank?.promoCode || 'LIVE2026';
+                const hasNumericPrice = typeof topDeal?.dealPrice === 'number';
                 return (
                   <div
                     key={item.id}
@@ -1051,8 +1053,10 @@ export function HomeEditorialLanding({
                         }`}
                       >
                         {item.city}
-                        {bestOffer
-                          ? ` • From ${formatPrice(bestOffer.priceInr)}`
+                        {hasNumericPrice
+                          ? ` • From ${formatPrice(topDeal!.dealPrice!)}`
+                          : topDeal?.partnerName
+                          ? ` • ${topDeal.partnerName}`
                           : ''}
                       </p>
                     </div>
