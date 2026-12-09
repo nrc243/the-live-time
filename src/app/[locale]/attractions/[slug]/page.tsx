@@ -10,6 +10,7 @@ import {
   MapPin,
   Train,
 } from 'lucide-react';
+import { AttractionBookingSection } from '@/components/AttractionBookingSection';
 import { getAttractionBySlug } from '@/lib/data/attractions';
 
 const ATTRACTION_TYPE_LABELS: Record<string, string> = {
@@ -73,7 +74,7 @@ export default async function AttractionDetailPage({
         </Link>
       </div>
 
-      {/* Top Header Card: Title + Styled Category/Location Badges + Top-Right Rating + Location & Hours Box */}
+      {/* Top Header Card */}
       <section className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -122,6 +123,13 @@ export default async function AttractionDetailPage({
           )}
         </div>
       </section>
+
+      {/* Coupon Codes & Compare & Book Across OTAs */}
+      <AttractionBookingSection
+        attractionName={attraction.name}
+        partnerDeals={attraction.partnerDeals}
+        bankOffers={attraction.bankOffers}
+      />
 
       {/* Main Overview Card: Summary, Suggested Duration, What to Expect, Tips */}
       <section className="mt-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">

@@ -677,8 +677,8 @@ export async function getAttractionBySlug(
   const partnerDeals: PartnerDealItem[] = [];
   for (const deal of deals) {
     const brand = brandById.get(deal.brand_id);
-    const offer = offerById.get(deal.offer_id);
-    if (!brand || !offer) continue;
+    const offer = deal.offer_id ? offerById.get(deal.offer_id) : undefined;
+    if (!brand) continue;
 
     const isViator = brand.slug.toLowerCase().includes('viator');
     const isManualOverride =
@@ -688,7 +688,7 @@ export async function getAttractionBySlug(
 
     partnerDeals.push({
       id: deal.id,
-      offerId: offer.id,
+      offerId: offer?.id || deal.offer_id || deal.id,
       partnerName: brand.name,
       partnerSlug: brand.slug,
       isViatorBenchmark: isViator,
@@ -706,20 +706,30 @@ export async function getAttractionBySlug(
           ? Number(deal.original_price)
           : null,
       currency: (deal.currency || 'USD').toUpperCase(),
-      couponCode: deal.coupon_code ?? offer.coupon_code ?? null,
-      dealSummary: deal.deal_summary ?? offer.description ?? offer.title ?? null,
-      firstSeenAt: toIsoOrNull(offer.first_seen_at) ?? nowIso,
-      lastVerifiedAt: toIsoOrNull(offer.last_verified_at),
-      expiresAt: toIsoOrNull(offer.expires_at),
-      clickCount: Number(offer.click_count ?? 0),
+      couponCode: deal.coupon_code ?? offer?.coupon_code ?? null,
+      dealSummary:
+        deal.deal_summary ?? offer?.description ?? offer?.title ?? null,
+      firstSeenAt: toIsoOrNull(offer?.first_seen_at) ?? nowIso,
+      lastVerifiedAt: toIsoOrNull(offer?.last_verified_at),
+      expiresAt: toIsoOrNull(offer?.expires_at),
+      clickCount: Number(offer?.click_count ?? 0),
     });
   }
 
   const partnerSlugs = new Set(partnerDeals.map((d) => d.partnerSlug));
   const matchingBankOffers: BankOfferItem[] = bankOffers
     .flatMap((bo): BankOfferItem[] => {
-      const brand = bo.partner_brand_id ? brandById.get(bo.partner_brand_id) : undefined;
-      if (!brand || !partnerSlugs.has(brand.slug)) return [];
+      const brand = bo.partner_brand_id
+        ? brandById.get(bo.partner_brand_id)
+        : undefined;
+      if (!brand) return [];
+      if (
+        partnerSlugs.size > 0 &&
+        !partnerSlugs.has(brand.slug) &&
+        !isTravelOtaBrand(brand.slug, brand.name)
+      ) {
+        return [];
+      }
       return [
         {
           id: bo.id,
@@ -732,7 +742,7 @@ export async function getAttractionBySlug(
         },
       ];
     })
-    .slice(0, 4);
+    .slice(0, 6);
 
   const rawHours = attr.opening_hours;
   const openingHours = Array.isArray(rawHours)
