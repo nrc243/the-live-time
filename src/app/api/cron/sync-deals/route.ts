@@ -8,6 +8,11 @@ import {
   GLOBAL_VIATOR_CATALOG,
   pullSyncViatorDestination,
 } from '@/lib/sync/viator';
+import { pullSyncTiqetsProducts } from '@/lib/sync/tiqets';
+import {
+  isTravelpayoutsLinkApiConfigured,
+  pullSyncTravelpayoutsLinks,
+} from '@/lib/sync/travelpayouts';
 
 interface CheckpointRow {
   provider: string;
@@ -21,6 +26,8 @@ type SyncSlice =
   | 'cuelinks_search'
   | 'linkmydeals'
   | 'viator'
+  | 'tiqets'
+  | 'travelpayouts'
   | 'feedico';
 
 function resolveSupabaseRestConfig(): { url: string; key: string } {
@@ -163,6 +170,12 @@ export async function GET(request: Request) {
   }
   if (process.env.VIATOR_API_KEY) {
     availableSlices.push('viator');
+  }
+  if (process.env.TIQETS_API_URL && process.env.TIQETS_API_TOKEN) {
+    availableSlices.push('tiqets');
+  }
+  if (isTravelpayoutsLinkApiConfigured()) {
+    availableSlices.push('travelpayouts');
   }
   if (process.env.FEEDICO_API_KEY) {
     availableSlices.push('feedico');
@@ -318,7 +331,40 @@ export async function GET(request: Request) {
       }
     }
 
-    // 4. Feedico Partner Hub
+    // 4. Tiqets Attractions & Deep Links
+    if (activeSlice === 'tiqets') {
+      try {
+        const cp = await getCheckpoint(sb, 'tiqets');
+        const cityIndex = Math.abs(Number(cp.cursor_index || 0));
+        const cityFilter =
+          GLOBAL_VIATOR_CATALOG.length > 0
+            ? GLOBAL_VIATOR_CATALOG[cityIndex % GLOBAL_VIATOR_CATALOG.length]?.city
+            : undefined;
+        const res = await pullSyncTiqetsProducts({
+          city: cityFilter,
+          limit: 25,
+        });
+        await saveCheckpoint(sb, 'tiqets', cityIndex + 1, 1, null);
+
+        report.tiqets = { ok: true, city: cityFilter || 'all', ...res };
+        totalChanges += res.syncedProducts + res.matchedAttractions;
+      } catch (err) {
+        report.tiqets = { ok: false, error: formatSyncError(err) };
+      }
+    }
+
+    // 5. Travelpayouts Partner Links Conversion
+    if (activeSlice === 'travelpayouts') {
+      try {
+        const res = await pullSyncTravelpayoutsLinks({ limit: 20 });
+        report.travelpayouts = { ok: true, ...res };
+        totalChanges += res.converted;
+      } catch (err) {
+        report.travelpayouts = { ok: false, error: formatSyncError(err) };
+      }
+    }
+
+    // 6. Feedico Partner Hub
     if (activeSlice === 'feedico') {
       try {
         const cp = await getCheckpoint(sb, 'feedico');
