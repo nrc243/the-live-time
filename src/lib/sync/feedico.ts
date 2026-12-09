@@ -179,7 +179,7 @@ async function fetchFeedicoPage(
 async function loadBrandMap(
   url: string,
   key: string
-): Promise> {
+): Promise<Map<string, BrandLookupRow>> {
   const res = await fetch(
     `${url}/rest/v1/brands?is_active=eq.true&select=id,name,slug`,
     {
