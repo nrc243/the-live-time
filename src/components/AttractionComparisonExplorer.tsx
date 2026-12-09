@@ -866,12 +866,6 @@ export function AttractionComparisonExplorer({
                         <h3 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
                           {decodeText(attraction.name)}
                         </h3>
-
-                        {attraction.description && (
-                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                            {decodeText(attraction.description)}
-                          </p>
-                        )}
                       </div>
 
                       {/* Base / Benchmark Price Box + Micro Updated Caption */}
@@ -904,35 +898,9 @@ export function AttractionComparisonExplorer({
                       </div>
                     </div>
 
-                    {/* Ticket Requirement Checkmark Pills */}
-                    {attraction.ticketRequirements.length > 0 && (
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        {attraction.ticketRequirements
-                          .slice(0, 3)
-                          .map((req, idx) => (
-                            <span
-                              key={idx}
-                              className="inline-flex items-center gap-1 rounded-md bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200/80"
-                            >
-                              <Check className="h-3 w-3 text-emerald-600" />
-                              {decodeText(req)}
-                            </span>
-                          ))}
-                      </div>
-                    )}
-
                     {/* Applicable Coupon Codes Sorted by Max Discount (Ticket Design) */}
                     {couponTickets.length > 0 ? (
                       <div className="mt-2.5 rounded-xl border border-dashed border-orange-300 bg-orange-50/45 p-2.5">
-                        <div className="mb-1.5 flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-900">
-                            <Tag className="h-3.5 w-3.5 text-orange-600" />
-                            Applicable Promo Codes
-                          </span>
-                          <span className="text-[11px] font-medium text-orange-700">
-                            {couponTickets.length} available
-                          </span>
-                        </div>
 
                         <div className="flex flex-nowrap gap-2.5 overflow-x-auto pb-1">
                           {couponTickets.map((ticket, tIdx) => {
