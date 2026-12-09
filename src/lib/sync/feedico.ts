@@ -29,6 +29,35 @@ export interface FeedicoSyncSummary {
   errors: string[];
 }
 
+interface BrandLookupRow {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+const TRAVEL_MERCHANT_MAP: Array<{
+  keywords: string[];
+  slug: string;
+  name: string;
+  domain: string;
+}> = [
+  { keywords: ['klook'], slug: 'klook', name: 'Klook', domain: 'klook.com' },
+  { keywords: ['tiqets'], slug: 'tiqets', name: 'Tiqets', domain: 'tiqets.com' },
+  { keywords: ['viator'], slug: 'viator', name: 'Viator', domain: 'viator.com' },
+  { keywords: ['kkday'], slug: 'kkday', name: 'KKday', domain: 'kkday.com' },
+  { keywords: ['getyourguide'], slug: 'getyourguide', name: 'GetYourGuide', domain: 'getyourguide.com' },
+  { keywords: ['headout'], slug: 'headout', name: 'Headout', domain: 'headout.com' },
+  { keywords: ['booking.com', 'booking'], slug: 'booking', name: 'Booking.com', domain: 'booking.com' },
+  { keywords: ['agoda'], slug: 'agoda', name: 'Agoda', domain: 'agoda.com' },
+  { keywords: ['makemytrip', 'mmt'], slug: 'makemytrip', name: 'MakeMyTrip', domain: 'makemytrip.com' },
+  { keywords: ['yatra'], slug: 'yatra', name: 'Yatra', domain: 'yatra.com' },
+  { keywords: ['goibibo'], slug: 'goibibo', name: 'Goibibo', domain: 'goibibo.com' },
+  { keywords: ['cleartrip'], slug: 'cleartrip', name: 'Cleartrip', domain: 'cleartrip.com' },
+  { keywords: ['easemytrip'], slug: 'easemytrip', name: 'EaseMyTrip', domain: 'easemytrip.com' },
+  { keywords: ['trip.com'], slug: 'trip-com', name: 'Trip.com', domain: 'trip.com' },
+  { keywords: ['expedia'], slug: 'expedia', name: 'Expedia', domain: 'expedia.com' },
+];
+
 function resolveFeedicoBaseUrl(): string {
   const raw = (process.env.FEEDICO_API_BASE_URL || '').trim();
   const base = (raw || 'https://partner.feedico.io').replace(/\/+$/, '');
@@ -147,20 +176,83 @@ async function fetchFeedicoPage(
   return { records, hasMore };
 }
 
-async function resolveDefaultBrandId(
+async function loadBrandMap(
   url: string,
   key: string
-): Promise<string | null> {
+): Promise> {
   const res = await fetch(
-    `${url}/rest/v1/brands?is_active=eq.true&select=id,slug&limit=1`,
+    `${url}/rest/v1/brands?is_active=eq.true&select=id,name,slug`,
     {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       cache: 'no-store',
     }
   );
-  if (!res.ok) return null;
-  const rows = (await res.json()) as Array<{ id: string }>;
-  return rows[0]?.id ?? null;
+  const map = new Map<string, BrandLookupRow>();
+  if (!res.ok) return map;
+  const rows = (await res.json()) as BrandLookupRow[];
+  for (const row of rows) {
+    map.set(row.slug.toLowerCase(), row);
+  }
+  return map;
+}
+
+async function resolveTravelBrandId(
+  sbUrl: string,
+  sbKey: string,
+  brandMap: Map<string, BrandLookupRow>,
+  item: Record<string, unknown>
+): Promise<string | null> {
+  const merchantBlob = [
+    item.merchantName,
+    item.merchant,
+    item.merchantDomain,
+    item.domain,
+    item.websiteUrl,
+    item.store,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  if (!merchantBlob) return null;
+
+  const matched = TRAVEL_MERCHANT_MAP.find((entry) =>
+    entry.keywords.some((kw) => merchantBlob.includes(kw))
+  );
+  if (!matched) {
+    return null;
+  }
+
+  const existing = brandMap.get(matched.slug);
+  if (existing) {
+    return existing.id;
+  }
+
+  const createRes = await fetch(`${sbUrl}/rest/v1/brands?on_conflict=slug`, {
+    method: 'POST',
+    headers: {
+      apikey: sbKey,
+      Authorization: `Bearer ${sbKey}`,
+      'Content-Type': 'application/json',
+      Prefer: 'resolution=merge-duplicates,return=representation',
+    },
+    body: JSON.stringify([
+      {
+        name: matched.name,
+        slug: matched.slug,
+        domain: matched.domain,
+        is_active: true,
+      },
+    ]),
+  });
+
+  if (!createRes.ok) return null;
+  const created = (await createRes.json()) as BrandLookupRow[];
+  if (created[0]) {
+    brandMap.set(matched.slug, created[0]);
+    return created[0].id;
+  }
+  return null;
 }
 
 function detectBankOrNetwork(text: string): string | null {
@@ -192,21 +284,30 @@ function detectBankOrNetwork(text: string): string | null {
 async function upsertOfferFromFeedico(
   sbUrl: string,
   sbKey: string,
-  defaultBrandId: string | null,
-  item: Record<string, unknown>
+  brandMap: Map<string, BrandLookupRow>,
+  item: Record<string, unknown>,
+  includeAllCategories = false
 ): Promise<{ synced: boolean; deactivated: boolean; cardOfferSynced: boolean }> {
+  const brandId = await resolveTravelBrandId(sbUrl, sbKey, brandMap, item);
+  if (!brandId && !includeAllCategories) {
+    return { synced: false, deactivated: false, cardOfferSynced: false };
+  }
+
   const merchant = String(item.merchantName || item.merchant || '').trim();
   const rawTitle = String(
     item.title || item.name || item.offerTitle || 'Feedico Deal'
   ).trim();
-  const displayTitle = merchant && !rawTitle.toLowerCase().includes(merchant.toLowerCase())
-    ? `${merchant}: ${rawTitle}`
-    : rawTitle;
+  const displayTitle =
+    merchant && !rawTitle.toLowerCase().includes(merchant.toLowerCase())
+      ? `${merchant}: ${rawTitle}`
+      : rawTitle;
   const code =
     String(item.code || item.couponCode || item.coupon_code || '')
       .trim()
       .toUpperCase() || null;
-  const extId = String(item.id || item.goSlug || item.uuid || code || rawTitle).trim();
+  const extId = String(
+    item.id || item.goSlug || item.uuid || code || rawTitle
+  ).trim();
   const slug = toSlug(`feedico-${extId}`, 'feedico-offer');
   const destUrl =
     safeHttps(item.goUrl) ||
@@ -221,7 +322,8 @@ async function upsertOfferFromFeedico(
     expiresRaw && !Number.isNaN(new Date(String(expiresRaw)).getTime())
       ? new Date(String(expiresRaw))
       : null;
-  const isExpired = parsedExpiry !== null && parsedExpiry.getTime() <= Date.now();
+  const isExpired =
+    parsedExpiry !== null && parsedExpiry.getTime() <= Date.now();
   const statusStr = String(item.status || '').toLowerCase();
   const isDeactivated =
     isExpired || statusStr === 'inactive' || statusStr === 'expired';
@@ -234,7 +336,9 @@ async function upsertOfferFromFeedico(
   const row: Record<string, unknown> = {
     title: displayTitle.slice(0, 240),
     slug,
-    description: descriptionParts.length ? descriptionParts.join(' • ').slice(0, 1000) : null,
+    description: descriptionParts.length
+      ? descriptionParts.join(' - ').slice(0, 1000)
+      : null,
     coupon_code: code,
     destination_url: destUrl,
     source_network: 'feedico',
@@ -245,8 +349,8 @@ async function upsertOfferFromFeedico(
     expires_at: parsedExpiry ? parsedExpiry.toISOString() : null,
     updated_at: nowIso,
   };
-  if (defaultBrandId) {
-    row.brand_id = defaultBrandId;
+  if (brandId) {
+    row.brand_id = brandId;
   }
 
   const res = await fetch(`${sbUrl}/rest/v1/offers?on_conflict=slug`, {
@@ -264,7 +368,7 @@ async function upsertOfferFromFeedico(
   const bank = detectBankOrNetwork(
     `${displayTitle} ${String(item.description || '')}`
   );
-  if (res.ok && !isDeactivated && bank && defaultBrandId) {
+  if (res.ok && !isDeactivated && bank && brandId) {
     const cardRes = await fetch(`${sbUrl}/rest/v1/card_bank_offers`, {
       method: 'POST',
       headers: {
@@ -275,11 +379,13 @@ async function upsertOfferFromFeedico(
       },
       body: JSON.stringify([
         {
-          partner_brand_id: defaultBrandId,
+          partner_brand_id: brandId,
           bank_or_network: bank,
           offer_headline: displayTitle.slice(0, 220),
           promo_code: code,
-          min_spend_note: item.minOrder ? `Min order: ${String(item.minOrder)}` : null,
+          min_spend_note: item.minOrder
+            ? `Min order: ${String(item.minOrder)}`
+            : null,
           is_active: true,
           first_seen_at: nowIso,
           expires_at: parsedExpiry ? parsedExpiry.toISOString() : null,
@@ -381,6 +487,24 @@ async function recordSyncCheckpoint(
   }).catch(() => {});
 }
 
+export async function purgeTestFeedicoOffers(): Promise<number> {
+  const { url: sbUrl, key: sbKey } = resolveCardsSupabaseConfig();
+  const res = await fetch(
+    `${sbUrl}/rest/v1/offers?source_network=eq.feedico`,
+    {
+      method: 'DELETE',
+      headers: {
+        apikey: sbKey,
+        Authorization: `Bearer ${sbKey}`,
+        Prefer: 'return=representation',
+      },
+    }
+  );
+  if (!res.ok) return 0;
+  const deleted = (await res.json()) as unknown[];
+  return Array.isArray(deleted) ? deleted.length : 0;
+}
+
 export async function pullSyncFeedicoOffers(
   options: FeedicoPullOptions = {}
 ): Promise<FeedicoPullSummary> {
@@ -388,7 +512,7 @@ export async function pullSyncFeedicoOffers(
   const { url: sbUrl, key: sbKey } = resolveCardsSupabaseConfig();
 
   const page = Math.max(1, Number(options.page ?? 1));
-  const limit = Math.min(50, Math.max(1, Number(options.limit ?? 10)));
+  const limit = Math.min(50, Math.max(1, Number(options.limit ?? 25)));
   const bodyPayload: Record<string, unknown> = { page, limit };
   if (options.updatedSinceUnix) {
     bodyPayload.updatedSince = options.updatedSinceUnix;
@@ -400,7 +524,7 @@ export async function pullSyncFeedicoOffers(
     bodyPayload
   );
 
-  const defaultBrandId = await resolveDefaultBrandId(sbUrl, sbKey);
+  const brandMap = await loadBrandMap(sbUrl, sbKey);
   const summary: FeedicoPullSummary = {
     offersSynced: 0,
     offersDeactivated: 0,
@@ -408,7 +532,13 @@ export async function pullSyncFeedicoOffers(
   };
 
   for (const rec of records) {
-    const res = await upsertOfferFromFeedico(sbUrl, sbKey, defaultBrandId, rec);
+    const res = await upsertOfferFromFeedico(
+      sbUrl,
+      sbKey,
+      brandMap,
+      rec,
+      Boolean(options.includeAllCategories)
+    );
     if (res.synced) summary.offersSynced += 1;
     if (res.deactivated) summary.offersDeactivated += 1;
     if (res.cardOfferSynced) summary.cardOffersSynced += 1;
@@ -424,8 +554,8 @@ export async function syncFeedicoBatch(
   const { url: sbUrl, key: sbKey } = resolveCardsSupabaseConfig();
 
   const endpoint = options.endpoint ?? 'both';
-  const limit = Math.min(50, Math.max(1, Number(options.limit ?? 10)));
-  const maxPages = Math.min(20, Math.max(1, Number(options.maxPages ?? 1)));
+  const limit = Math.min(50, Math.max(1, Number(options.limit ?? 25)));
+  const maxPages = Math.min(20, Math.max(1, Number(options.maxPages ?? 3)));
 
   const summary: FeedicoSyncSummary = {
     ok: true,
@@ -437,7 +567,7 @@ export async function syncFeedicoBatch(
     errors: [],
   };
 
-  const defaultBrandId = await resolveDefaultBrandId(sbUrl, sbKey);
+  const brandMap = await loadBrandMap(sbUrl, sbKey);
 
   if (endpoint === 'coupons' || endpoint === 'both') {
     for (let page = 1; page <= maxPages; page += 1) {
@@ -454,8 +584,9 @@ export async function syncFeedicoBatch(
           const res = await upsertOfferFromFeedico(
             sbUrl,
             sbKey,
-            defaultBrandId,
-            rec
+            brandMap,
+            rec,
+            false
           );
           if (res.synced) summary.couponsUpserted += 1;
         }
