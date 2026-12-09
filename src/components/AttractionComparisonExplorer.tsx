@@ -836,7 +836,7 @@ export function AttractionComparisonExplorer({
                 <Fragment key={attraction.id}>
                   <article className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-xs transition hover:border-orange-300 hover:shadow-md sm:p-5">
                     {/* Top Metadata, Benchmark Price & Micro Updated Caption */}
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                       <div className="min-w-0 flex-1">
                         <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs">
                           <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
@@ -875,14 +875,14 @@ export function AttractionComparisonExplorer({
                         </h3>
 
                         {attraction.description && (
-                          <p className="mt-1 line-clamp-2 text-xs leading-snug text-slate-600">
+                          <p className="mt-1 line-clamp-2 text-xs leading-snug text-slate-600 mb-0">
                             {decodeText(attraction.description)}
                           </p>
                         )}
                       </div>
 
                       {/* Base / Benchmark Price Box + Micro Updated Caption */}
-                      <div className="flex shrink-0 flex-row items-center justify-between gap-3 sm:flex-col sm:items-end sm:justify-start">
+                      <div className="flex shrink-0 flex-row items-center justify-between gap-2 sm:flex-col sm:items-end sm:justify-start sm:gap-1.5">
                         {typeof benchmarkPrice === 'number' &&
                         benchmarkPrice > 0 ? (
                           <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-left sm:text-right">
@@ -913,7 +913,7 @@ export function AttractionComparisonExplorer({
 
                     {/* Applicable Coupon Codes Sorted by Max Discount (Ticket Design) */}
                     {couponTickets.length > 0 ? (
-                      <div className="mt-2.5 rounded-xl border border-dashed border-orange-300 bg-orange-50/45 p-2.5">
+                      <div className="mt-2 rounded-xl border border-dashed border-orange-300 bg-orange-50/45 p-2 sm:p-2.5">
 
                         <div className="flex flex-nowrap gap-2.5 overflow-x-auto pb-1">
                           {couponTickets.map((ticket, tIdx) => {
@@ -934,9 +934,9 @@ export function AttractionComparisonExplorer({
                             return (
                               <div
                                 key={ticket.key}
-                                className="flex w-[280px] shrink-0 flex-col justify-between gap-1.5 rounded-xl border-2 border-dashed border-orange-300 bg-white p-2.5 shadow-2xs sm:w-[300px]"
+                                className="flex w-[268px] shrink-0 flex-col justify-between gap-1.5 rounded-xl border-2 border-dashed border-orange-300 bg-white p-2.5 shadow-2xs sm:w-[304px]"
                               >
-                                <div className="flex items-start justify-between gap-2">
+                                <div className="flex items-start justify-between gap-1.5">
                                   <div className="flex min-w-0 items-center gap-2">
                                     <PartnerLogo
                                       slug={ticket.providerSlug}
@@ -964,7 +964,7 @@ export function AttractionComparisonExplorer({
                                   <button
                                     type="button"
                                     onClick={() => handleCopy(ticket.code)}
-                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-orange-300 bg-orange-50 px-2 py-1 font-mono text-[11px] font-extrabold text-orange-800 transition hover:bg-orange-100"
+                                    className="inline-flex max-w-[126px] shrink-0 items-center gap-1 rounded-lg border border-orange-300 bg-orange-50 px-2 py-1 font-mono text-[11px] font-extrabold text-orange-800 transition hover:bg-orange-100 sm:max-w-[138px]"
                                   >
                                     {copiedCode === ticket.code ? (
                                       <>
@@ -974,7 +974,7 @@ export function AttractionComparisonExplorer({
                                     ) : (
                                       <>
                                         <Copy className="h-3 w-3" />
-                                        <span>{ticket.code}</span>
+                                        <span className="truncate">{ticket.code}</span>
                                       </>
                                     )}
                                   </button>
