@@ -507,31 +507,6 @@ export function AttractionComparisonExplorer({
       id="compare-feed"
       className="mx-auto max-w-7xl overflow-x-hidden px-4 py-6 sm:px-6 lg:px-8"
     >
-      {/* 1. Live Sync Pulse Bar */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 sm:text-sm">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-          </span>
-          <span className="font-semibold text-slate-900">{t('liveFeed')}</span>
-          <span>{'\u2022'}</span>
-          <span suppressHydrationWarning>
-            {t('verifiedAt', { time: formattedTime })}
-          </span>
-          {typeof activeOfferCount === 'number' && activeOfferCount > 0 && (
-            <>
-              <span>{'\u2022'}</span>
-              <span className="font-medium text-emerald-700">
-                {t('activeCount', { count: activeOfferCount })}
-              </span>
-            </>
-          )}
-        </div>
-        <span className="text-xs font-medium text-slate-500">
-          {t('redirectNotice')}
-        </span>
-      </div>
 
       {/* 2. Live Trending Bank & Card Offers Strip */}
       {featuredBankOffers.length > 0 && (
@@ -1146,6 +1121,30 @@ export function AttractionComparisonExplorer({
             {totalCompareGoClicks === 1 ? 'click' : 'clicks'}
           </span>
         </div>
+      </div>
+      {/* Live Sync Pulse Status (Unboxed Bottom Strip) */}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-3 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+          <span className="relative flex h-2 w-2">
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+          </span>
+          <span className="font-medium text-slate-700">{t('liveFeed')}</span>
+          <span>{'\u2022'}</span>
+          <span suppressHydrationWarning>
+            {t('verifiedAt', { time: formattedTime })}
+          </span>
+          {typeof activeOfferCount === 'number' && activeOfferCount > 0 && (
+            <>
+              <span>{'\u2022'}</span>
+              <span className="font-medium text-emerald-700/90">
+                {t('activeCount', { count: activeOfferCount })}
+              </span>
+            </>
+          )}
+        </div>
+        <span className="text-xs text-slate-500">
+          {t('redirectNotice')}
+        </span>
       </div>
     </div>
   );
