@@ -147,6 +147,8 @@ export default async function AttractionDetailPage({
         <ShareShortUrlBar
           title={attraction.name}
           shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(slug)}`}
+          entityType="attraction"
+          slug={slug}
           canonicalPath={`/${locale}/attractions/${encodeURIComponent(slug)}`}
         />
       </div>

@@ -79,7 +79,9 @@ export default async function AviationArticleDetailPage({
           <ShareShortUrlBar
             title={article.title}
             shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/aviation/articles/${encodeURIComponent(slug)}`}
-            canonicalPath={`/${locale}/aviation/articles/${encodeURIComponent(slug)}`}
+            entityType="article"
+          slug={slug}
+          canonicalPath={`/${locale}/aviation/articles/${encodeURIComponent(slug)}`}
           />
         </div>
 

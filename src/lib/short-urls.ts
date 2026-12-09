@@ -30,19 +30,34 @@ interface EntityRow {
   image_url?: string | null;
 }
 
+function deriveSupabaseUrlFromDb(): string {
+  const dbUrl = process.env.DATABASE_URL || '';
+  const match = dbUrl.match(/postgres(?:\+[^:]+)?:\/\/[^@]+@([^:/?]+)/i);
+  if (!match) return '';
+  const host = match[1];
+  const refMatch = host.match(/^db\.([a-z0-9-]+)\.supabase\.co$/i);
+  if (refMatch) {
+    return `https://${refMatch[1]}.supabase.co`;
+  }
+  return '';
+}
+
 function getSupabaseConfig(): { url: string; key: string } | null {
-  const url =
+  const rawUrl =
     process.env.NEXT_PUBLIC_SUPABASE_URL ||
     process.env.SUPABASE_URL ||
     process.env.SUPABASE_PROJECT_URL ||
+    deriveSupabaseUrlFromDb() ||
     '';
   const key =
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     process.env.SUPABASE_ANON_KEY ||
     '';
-  if (!url || !key) return null;
-  return { url: url.replace(/\/+$/, ''), key };
+  if (!rawUrl || !key) return null;
+  const url = rawUrl.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+  return { url, key };
 }
 
 async function fetchOrderedRows(
@@ -57,9 +72,13 @@ async function fetchOrderedRows(
     Authorization: `Bearer ${cfg.key}`,
   };
 
-  // Try is_active=eq.true first, then without filter if table has no is_active column
-  for (const filter of ['?is_active=eq.true&', '?']) {
-    const query = `${table}${filter}select=${selectCols}&order=id.asc`;
+  const candidates = [
+    `${table}?is_active=eq.true&select=${selectCols}&order=created_at.asc,id.asc`,
+    `${table}?is_active=eq.true&select=${selectCols}&order=id.asc`,
+    `${table}?select=${selectCols}&order=id.asc`,
+  ];
+
+  for (const query of candidates) {
     const res = await fetch(`${cfg.url}/rest/v1/${query}`, {
       headers: baseHeaders,
       cache: 'no-store',

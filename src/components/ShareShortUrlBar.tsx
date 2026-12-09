@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Copy, Link2, Share2 } from 'lucide-react';
 import type { ShortEntityType } from '@/lib/short-urls';
 
@@ -28,6 +28,28 @@ export function ShareShortUrlBar({
     : `https://${shortUrl}`;
 
   const isActualShortUrl = /\/(?:a|b|c|r)\d+$/i.test(initialShortUrl);
+
+  useEffect(() => {
+    if (isActualShortUrl || resolvedShortUrl || !entityType || !slug) {
+      return;
+    }
+
+    let active = true;
+    fetch(
+      `/api/short-url?type=${encodeURIComponent(entityType)}&slug=${encodeURIComponent(slug)}`
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { shortUrl?: string | null } | null) => {
+        if (active && data?.shortUrl) {
+          setResolvedShortUrl(data.shortUrl);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [entityType, slug, isActualShortUrl, resolvedShortUrl]);
 
   const activeShortUrl =
     resolvedShortUrl ||
