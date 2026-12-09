@@ -54,7 +54,7 @@ export function TheLiveTimeLogo({
         </span>
         {showTagline && (
           <span className="mt-1 text-[9.5px] font-bold tracking-[0.14em] text-slate-500 uppercase dark:text-slate-400">
-            CREDIT CARDS • AVIATION • TRAVEL
+            CARDS - POINTS - TRAVEL
           </span>
         )}
       </div>

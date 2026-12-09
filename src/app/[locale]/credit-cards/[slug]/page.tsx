@@ -109,7 +109,7 @@ export default async function CreditCardDetailPage({
                     Lifetime Free (₹0)
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2.5 py-0.5 font-extrabold text-amber-800">
+                <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 dark:bg-amber-950/70 px-2.5 py-0.5 font-extrabold text-amber-800 dark:text-amber-200">
                   <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
                   <span>{card.rating.toFixed(1)} / 5</span>
                 </span>
@@ -119,7 +119,7 @@ export default async function CreditCardDetailPage({
                 <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                   {card.name}
                 </h1>
-                <p className="mt-1 text-xs font-semibold text-slate-500 sm:text-sm">
+                <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400 sm:text-sm">
                   Issued by {card.issuerBank} &bull; Network: {card.cardNetwork}
                 </p>
               </div>
@@ -140,7 +140,7 @@ export default async function CreditCardDetailPage({
                   href={`/go/card/${card.id}`}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-indigo-700"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 dark:text-indigo-300 px-6 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-indigo-700"
                 >
                   <span>Apply on Official Partner Portal</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -150,10 +150,10 @@ export default async function CreditCardDetailPage({
           </div>
 
           {/* 4 Key Fee & Forex Metrics */}
-          <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-6 sm:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 dark:border-slate-800 pt-6 sm:grid-cols-4">
             <div className="rounded-xl bg-slate-50 dark:bg-[#0b1120] p-3.5">
-              <dt className="flex items-center gap-1 text-xs text-slate-500">
-                <Wallet className="h-3.5 w-3.5 text-slate-700" />
+              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                <Wallet className="h-3.5 w-3.5 text-slate-700 dark:text-slate-200" />
                 <span>Joining / Annual Fee</span>
               </dt>
               <dd className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
@@ -163,8 +163,8 @@ export default async function CreditCardDetailPage({
               </dd>
             </div>
 
-            <div className="rounded-xl bg-orange-50/80 p-3.5 ring-1 ring-inset ring-orange-200">
-              <dt className="flex items-center gap-1 text-xs font-bold text-orange-800">
+            <div className="rounded-xl bg-orange-50 dark:bg-orange-950/70/80 p-3.5 ring-1 ring-inset ring-orange-200">
+              <dt className="flex items-center gap-1 text-xs font-bold text-orange-800 dark:text-orange-200">
                 <Target className="h-3.5 w-3.5 text-orange-600" />
                 <span>Break-Even Spend</span>
               </dt>
@@ -176,7 +176,7 @@ export default async function CreditCardDetailPage({
             </div>
 
             <div className="rounded-xl bg-slate-50 dark:bg-[#0b1120] p-3.5">
-              <dt className="flex items-center gap-1 text-xs text-slate-500">
+              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                 <span>Official Waiver Spend</span>
               </dt>
@@ -186,7 +186,7 @@ export default async function CreditCardDetailPage({
             </div>
 
             <div className="rounded-xl bg-slate-50 dark:bg-[#0b1120] p-3.5">
-              <dt className="flex items-center gap-1 text-xs text-slate-500">
+              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                 <Globe className="h-3.5 w-3.5 text-sky-600" />
                 <span>Forex Markup</span>
               </dt>
@@ -198,7 +198,7 @@ export default async function CreditCardDetailPage({
         </section>
 
         {/* USP Breakdown: How to Offset Annual Fee Without Milestone */}
-        <section className="rounded-2xl border border-orange-200 bg-orange-50/70 p-6 shadow-xs sm:p-7">
+        <section className="rounded-2xl border border-orange-200 bg-orange-50 dark:bg-orange-950/70/70 p-6 shadow-xs sm:p-7">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
             <Percent className="h-3.5 w-3.5" />
             <span>Smart Fee-Recovery Math &bull; Without Milestone</span>
@@ -206,7 +206,7 @@ export default async function CreditCardDetailPage({
           <h2 className="mt-2.5 text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
             How to Offset the Annual Fee on {card.name}
           </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm">
             {card.feeOffsetExplanation}
           </p>
         </section>
@@ -228,7 +228,7 @@ export default async function CreditCardDetailPage({
           {/* Redemption Options Grid */}
           {card.redemptionOptions.length > 0 && (
             <div className="mt-4">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Ways to Redeem {card.rewardUnitName}
               </h3>
               <div className="mt-2.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -259,10 +259,10 @@ export default async function CreditCardDetailPage({
           )}
 
           {/* Official Point Transfer Partners (Hotel Chains & Airline Programmes) */}
-          <div className="mt-6 border-t border-slate-100 pt-5">
+          <div className="mt-6 border-t border-slate-100 dark:border-slate-800 pt-5">
             <div className="flex items-center gap-1.5">
               <Plane className="h-4 w-4 text-orange-500" />
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
                 Official Point Transfer Partners (Hotel Chains &amp; Airline
                 Programmes)
               </h3>
@@ -271,7 +271,7 @@ export default async function CreditCardDetailPage({
             {card.transferPartners.length > 0 ? (
               <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-[#0b1120] text-[11px] font-bold uppercase text-slate-500">
+                  <thead className="bg-slate-50 dark:bg-[#0b1120] text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">
                     <tr>
                       <th className="px-4 py-2.5">Programme / Hotel Chain</th>
                       <th className="px-4 py-2.5">Type</th>
@@ -354,7 +354,7 @@ export default async function CreditCardDetailPage({
               {card.keyFeatures.map((feat) => (
                 <li
                   key={feat}
-                  className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-700 sm:text-sm"
+                  className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <span>{feat}</span>
@@ -363,15 +363,15 @@ export default async function CreditCardDetailPage({
             </ul>
           </section>
 
-          <section className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6 shadow-xs md:col-span-5">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-900">
+          <section className="rounded-2xl border border-amber-200 bg-amber-50 dark:bg-amber-950/70/60 p-6 shadow-xs md:col-span-5">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-900 dark:text-amber-100">
               <AlertTriangle className="h-3.5 w-3.5" />
               <span>Important Exclusions &amp; Caps</span>
             </div>
             <h2 className="mt-3 text-base font-extrabold text-slate-900 dark:text-white">
               Good to Know Before You Swipe
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
+            <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm">
               {card.exclusionsNotes ||
                 'Standard bank exclusions apply on fuel, rent, wallet loads, and cash advances.'}
             </p>
@@ -397,7 +397,7 @@ export default async function CreditCardDetailPage({
                   <div className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
                     {rel.name}
                   </div>
-                  <div className="mt-1 text-xs text-slate-500">
+                  <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     Break-Even Spend:{' '}
                     {rel.isLifetimeFree
                       ? '₹0 (LTF)'
@@ -410,9 +410,9 @@ export default async function CreditCardDetailPage({
         )}
 
         {/* Bottom Last Updated Caption */}
-        <div className="border-t border-slate-200 dark:border-slate-800 pt-4 text-center text-xs text-slate-500">
+        <div className="border-t border-slate-200 dark:border-slate-800 pt-4 text-center text-xs text-slate-500 dark:text-slate-400">
           Card terms, fees, caps, and reward rules last verified &amp; updated
-          on <strong className="text-slate-700">{updatedDateFormatted}</strong>.
+          on <strong className="text-slate-700 dark:text-slate-200">{updatedDateFormatted}</strong>.
         </div>
       </div>
     </main>
