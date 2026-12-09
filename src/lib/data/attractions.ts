@@ -48,6 +48,7 @@ interface BrandRow {
 
 interface OfferRow {
   id: string;
+  brand_id?: string | null;
   title?: string | null;
   coupon_code: string | null;
   description: string | null;
@@ -65,6 +66,71 @@ interface BankOfferRow {
   promo_code: string | null;
   min_spend_note: string | null;
   first_seen_at: string | null;
+}
+
+const TRAVEL_OTA_HINTS = [
+  'klook',
+  'kkday',
+  'viator',
+  'makemytrip',
+  'mmt',
+  'yatra',
+  'booking',
+  'agoda',
+  'goibibo',
+  'cleartrip',
+  'trip',
+  'expedia',
+  'headout',
+  'getyourguide',
+  'tiqets',
+  'easemytrip',
+];
+
+const KLOOK_EXCLUSION_KEYWORDS = [
+  'universal studios',
+  'disneyland',
+  'disneysea',
+  'jr pass',
+  'swiss travel pass',
+  'teamlab',
+];
+
+function isTravelOtaBrand(slug: string, name: string): boolean {
+  const blob = `${slug} ${name}`.toLowerCase();
+  return TRAVEL_OTA_HINTS.some((hint) => blob.includes(hint));
+}
+
+function isAttractionEligibleForOffer(
+  attractionName: string,
+  partnerSlug: string,
+  offerTitle: string
+): boolean {
+  const attrLower = attractionName.toLowerCase();
+  const slugLower = partnerSlug.toLowerCase();
+  const titleLower = offerTitle.toLowerCase();
+
+  // Skip flight-only or bus/train-only coupons on attraction cards
+  if (
+    /\b(flight|flights|domestic flight|international flight|airfare|bus ticket|train ticket|cab)\b/i.test(
+      titleLower
+    ) &&
+    !/\b(activity|activities|attraction|tour|pass|sightseeing|all|sitewide|travel|holiday)\b/i.test(
+      titleLower
+    )
+  ) {
+    return false;
+  }
+
+  if (slugLower.includes('klook')) {
+    if (
+      KLOOK_EXCLUSION_KEYWORDS.some((kw) => attrLower.includes(kw))
+    ) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 function resolveSupabaseConfig(): { url: string; key: string } {
@@ -183,7 +249,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     fetchRest<OfferRow>(
       url,
       key,
-      `offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,title,coupon_code,description,first_seen_at,last_verified_at,expires_at,click_count`
+      `offers?is_active=eq.true&or=(expires_at.is.null,expires_at.gt.${encodedNow})&select=id,brand_id,title,coupon_code,description,first_seen_at,last_verified_at,expires_at,click_count`
     ),
     fetchRest<BankOfferRow>(
       url,
@@ -194,6 +260,28 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
 
   const brandById = new Map(activeBrands.map((b) => [b.id, b]));
   const offerById = new Map(activeOffers.map((o) => [o.id, o]));
+
+  // Collect global OTA coupon offers (Klook, MakeMyTrip, Yatra, Booking.com, KKday, etc.)
+  const globalOtaCouponOffers: Array<{
+    offer: OfferRow;
+    brand: BrandRow;
+  }> = [];
+  const defaultOfferByBrandSlug = new Map<string, OfferRow>();
+
+  for (const offer of activeOffers) {
+    if (!offer.brand_id) continue;
+    const brand = brandById.get(offer.brand_id);
+    if (!brand) continue;
+    if (!isTravelOtaBrand(brand.slug, brand.name)) continue;
+
+    if (!defaultOfferByBrandSlug.has(brand.slug)) {
+      defaultOfferByBrandSlug.set(brand.slug, offer);
+    }
+
+    if (offer.coupon_code && offer.coupon_code.trim().length > 0) {
+      globalOtaCouponOffers.push({ offer, brand });
+    }
+  }
 
   const dealsByAttraction = new Map<string, PartnerDealItem[]>();
   for (const deal of activeDeals) {
@@ -263,12 +351,100 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
 
   const items: AttractionCardItem[] = [];
   for (const attr of activeAttractions) {
-    const partnerDeals = dealsByAttraction.get(attr.id) ?? [];
-    if (partnerDeals.length === 0) continue;
+    const baseDeals = dealsByAttraction.get(attr.id) ?? [];
+    if (baseDeals.length === 0) continue;
 
-    const partnerSlugs = new Set(partnerDeals.map((d) => d.partnerSlug));
+    const mergedDeals: PartnerDealItem[] = [...baseDeals];
+    const existingKeys = new Set(
+      mergedDeals.map(
+        (d) => `${d.partnerSlug}:${(d.couponCode || '').trim().toUpperCase()}`
+      )
+    );
+
+    // Merge global OTA coupon offers (Klook, MakeMyTrip, Yatra, Booking.com, etc.)
+    for (const { offer, brand } of globalOtaCouponOffers) {
+      const code = (offer.coupon_code || '').trim().toUpperCase();
+      if (!code) continue;
+      const key = `${brand.slug}:${code}`;
+      if (existingKeys.has(key)) continue;
+
+      const offerLabel = `${offer.title || ''} ${offer.description || ''}`;
+      if (!isAttractionEligibleForOffer(attr.name, brand.slug, offerLabel)) {
+        continue;
+      }
+
+      existingKeys.add(key);
+      mergedDeals.push({
+        id: `global-${attr.id}-${offer.id}`,
+        offerId: offer.id,
+        partnerName: brand.name,
+        partnerSlug: brand.slug,
+        isViatorBenchmark: false,
+        isManualOverride: false,
+        ticketTierName: offer.title || `${brand.name} Promo Offer`,
+        dealPrice: null,
+        originalPrice: null,
+        currency: 'USD',
+        couponCode: code,
+        dealSummary: offer.description || offer.title || null,
+        firstSeenAt: toIsoOrNull(offer.first_seen_at) ?? nowIso,
+        lastVerifiedAt: toIsoOrNull(offer.last_verified_at),
+        expiresAt: toIsoOrNull(offer.expires_at),
+        clickCount: Number(offer.click_count ?? 0),
+      });
+    }
+
+    // Ensure bank offers whose partner has an active OTA offer can also attach cleanly
+    for (const bo of allBankOffers) {
+      if (!bo.promoCode) continue;
+      const hasPartnerDeal = mergedDeals.some(
+        (d) => d.partnerSlug === bo.partnerSlug
+      );
+      if (hasPartnerDeal) continue;
+
+      const fallbackOffer = defaultOfferByBrandSlug.get(bo.partnerSlug);
+      if (!fallbackOffer) continue;
+      if (
+        !isAttractionEligibleForOffer(
+          attr.name,
+          bo.partnerSlug,
+          bo.offerHeadline
+        )
+      ) {
+        continue;
+      }
+
+      mergedDeals.push({
+        id: `bank-link-${attr.id}-${bo.id}`,
+        offerId: fallbackOffer.id,
+        partnerName: bo.partnerName,
+        partnerSlug: bo.partnerSlug,
+        isViatorBenchmark: false,
+        isManualOverride: false,
+        ticketTierName: bo.offerHeadline,
+        dealPrice: null,
+        originalPrice: null,
+        currency: 'USD',
+        couponCode: null,
+        dealSummary: bo.offerHeadline,
+        firstSeenAt: bo.firstSeenAt,
+        lastVerifiedAt: null,
+        expiresAt: null,
+        clickCount: Number(fallbackOffer.click_count ?? 0),
+      });
+    }
+
+    const partnerSlugs = new Set(mergedDeals.map((d) => d.partnerSlug));
     const matchingBankOffers = allBankOffers
-      .filter((bo) => partnerSlugs.has(bo.partnerSlug))
+      .filter(
+        (bo) =>
+          partnerSlugs.has(bo.partnerSlug) &&
+          isAttractionEligibleForOffer(
+            attr.name,
+            bo.partnerSlug,
+            bo.offerHeadline
+          )
+      )
       .map(({ brandId: _brandId, ...rest }) => rest);
 
     items.push({
@@ -284,7 +460,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
           ? String(attr.rating)
           : null,
       ticketRequirements: parseStringArray(attr.ticket_requirements),
-      partnerDeals,
+      partnerDeals: mergedDeals,
       bankOffers: matchingBankOffers,
     });
   }
