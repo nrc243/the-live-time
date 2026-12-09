@@ -27,7 +27,7 @@ function AircraftPhotoBanner({ aircraft }: { aircraft: AviationAircraftItem }) {
 
   if (!aircraft.imageUrl || imgFailed) {
     return (
-      <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-br from-sky-50 via-slate-50 to-indigo-50 px-4 text-center">
+      <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-br from-sky-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] px-4 text-center">
         <Plane className="h-9 w-9 text-indigo-400/80" />
         <span className="mt-1.5 text-[11px] font-bold tracking-wide text-slate-500">
           {aircraft.manufacturer} &bull; {aircraft.bodyType}

@@ -8,7 +8,6 @@ import {
 } from './AttractionComparisonExplorer';
 import {
   DestinationSpotlightGrid,
-  HowItWorksInfographic,
 } from './TravelVisualInfographics';
 
 export function HomeComparisonShowcase({
@@ -31,10 +30,7 @@ export function HomeComparisonShowcase({
         selectedCity={selectedCity}
         onSelectCity={setSelectedCity}
       />
-
-      <HowItWorksInfographic />
-
-      <AttractionComparisonExplorer
+<AttractionComparisonExplorer
         items={items}
         featuredBankOffers={featuredBankOffers}
         lastSyncedAt={lastSyncedAt}

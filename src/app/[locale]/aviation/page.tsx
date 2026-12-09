@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { setRequestLocale } from 'next-intl/server';
 import { getPublicAviationBundle } from '@/lib/data/aviation';
-import { AviationSubNav } from '@/components/AviationSubNav';
 
 export const metadata: Metadata = {
   title: 'Aviation Hub — Articles, Aircrafts, Airport Lounges, Airlines & Cards | The Live Time',
@@ -59,9 +58,8 @@ export default async function AviationHubPage({
 
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
-      <AviationSubNav locale={locale} />
 
-      <section className="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-sky-50/70 via-white to-white">
+      <section className="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-sky-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <span className="inline-flex rounded-full bg-sky-100/80 px-3 py-1 text-xs font-bold text-sky-800 ring-1 ring-inset ring-sky-600/20">
             The Live Time &bull; Aviation &amp; Miles Portal

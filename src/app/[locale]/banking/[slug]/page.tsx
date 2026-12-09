@@ -193,7 +193,7 @@ export default async function BankDetailPage({
         </section>
 
         {/* Hero Product Spotlight */}
-        <section className="rounded-2xl border border-emerald-300 bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/60 p-6 shadow-xs sm:p-8">
+        <section className="rounded-2xl border border-emerald-300 bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] p-6 shadow-xs sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
               <Sparkles className="h-3.5 w-3.5" />

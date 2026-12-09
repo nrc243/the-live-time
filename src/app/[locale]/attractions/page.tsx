@@ -48,7 +48,7 @@ async function AttractionsContent({ locale }: { locale: string }) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-orange-50/60 via-white to-white">
+      <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-orange-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-10">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center rounded-full bg-orange-100/80 px-3 py-1 text-xs font-bold text-orange-800 ring-1 ring-inset ring-orange-600/20">

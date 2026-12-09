@@ -429,7 +429,7 @@ export function AffiliatePicksExplorer({
         </div>
 
         {/* Quick Toggles */}
-        <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-600">
+        <div className="mt-3 flex flex-wrap lg:flex-nowrap items-center gap-4 text-xs text-slate-600">
           <label className="flex cursor-pointer items-center gap-1.5 font-medium">
             <input
               type="checkbox"

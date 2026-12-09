@@ -25,7 +25,7 @@ export default async function AffiliatePicksPage({ params }: LocalePageProps) {
 
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
-      <section className="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-indigo-50/70 via-white to-white">
+      <section className="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <span className="inline-flex items-center rounded-full bg-indigo-100/80 px-3 py-1 text-xs font-bold text-indigo-800 ring-1 ring-inset ring-indigo-600/20">
             The Live Time &bull; Handpicked Recommendations

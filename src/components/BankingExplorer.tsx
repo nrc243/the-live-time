@@ -321,7 +321,7 @@ export function BankingExplorer({
   return (
     <div className="space-y-6">
       {/* Interactive Yearly Savings Interest Calculator */}
-      <div className="rounded-2xl border border-emerald-200/90 bg-gradient-to-r from-emerald-50/80 via-white to-sky-50/70 p-4 shadow-xs sm:p-5">
+      <div className="rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] p-4 shadow-xs sm:p-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
@@ -529,7 +529,7 @@ export function BankingExplorer({
         </div>
 
         {/* Attribute Filter Toggles */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
+        <div className="mt-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-slate-500">Quick Filters:</span>
             <button

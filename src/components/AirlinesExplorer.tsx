@@ -55,7 +55,7 @@ function AirlineBrandBanner({ airline }: { airline: AviationAirlineItem }) {
 
   if (stage === 'primary' && airline.logoUrl) {
     return (
-      <div className="group/logo relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-indigo-50/40 p-6">
+      <div className="group/logo relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] p-6">
         <img
           src={airline.logoUrl}
           alt={`${airline.name} brand logo`}
@@ -76,7 +76,7 @@ function AirlineBrandBanner({ airline }: { airline: AviationAirlineItem }) {
 
   if (stage === 'favicon' && faviconUrl) {
     return (
-      <div className="group/logo relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-sky-50/60 px-5 text-center">
+      <div className="group/logo relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] px-5 text-center">
         <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-2.5 shadow-xs">
           <img
             src={faviconUrl}
