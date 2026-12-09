@@ -2,9 +2,9 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getLiveComparisonData } from '@/lib/data/attractions';
-import { HeroSavingsInfographic } from '@/components/TravelVisualInfographics';
-import { HomeComparisonShowcase } from '@/components/HomeComparisonShowcase';
-
+import { getPublicCreditCards } from '@/lib/data/credit-cards';
+import { getPublicAviationBundle } from '@/lib/data/aviation';
+import { HomeEditorialLanding } from '@/components/HomeEditorialLanding';
 
 export async function generateMetadata({
   params,
@@ -20,77 +20,40 @@ export async function generateMetadata({
   };
 }
 
-function LiveHomeSkeleton() {
+function EditorialHomeSkeleton() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="h-56 animate-pulse rounded-2xl bg-slate-200/70" />
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {Array.from({ length: 6 }).map((_, idx) => (
+      <div className="h-80 animate-pulse rounded-3xl bg-slate-200/70" />
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-36 animate-pulse rounded-2xl bg-slate-200/70"
+            className="h-24 animate-pulse rounded-2xl bg-slate-200/70"
           />
         ))}
       </div>
-      <div className="h-96 animate-pulse rounded-2xl bg-slate-200/70" />
+      <div className="h-72 animate-pulse rounded-2xl bg-slate-200/70" />
     </div>
   );
 }
 
-async function LiveHomeContent({ locale }: { locale: string }) {
-  const [t, tVis, comparisonData] = await Promise.all([
-    getTranslations({ locale, namespace: 'Home' }),
-    getTranslations({ locale, namespace: 'Visuals' }),
+async function EditorialHomeContent({ locale }: { locale: string }) {
+  const [comparisonData, creditCards, aviationBundle] = await Promise.all([
     getLiveComparisonData(),
+    getPublicCreditCards(),
+    getPublicAviationBundle(),
   ]);
 
-  const { items, featuredBankOffers, lastSyncedAt, activeOfferCount } =
-    comparisonData;
-
   return (
-    <>
-      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-orange-50/60 via-white to-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-10">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center rounded-full bg-orange-100/80 px-3 py-1 text-xs font-bold text-orange-800 ring-1 ring-inset ring-orange-600/20">
-              {t('eyebrow')}
-            </span>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:leading-tight">
-              {t('heroTitle')}
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              {t('heroSubtitle')}
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-1.5 text-emerald-800 ring-1 ring-inset ring-emerald-600/20">
-                ✓ {tVis('heroBadge1')}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-1.5 text-indigo-800 ring-1 ring-inset ring-indigo-600/20">
-                ⚡ {tVis('heroBadge2')}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-slate-700 ring-1 ring-inset ring-slate-300/60">
-                ↗ {tVis('heroBadge3')}
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <HeroSavingsInfographic
-              totalAttractions={items.length}
-              totalBankOffers={featuredBankOffers.length}
-            />
-          </div>
-        </div>
-      </section>
-
-      <HomeComparisonShowcase
-        items={items}
-        featuredBankOffers={featuredBankOffers}
-        lastSyncedAt={lastSyncedAt}
-        activeOfferCount={activeOfferCount}
-      />
-    </>
+    <HomeEditorialLanding
+      locale={locale}
+      creditCards={creditCards}
+      articles={aviationBundle.articles}
+      aircrafts={aviationBundle.aircrafts}
+      lounges={aviationBundle.lounges}
+      attractions={comparisonData.items}
+      activeOfferCount={comparisonData.activeOfferCount}
+    />
   );
 }
 
@@ -103,9 +66,9 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   return (
-    <main className="min-h-screen bg-slate-50">
-      <Suspense fallback={<LiveHomeSkeleton />}>
-        <LiveHomeContent locale={locale} />
+    <main>
+      <Suspense fallback={<EditorialHomeSkeleton />}>
+        <EditorialHomeContent locale={locale} />
       </Suspense>
     </main>
   );
