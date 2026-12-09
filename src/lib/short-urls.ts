@@ -34,6 +34,7 @@ function getSupabaseConfig(): { url: string; key: string } | null {
   const url =
     process.env.NEXT_PUBLIC_SUPABASE_URL ||
     process.env.SUPABASE_URL ||
+    process.env.SUPABASE_PROJECT_URL ||
     '';
   const key =
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
@@ -44,22 +45,35 @@ function getSupabaseConfig(): { url: string; key: string } | null {
   return { url: url.replace(/\/+$/, ''), key };
 }
 
-async function fetchOrderedRows(table: string, selectCols: string): Promise<EntityRow[]> {
+async function fetchOrderedRows(
+  table: string,
+  selectCols: string
+): Promise<EntityRow[]> {
   const cfg = getSupabaseConfig();
   if (!cfg) return [];
 
-  const query = `${table}?is_active=eq.true&select=${selectCols}&order=id.asc`;
-  const res = await fetch(`${cfg.url}/rest/v1/${query}`, {
-    headers: {
-      apikey: cfg.key,
-      Authorization: `Bearer ${cfg.key}`,
-    },
-    cache: 'no-store',
-  }).catch(() => null);
+  const baseHeaders = {
+    apikey: cfg.key,
+    Authorization: `Bearer ${cfg.key}`,
+  };
 
-  if (!res || !res.ok) return [];
-  const data = (await res.json().catch(() => [])) as EntityRow[];
-  return Array.isArray(data) ? data.filter((r) => Boolean(r.slug)) : [];
+  // Try is_active=eq.true first, then without filter if table has no is_active column
+  for (const filter of ['?is_active=eq.true&', '?']) {
+    const query = `${table}${filter}select=${selectCols}&order=id.asc`;
+    const res = await fetch(`${cfg.url}/rest/v1/${query}`, {
+      headers: baseHeaders,
+      cache: 'no-store',
+    }).catch(() => null);
+
+    if (res && res.ok) {
+      const data = (await res.json().catch(() => [])) as EntityRow[];
+      if (Array.isArray(data)) {
+        return data.filter((r) => Boolean(r.slug));
+      }
+    }
+  }
+
+  return [];
 }
 
 function buildPreviewMeta(type: ShortEntityType, row: EntityRow): {
@@ -71,7 +85,9 @@ function buildPreviewMeta(type: ShortEntityType, row: EntityRow): {
   if (type === 'attraction') {
     const place = [row.city, row.country].filter(Boolean).join(', ');
     return {
-      title: place ? `${rawTitle} (${place}) — Ticket Deals & Promo Codes | The Live Time` : `${rawTitle} | The Live Time`,
+      title: place
+        ? `${rawTitle} (${place}) — Ticket Deals & Promo Codes`
+        : rawTitle,
       description:
         row.description?.trim() ||
         `Compare live ticket prices, Klook & Viator promo codes, and bank discounts for ${rawTitle}.`,
@@ -80,26 +96,28 @@ function buildPreviewMeta(type: ShortEntityType, row: EntityRow): {
   }
   if (type === 'bank') {
     return {
-      title: `${rawTitle} — Savings Rates, Products & Offers | The Live Time`,
+      title: `${rawTitle} — Savings Rates, Products & Offers`,
       description:
         [row.bank_category, row.interest_rate_label, row.description]
           .filter(Boolean)
-          .join(' • ') || `Explore ${rawTitle} savings interest rates, minimum balance, and banking perks.`,
+          .join(' • ') ||
+        `Explore ${rawTitle} savings interest rates, minimum balance, and banking perks.`,
       imageUrl: row.image_url || null,
     };
   }
   if (type === 'card') {
     return {
-      title: `${rawTitle} — Rewards, Fee Waiver & Perks | The Live Time`,
+      title: `${rawTitle} — Rewards, Fee Waiver & Perks`,
       description:
         [row.issuer_bank, row.best_used_for, row.description]
           .filter(Boolean)
-          .join(' • ') || `Compare ${rawTitle} reward rates, annual fee offset spend, and travel perks.`,
+          .join(' • ') ||
+        `Compare ${rawTitle} reward rates, annual fee offset spend, and travel perks.`,
       imageUrl: row.image_url || null,
     };
   }
   return {
-    title: `${rawTitle} | The Live Time`,
+    title: rawTitle,
     description:
       row.summary?.trim() ||
       row.description?.trim() ||
@@ -127,7 +145,9 @@ export function buildCanonicalPath(
 }
 
 export function formatShortUrl(shortCode: string): string {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://thelivetime.com')
+  const base = (
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://thelivetime.com'
+  )
     .replace(/^https?:\/\/(www\.)?/i, '')
     .replace(/\/+$/, '');
   return `${base}/${shortCode}`;

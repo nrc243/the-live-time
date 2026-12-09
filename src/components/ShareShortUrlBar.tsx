@@ -2,33 +2,64 @@
 
 import { useState } from 'react';
 import { Check, Copy, Link2, Share2 } from 'lucide-react';
+import type { ShortEntityType } from '@/lib/short-urls';
 
 interface ShareShortUrlBarProps {
   title: string;
   shortUrl: string;
   canonicalPath?: string;
+  entityType?: ShortEntityType;
+  slug?: string;
 }
 
 export function ShareShortUrlBar({
   title,
   shortUrl,
   canonicalPath,
+  entityType,
+  slug,
 }: ShareShortUrlBarProps) {
   const [copiedShortIcon, setCopiedShortIcon] = useState(false);
   const [copiedUrlBtn, setCopiedUrlBtn] = useState(false);
+  const [resolvedShortUrl, setResolvedShortUrl] = useState<string | null>(null);
 
-  const shareUrl = shortUrl.startsWith('http')
+  const initialShortUrl = shortUrl.startsWith('http')
     ? shortUrl
     : `https://${shortUrl}`;
 
-  const fallbackShareUrl =
-    typeof window !== 'undefined' && canonicalPath && shortUrl.includes('/undefined')
-      ? `${window.location.origin}${canonicalPath}`
-      : shareUrl;
+  const isActualShortUrl = /\/(?:a|b|c|r)\d+$/i.test(initialShortUrl);
 
-  const encodedText = encodeURIComponent(`${title} — ${fallbackShareUrl}`);
-  const encodedUrl = encodeURIComponent(fallbackShareUrl);
-  const encodedTitle = encodeURIComponent(title);
+  const activeShortUrl =
+    resolvedShortUrl ||
+    (isActualShortUrl
+      ? initialShortUrl
+      : typeof window !== 'undefined' && canonicalPath
+        ? `${window.location.origin}${canonicalPath}`
+        : initialShortUrl);
+
+  const resolveShortLinkIfNeeded = async (): Promise<string> => {
+    if (resolvedShortUrl) return resolvedShortUrl;
+    if (isActualShortUrl) return initialShortUrl;
+
+    if (entityType && slug && typeof fetch !== 'undefined') {
+      try {
+        const res = await fetch(
+          `/api/short-url?type=${encodeURIComponent(entityType)}&slug=${encodeURIComponent(slug)}`
+        );
+        if (res.ok) {
+          const data = (await res.json()) as { shortUrl?: string | null };
+          if (data.shortUrl) {
+            setResolvedShortUrl(data.shortUrl);
+            return data.shortUrl;
+          }
+        }
+      } catch {
+        // Fallback to activeShortUrl
+      }
+    }
+
+    return activeShortUrl;
+  };
 
   const writeClipboard = async (text: string) => {
     try {
@@ -39,44 +70,57 @@ export function ShareShortUrlBar({
   };
 
   const handleCopyShortIcon = async () => {
-    await writeClipboard(fallbackShareUrl);
+    const urlToCopy = await resolveShortLinkIfNeeded();
+    await writeClipboard(urlToCopy);
     setCopiedShortIcon(true);
     setTimeout(() => setCopiedShortIcon(false), 2000);
   };
 
   const handleCopyUrlButton = async () => {
-    await writeClipboard(fallbackShareUrl);
+    const urlToCopy = await resolveShortLinkIfNeeded();
+    await writeClipboard(urlToCopy);
     setCopiedUrlBtn(true);
     setTimeout(() => setCopiedUrlBtn(false), 2000);
   };
 
   const handleNativeShare = async () => {
+    const urlToShare = await resolveShortLinkIfNeeded();
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
           title,
           text: title,
-          url: fallbackShareUrl,
+          url: urlToShare,
         });
         return;
       } catch {
         // Cancelled
       }
     }
-    handleCopyUrlButton();
+    await writeClipboard(urlToShare);
+    setCopiedUrlBtn(true);
+    setTimeout(() => setCopiedUrlBtn(false), 2000);
   };
+
+  const encodedText = encodeURIComponent(`${title} — ${activeShortUrl}`);
+  const encodedUrl = encodeURIComponent(activeShortUrl);
+  const encodedTitle = encodeURIComponent(title);
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <button
         type="button"
         onClick={handleCopyShortIcon}
-        aria-label={`Copy short URL (${fallbackShareUrl})`}
-        title={copiedShortIcon ? `Copied ${fallbackShareUrl}` : `Copy short URL (${fallbackShareUrl})`}
+        aria-label={`Copy short URL (${activeShortUrl})`}
+        title={
+          copiedShortIcon
+            ? `Copied ${activeShortUrl}`
+            : `Copy short URL (${activeShortUrl})`
+        }
         className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-700 transition hover:bg-orange-600 hover:text-white"
       >
         {copiedShortIcon ? (
-          <Check className="h-3.5 w-3.5 text-emerald-600 group-hover:text-white" />
+          <Check className="h-3.5 w-3.5 text-emerald-600" />
         ) : (
           <Link2 className="h-3.5 w-3.5" />
         )}
@@ -85,7 +129,7 @@ export function ShareShortUrlBar({
       <button
         type="button"
         onClick={handleCopyUrlButton}
-        title={`Copy URL (${fallbackShareUrl})`}
+        title={`Copy short URL (${activeShortUrl})`}
         className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 text-[11px] font-bold text-white transition hover:bg-orange-600"
       >
         {copiedUrlBtn ? (
