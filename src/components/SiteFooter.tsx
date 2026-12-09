@@ -1,9 +1,9 @@
 'use client';
 
-
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { TheLiveTimeLogo } from './SiteHeader';
 
 export function SiteFooter({ currentLocale }: { currentLocale: string }) {
   const [clickCount, setClickCount] = useState<number | null>(null);
@@ -16,6 +16,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
     window.addEventListener('tlt:total-clicks', handler);
     return () => window.removeEventListener('tlt:total-clicks', handler);
   }, []);
+
   const pathname = usePathname();
   if (pathname?.includes('/admin') || pathname?.includes('/login')) {
     return null;
@@ -24,31 +25,22 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-white text-slate-600">
+    <footer className="border-t border-slate-200/90 bg-white text-slate-600 transition-colors dark:border-slate-800/90 dark:bg-[#0b1120] dark:text-slate-400">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Link
-              href={`/${currentLocale}`}
-              className="inline-flex items-center gap-2 text-lg font-black tracking-tight text-slate-900"
-            >
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-orange-500 text-xs font-black text-white">
-                TLT
-              </span>
-              <span>The Live Time</span>
-            </Link>
-            <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-500 sm:text-sm">
-              Independent travel attraction price comparison and bank card offer
-              finder. We compare live ticket tiers across trusted partners and
-              redirect you directly to your chosen platform to complete your
-              booking.
+            <TheLiveTimeLogo href={`/${currentLocale}`} />
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-500 sm:text-sm dark:text-slate-400">
+              Independent credit card insights, airport lounge access guides,
+              aviation fleet analysis, and attraction price comparison across
+              trusted partner platforms.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs font-semibold text-slate-600">
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
               <a
                 href="https://x.com/the_live_time"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-slate-100 px-2.5 py-1.5 transition hover:bg-slate-200 hover:text-slate-900"
+                className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 X (@the_live_time)
               </a>
@@ -56,7 +48,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
                 href="https://instagram.com/the_live_time"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-slate-100 px-2.5 py-1.5 transition hover:bg-slate-200 hover:text-slate-900"
+                className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 Instagram
               </a>
@@ -64,7 +56,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
                 href="https://www.facebook.com/thelivetimenews/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-slate-100 px-2.5 py-1.5 transition hover:bg-slate-200 hover:text-slate-900"
+                className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 Facebook
               </a>
@@ -72,7 +64,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
                 href="https://www.youtube.com/@the_live_time1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-slate-100 px-2.5 py-1.5 transition hover:bg-slate-200 hover:text-slate-900"
+                className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 YouTube
               </a>
@@ -80,22 +72,54 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+            <h3 className="text-xs font-bold tracking-wider text-slate-900 uppercase dark:text-slate-200">
               Platform
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link
-                  href={`/${currentLocale}`}
-                  className="transition hover:text-orange-600"
+                  href={`/${currentLocale}/credit-cards`}
+                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
                 >
-                  Compare Attractions
+                  Credit Cards
                 </Link>
               </li>
               <li>
                 <Link
+                  href={`/${currentLocale}/aviation/lounges`}
+                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                >
+                  Lounge Finder
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${currentLocale}/aviation`}
+                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                >
+                  Aviation Hub
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${currentLocale}/attractions`}
+                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                >
+                  Attractions &amp; Deals
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-4">
+            <h3 className="text-xs font-bold tracking-wider text-slate-900 uppercase dark:text-slate-200">
+              Legal &amp; Disclosures
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link
                   href={`/${currentLocale}/about`}
-                  className="transition hover:text-orange-600"
+                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
                 >
                   About Us
                 </Link>
@@ -103,23 +127,15 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/contact`}
-                  className="transition hover:text-orange-600"
+                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
                 >
                   Contact Us
                 </Link>
               </li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-              Legal &amp; Disclosures
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link
                   href={`/${currentLocale}/privacy-policy`}
-                  className="transition hover:text-orange-600"
+                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
                 >
                   Privacy Policy
                 </Link>
@@ -127,7 +143,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/terms`}
-                  className="transition hover:text-orange-600"
+                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
                 >
                   Terms of Service
                 </Link>
@@ -135,7 +151,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/affiliate-disclosure`}
-                  className="transition hover:text-orange-600"
+                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
                 >
                   Affiliate &amp; Advertising Disclosure
                 </Link>
@@ -144,7 +160,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-slate-100 pt-6 text-xs leading-relaxed text-slate-400">
+        <div className="mt-8 border-t border-slate-200/70 pt-6 text-xs leading-relaxed text-slate-400 dark:border-slate-800/80 dark:text-slate-500">
           <p>
             Disclosure: The Live Time does not sell tickets or process bookings
             directly. Outbound Compare &amp; Go links redirect to official
@@ -152,7 +168,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
             cost to you. Prices and availability are subject to change on the
             destination booking site.
           </p>
-          <p className="mt-2 font-medium text-slate-500">
+          <p className="mt-2 font-medium text-slate-500 dark:text-slate-400">
             &copy; {year} The Live Time (thelivetime.com). All rights reserved.{typeof clickCount === 'number' ? ` - 🔗 ${clickCount.toLocaleString()} ${clickCount === 1 ? 'Click' : 'Clicks'}` : ''}
           </p>
         </div>

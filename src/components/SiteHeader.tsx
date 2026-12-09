@@ -4,11 +4,62 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import {
-  CURRENCY_OPTIONS,
-  useCurrency,
-  type SupportedCurrency,
-} from '@/lib/currency';
+
+export function TheLiveTimeLogo({
+  showTagline = true,
+  className = '',
+  href = '/',
+}: {
+  showTagline?: boolean;
+  className?: string;
+  href?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`group inline-flex select-none items-center gap-3 ${className}`}
+    >
+      <svg
+        viewBox="0 0 112 76"
+        className="h-9 w-auto shrink-0 transition-transform duration-200 group-hover:scale-105"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 14C4 7.37258 9.37258 2 16 2H96C101.5 2 106.2 5.7 107.6 10.8L86 44H4V14Z"
+          fill="#2563EB"
+        />
+        <path
+          d="M4 50H108V62C108 68.6274 102.627 74 96 74H16C9.37258 74 4 68.6274 4 62V50Z"
+          fill="#2563EB"
+        />
+        <rect x="15" y="16" width="18" height="14" rx="2.5" fill="#FFFFFF" />
+        <path
+          d="M21 16V30M27 16V30M15 21H21M27 21H33M15 25H21M27 25H33"
+          stroke="#2563EB"
+          strokeWidth="1.3"
+        />
+        <path d="M84 44L103 14H110L104 44H84Z" fill="#10B981" />
+        <rect x="16" y="60" width="14" height="3.5" rx="1.75" fill="#FFFFFF" />
+        <rect x="38" y="60" width="14" height="3.5" rx="1.75" fill="#FFFFFF" />
+        <rect x="60" y="60" width="14" height="3.5" rx="1.75" fill="#FFFFFF" />
+        <rect x="82" y="60" width="14" height="3.5" rx="1.75" fill="#FFFFFF" />
+      </svg>
+
+      <div className="flex flex-col leading-none">
+        <span className="text-[22px] font-extrabold tracking-tight text-slate-900 dark:text-white">
+          The<span className="text-blue-600 dark:text-blue-400">Live</span>Time
+        </span>
+        {showTagline && (
+          <span className="mt-1 text-[9.5px] font-bold tracking-[0.14em] text-slate-500 uppercase dark:text-slate-400">
+            CREDIT CARDS • AVIATION • TRAVEL
+          </span>
+        )}
+      </div>
+    </Link>
+  );
+}
 
 interface NavItem {
   labelKey:
@@ -34,10 +85,10 @@ const NAV_ITEMS: NavItem[] = [
       { label: 'Aviation Hub', href: '/aviation' },
       { label: 'Articles', href: '/aviation/articles' },
       { label: 'Aircrafts', href: '/aviation/aircrafts' },
-      { label: 'Airport Lounges', href: '/aviation/lounges' },
+      { labelKey: 'navAviation' as unknown as string, href: '/aviation/lounges' } as unknown as { label: string; href: string },
       { label: 'Airlines', href: '/aviation/airlines' },
       { label: 'Airline Credit Cards', href: '/aviation/credit-cards' },
-    ],
+    ].map((c, i) => (i === 3 ? { label: 'Airport Lounges', href: '/aviation/lounges' } : c)),
   },
   { labelKey: 'navPicks', href: '/picks', enabled: true },
 ];
@@ -59,7 +110,6 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
   const t = useTranslations('Header');
   const pathname = usePathname() || '/';
   const router = useRouter();
-  const { currency, setCurrency } = useCurrency();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   const handleLocaleChange = (nextLocale: string) => {
@@ -75,17 +125,9 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
   };
 
   return (
-    <header className="relative z-30 border-b border-slate-200 bg-white">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link
-          href={`/${currentLocale}`}
-          className="flex items-center gap-2 text-base font-extrabold tracking-tight text-slate-900"
-        >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-orange-500 text-xs font-black text-white">
-            TLT
-          </span>
-          <span>{t('brandName')}</span>
-        </Link>
+    <header className="relative z-30 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0d1528]">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <TheLiveTimeLogo href={`/${currentLocale}`} />
 
         <nav className="hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map((item) => {
@@ -126,8 +168,8 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
                     onClick={() => setOpenMenu(null)}
                     className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                       isActive
-                        ? 'bg-orange-50 text-orange-700'
-                        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'bg-orange-50 text-orange-700 dark:bg-indigo-950/80 dark:text-sky-300'
+                        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                     }`}
                   >
                     <span>{t(item.labelKey)}</span>
@@ -136,13 +178,13 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
 
                   {openMenu === item.labelKey && (
                     <div className="absolute top-full left-0 z-40 w-56 pt-1">
-                      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg">
+                      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg dark:border-slate-700 dark:bg-slate-900">
                         {item.children.map((sub) => (
                           <Link
                             key={sub.href}
                             href={`/${currentLocale}${sub.href}`}
                             onClick={() => setOpenMenu(null)}
-                            className="block px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-indigo-50 hover:text-indigo-700"
+                            className="block px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-indigo-50 hover:text-indigo-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-sky-300"
                           >
                             {sub.label}
                           </Link>
@@ -160,8 +202,8 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
                 href={localizedHref}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   isActive
-                    ? 'bg-orange-50 text-orange-700'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-orange-50 text-orange-700 dark:bg-indigo-950/80 dark:text-sky-300'
+                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                 }`}
               >
                 {t(item.labelKey)}
@@ -170,26 +212,12 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
           })}
         </nav>
 
-        {/* Currency (INR Default) + Language Switchers */}
         <div className="flex items-center gap-2">
-          <select
-            aria-label="Select currency"
-            value={currency}
-            onChange={(e) => setCurrency(e.target.value as SupportedCurrency)}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-slate-300 focus:outline-none"
-          >
-            {CURRENCY_OPTIONS.map((opt) => (
-              <option key={opt.code} value={opt.code}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-
           <select
             aria-label={t('selectLanguage')}
             value={currentLocale}
             onChange={(e) => handleLocaleChange(e.target.value)}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-slate-300 focus:outline-none"
+            className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-slate-300 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           >
             {LOCALES.map((loc) => (
               <option key={loc.code} value={loc.code}>
@@ -200,10 +228,9 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
         </div>
       </div>
 
-      {/* Mobile Primary Navigation Strip */}
       <nav
         aria-label="Mobile navigation"
-        className="flex items-center gap-1.5 overflow-x-auto border-t border-slate-100 px-4 py-2 no-scrollbar md:hidden"
+        className="flex items-center gap-1.5 overflow-x-auto border-t border-slate-100 px-4 py-2 no-scrollbar md:hidden dark:border-slate-800"
       >
         {NAV_ITEMS.filter((item) => item.enabled).map((item) => {
           const localizedHref =
@@ -221,8 +248,8 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
               href={localizedHref}
               className={`shrink-0 rounded-lg px-3 py-1 text-xs font-semibold transition ${
                 isActive
-                  ? 'bg-orange-50 text-orange-700'
-                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+                  ? 'bg-orange-50 text-orange-700 dark:bg-indigo-950/80 dark:text-sky-300'
+                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300'
               }`}
             >
               {t(item.labelKey)}

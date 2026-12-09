@@ -156,6 +156,7 @@ export function HomeEditorialLanding({
       const saved = localStorage.getItem('tlt_home_theme');
       if (saved === 'dark' || saved === 'light') {
         setTheme(saved);
+        document.documentElement.classList.toggle('dark', saved === 'dark');
       }
     } catch {
       // ignore storage access issues
@@ -164,6 +165,7 @@ export function HomeEditorialLanding({
 
   const toggleTheme = (next: 'light' | 'dark') => {
     setTheme(next);
+    if (typeof document !== 'undefined') document.documentElement.classList.toggle('dark', next === 'dark');
     try {
       localStorage.setItem('tlt_home_theme', next);
     } catch {
@@ -281,124 +283,7 @@ export function HomeEditorialLanding({
         isDark ? 'bg-[#0b1120] text-slate-100' : 'bg-[#f8fafc] text-slate-900'
       }`}
     >
-      <div
-        className={`border-b transition-colors ${
-          isDark
-            ? 'border-slate-800/90 bg-[#0d1528]/95'
-            : 'border-slate-200/80 bg-white/90 backdrop-blur'
-        }`}
-      >
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <Link
-              href={`/${locale}/credit-cards`}
-              className={`rounded-lg px-2.5 py-1 transition ${
-                isDark
-                  ? 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              Credit Cards
-            </Link>
-            <Link
-              href={`/${locale}/aviation/lounges`}
-              className={`rounded-lg px-2.5 py-1 transition ${
-                isDark
-                  ? 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              Lounge Finder
-            </Link>
-            <Link
-              href={`/${locale}/aviation`}
-              className={`rounded-lg px-2.5 py-1 transition ${
-                isDark
-                  ? 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              Aviation
-            </Link>
-            <Link
-              href={`/${locale}/attractions`}
-              className={`rounded-lg px-2.5 py-1 transition ${
-                isDark
-                  ? 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              Attractions &amp; Deals
-            </Link>
-            <Link
-              href={`/${locale}/aviation/articles`}
-              className={`rounded-lg px-2.5 py-1 transition ${
-                isDark
-                  ? 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              Guides
-            </Link>
-          </div>
 
-          <div className="flex items-center gap-2.5">
-            <form onSubmit={handleGlobalSearch} className="relative hidden sm:block">
-              <Search
-                className={`pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 ${
-                  isDark ? 'text-slate-400' : 'text-slate-400'
-                }`}
-              />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search credit cards, lounges, aircraft..."
-                className={`w-64 rounded-full border py-1.5 pr-3 pl-8 text-xs transition focus:outline-none ${
-                  isDark
-                    ? 'border-slate-700/80 bg-slate-900/90 text-slate-200 placeholder:text-slate-500 focus:border-indigo-500'
-                    : 'border-slate-200 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white'
-                }`}
-              />
-            </form>
-
-            <div
-              role="group"
-              aria-label="Theme mode switch"
-              className={`inline-flex items-center rounded-full border p-0.5 text-xs font-semibold ${
-                isDark
-                  ? 'border-slate-700 bg-slate-900 text-slate-300'
-                  : 'border-slate-200 bg-slate-100 text-slate-600'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => toggleTheme('light')}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition ${
-                  !isDark
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <Sun className="h-3.5 w-3.5 text-amber-500" />
-                <span>Light</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => toggleTheme('dark')}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition ${
-                  isDark
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                <Moon className="h-3.5 w-3.5" />
-                <span>Dark</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <section
         className={`relative overflow-hidden border-b ${
