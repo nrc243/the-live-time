@@ -90,7 +90,6 @@ const NAV_ITEMS: NavItem[] = [
       { label: 'Aircrafts', href: '/aviation/aircrafts' },
       { label: 'Airport Lounges', href: '/aviation/lounges' },
       { label: 'Airlines', href: '/aviation/airlines' },
-      { label: 'Airline Credit Cards', href: '/aviation/credit-cards' },
     ],
   },
   { id: 'articles', label: 'Articles', href: '/aviation/articles', enabled: true },
