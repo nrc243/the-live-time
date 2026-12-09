@@ -862,17 +862,10 @@ export function AttractionComparisonExplorer({
                               {attraction.rating}
                             </span>
                           )}
-                          <span
-                            title="Overall clicks across booking links for this attraction"
-                            className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600"
-                          >
-                            <TrendingUp className="h-3.5 w-3.5 text-indigo-600" />
-                            {totalAttractionClicks.toLocaleString('en-IN')}{' '}
-                            {totalAttractionClicks === 1 ? 'click' : 'clicks'}
-                          </span>
+
                           {totalClicks >= 5 && (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-orange-50 px-2 py-0.5 font-semibold text-orange-700 ring-1 ring-inset ring-orange-200/70">
-                              <Flame className="h-3.5 w-3.5 text-orange-500" />
+                            <span className="inline-flex items-center gap-1 rounded-md border border-slate-200/70 bg-slate-100/70 px-2 py-0.5 text-[11px] font-medium text-slate-500">
+                              <Flame className="h-3 w-3 text-slate-400" />
                               {t('travelersCompared', { count: totalClicks })}
                             </span>
                           )}
