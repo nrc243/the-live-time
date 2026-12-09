@@ -1036,7 +1036,7 @@ export function AttractionComparisonExplorer({
                         </div>
                       </div>
                     )
-)
+
                     {otaOptions.length > 0 && (
                       <div className="mt-3.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
                         <div className="mb-2 flex items-center justify-between gap-2">
