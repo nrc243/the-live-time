@@ -640,9 +640,6 @@ export function AttractionComparisonExplorer({
               <hr className="border-slate-100" />
 
               <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900">
-                {t('quickFilters')}
-              </h2>
               {(selectedBanks.length > 0 ||
                 onlyWithPromo ||
                 onlyNewToday ||
@@ -668,55 +665,7 @@ export function AttractionComparisonExplorer({
                 </button>
               )}
             </div>
-            <div className="space-y-2.5 text-xs text-slate-700">
-              <label className="flex cursor-pointer items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={onlyWithPromo}
-                  onChange={(e) => setOnlyWithPromo(e.target.checked)}
-                  className="rounded border-slate-300 text-orange-500 focus:ring-orange-500"
-                />
-                <span>{t('filterPromoAvailable')}</span>
-              </label>
-              <label className="flex cursor-pointer items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={onlyNewToday}
-                  onChange={(e) => setOnlyNewToday(e.target.checked)}
-                  className="rounded border-slate-300 text-orange-500 focus:ring-orange-500"
-                />
-                <span>{t('filterSpotted24h')}</span>
-              </label>
-              <label className="flex cursor-pointer items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={onlyExpiringSoon}
-                  onChange={(e) => setOnlyExpiringSoon(e.target.checked)}
-                  className="rounded border-slate-300 text-orange-500 focus:ring-orange-500"
-                />
-                <span>{t('filterEnding48h')}</span>
-              </label>
-              <label className="flex cursor-pointer items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={freeCancellationOnly}
-                  onChange={(e) => setFreeCancellationOnly(e.target.checked)}
-                  className="rounded border-slate-300 text-orange-500 focus:ring-orange-500"
-                />
-                <span>{t('filterFreeCancellation')}</span>
-              </label>
-              <label className="flex cursor-pointer items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={instantVoucherOnly}
-                  onChange={(e) => setInstantVoucherOnly(e.target.checked)}
-                  className="rounded border-slate-300 text-orange-500 focus:ring-orange-500"
-                />
-                <span>{t('filterInstantTicket')}</span>
-              </label>
-            </div>
-
-            <hr className="my-4 border-slate-100" />
+            
 
             <h3 className="mb-2.5 text-sm font-bold text-slate-900">
               {t('stackableBankCard')}
