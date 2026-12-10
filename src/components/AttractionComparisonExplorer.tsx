@@ -505,11 +505,11 @@ export function AttractionComparisonExplorer({
 
   return (
     <div
-      id="compare-feed" className="mx-auto max-w-7xl scroll-mt-36 overflow-x-hidden px-4 pt-2 pb-6 sm:px-6 lg:px-8"
+      id="compare-feed" className="mx-auto max-w-7xl scroll-mt-44 overflow-x-hidden px-4 pt-1 pb-6 sm:px-6 lg:px-8"
     >
 
       {/* 3. Sticky Category & Destination Pill Bar */}
-      <div className="sticky top-14 z-20 -mx-4 mb-4 border-b border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur-sm sm:mx-0 sm:rounded-xl sm:border">
+      <div className="sticky top-14 z-20 -mx-4 mb-3 border-b border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur-sm sm:mx-0 sm:rounded-xl sm:border">
         <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
           {CATEGORY_IDS.map((catId) => (
             <button
@@ -557,7 +557,7 @@ export function AttractionComparisonExplorer({
       </div>
 
       {/* 4. Responsive Layout: Attractions first on mobile; Left Filter Sidebar on desktop */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <aside className="order-2 min-w-0 space-y-5 lg:order-1 lg:col-span-3">
           <details className="group rounded-2xl border border-slate-200 bg-white shadow-xs lg:open" open>
             <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-bold text-slate-900 select-none [&::-webkit-details-marker]:hidden">
