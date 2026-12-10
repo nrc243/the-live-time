@@ -1022,7 +1022,7 @@ export function DestinationSpotlightGrid({
   if (topDestinations.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">
@@ -1133,7 +1133,7 @@ export function HowItWorksInfographic() {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
         <h2 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-slate-500">
           {t('howTitle')}
