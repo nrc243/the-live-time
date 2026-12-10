@@ -509,40 +509,6 @@ export function AttractionComparisonExplorer({
       className="mx-auto max-w-7xl overflow-x-hidden px-4 py-6 sm:px-6 lg:px-8"
     >
 
-      {/* 2. Live Trending Bank & Card Offers Strip */}
-      {featuredBankOffers.length > 0 && (
-        <div className="mb-5 flex items-center gap-2.5 overflow-x-auto rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-2.5 no-scrollbar">
-          <span className="shrink-0 rounded-md bg-blue-600 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
-            {t('liveBankOffers')}
-          </span>
-          {featuredBankOffers.map((bo) => (
-            <div
-              key={bo.id}
-              className="flex shrink-0 items-center gap-2 rounded-lg bg-white px-2.5 py-1 text-xs shadow-2xs ring-1 ring-indigo-100"
-            >
-              <PartnerLogo
-                slug={bo.partnerSlug}
-                name={bo.partnerName}
-                size="sm"
-              />
-              <span className="font-bold text-slate-900">{bo.partnerName}</span>
-              <span className="text-slate-600">
-                {decodeText(bo.offerHeadline)}
-              </span>
-              {bo.promoCode && (
-                <button
-                  type="button"
-                  onClick={() => handleCopy(bo.promoCode!)}
-                  className="rounded bg-indigo-50 px-1.5 py-0.5 font-mono text-[11px] font-bold text-indigo-700 hover:bg-indigo-100"
-                >
-                  {copiedCode === bo.promoCode ? t('copied') : bo.promoCode}
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-
       {/* 3. Sticky Category & Destination Pill Bar */}
       <div className="sticky top-0 z-20 -mx-4 mb-6 border-b border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur-sm sm:mx-0 sm:rounded-xl sm:border">
         <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
@@ -694,6 +660,54 @@ export function AttractionComparisonExplorer({
               })}
             </div>
           </div>
+
+          {/* Live Trending Bank & Card Offers (Left Sidebar) */}
+          {featuredBankOffers.length > 0 && (
+            <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-[#0d1528]">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="rounded-md bg-blue-600 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+                  {t('liveBankOffers')}
+                </span>
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  {featuredBankOffers.length}
+                </span>
+              </div>
+
+              <div className="space-y-2.5">
+                {featuredBankOffers.map((bo) => (
+                  <div
+                    key={bo.id}
+                    className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs transition hover:border-blue-300 dark:border-slate-800 dark:bg-slate-900/70"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <PartnerLogo
+                          slug={bo.partnerSlug}
+                          name={bo.partnerName}
+                          size="sm"
+                        />
+                        <span className="truncate font-bold text-slate-900 dark:text-white">
+                          {bo.partnerName}
+                        </span>
+                      </div>
+                      {bo.promoCode && (
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(bo.promoCode!)}
+                          className="shrink-0 rounded bg-blue-50 px-2 py-0.5 font-mono text-[11px] font-bold text-blue-700 ring-1 ring-inset ring-blue-600/20 hover:bg-blue-100 dark:bg-blue-950 dark:text-sky-300 dark:ring-blue-500/30"
+                        >
+                          {copiedCode === bo.promoCode ? t('copied') : bo.promoCode}
+                        </button>
+                      )}
+                    </div>
+                    <p className="mt-1.5 leading-snug text-slate-600 dark:text-slate-300">
+                      {decodeText(bo.offerHeadline)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <AdBanner
             slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || '5857297371'}
