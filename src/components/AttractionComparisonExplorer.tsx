@@ -280,6 +280,8 @@ export function AttractionComparisonExplorer({
   activeOfferCount,
   externalCity,
   onCityChange,
+  externalCategory,
+  onCategoryChange,
 }: {
   items: AttractionCardItem[];
   featuredBankOffers?: Array<BankOfferItem & { partnerName: string }>;
@@ -287,6 +289,8 @@ export function AttractionComparisonExplorer({
   activeOfferCount?: number;
   externalCity?: string;
   onCityChange?: (city: string) => void;
+  externalCategory?: string;
+  onCategoryChange?: (category: string) => void;
 }) {
   const t = useTranslations('Explorer');
   const tCat = useTranslations('Categories');
@@ -328,7 +332,13 @@ export function AttractionComparisonExplorer({
     return total;
   }, [items, localClicks]);
 
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [internalCategory, setInternalCategory] = useState<string>('all');
+  const selectedCategory = externalCategory ?? internalCategory;
+  const setSelectedCategory = (cat: string) => {
+    setInternalCategory(cat);
+    onCategoryChange?.(cat);
+  };
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedBanks, setSelectedBanks] = useState<string[]>([]);
   const [onlyWithPromo, setOnlyWithPromo] = useState(false);
   const [onlyNewToday, setOnlyNewToday] = useState(false);
@@ -375,6 +385,11 @@ export function AttractionComparisonExplorer({
     return validItems
       .filter((item) => {
         if (selectedCity !== 'all' && item.city !== selectedCity) return false;
+        if (searchQuery.trim()) {
+          const q = searchQuery.trim().toLowerCase();
+          const hay = `${item.name} ${item.city} ${item.country} ${item.description || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         if (
           selectedCategory !== 'all' &&
           item.attractionType !== selectedCategory
@@ -476,6 +491,7 @@ export function AttractionComparisonExplorer({
     validItems,
     selectedCity,
     selectedCategory,
+    searchQuery,
     selectedBanks,
     onlyWithPromo,
     onlyNewToday,
@@ -508,67 +524,96 @@ export function AttractionComparisonExplorer({
       id="compare-feed" className="mx-auto max-w-7xl scroll-mt-0 overflow-x-hidden px-4 pt-0 pb-6 sm:px-6 lg:px-8"
     >
 
-      {/* 3. Sticky Category & Destination Pill Bar */}
-      <div className="sticky top-14 z-20 -mx-4 mb-2 border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur-sm sm:mx-0 sm:rounded-xl sm:border">
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
-          {CATEGORY_IDS.map((catId) => (
-            <button
-              key={catId}
-              type="button"
-              onClick={() => setSelectedCategory(catId)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                selectedCategory === catId
-                  ? 'bg-orange-500 text-white shadow-xs'
-                  : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100'
-              }`}
-            >
-              {tCat(catId)}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-2 flex items-center gap-2 overflow-x-auto pt-1 no-scrollbar">
-          <button
-            type="button"
-            onClick={() => setSelectedCity('all')}
-            className={`shrink-0 rounded-lg px-3 py-1 text-xs font-medium transition ${
-              selectedCity === 'all'
-                ? 'bg-slate-900 text-white'
-                : 'bg-white text-slate-600 hover:bg-slate-100'
-            }`}
-          >
-            {t('allDestinations', { count: validItems.length })}
-          </button>
-          {cities.map(([city, count]) => (
-            <button
-              key={city}
-              type="button"
-              onClick={() => setSelectedCity(city)}
-              className={`shrink-0 rounded-lg px-3 py-1 text-xs font-medium transition ${
-                selectedCity === city
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-white text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              {city} ({count})
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 4. Responsive Layout: Attractions first on mobile; Left Filter Sidebar on desktop */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <aside className="order-2 min-w-0 space-y-5 lg:order-1 lg:col-span-3">
+      {/* 3. Responsive Layout: Attractions first on mobile; Left Filter Sidebar on desktop */}
+      <div className="grid grid-cols-1 gap-4 pt-2 lg:grid-cols-12">
+        <aside className="order-2 min-w-0 space-y-4 lg:order-1 lg:col-span-3">
           <details className="group rounded-2xl border border-slate-200 bg-white shadow-xs lg:open" open>
             <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-bold text-slate-900 select-none [&::-webkit-details-marker]:hidden">
-              <span>{t('quickFilters')}</span>
+              <span>{t('attractionsCount', { count: filteredItems.length })}</span>
               <span className="text-xs font-medium text-slate-500 lg:hidden">
-                <span className="group-open:hidden">+ Show</span>
+                <span className="group-open:hidden">+ Filters</span>
                 <span className="hidden group-open:inline">− Hide</span>
               </span>
             </summary>
-            <div className="border-t border-slate-100 p-4 pt-3">
-            <div className="mb-3 flex items-center justify-between">
+
+            <div className="space-y-4 border-t border-slate-100 p-4 pt-3">
+              {/* Total Count & Sort */}
+              <div className="space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-800">
+                  <span>{t('attractionsCount', { count: filteredItems.length })}</span>
+                  {selectedCategory !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCategory('all')}
+                      className="text-[11px] font-semibold text-orange-600 hover:underline"
+                    >
+                      {tCat('all')}
+                    </button>
+                  )}
+                </div>
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="shrink-0 text-slate-500">{t('sortBy')}</span>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                    className="w-full rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-800"
+                  >
+                    <option value="recommended">{t('sortRecommended')}</option>
+                    <option value="lowest_price">{t('sortLowestPrice')}</option>
+                    <option value="newest">{t('sortNewest')}</option>
+                    <option value="top_rated">{t('sortTopRated')}</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Search Input */}
+              <div>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search attraction or city..."
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              {/* All Destinations Filter */}
+              <div>
+                <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+                  Destinations
+                </h3>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCity('all')}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                      selectedCity === 'all'
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    {t('allDestinations', { count: validItems.length })}
+                  </button>
+                  {cities.map(([city, count]) => (
+                    <button
+                      key={city}
+                      type="button"
+                      onClick={() => setSelectedCity(city)}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                        selectedCity === city
+                          ? 'bg-slate-900 text-white'
+                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      }`}
+                    >
+                      {city} ({count})
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <hr className="border-slate-100" />
+
+              <div className="mb-3 flex items-center justify-between">
               <h2 className="text-sm font-bold text-slate-900">
                 {t('quickFilters')}
               </h2>
@@ -587,6 +632,9 @@ export function AttractionComparisonExplorer({
                     setOnlyExpiringSoon(false);
                     setFreeCancellationOnly(false);
                     setInstantVoucherOnly(false);
+                    setSearchQuery('');
+                    setSelectedCity('all');
+                    setSelectedCategory('all');
                   }}
                   className="text-xs font-semibold text-orange-600 hover:underline"
                 >
@@ -726,24 +774,6 @@ export function AttractionComparisonExplorer({
 
         {/* Right / Mobile-First Comparison Cards Column */}
         <section className="order-1 min-w-0 space-y-4 lg:order-2 lg:col-span-9">
-          <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
-            <p className="text-sm font-semibold text-slate-800">
-              {t('attractionsCount', { count: filteredItems.length })}
-            </p>
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-slate-500">{t('sortBy')}</span>
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-800"
-              >
-                <option value="recommended">{t('sortRecommended')}</option>
-                <option value="lowest_price">{t('sortLowestPrice')}</option>
-                <option value="newest">{t('sortNewest')}</option>
-                <option value="top_rated">{t('sortTopRated')}</option>
-              </select>
-            </div>
-          </div>
 
           {filteredItems.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">

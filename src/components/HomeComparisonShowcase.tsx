@@ -6,9 +6,7 @@ import {
   type AttractionCardItem,
   type BankOfferItem,
 } from './AttractionComparisonExplorer';
-import {
-  DestinationSpotlightGrid,
-} from './TravelVisualInfographics';
+import { CategorySpotlightStrip } from './CategorySpotlightStrip';
 
 export function HomeComparisonShowcase({
   items,
@@ -21,22 +19,22 @@ export function HomeComparisonShowcase({
   lastSyncedAt: string;
   activeOfferCount: number;
 }) {
-  const [selectedCity, setSelectedCity] = useState<string>('all');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   return (
     <>
-      <DestinationSpotlightGrid
+      <CategorySpotlightStrip
         items={items}
-        selectedCity={selectedCity}
-        onSelectCity={setSelectedCity}
+        selectedCategory={selectedCategory}
+        onSelectCategory={setSelectedCategory}
       />
-<AttractionComparisonExplorer
+      <AttractionComparisonExplorer
         items={items}
         featuredBankOffers={featuredBankOffers}
         lastSyncedAt={lastSyncedAt}
         activeOfferCount={activeOfferCount}
-        externalCity={selectedCity}
-        onCityChange={setSelectedCity}
+        externalCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
       />
     </>
   );
