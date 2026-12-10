@@ -49,7 +49,7 @@ async function AttractionsContent({ locale }: { locale: string }) {
       <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0d1528]">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
           <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
-            {t('heroTitle')}
+            Attractions & Deals
           </h1>
           <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
             {t('heroSubtitle')}

@@ -505,11 +505,11 @@ export function AttractionComparisonExplorer({
 
   return (
     <div
-      id="compare-feed" className="mx-auto max-w-7xl scroll-mt-44 overflow-x-hidden px-4 pt-1.5 pb-6 sm:px-6 lg:px-8"
+      id="compare-feed" className="mx-auto max-w-7xl scroll-mt-44 overflow-x-hidden px-4 pt-0 pb-6 sm:px-6 lg:px-8"
     >
 
       {/* 3. Sticky Category & Destination Pill Bar */}
-      <div className="sticky top-14 z-20 -mx-4 mb-3 border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur-sm sm:mx-0 sm:rounded-xl sm:border">
+      <div className="sticky top-14 z-20 -mx-4 mb-2 border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur-sm sm:mx-0 sm:rounded-xl sm:border">
         <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
           {CATEGORY_IDS.map((catId) => (
             <button
