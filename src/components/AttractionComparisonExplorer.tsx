@@ -529,7 +529,6 @@ export function AttractionComparisonExplorer({
         <aside className="order-2 min-w-0 space-y-4 lg:order-1 lg:col-span-3">
           <details className="group rounded-2xl border border-slate-200 bg-white shadow-xs lg:open" open>
             <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-bold text-slate-900 select-none [&::-webkit-details-marker]:hidden">
-              <span>{t('attractionsCount', { count: filteredItems.length })}</span>
               <span className="text-xs font-medium text-slate-500 lg:hidden">
                 <span className="group-open:hidden">+ Filters</span>
                 <span className="hidden group-open:inline">− Hide</span>
@@ -540,7 +539,6 @@ export function AttractionComparisonExplorer({
               {/* Total Count & Sort */}
               <div className="space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5">
                 <div className="flex items-center justify-between text-xs font-bold text-slate-800">
-                  <span>{t('attractionsCount', { count: filteredItems.length })}</span>
                   {selectedCategory !== 'all' && (
                     <button
                       type="button"
