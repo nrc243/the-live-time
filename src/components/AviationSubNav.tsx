@@ -15,7 +15,7 @@ export function AviationSubNav({ locale }: { locale: string }) {
   ];
 
   return (
-    <div className="border-b border-slate-200 bg-white">
+    <div className="hidden md:block border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto px-4 py-2.5 no-scrollbar sm:px-6 lg:px-8">
         {items.map((item) => {
           const isActive = item.exact

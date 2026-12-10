@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -114,6 +114,8 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
   const pathname = usePathname() || '/';
   const router = useRouter();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [mobileSubOpen, setMobileSubOpen] = useState<string | null>('aviation');
   const [isDark, setIsDark] = useState<boolean>(false);
 
   useEffect(() => {
@@ -126,6 +128,11 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
       // ignore storage issues
     }
   }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setOpenMenu(null);
+  }, [pathname]);
 
   const setThemeMode = (next: 'light' | 'dark') => {
     const dark = next === 'dark';
@@ -151,11 +158,25 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
     router.push(`/${nextLocale}${suffix}`);
   };
 
+  const isNavItemActive = (item: NavItem, localizedHref: string) => {
+    if (item.href === '/') {
+      return pathname === localizedHref || pathname === '/';
+    }
+    if (item.href === '/aviation') {
+      return (
+        pathname.startsWith(localizedHref) &&
+        !pathname.startsWith(`/${currentLocale}/aviation/articles`)
+      );
+    }
+    return pathname.startsWith(localizedHref);
+  };
+
   return (
     <header className="relative z-30 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0d1528]">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <TheLiveTimeLogo href={`/${currentLocale}`} />
 
+        {/* Desktop Navigation */}
         <nav className="hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map((item) => {
             const localizedHref =
@@ -177,10 +198,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
               );
             }
 
-            const isActive =
-              item.href === '/'
-                ? pathname === localizedHref || pathname === '/'
-                : item.href === '/aviation' ? pathname.startsWith(localizedHref) && !pathname.startsWith(`/${currentLocale}/aviation/articles`) : pathname.startsWith(localizedHref);
+            const isActive = isNavItemActive(item, localizedHref);
 
             if (item.children && item.children.length > 0) {
               return (
@@ -200,7 +218,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
                     }`}
                   >
                     <span>{item.labelKey ? t(item.labelKey) : item.label}</span>
-                    <span className="text-[10px] opacity-70">&#9662;</span>
+                    <ChevronDown className="h-3.5 w-3.5 opacity-75" />
                   </Link>
 
                   {openMenu === item.id && (
@@ -239,7 +257,8 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        {/* Right Controls: Theme Switch, Language Selector & Mobile Menu Toggle */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <div
             role="group"
             aria-label="Theme mode switch"
@@ -248,6 +267,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
             <button
               type="button"
               onClick={() => setThemeMode('light')}
+              aria-label="Light mode"
               className={`inline-flex items-center gap-1 rounded-full px-2 py-1 transition ${
                 !isDark
                   ? 'bg-white text-slate-900 shadow-2xs'
@@ -260,6 +280,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
             <button
               type="button"
               onClick={() => setThemeMode('dark')}
+              aria-label="Dark mode"
               className={`inline-flex items-center gap-1 rounded-full px-2 py-1 transition ${
                 isDark
                   ? 'bg-blue-600 text-white shadow-2xs'
@@ -275,7 +296,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
             aria-label={t('selectLanguage')}
             value={currentLocale}
             onChange={(e) => handleLocaleChange(e.target.value)}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-slate-300 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-semibold text-slate-700 hover:border-slate-300 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           >
             {LOCALES.map((loc) => (
               <option key={loc.code} value={loc.code}>
@@ -283,38 +304,109 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
               </option>
             ))}
           </select>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-700 transition hover:bg-slate-100 md:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
         </div>
       </div>
 
-      <nav
-        aria-label="Mobile navigation"
-        className="flex items-center gap-1.5 overflow-x-auto border-t border-slate-100 px-4 py-2 no-scrollbar md:hidden dark:border-slate-800"
-      >
-        {NAV_ITEMS.filter((item) => item.enabled).map((item) => {
-          const localizedHref =
-            item.href === '/'
-              ? `/${currentLocale}`
-              : `/${currentLocale}${item.href}`;
-          const isActive =
-            item.href === '/'
-              ? pathname === localizedHref || pathname === '/'
-              : item.href === '/aviation' ? pathname.startsWith(localizedHref) && !pathname.startsWith(`/${currentLocale}/aviation/articles`) : pathname.startsWith(localizedHref);
+      {/* Expandable Mobile Navigation Drawer (Replaces Horizontal Scrollbar) */}
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="border-t border-slate-200 bg-white px-4 py-3 shadow-lg md:hidden dark:border-slate-800 dark:bg-[#0d1528]"
+        >
+          <div className="flex flex-col space-y-1">
+            {NAV_ITEMS.filter((item) => item.enabled).map((item) => {
+              const localizedHref =
+                item.href === '/'
+                  ? `/${currentLocale}`
+                  : `/${currentLocale}${item.href}`;
+              const isActive = isNavItemActive(item, localizedHref);
+              const title = item.labelKey ? t(item.labelKey) : item.label;
 
-          return (
-            <Link
-              key={item.id}
-              href={localizedHref}
-              className={`shrink-0 rounded-lg px-3 py-1 text-xs font-semibold transition ${
-                isActive
-                  ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-sky-300'
-                  : 'bg-slate-50 text-slate-700 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300'
-              }`}
-            >
-              {item.labelKey ? t(item.labelKey) : item.label}
-            </Link>
-          );
-        })}
-      </nav>
+              if (item.children && item.children.length > 0) {
+                const isExpanded = mobileSubOpen === item.id;
+                return (
+                  <div
+                    key={item.id}
+                    className="rounded-xl border border-slate-100 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/60"
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMobileSubOpen(isExpanded ? null : item.id)
+                      }
+                      aria-expanded={isExpanded}
+                      className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-bold transition ${
+                        isActive
+                          ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-sky-300'
+                          : 'text-slate-800 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800'
+                      }`}
+                    >
+                      <span>{title}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+
+                    {isExpanded && (
+                      <div className="space-y-1 border-t border-slate-200/70 px-3 py-2 dark:border-slate-800">
+                        {item.children.map((sub) => {
+                          const subHref = `/${currentLocale}${sub.href}`;
+                          const isSubActive = pathname === subHref;
+                          return (
+                            <Link
+                              key={sub.href}
+                              href={subHref}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className={`block rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                                isSubActive
+                                  ? 'bg-blue-600 text-white'
+                                  : 'text-slate-600 hover:bg-blue-50 hover:text-blue-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-sky-300'
+                              }`}
+                            >
+                              {sub.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.id}
+                  href={localizedHref}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block rounded-xl px-3.5 py-2.5 text-sm font-bold transition ${
+                    isActive
+                      ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-sky-300'
+                      : 'text-slate-800 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  {title}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
