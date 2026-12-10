@@ -510,7 +510,7 @@ export function AttractionComparisonExplorer({
     >
 
       {/* 3. Sticky Category & Destination Pill Bar */}
-      <div className="sticky top-0 z-20 -mx-4 mb-6 border-b border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur-sm sm:mx-0 sm:rounded-xl sm:border">
+      <div className="sticky top-14 z-20 -mx-4 mb-6 border-b border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur-sm sm:mx-0 sm:rounded-xl sm:border">
         <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
           {CATEGORY_IDS.map((catId) => (
             <button

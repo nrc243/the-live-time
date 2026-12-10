@@ -4,6 +4,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { BackToTopButton } from '@/components/BackToTopButton';
 import { CurrencyProvider } from '@/lib/currency';
 import Script from 'next/script';
 
@@ -35,6 +36,7 @@ export default async function LocaleLayout({
           <SiteHeader currentLocale={locale} />
           <div className="flex-1">{children}</div>
           <SiteFooter currentLocale={locale} />
+          <BackToTopButton />
           {process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
             <Script
               id="adsense-script"
