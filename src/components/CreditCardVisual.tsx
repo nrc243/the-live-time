@@ -108,6 +108,11 @@ function getCardTheme(card: CreditCardItem): {
   };
 }
 
+const R2_PUBLIC_BASE = (
+  process.env.NEXT_PUBLIC_R2_PUBLIC_URL ||
+  'https://pub-2cc7e62dac4e483f99ea3ee1009b49a7.r2.dev'
+).replace(/\/+$/, '');
+
 export function CreditCardVisual({
   card,
   large = false,
@@ -116,16 +121,19 @@ export function CreditCardVisual({
   large?: boolean;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const resolvedImageUrl =
+    card.imageUrl?.trim() ||
+    (R2_PUBLIC_BASE ? `${R2_PUBLIC_BASE}/cards/${card.slug}.png` : null);
 
-  if (card.imageUrl && !imgFailed) {
+  if (resolvedImageUrl && !imgFailed) {
     return (
       <div
-        className={`group/card relative aspect-[1.586/1] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900/5 shadow-sm ${
+        className={`group/card relative aspect-[1.586/1] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900/5 shadow-sm dark:border-slate-700/80 ${
           large ? 'max-w-md' : ''
         }`}
       >
         <img
-          src={card.imageUrl}
+          src={resolvedImageUrl}
           alt={card.name}
           loading="lazy"
           referrerPolicy="no-referrer"
