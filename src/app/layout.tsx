@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_APP_URL || 'https://thelivetime.com';
+const ASSET_VER = 'v3';
 
 export const metadata: Metadata = {
   title: {
@@ -26,10 +27,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   icons: {
     icon: [
-      { url: '/favicon.ico' },
-      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { url: `/favicon.ico?${ASSET_VER}`, type: 'image/x-icon' },
+      { url: `/icon-512.png?${ASSET_VER}`, sizes: '512x512', type: 'image/png' },
     ],
-    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: [`/favicon.ico?${ASSET_VER}`],
+    apple: [
+      { url: `/apple-icon.png?${ASSET_VER}`, sizes: '180x180', type: 'image/png' },
+    ],
   },
   openGraph: {
     type: 'website',
@@ -40,7 +44,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     images: [
       {
-        url: '/og-preview.png',
+        url: `/og-preview.png?${ASSET_VER}`,
         width: 1200,
         height: 630,
         alt: 'The Live Time',
@@ -53,7 +57,7 @@ export const metadata: Metadata = {
     title: 'The Live Time — Deals, Coupons & Global Attractions',
     description:
       'Compare attraction tickets, direct vs. affiliate partner deals, and stackable credit/debit card offers on The Live Time.',
-    images: ['/og-preview.png'],
+    images: [`/og-preview.png?${ASSET_VER}`],
   },
   other: {
     'feedico-site-verification':
