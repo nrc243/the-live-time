@@ -1022,7 +1022,7 @@ export function DestinationSpotlightGrid({
   if (topDestinations.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-3 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 pt-2 pb-2 sm:px-6 lg:px-8">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {topDestinations.map((dest) => {
           const visual = getCityVisual(dest.city);
@@ -1038,7 +1038,7 @@ export function DestinationSpotlightGrid({
                   .getElementById('compare-feed')
                   ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className={`group relative flex h-40 flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br ${visual.cardGradient} p-3.5 text-start text-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${isSelected ? 'ring-4 ring-orange-400/70' : ''
+              className={`group relative flex h-20 flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br ${visual.cardGradient} px-3 py-2 text-start text-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${isSelected ? 'ring-4 ring-orange-400/70' : ''
                 }`}
             >
               {/* Top Airport/City Badge */}
@@ -1053,12 +1053,12 @@ export function DestinationSpotlightGrid({
                 <RealisticMonumentArt
                   monument={visual.monumentKey}
                   idPrefix={`card-${dest.city.toLowerCase().replace(/\s+/g, '-')}`}
-                  className="h-28 w-40"
+                  className="h-16 w-24"
                 />
               </div>
 
               {/* Subtle bottom scrim for crisp text legibility */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
 
               {/* City, Monument Name & Starting Rate */}
               <div className="relative z-10 mt-auto">
@@ -1068,13 +1068,7 @@ export function DestinationSpotlightGrid({
                 <div className="truncate text-[10px] font-medium text-white/90">
                   {visual.monumentLabel} • {t('experiencesLabel', { count: dest.count })}
                 </div>
-                <div className="mt-1.5 inline-block rounded-lg bg-black/35 px-2 py-0.5 text-[11px] font-bold backdrop-blur-xs">
-                  {t('fromPriceLabel', {
-                    currency: '',
-                    price: formatPrice(dest.minPrice, dest.currency),
-                  }).trim()}
-                </div>
-              </div>
+</div>
             </button>
           );
         })}
@@ -1122,7 +1116,7 @@ export function HowItWorksInfographic() {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-3 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 pt-2 pb-2 sm:px-6 lg:px-8">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
         <h2 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-slate-500">
           {t('howTitle')}

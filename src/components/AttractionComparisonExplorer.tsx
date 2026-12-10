@@ -506,7 +506,7 @@ export function AttractionComparisonExplorer({
   return (
     <div
       id="compare-feed"
-      className="mx-auto max-w-7xl overflow-x-hidden px-4 pt-3 pb-6 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl overflow-x-hidden px-4 pt-2 pb-6 sm:px-6 lg:px-8"
     >
 
       {/* 3. Sticky Category & Destination Pill Bar */}
