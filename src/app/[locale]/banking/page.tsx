@@ -4,10 +4,23 @@ import { getPublicBanks } from '@/lib/data/banking';
 import { BankingExplorer } from '@/components/BankingExplorer';
 
 export const metadata: Metadata = {
-  title:
-    'Compare Indian Banks & Savings Accounts — Interest Rates, Zero Balance & Neo Banks | The Live Time',
-  description:
-    'Compare Public Sector, Private, Neo Banks, Small Finance, Payments, and Co-operative banks in India. Calculate annual savings interest, compare minimum balance, and apply online.',
+  title: 'Compare Indian Banks & Savings Accounts — Interest Rates & Zero Balance | The Live Time',
+  description: 'Compare Public Sector, Private, Neo Banks, Small Finance, Payments, and Co-operative banks in India.',
+  openGraph: {
+    title: 'Compare Indian Banks & Savings Accounts — Interest Rates & Zero Balance | The Live Time',
+    description: 'Compare Public Sector, Private, Neo Banks, Small Finance, Payments, and Co-operative banks in India.',
+    url: 'https://thelivetime.com/en/banking',
+    siteName: 'The Live Time',
+    type: 'website',
+    images: [{ url: '/og-preview.png?v3', width: 1200, height: 630, alt: 'The Live Time' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@the_live_time',
+    title: 'Compare Indian Banks & Savings Accounts — Interest Rates & Zero Balance | The Live Time',
+    description: 'Compare Public Sector, Private, Neo Banks, Small Finance, Payments, and Co-operative banks in India.',
+    images: ['/og-preview.png?v3'],
+  },
 };
 
 export default async function BankingHubPage({

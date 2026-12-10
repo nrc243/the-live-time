@@ -69,12 +69,21 @@ export async function generateMetadata({
       url,
       siteName: 'The Live Time',
       type: 'website',
+      images: [
+        {
+          url: '/og-preview.png?v3',
+          width: 1200,
+          height: 630,
+          alt: attraction.name,
+        },
+      ],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       site: '@the_live_time',
       title,
       description,
+      images: ['/og-preview.png?v3'],
     },
   };
 }

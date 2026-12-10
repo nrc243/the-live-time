@@ -4,9 +4,23 @@ import { setRequestLocale } from 'next-intl/server';
 import { getPublicAviationBundle } from '@/lib/data/aviation';
 
 export const metadata: Metadata = {
-  title: 'Aviation Hub — Articles, Aircrafts, Airport Lounges, Airlines & Cards | The Live Time',
-  description:
-    'Explore aviation articles, commercial aircraft specifications, airport lounge guides, country-wise airlines, and airline travel credit cards.',
+  title: 'Aviation Hub — Articles, Aircrafts, Airport Lounges & Airlines | The Live Time',
+  description: 'Explore aviation articles, commercial aircraft specifications, airport lounge guides, and country-wise airlines.',
+  openGraph: {
+    title: 'Aviation Hub — Articles, Aircrafts, Airport Lounges & Airlines | The Live Time',
+    description: 'Explore aviation articles, commercial aircraft specifications, airport lounge guides, and country-wise airlines.',
+    url: 'https://thelivetime.com/en/aviation',
+    siteName: 'The Live Time',
+    type: 'website',
+    images: [{ url: '/og-preview.png?v3', width: 1200, height: 630, alt: 'The Live Time' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@the_live_time',
+    title: 'Aviation Hub — Articles, Aircrafts, Airport Lounges & Airlines | The Live Time',
+    description: 'Explore aviation articles, commercial aircraft specifications, airport lounge guides, and country-wise airlines.',
+    images: ['/og-preview.png?v3'],
+  },
 };
 
 export default async function AviationHubPage({

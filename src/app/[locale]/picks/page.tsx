@@ -10,8 +10,22 @@ interface LocalePageProps {
 
 export const metadata: Metadata = {
   title: 'Affiliate Picks — Curated Travel Gear, eSIMs & Finance Tools | The Live Time',
-  description:
-    'Browse category-wise travel gear, cabin luggage, international eSIMs, credit cards, and everyday essentials curated by The Live Time.',
+  description: 'Browse category-wise travel gear, cabin luggage, international eSIMs, and everyday essentials curated by The Live Time.',
+  openGraph: {
+    title: 'Affiliate Picks — Curated Travel Gear, eSIMs & Finance Tools | The Live Time',
+    description: 'Browse category-wise travel gear, cabin luggage, international eSIMs, and everyday essentials curated by The Live Time.',
+    url: 'https://thelivetime.com/en/picks',
+    siteName: 'The Live Time',
+    type: 'website',
+    images: [{ url: '/og-preview.png?v3', width: 1200, height: 630, alt: 'The Live Time' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@the_live_time',
+    title: 'Affiliate Picks — Curated Travel Gear, eSIMs & Finance Tools | The Live Time',
+    description: 'Browse category-wise travel gear, cabin luggage, international eSIMs, and everyday essentials curated by The Live Time.',
+    images: ['/og-preview.png?v3'],
+  },
 };
 
 async function LivePicksContent({ locale }: { locale: string }) {

@@ -4,10 +4,23 @@ import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import { CreditCardsExplorer } from '@/components/CreditCardsExplorer';
 
 export const metadata: Metadata = {
-  title:
-    'Best Credit Cards in India (2026) — Break-Even Spend, Travel, Cashback, Fuel & Golf | The Live Time',
-  description:
-    'Compare 50+ Indian credit cards by spend requirement (Travel, Fuel, Forex, Govt & School Fees, Shopping, Cashback, Miles) and calculate the exact minimum spend to offset annual fees without milestones.',
+  title: 'Best Credit Cards in India (2026) — Break-Even Spend, Travel, Cashback, Fuel & Golf | The Live Time',
+  description: 'Compare 100+ Indian credit cards by spend requirement and calculate the exact minimum spend to offset annual fees without milestones.',
+  openGraph: {
+    title: 'Best Credit Cards in India (2026) — Break-Even Spend, Travel, Cashback, Fuel & Golf | The Live Time',
+    description: 'Compare 100+ Indian credit cards by spend requirement and calculate the exact minimum spend to offset annual fees without milestones.',
+    url: 'https://thelivetime.com/en/credit-cards',
+    siteName: 'The Live Time',
+    type: 'website',
+    images: [{ url: '/og-preview.png?v3', width: 1200, height: 630, alt: 'The Live Time' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@the_live_time',
+    title: 'Best Credit Cards in India (2026) — Break-Even Spend, Travel, Cashback, Fuel & Golf | The Live Time',
+    description: 'Compare 100+ Indian credit cards by spend requirement and calculate the exact minimum spend to offset annual fees without milestones.',
+    images: ['/og-preview.png?v3'],
+  },
 };
 
 export default async function CreditCardsHubPage({

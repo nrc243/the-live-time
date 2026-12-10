@@ -33,12 +33,40 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const card = await getPublicCreditCardBySlug(slug);
+  const { locale, slug } = await params;
+  const [card, shortInfo] = await Promise.all([
+    getPublicCreditCardBySlug(slug),
+    getShortInfoBySlug('card', slug, locale),
+  ]);
   if (!card) return { title: 'Credit Card Not Found | The Live Time' };
+
+  const title = `${card.name} Review (2026) — Fee-Offset Spend, Reward Calculator & Perks | The Live Time`;
+  const description = `${card.name} (${card.issuerBank}): Best used for ${card.bestUsedFor}. Annual fee: ₹${card.annualFee} + GST. Calculate exact spend needed to earn rewards.`;
+  const url = shortInfo
+    ? `https://${shortInfo.shortUrl}`
+    : `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`;
+  const previewImages = card.imageUrl
+    ? [card.imageUrl]
+    : [{ url: '/og-preview.png?v3', width: 1200, height: 630, alt: card.name }];
+
   return {
-    title: `${card.name} Review (2026) — Fee-Offset Spend, Reward Calculator & Perks | The Live Time`,
-    description: `${card.name} (${card.issuerBank}): Best used for ${card.bestUsedFor}. Annual fee: ₹${card.annualFee} + GST. Calculate exact spend needed to earn rewards.`,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: 'The Live Time',
+      type: 'website',
+      images: previewImages,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      site: '@the_live_time',
+      title,
+      description,
+      images: card.imageUrl ? [card.imageUrl] : ['/og-preview.png?v3'],
+    },
   };
 }
 

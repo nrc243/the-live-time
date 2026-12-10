@@ -37,14 +37,14 @@ export async function generateMetadata({
       url,
       siteName: 'The Live Time',
       type: 'article',
-      ...(article.coverImageUrl ? { images: [article.coverImageUrl] } : {}),
+      images: article.coverImageUrl ? [article.coverImageUrl] : ['/og-preview.png?v3'],
     },
     twitter: {
-      card: article.coverImageUrl ? 'summary_large_image' : 'summary',
+      card: 'summary_large_image',
       site: '@the_live_time',
       title,
       description,
-      ...(article.coverImageUrl ? { images: [article.coverImageUrl] } : {}),
+      images: article.coverImageUrl ? [article.coverImageUrl] : ['/og-preview.png?v3'],
     },
   };
 }
