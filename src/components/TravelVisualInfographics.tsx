@@ -1023,7 +1023,7 @@ export function DestinationSpotlightGrid({
 
   return (
     <section className="mx-auto max-w-7xl px-4 pt-2 pb-2 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:pb-0 lg:grid-cols-6">
         {topDestinations.map((dest) => {
           const visual = getCityVisual(dest.city);
           const isSelected = selectedCity === dest.city;
@@ -1038,7 +1038,7 @@ export function DestinationSpotlightGrid({
                   .getElementById('compare-feed')
                   ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className={`group relative flex h-20 flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br ${visual.cardGradient} px-3 py-2 text-start text-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${isSelected ? 'ring-4 ring-orange-400/70' : ''
+              className={`group relative flex h-14 w-36 shrink-0 flex-col justify-between overflow-hidden rounded-xl sm:h-20 sm:w-auto sm:shrink bg-gradient-to-br ${visual.cardGradient} px-3 py-2 text-start text-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${isSelected ? 'ring-4 ring-orange-400/70' : ''
                 }`}
             >
               {/* Top Airport/City Badge */}

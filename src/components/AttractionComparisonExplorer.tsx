@@ -505,8 +505,7 @@ export function AttractionComparisonExplorer({
 
   return (
     <div
-      id="compare-feed"
-      className="mx-auto max-w-7xl overflow-x-hidden px-4 pt-2 pb-6 sm:px-6 lg:px-8"
+      id="compare-feed" className="mx-auto max-w-7xl scroll-mt-36 overflow-x-hidden px-4 pt-2 pb-6 sm:px-6 lg:px-8"
     >
 
       {/* 3. Sticky Category & Destination Pill Bar */}
@@ -557,10 +556,18 @@ export function AttractionComparisonExplorer({
         </div>
       </div>
 
-      {/* 4. 2-Column Layout: Left Filter Sidebar + Right Comparison Feed */}
+      {/* 4. Responsive Layout: Attractions first on mobile; Left Filter Sidebar on desktop */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <aside className="min-w-0 space-y-5 lg:col-span-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        <aside className="order-2 min-w-0 space-y-5 lg:order-1 lg:col-span-3">
+          <details className="group rounded-2xl border border-slate-200 bg-white shadow-xs lg:open" open>
+            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-bold text-slate-900 select-none [&::-webkit-details-marker]:hidden">
+              <span>{t('quickFilters')}</span>
+              <span className="text-xs font-medium text-slate-500 lg:hidden">
+                <span className="group-open:hidden">+ Show</span>
+                <span className="hidden group-open:inline">− Hide</span>
+              </span>
+            </summary>
+            <div className="border-t border-slate-100 p-4 pt-3">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-sm font-bold text-slate-900">
                 {t('quickFilters')}
@@ -660,6 +667,7 @@ export function AttractionComparisonExplorer({
               })}
             </div>
           </div>
+          </details>
 
           {/* Live Trending Bank & Card Offers (Left Sidebar) */}
           {featuredBankOffers.length > 0 && (
@@ -716,8 +724,8 @@ export function AttractionComparisonExplorer({
           />
         </aside>
 
-        {/* Right Comparison Cards Column */}
-        <section className="min-w-0 space-y-4 lg:col-span-9">
+        {/* Right / Mobile-First Comparison Cards Column */}
+        <section className="order-1 min-w-0 space-y-4 lg:order-2 lg:col-span-9">
           <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
             <p className="text-sm font-semibold text-slate-800">
               {t('attractionsCount', { count: filteredItems.length })}
