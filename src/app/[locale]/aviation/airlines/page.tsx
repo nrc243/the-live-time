@@ -22,7 +22,7 @@ export default async function AirlinesPage({
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
       <AviationSubNav locale={locale} />
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
         <div className="mb-6">
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
             Airlines Directory

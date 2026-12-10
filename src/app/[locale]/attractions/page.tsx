@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getLiveComparisonData } from '@/lib/data/attractions';
-import { HeroSavingsInfographic } from '@/components/TravelVisualInfographics';
 import { HomeComparisonShowcase } from '@/components/HomeComparisonShowcase';
 
 export async function generateMetadata({
@@ -37,9 +36,8 @@ function AttractionsSkeleton() {
 }
 
 async function AttractionsContent({ locale }: { locale: string }) {
-  const [t, tVis, comparisonData] = await Promise.all([
+  const [t, comparisonData] = await Promise.all([
     getTranslations({ locale, namespace: 'Home' }),
-    getTranslations({ locale, namespace: 'Visuals' }),
     getLiveComparisonData(),
   ]);
 
@@ -48,38 +46,14 @@ async function AttractionsContent({ locale }: { locale: string }) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-orange-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120]">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-10">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center rounded-full bg-orange-100/80 px-3 py-1 text-xs font-bold text-orange-800 ring-1 ring-inset ring-orange-600/20">
-              {t('eyebrow')}
-            </span>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:leading-tight">
-              {t('heroTitle')}
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-              {t('heroSubtitle')}
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-1.5 text-emerald-800 ring-1 ring-inset ring-emerald-600/20">
-                ✓ {tVis('heroBadge1')}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-1.5 text-indigo-800 ring-1 ring-inset ring-indigo-600/20">
-                ⚡ {tVis('heroBadge2')}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-slate-700 ring-1 ring-inset ring-slate-300/60">
-                ↗ {tVis('heroBadge3')}
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <HeroSavingsInfographic
-              totalAttractions={items.length}
-              totalBankOffers={featuredBankOffers.length}
-            />
-          </div>
+      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0d1528]">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+          <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
+            {t('heroTitle')}
+          </h1>
+          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
+            {t('heroSubtitle')}
+          </p>
         </div>
       </section>
 

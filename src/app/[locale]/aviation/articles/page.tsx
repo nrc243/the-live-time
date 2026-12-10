@@ -20,7 +20,7 @@ export default async function AviationArticlesPage({
 
   return (
     <main className="min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
           Aviation Articles &amp; Guides
         </h1>

@@ -25,17 +25,13 @@ export default async function AffiliatePicksPage({ params }: LocalePageProps) {
 
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
-      <section className="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120]">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center rounded-full bg-indigo-100/80 px-3 py-1 text-xs font-bold text-indigo-800 ring-1 ring-inset ring-indigo-600/20">
-            The Live Time &bull; Handpicked Recommendations
-          </span>
-          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0d1528]">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+          <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
             Affiliate Picks &amp; Travel Essentials
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            Category-wise travel gear, eSIMs, financial tools, and verified
-            partner offers tested and recommended for smarter trips.
+          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
+            Category-wise travel gear, eSIMs, financial tools, and verified partner offers tested and recommended for smarter trips.
           </p>
         </div>
       </section>
