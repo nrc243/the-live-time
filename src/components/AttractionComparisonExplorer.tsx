@@ -565,7 +565,7 @@ export function AttractionComparisonExplorer({
 
             <div className="space-y-4 border-t border-slate-100 p-4 pt-3 dark:border-slate-800">
               {/* Total Count & Sort */}
-              <div className="space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5">
+              <div className="space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/80 p-2.5 dark:border-slate-800 dark:bg-slate-900/70">
                 <div className="flex items-center justify-between text-xs font-bold text-slate-800">
                   {selectedCategory !== 'all' && (
                     <button
@@ -578,11 +578,11 @@ export function AttractionComparisonExplorer({
                   )}
                 </div>
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="shrink-0 text-slate-500">{t('sortBy')}</span>
+                  <span className="shrink-0 font-semibold text-slate-600 dark:text-slate-300">{t('sortBy')}</span>
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-800"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:border-orange-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   >
                     <option value="recommended">{t('sortRecommended')}</option>
                     <option value="lowest_price">{t('sortLowestPrice')}</option>
@@ -599,13 +599,13 @@ export function AttractionComparisonExplorer({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search attraction or city..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
                 />
               </div>
 
               {/* All Destinations Filter */}
               <div>
-                <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+                <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300">
                   Destinations
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
@@ -614,8 +614,8 @@ export function AttractionComparisonExplorer({
                     onClick={() => setSelectedCity('all')}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                       selectedCity === 'all'
-                        ? 'bg-slate-900 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'bg-slate-900 text-white dark:bg-orange-500 dark:text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:bg-slate-700'
                     }`}
                   >
                     {t('allDestinations', { count: validItems.length })}
@@ -637,7 +637,7 @@ export function AttractionComparisonExplorer({
                 </div>
               </div>
 
-              <hr className="border-slate-100" />
+              <hr className="border-slate-200/80 dark:border-slate-800" />
 
               <div className="mb-3 flex items-center justify-between">
               {(selectedBanks.length > 0 ||
@@ -667,7 +667,7 @@ export function AttractionComparisonExplorer({
             </div>
             
 
-            <h3 className="mb-2.5 text-sm font-bold text-slate-900">
+            <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300">
               {t('stackableBankCard')}
             </h3>
             <div className="flex flex-wrap gap-1.5">
@@ -681,7 +681,7 @@ export function AttractionComparisonExplorer({
                     className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                       active
                         ? 'bg-blue-600 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:bg-slate-700'
                     }`}
                   >
                     {bank}
