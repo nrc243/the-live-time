@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-//import { getLocale } from 'next-intl/server';
 import './globals.css';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import Script from 'next/script';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -15,6 +13,9 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_APP_URL || 'https://thelivetime.com';
+
 export const metadata: Metadata = {
   title: {
     default: 'The Live Time — Deals, Coupons & Global Attractions',
@@ -22,14 +23,44 @@ export const metadata: Metadata = {
   },
   description:
     'Compare attraction tickets, direct vs. affiliate partner deals, and stackable credit/debit card offers on The Live Time.',
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-  ),
+  metadataBase: new URL(SITE_URL),
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  openGraph: {
+    type: 'website',
+    siteName: 'The Live Time',
+    title: 'The Live Time — Deals, Coupons & Global Attractions',
+    description:
+      'Compare attraction tickets, direct vs. affiliate partner deals, and stackable credit/debit card offers on The Live Time.',
+    url: SITE_URL,
+    images: [
+      {
+        url: '/og-preview.png',
+        width: 1200,
+        height: 630,
+        alt: 'The Live Time',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@the_live_time',
+    title: 'The Live Time — Deals, Coupons & Global Attractions',
+    description:
+      'Compare attraction tickets, direct vs. affiliate partner deals, and stackable credit/debit card offers on The Live Time.',
+    images: ['/og-preview.png'],
+  },
   other: {
     'feedico-site-verification':
       'e881941749e917aff53974269b35b12114d536114ad05bd1',
   },
 };
+
 export default function RootLayout({
   children,
 }: {
@@ -37,9 +68,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
         {children}
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-QBQ2PYT743'} />
+        <GoogleAnalytics
+          gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-QBQ2PYT743'}
+        />
       </body>
     </html>
   );
