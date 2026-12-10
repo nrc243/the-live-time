@@ -1022,8 +1022,8 @@ export function DestinationSpotlightGrid({
   if (topDestinations.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-2 pb-1 sm:px-6 lg:px-8">
-      <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:pb-0 lg:grid-cols-6">
+    <section className="mx-auto max-w-7xl px-4 pt-2 pb-0 sm:px-6 lg:px-8">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible lg:grid-cols-6">
         {topDestinations.map((dest) => {
           const visual = getCityVisual(dest.city);
           const isSelected = selectedCity === dest.city;
@@ -1116,7 +1116,7 @@ export function HowItWorksInfographic() {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-2 pb-1 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 pt-2 pb-0 sm:px-6 lg:px-8">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
         <h2 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-slate-500">
           {t('howTitle')}
