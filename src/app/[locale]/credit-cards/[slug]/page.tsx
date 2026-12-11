@@ -27,6 +27,7 @@ import { CreditCardVisual } from '@/components/CreditCardVisual';
 import { CardRewardCalculator } from '@/components/CardRewardCalculator';
 import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
 import { formatShortUrl, getShortInfoBySlug } from '@/lib/short-urls';
+import { ApplyCardButton } from '@/components/ApplyCardButton';
 
 export async function generateMetadata({
   params,
@@ -40,8 +41,8 @@ export async function generateMetadata({
   ]);
   if (!card) return { title: 'Credit Card Not Found | The Live Time' };
 
-  const title = `${card.name} Review (2026) â€” Fee-Offset Spend, Reward Calculator & Perks | The Live Time`;
-  const description = `${card.name} (${card.issuerBank}): Best used for ${card.bestUsedFor}. Annual fee: â‚¹${card.annualFee} + GST. Calculate exact spend needed to earn rewards.`;
+  const title = `${card.name} Review (2026) Ã¢â‚¬â€ Fee-Offset Spend, Reward Calculator & Perks | The Live Time`;
+  const description = `${card.name} (${card.issuerBank}): Best used for ${card.bestUsedFor}. Annual fee: Ã¢â€šÂ¹${card.annualFee} + GST. Calculate exact spend needed to earn rewards.`;
   const url = shortInfo
     ? `https://${shortInfo.shortUrl}`
     : `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`;
@@ -134,7 +135,7 @@ export default async function CreditCardDetailPage({
                 </span>
                 {card.isLifetimeFree && (
                   <span className="rounded-md bg-emerald-50 px-2.5 py-0.5 font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
-                    Lifetime Free (â‚¹0)
+                    Lifetime Free (Ã¢â€šÂ¹0)
                   </span>
                 )}
                 <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 dark:bg-amber-950/70 px-2.5 py-0.5 font-extrabold text-amber-800 dark:text-amber-200">
@@ -178,8 +179,8 @@ export default async function CreditCardDetailPage({
               </dt>
               <dd className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
                 {card.annualFee === 0
-                  ? 'â‚¹0 (Lifetime Free)'
-                  : `â‚¹${card.annualFee.toLocaleString('en-IN')} + GST`}
+                  ? 'Ã¢â€šÂ¹0 (Lifetime Free)'
+                  : `Ã¢â€šÂ¹${card.annualFee.toLocaleString('en-IN')} + GST`}
               </dd>
             </div>
 
@@ -190,8 +191,8 @@ export default async function CreditCardDetailPage({
               </dt>
               <dd className="mt-1 text-sm font-black text-orange-900">
                 {card.isLifetimeFree
-                  ? 'â‚¹0 (No Fee)'
-                  : `â‚¹${card.feeOffsetSpend.toLocaleString('en-IN')}`}
+                  ? 'Ã¢â€šÂ¹0 (No Fee)'
+                  : `Ã¢â€šÂ¹${card.feeOffsetSpend.toLocaleString('en-IN')}`}
               </dd>
             </div>
 
@@ -420,8 +421,8 @@ export default async function CreditCardDetailPage({
                   <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     Break-Even Spend:{' '}
                     {rel.isLifetimeFree
-                      ? 'â‚¹0 (LTF)'
-                      : `â‚¹${rel.feeOffsetSpend.toLocaleString('en-IN')}`}
+                      ? 'Ã¢â€šÂ¹0 (LTF)'
+                      : `Ã¢â€šÂ¹${rel.feeOffsetSpend.toLocaleString('en-IN')}`}
                   </div>
                 </Link>
               ))}
