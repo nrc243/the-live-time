@@ -8,6 +8,8 @@ export function AdminNavBar({ locale }: { locale: string }) {
 
   const links = [
     { href: `/${locale}/admin`, label: 'Admin Hub', exact: true },
+    { href: `/${locale}/admin/credit-cards`, label: 'Credit Cards', exact: false },
+    { href: `/${locale}/admin/banking`, label: 'Banking', exact: false },
     { href: `/${locale}/admin/aviation`, label: 'Aviation CMS', exact: false },
     { href: `/${locale}/admin/picks`, label: 'Affiliate Picks', exact: false },
     { href: `/${locale}/admin/klook`, label: 'Klook Campaigns', exact: false },
@@ -43,25 +45,32 @@ export function AdminNavBar({ locale }: { locale: string }) {
 
       <div className="flex items-center gap-3 text-xs">
         <Link
+          href={`/${locale}/credit-cards`}
+          target="_blank"
+          className="font-semibold text-slate-300 hover:text-white"
+        >
+          Cards {'\u2197'}
+        </Link>
+        <Link
           href={`/${locale}/aviation`}
           target="_blank"
           className="font-semibold text-slate-300 hover:text-white"
         >
-          Aviation &nearr;
+          Aviation {'\u2197'}
         </Link>
         <Link
           href={`/${locale}/picks`}
           target="_blank"
           className="font-semibold text-slate-300 hover:text-white"
         >
-          Picks &nearr;
+          Picks {'\u2197'}
         </Link>
         <Link
           href={`/${locale}`}
           target="_blank"
           className="font-semibold text-slate-300 hover:text-white"
         >
-          Home &nearr;
+          Home {'\u2197'}
         </Link>
       </div>
     </div>

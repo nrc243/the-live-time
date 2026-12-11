@@ -188,6 +188,26 @@ export default function AdminDashboardHubPage() {
 
             {/* Primary Backend Management Cards */}
             <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {/* Credit Cards & Affiliate Links CMS */}
+              <div className="flex flex-col justify-between rounded-2xl border border-sky-200 bg-sky-50/40 p-5">
+                <div>
+                  <span className="rounded-md bg-sky-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                    Credit Cards
+                  </span>
+                  <h2 className="mt-2.5 text-base font-extrabold text-slate-900">
+                    Credit Cards &amp; Affiliate Links
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    Add or edit Indian credit cards, fees, waivers, forex markups, active/draft status, and affiliate application URLs.
+                  </p>
+                </div>
+                <Link
+                  href={`/${locale}/admin/credit-cards`}
+                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-sky-700"
+                >
+                  Open Credit Cards Manager &rarr;
+                </Link>
+              </div>
               {/* Banking & Savings Affiliate CMS */}
               <div className="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
                 <div>
@@ -293,6 +313,26 @@ export default function AdminDashboardHubPage() {
                   className="mt-5 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-emerald-700"
                 >
                   Open Klook Campaign Manager &rarr;
+                </Link>
+              </div>
+              {/* Attractions & Passes Manager */}
+              <div className="flex flex-col justify-between rounded-2xl border border-amber-200 bg-amber-50/40 p-5">
+                <div>
+                  <span className="rounded-md bg-amber-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                    Attractions &amp; Passes
+                  </span>
+                  <h2 className="mt-2.5 text-base font-extrabold text-slate-900">
+                    Attractions &amp; Pass Offers
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    Manage attraction listings, pass pricing, availability status, and partner offer rows.
+                  </p>
+                </div>
+                <Link
+                  href={`/${locale}/admin/attractions`}
+                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-amber-700"
+                >
+                  Open Attractions Manager &rarr;
                 </Link>
               </div>
             </div>
