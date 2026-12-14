@@ -179,8 +179,8 @@ export default async function CreditCardDetailPage({
               </dt>
               <dd className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
                 {card.annualFee === 0
-                  ? 'Ã¢â€šÂ¹0 (Lifetime Free)'
-                  : `Ã¢â€šÂ¹${card.annualFee.toLocaleString('en-IN')} + GST`}
+                  ? '₹0 (Lifetime Free)'
+                  : `₹${card.annualFee.toLocaleString('en-IN')} + GST`}
               </dd>
             </div>
 
@@ -191,8 +191,8 @@ export default async function CreditCardDetailPage({
               </dt>
               <dd className="mt-1 text-sm font-black text-orange-900">
                 {card.isLifetimeFree
-                  ? 'Ã¢â€šÂ¹0 (No Fee)'
-                  : `Ã¢â€šÂ¹${card.feeOffsetSpend.toLocaleString('en-IN')}`}
+                  ? '₹0 (No Fee)'
+                  : `₹${card.feeOffsetSpend.toLocaleString('en-IN')}`}
               </dd>
             </div>
 
