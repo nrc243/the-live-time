@@ -732,7 +732,113 @@ export async function getAttractionBySlug(
   );
 
   const attr = rows[0];
-  if (!attr) return null;
+  if (!attr)  {
+    try {
+      interface StateDetailRow {
+        id: string;
+        slug: string;
+        name: string;
+        state_code: string;
+        state_name: string;
+        region_type: string | null;
+        primary_category: string | null;
+        tags: string[] | null;
+        short_summary: string | null;
+        is_unesco: boolean | null;
+        latitude: number | null;
+        longitude: number | null;
+        wikipedia_url: string | null;
+        official_url: string | null;
+        affiliate_url: string | null;
+        coupon_code: string | null;
+        rating: number | string | null;
+        updated_at: string | null;
+      }
+
+      const stateRows = await fetchRest<StateDetailRow>(
+        url,
+        key,
+        `state_attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,slug,name,state_code,state_name,region_type,primary_category,tags,short_summary,is_unesco,latitude,longitude,wikipedia_url,official_url,affiliate_url,coupon_code,rating,updated_at&limit=1`
+      );
+      const sRow = stateRows[0];
+      if (!sRow) return null;
+
+      const externalUrl =
+        (sRow.affiliate_url && sRow.affiliate_url.trim()) ||
+        (sRow.official_url && sRow.official_url.trim()) ||
+        (sRow.wikipedia_url && sRow.wikipedia_url.trim()) ||
+        null;
+
+      const cleanCoupon =
+        sRow.coupon_code && sRow.coupon_code.trim().length > 0
+          ? sRow.coupon_code.trim()
+          : null;
+
+      const reqs: string[] = [
+        `${sRow.state_name} (${sRow.state_code})`,
+        ...(Array.isArray(sRow.tags) ? sRow.tags.slice(0, 3) : []),
+      ];
+      if (sRow.latitude != null && sRow.longitude != null) {
+        reqs.push(`GPS: ${Number(sRow.latitude).toFixed(4)}, ${Number(sRow.longitude).toFixed(4)}`);
+      }
+
+      const fallbackDeals: PartnerDealItem[] = externalUrl
+        ? [
+            {
+              id: `sa-ext-${sRow.id}`,
+              offerId: externalUrl,
+              partnerName: sRow.affiliate_url
+                ? `${sRow.state_name} Travel`
+                : sRow.official_url
+                  ? 'Official Site'
+                  : 'Wikipedia Guide',
+              partnerSlug: 'india-state-tourism',
+              isViatorBenchmark: false,
+              isManualOverride: false,
+              ticketTierName: sRow.is_unesco
+                ? 'UNESCO World Heritage'
+                : (sRow.primary_category || 'Landmark Guide'),
+              dealPrice: null,
+              originalPrice: null,
+              currency: 'INR',
+              couponCode: cleanCoupon,
+              dealSummary: sRow.short_summary || `${sRow.name} in ${sRow.state_name}, India.`,
+              firstSeenAt: toIsoOrNull(sRow.updated_at) ?? nowIso,
+              lastVerifiedAt: toIsoOrNull(sRow.updated_at),
+              expiresAt: null,
+              clickCount: 0,
+            },
+          ]
+        : [];
+
+      return {
+        id: sRow.id,
+        name: sRow.name,
+        slug: sRow.slug,
+        attractionType: sRow.primary_category || 'landmark',
+        city: sRow.state_name,
+        country: 'India',
+        description: sRow.short_summary || `${sRow.name} in ${sRow.state_name}, India.`,
+        rating: sRow.rating != null ? String(sRow.rating) : '4.5',
+        ticketRequirements: Array.from(new Set(reqs)),
+        partnerDeals: fallbackDeals,
+        bankOffers: [],
+        address: `${sRow.state_name}, India`,
+        openingHours: [],
+        closures: [],
+        publicTransport: [],
+        platformRatings: [],
+        aboutDetails: {
+          ratingSource: 'Curated',
+          highlights: sRow.is_unesco ? ['UNESCO World Heritage'] : [],
+          tips: [],
+          trivia: [],
+        },
+      } as AttractionDetailItem;
+    } catch {
+      return null;
+    }
+  }
 
   const [deals, brands, offers, bankOffers] = await Promise.all([
     fetchRest<PartnerDealRow>(
