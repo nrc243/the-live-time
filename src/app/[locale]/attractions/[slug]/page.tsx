@@ -15,7 +15,7 @@ import { AttractionBookingSection } from '@/components/AttractionBookingSection'
 import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
 import { formatShortUrl, getShortInfoBySlug } from '@/lib/short-urls';
 import { AttractionPriceBadge } from '@/components/AttractionPriceBadge';
-import { getAttractionBySlug } from '@/lib/data/attractions';
+import { getAttractionBySlug, getLiveComparisonData } from '@/lib/data/attractions';
 
 const ATTRACTION_TYPE_LABELS: Record<string, string> = {
   theme_park: 'Theme Park',
@@ -39,52 +39,96 @@ function formatAttractionType(rawType: string): string {
     .join(' ');
 }
 
+async function fetchStateAttractionImageUrl(slug: string): Promise<string | null> {
+  const supabaseUrl =
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    process.env.SUPABASE_URL ||
+    '';
+  const supabaseKey =
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    '';
+
+  if (!supabaseUrl || !supabaseKey || !slug) {
+    return null;
+  }
+
+  try {
+    const endpoint =
+      `${supabaseUrl.replace(/\/+$/, '')}/rest/v1/state_attractions` +
+      `?slug=eq.${encodeURIComponent(slug)}&is_active=eq.true&select=image_url&limit=1`;
+    const res = await fetch(endpoint, {
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+      },
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return null;
+    const rows = (await res.json()) as Array<{ image_url?: string | null }>;
+    const raw = rows[0]?.image_url?.trim() || '';
+    if (!raw) return null;
+    if (raw.startsWith('https://') || raw.startsWith('http://') || raw.startsWith('/')) {
+      return raw;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const [attraction, shortInfo] = await Promise.all([
-    getAttractionBySlug(slug),
-    getShortInfoBySlug('attraction', slug, locale),
+  const decodedSlug = decodeURIComponent(slug);
+  const [comparison, dbImageUrl] = await Promise.all([
+    getLiveComparisonData(),
+    fetchStateAttractionImageUrl(decodedSlug),
   ]);
-  if (!attraction) {
-    return { title: 'Attraction Not Found | The Live Time' };
+  const matched = comparison.items.find((item) => item.slug === decodedSlug);
+
+  if (matched) {
+    const cleanName = matched.name.trim();
+    const locationLabel = [matched.city, matched.country].filter(Boolean).join(', ');
+    const shortDesc = (matched.description || '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 160);
+    const previewDesc =
+      shortDesc ||
+      `Explore ${cleanName}${locationLabel ? ` in ${locationLabel}` : ''} ? attraction details, location guide, and travel info.`;
+    const previewTitle = `${cleanName}${matched.city ? ` ? ${matched.city}` : ''} | The Live Time`;
+    const canonicalUrl = `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(matched.slug)}`;
+    const previewImageUrl = dbImageUrl || '/og-preview.png?v3';
+
+    return {
+      title: previewTitle,
+      description: previewDesc,
+      openGraph: {
+        title: previewTitle,
+        description: previewDesc,
+        url: canonicalUrl,
+        siteName: 'The Live Time',
+        type: 'website',
+        images: [{ url: previewImageUrl, width: 1200, height: 630, alt: cleanName }],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        site: '@the_live_time',
+        title: previewTitle,
+        description: previewDesc,
+        images: [previewImageUrl],
+      },
+    };
   }
-  const title = `${attraction.name} (${attraction.city}, ${attraction.country}) — Ticket Deals & Promo Codes | The Live Time`;
-  const description =
-    attraction.description?.slice(0, 180) ||
-    `Compare live ticket prices, promo codes, and bank offers for ${attraction.name} in ${attraction.city}.`;
-  const url = shortInfo
-    ? `https://${shortInfo.shortUrl}`
-    : `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(slug)}`;
 
   return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: 'The Live Time',
-      type: 'website',
-      images: [
-        {
-          url: '/og-preview.png?v3',
-          width: 1200,
-          height: 630,
-          alt: attraction.name,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      site: '@the_live_time',
-      title,
-      description,
-      images: ['/og-preview.png?v3'],
-    },
+    title: 'Attraction Details | The Live Time',
+    description: 'Explore attraction details, location info, and travel comparisons on The Live Time.',
   };
 }
 
