@@ -63,6 +63,7 @@ const ALLOWED_FIELDS = new Set([
   'base_spend_unit',
   'point_value_inr',
   'forex_markup',
+  'transfer_partners',
 ]);
 
 const ARRAY_FIELDS = new Set([
