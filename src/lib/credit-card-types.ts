@@ -54,6 +54,8 @@ export interface CreditCardItem {
   imageUrl: string | null;
   officialUrl: string | null;
   affiliateUrl: string | null;
+  couponCode?: string | null;
+  itemType?: 'card' | 'attraction';
   clickCount: number;
   isFeatured: boolean;
   isActive: boolean;

@@ -498,6 +498,94 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     .slice(0, 12)
     .map(({ brandId: _brandId, ...rest }) => rest);
 
+  interface StateAttractionDbRow {
+    id: string;
+    slug: string;
+    name: string;
+    state_code: string;
+    state_name: string;
+    region_type: string | null;
+    primary_category: string | null;
+    tags: string[] | null;
+    short_summary: string | null;
+    is_unesco: boolean | null;
+    latitude: number | null;
+    longitude: number | null;
+    wikipedia_url: string | null;
+    official_url: string | null;
+    affiliate_url: string | null;
+    coupon_code: string | null;
+    rating: number | string | null;
+    updated_at: string | null;
+  }
+
+  const seenSlugs = new Set(items.map((item) => item.slug));
+  try {
+    const stateRows = await fetchRest<StateAttractionDbRow>(
+      url,
+      key,
+      'state_attractions?is_active=eq.true&select=id,slug,name,state_code,state_name,region_type,primary_category,tags,short_summary,is_unesco,latitude,longitude,wikipedia_url,official_url,affiliate_url,coupon_code,rating,updated_at&order=is_featured.desc,sort_order.asc,name.asc&limit=1000'
+    );
+
+    for (const row of stateRows) {
+      if (!row.slug || seenSlugs.has(row.slug)) continue;
+      seenSlugs.add(row.slug);
+
+      const cleanCoupon =
+        row.coupon_code && row.coupon_code.trim().length > 0
+          ? row.coupon_code.trim()
+          : null;
+
+      const hasAffiliate = Boolean(row.affiliate_url && row.affiliate_url.trim().length > 0);
+      const partnerDeals: PartnerDealItem[] = [
+        {
+          id: hasAffiliate ? `sa-deal-${row.id}` : `sa-info-${row.id}`,
+          offerId: hasAffiliate ? `sa-offer-${row.id}` : `sa-info-offer-${row.id}`,
+          partnerName: hasAffiliate ? `${row.state_name} Travel` : row.state_name,
+          partnerSlug: hasAffiliate ? 'india-state-tourism' : 'india-state-guide',
+          isViatorBenchmark: false,
+          isManualOverride: false,
+          ticketTierName: row.is_unesco
+            ? 'UNESCO World Heritage'
+            : (row.primary_category || 'Tourist Attraction'),
+          dealPrice: null,
+          originalPrice: null,
+          currency: 'INR',
+          couponCode: cleanCoupon,
+          dealSummary: row.short_summary || `${row.state_name} (${row.state_code})`,
+          firstSeenAt: toIsoOrNull(row.updated_at) ?? nowIso,
+          lastVerifiedAt: toIsoOrNull(row.updated_at),
+          expiresAt: null,
+          clickCount: 0,
+        },
+      ];
+
+      const reqs: string[] = [
+        `${row.state_name} (${row.state_code})`,
+        ...(Array.isArray(row.tags) ? row.tags.slice(0, 2) : []),
+      ];
+      if (row.latitude != null && row.longitude != null) {
+        reqs.push(`GPS: ${Number(row.latitude).toFixed(2)}, ${Number(row.longitude).toFixed(2)}`);
+      }
+
+      items.push({
+        id: row.id,
+        name: row.name,
+        slug: row.slug,
+        attractionType: row.primary_category || 'landmark',
+        city: row.state_name,
+        country: 'India',
+        description: row.short_summary || `${row.name} in ${row.state_name}, India.`,
+        rating: row.rating != null ? String(row.rating) : '4.5',
+        ticketRequirements: Array.from(new Set(reqs)),
+        partnerDeals,
+        bankOffers: [],
+      });
+    }
+  } catch {
+    // Keep existing items if state_attractions is unavailable
+  }
+
   return {
     items,
     featuredBankOffers,

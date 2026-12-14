@@ -752,26 +752,48 @@ export function CreditCardsExplorer({
                   )}
                 </div>
 
-                {/* Actions: View Details + Apply Now */}
-                <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
-                  <Link
-                    href={`/${locale}/credit-cards/${card.slug}`}
-                    onClick={() => recordDetailClick(`card:${card.id}`)}
-                    className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
-                  >
-                    View Details
-                  </Link>
+                {/* Conditional Coupon Code (hidden when empty or not applicable) */}
+                {Boolean(card.couponCode && card.couponCode.trim()) && (
+                  <div className="mt-2.5 flex items-center justify-between rounded-lg border border-dashed border-amber-300 bg-amber-50/80 px-2.5 py-1.5 text-[11px]">
+                    <span className="font-semibold text-amber-800">Promo Code</span>
+                    <code className="font-mono font-bold text-amber-950">{card.couponCode?.trim()}</code>
+                  </div>
+                )}
 
-                  <a
-                    href={`/go/card/${card.id}`}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center justify-center gap-1 rounded-xl bg-blue-600 px-3 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-blue-700"
-                  >
-                    <span>Apply Now</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
+                {/* Actions: View Details + Conditional Affiliate/External Link */}
+                {(() => {
+                  const isAttraction = card.itemType === 'attraction';
+                  const detailHref = isAttraction
+                    ? `/${locale}/attractions/${card.slug}`
+                    : `/${locale}/credit-cards/${card.slug}`;
+                  const externalHref = isAttraction
+                    ? (card.affiliateUrl || card.officialUrl || null)
+                    : `/go/card/${card.id}`;
+                  const hasExternal = Boolean(externalHref);
+                  return (
+                    <div className={`mt-3.5 grid gap-2 border-t border-slate-100 pt-3 ${hasExternal ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                      <Link
+                        href={detailHref}
+                        onClick={() => recordDetailClick(`${isAttraction ? 'attraction' : 'card'}:${card.id}`)}
+                        className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
+                      >
+                        View Details
+                      </Link>
+
+                      {hasExternal && externalHref && (
+                        <a
+                          href={externalHref}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored"
+                          className="inline-flex items-center justify-center gap-1 rounded-xl bg-blue-600 px-3 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-blue-700"
+                        >
+                          <span>{isAttraction ? 'Book / Explore' : 'Apply Now'}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  );
+                })()}
               </article>
             );
           })}
