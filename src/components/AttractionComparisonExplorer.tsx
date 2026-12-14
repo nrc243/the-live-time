@@ -230,7 +230,7 @@ function buildCouponTickets(
             year: 'numeric',
           })
         : null,
-      redirectHref: `/go/${deal.offerId}?attraction=${encodeURIComponent(attraction.slug)}`,
+      redirectHref: (deal.offerId.startsWith("http://") || deal.offerId.startsWith("https://")) ? deal.offerId : (deal.offerId.startsWith("sa-") ? null : `/go/${deal.offerId}?attraction=${encodeURIComponent(attraction.slug)}`) ?? `https://www.google.com/search?q=${encodeURIComponent(attraction.name + ' ' + attraction.city + ' tickets')}`,
     });
   }
 

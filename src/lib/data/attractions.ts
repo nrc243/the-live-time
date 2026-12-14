@@ -540,7 +540,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
       const partnerDeals: PartnerDealItem[] = [
         {
           id: hasAffiliate ? `sa-deal-${row.id}` : `sa-info-${row.id}`,
-          offerId: hasAffiliate ? `sa-offer-${row.id}` : `sa-info-offer-${row.id}`,
+          offerId: (row.affiliate_url && row.affiliate_url.trim()) || (row.official_url && row.official_url.trim()) || (row.wikipedia_url && row.wikipedia_url.trim()) || `sa-info-offer-${row.id}`,
           partnerName: hasAffiliate ? `${row.state_name} Travel` : row.state_name,
           partnerSlug: hasAffiliate ? 'india-state-tourism' : 'india-state-guide',
           isViatorBenchmark: false,
