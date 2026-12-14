@@ -62,6 +62,10 @@ const ALLOWED_FIELDS = new Set([
   'base_points_per_unit',
   'base_spend_unit',
   'point_value_inr',
+    'base_earn_label',
+    'accelerated_points_per_unit',
+    'accelerated_spend_unit',
+    'accelerated_earn_label',
   'forex_markup',
   'transfer_partners',
 ]);
