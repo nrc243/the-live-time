@@ -552,15 +552,31 @@ export function CreditCardsExplorer({
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredCards.map((card) => {
+            const effectiveFeeWithGst = card.isLifetimeFree
+              ? 0
+              : card.annualFeeWithGst > 0
+                ? card.annualFeeWithGst
+                : Math.round(card.annualFee * 1.18);
+            const baseRatePerRupee =
+              card.baseSpendUnit > 0
+                ? (card.basePointsPerUnit * card.pointValueInr) / card.baseSpendUnit
+                : 0;
+            const effectiveOffsetSpend = card.isLifetimeFree
+              ? 0
+              : card.feeOffsetSpend > 0
+                ? card.feeOffsetSpend
+                : baseRatePerRupee > 0 && effectiveFeeWithGst > 0
+                  ? Math.ceil(effectiveFeeWithGst / baseRatePerRupee)
+                  : 0;
+            const isFeeWaived =
+              card.isLifetimeFree ||
+              (card.feeWaiverSpend > 0 && plannedAnnualSpend >= card.feeWaiverSpend);
             const isFeeRecovered =
-              card.isLifetimeFree || plannedAnnualSpend >= card.feeOffsetSpend;
-            const annualRewardValue =
-              (plannedAnnualSpend / card.baseSpendUnit) *
-              card.basePointsPerUnit *
-              card.pointValueInr;
-            const netValue = Math.round(
-              annualRewardValue - card.annualFeeWithGst
-            );
+              isFeeWaived ||
+              (effectiveOffsetSpend > 0 && plannedAnnualSpend >= effectiveOffsetSpend);
+            const annualRewardValue = plannedAnnualSpend * baseRatePerRupee;
+            const effectiveFeeCost = isFeeWaived ? 0 : effectiveFeeWithGst;
+            const netValue = Math.round(annualRewardValue - effectiveFeeCost);
 
             return (
               <article
@@ -629,9 +645,7 @@ export function CreditCardsExplorer({
                         Break-Even Spend (No Milestone)
                       </span>
                       <span className="rounded bg-orange-600 px-2 py-0.5 text-[11px] font-black text-white tabular-nums">
-                        {card.isLifetimeFree
-                          ? '₹0 (LTF)'
-                          : formatInr(card.feeOffsetSpend)}
+                        {card.isLifetimeFree ? '₹0 (LTF)' : effectiveOffsetSpend > 0 ? formatInr(effectiveOffsetSpend) : 'N/A'}
                       </span>
                     </div>
 
@@ -663,6 +677,11 @@ export function CreditCardsExplorer({
                             ✓ ₹0 Fee • ~+{formatInr(annualRewardValue)}/yr base
                             rewards
                           </span>
+                        ) : isFeeWaived ? (
+                          <span className="font-bold text-emerald-700">
+                            ✓ Fee Waived at {formatInr(plannedAnnualSpend)}
+                            {netValue > 0 ? ` (+${formatInr(netValue)}/yr base)` : ''}
+                          </span>
                         ) : isFeeRecovered ? (
                           <span className="font-bold text-emerald-700">
                             ✓ Fee Recovered at {formatInr(plannedAnnualSpend)}
@@ -673,7 +692,7 @@ export function CreditCardsExplorer({
                             Needs{' '}
                             <strong className="text-slate-900">
                               {formatInr(
-                                card.feeOffsetSpend - plannedAnnualSpend
+                                Math.max(0, effectiveOffsetSpend - plannedAnnualSpend)
                               )}
                             </strong>{' '}
                             more spend to break even
