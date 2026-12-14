@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Calculator, Flame, Gauge, Sparkles, Zap } from 'lucide-react';
 import type { CreditCardItem } from '@/lib/credit-card-types';
 
@@ -15,9 +15,9 @@ function formatInr(val: number): string {
 }
 
 export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
-  const isCashbackCard = card.rewardUnitName
-    .toLowerCase()
-    .includes('cashback');
+  const isCashbackCard =
+    card.rewardUnitName.toLowerCase().includes('cashback') &&
+    card.pointValueInr >= 1;
 
   const defaultTarget = isCashbackCard ? 2500 : 10000;
   const minTarget = isCashbackCard ? 500 : 1000;
@@ -26,13 +26,25 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
 
   const [targetRewards, setTargetRewards] = useState<number>(defaultTarget);
 
+  useEffect(() => {
+    setTargetRewards(defaultTarget);
+  }, [card.slug, defaultTarget]);
+
   const calculation = useMemo(() => {
-    const regularSpend =
-      (targetRewards / card.basePointsPerUnit) * card.baseSpendUnit;
-    const acceleratedSpend =
-      (targetRewards / card.acceleratedPointsPerUnit) *
-      card.acceleratedSpendUnit;
-    const estimatedValueInr = targetRewards * card.pointValueInr;
+    const safeBaseUnit = Math.max(1, Number(card.baseSpendUnit) || 1);
+    const safeBasePts =
+      Number(card.basePointsPerUnit) > 0 ? Number(card.basePointsPerUnit) : 1;
+    const safeAccUnit = Math.max(1, Number(card.acceleratedSpendUnit) || 1);
+    const safeAccPts =
+      Number(card.acceleratedPointsPerUnit) > 0
+        ? Number(card.acceleratedPointsPerUnit)
+        : 1;
+    const safePointValue =
+      Number(card.pointValueInr) >= 0 ? Number(card.pointValueInr) : 0;
+
+    const regularSpend = (targetRewards / safeBasePts) * safeBaseUnit;
+    const acceleratedSpend = (targetRewards / safeAccPts) * safeAccUnit;
+    const estimatedValueInr = targetRewards * safePointValue;
 
     return {
       regularSpend,
@@ -40,6 +52,12 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
       estimatedValueInr,
     };
   }, [targetRewards, card]);
+
+  const baseLabelText =
+    card.baseEarnLabel?.trim() || 'Standard base earn rate per issuer terms';
+  const acceleratedLabelText =
+    card.acceleratedEarnLabel?.trim() ||
+    'Accelerated partner earn rate per issuer terms';
 
   return (
     <section className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] p-6 shadow-xs sm:p-8">
@@ -81,7 +99,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
               <button
                 key={preset}
                 type="button"
-                onClick={() => setTargetRewards(preset)}
+                onClick={() => setTargetRewards(Math.min(maxTarget, Math.max(minTarget, preset)))}
                 className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                   targetRewards === preset
                     ? 'bg-blue-600 dark:text-indigo-300 text-white'
@@ -118,7 +136,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
             {formatInr(calculation.regularSpend)}
           </div>
           <p className="mt-1 text-xs leading-relaxed text-slate-600">
-            Based on standard earn rate: <strong>{card.baseEarnLabel}</strong>
+            Based on standard earn rate: <strong>{baseLabelText}</strong>
           </p>
         </div>
 
@@ -133,7 +151,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
           </div>
           <p className="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
             Based on top multiplier:{' '}
-            <strong>{card.acceleratedEarnLabel}</strong>
+            <strong>{acceleratedLabelText}</strong>
           </p>
         </div>
       </div>
