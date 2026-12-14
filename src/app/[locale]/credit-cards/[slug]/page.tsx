@@ -131,7 +131,7 @@ export default async function CreditCardDetailPage({
             <div className="space-y-4 md:col-span-7">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-md bg-slate-900 px-2.5 py-0.5 font-extrabold text-white">
-                  {card.cardCategory}
+                  {(card.cardCategory ?? '').replace(/&/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')}
                 </span>
                 {card.isLifetimeFree && (
                   <span className="rounded-md bg-emerald-50 px-2.5 py-0.5 font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
@@ -284,7 +284,7 @@ export default async function CreditCardDetailPage({
             <div className="flex items-center gap-1.5">
               <Plane className="h-4 w-4 text-orange-500" />
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                Official Point Transfer Partners (Hotel Chains &amp; Airline
+                Official Point Transfer Partners (Hotel Chains & Airline
                 Programmes)
               </h3>
             </div>
@@ -340,7 +340,7 @@ export default async function CreditCardDetailPage({
             <div className="flex items-center gap-2">
               <Gift className="h-5 w-5 text-emerald-600" />
               <h2 className="text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
-                Complimentary Privileges &amp; Lifestyle Perks
+                Complimentary Privileges & Lifestyle Perks
               </h2>
             </div>
 
@@ -369,7 +369,7 @@ export default async function CreditCardDetailPage({
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-6 shadow-xs md:col-span-7">
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              Verified Key Features &amp; Reward Structure
+              Verified Key Features & Reward Structure
             </h2>
             <ul className="mt-4 space-y-3">
               {card.keyFeatures.map((feat) => (
@@ -387,7 +387,7 @@ export default async function CreditCardDetailPage({
           <section className="rounded-2xl border border-amber-200 bg-amber-50 dark:bg-amber-950/70/60 p-6 shadow-xs md:col-span-5">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-900 dark:text-amber-100">
               <AlertTriangle className="h-3.5 w-3.5" />
-              <span>Important Exclusions &amp; Caps</span>
+              <span>Important Exclusions & Caps</span>
             </div>
             <h2 className="mt-3 text-base font-extrabold text-slate-900 dark:text-white">
               Good to Know Before You Swipe
@@ -403,7 +403,7 @@ export default async function CreditCardDetailPage({
         {relatedCards.length > 0 && (
           <section className="border-t border-slate-200 dark:border-slate-800 pt-6">
             <h2 className="text-base font-extrabold text-slate-900 dark:text-white sm:text-lg">
-              Similar {card.cardCategory} Credit Cards
+              Similar {(card.cardCategory ?? '').replace(/&/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')} Credit Cards
             </h2>
             <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {relatedCards.map((rel) => (
@@ -421,8 +421,8 @@ export default async function CreditCardDetailPage({
                   <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     Break-Even Spend:{' '}
                     {rel.isLifetimeFree
-                      ? 'Ã¢â€šÂ¹0 (LTF)'
-                      : `Ã¢â€šÂ¹${rel.feeOffsetSpend.toLocaleString('en-IN')}`}
+                      ? '₹0 (LTF)'
+                      : `₹${rel.feeOffsetSpend.toLocaleString('en-IN')}`}
                   </div>
                 </Link>
               ))}
@@ -432,7 +432,7 @@ export default async function CreditCardDetailPage({
 
         {/* Bottom Last Updated Caption */}
         <div className="border-t border-slate-200 dark:border-slate-800 pt-4 text-center text-xs text-slate-500 dark:text-slate-400">
-          Card terms, fees, caps, and reward rules last verified &amp; updated
+          Card terms, fees, caps, and reward rules last verified & updated
           on <strong className="text-slate-700 dark:text-slate-200">{updatedDateFormatted}</strong>.
         </div>
       </div>
