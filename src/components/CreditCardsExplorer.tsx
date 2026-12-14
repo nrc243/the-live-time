@@ -55,6 +55,35 @@ function formatInr(amount: number): string {
   }).format(Math.round(amount));
 }
 
+function decodeTagEntities(value: string): string {
+  return value
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&(apos|#039|#39);/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)))
+    .trim();
+}
+
+function getPrimaryCategoryTags(rawCategory: string): string[] {
+  const cleaned = decodeTagEntities(rawCategory || '');
+  if (!cleaned) return [];
+  const parts = cleaned
+    .split(/\s*(?:,|&|\/)\s*/g)
+    .map((p) => p.replace(/^\(+|\)+$/g, '').trim())
+    .filter(Boolean);
+
+  const unique: string[] = [];
+  for (const part of parts) {
+    if (!unique.some((existing) => existing.toLowerCase() === part.toLowerCase())) {
+      unique.push(part);
+    }
+    if (unique.length === 2) break;
+  }
+  return unique.length > 0 ? unique : [cleaned];
+}
 export function CreditCardsExplorer({
   initialCards,
   locale,
@@ -590,13 +619,18 @@ export function CreditCardsExplorer({
                 <div>
                   {/* Category & Rating Header */}
                   <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-md bg-slate-900 px-2.5 py-0.5 font-extrabold text-white">
-                        {card.cardCategory}
-                      </span>
+                    <div className="flex flex-nowrap items-center gap-1.5 overflow-hidden">
+                      {getPrimaryCategoryTags(card.cardCategory).map((tag) => (
+                        <span
+                          key={tag}
+                          className="whitespace-nowrap shrink-0 rounded-md bg-slate-900 px-2 py-0.5 text-[10px] font-extrabold leading-tight text-white"
+                        >
+                          {tag}
+                        </span>
+                      ))}
                       {card.isLifetimeFree && (
-                        <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
-                          Lifetime Free
+                        <span className="whitespace-nowrap shrink-0 rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold leading-tight text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                          LTF
                         </span>
                       )}
                     </div>

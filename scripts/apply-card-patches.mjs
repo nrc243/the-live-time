@@ -47,6 +47,7 @@ if (patches.length === 0) {
 }
 
 const ALLOWED_FIELDS = new Set([
+
   'annual_fee',
   'annual_fee_with_gst',
   'fee_waiver_spend',
@@ -68,6 +69,9 @@ const ALLOWED_FIELDS = new Set([
     'accelerated_earn_label',
   'forex_markup',
   'transfer_partners',
+  'card_category',
+  'use_cases',
+  'fast_track_ways',
 ]);
 
 const ARRAY_FIELDS = new Set([

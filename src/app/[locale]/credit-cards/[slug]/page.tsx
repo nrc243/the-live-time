@@ -41,8 +41,9 @@ export async function generateMetadata({
   ]);
   if (!card) return { title: 'Credit Card Not Found | The Live Time' };
 
-  const title = `${card.name} Review (2026) Ã¢â‚¬â€ Fee-Offset Spend, Reward Calculator & Perks | The Live Time`;
-  const description = `${card.name} (${card.issuerBank}): Best used for ${card.bestUsedFor}. Annual fee: Ã¢â€šÂ¹${card.annualFee} + GST. Calculate exact spend needed to earn rewards.`;
+  const title = `${card.name} Review (2026) — Fee-Offset Spend, Reward Calculator & Perks | The Live Time`;
+  const feeSummary = card.annualFee === 0 ? 'Free' : `₹${card.annualFee.toLocaleString('en-IN')} + GST`;
+  const description = `${card.name} (${card.issuerBank}): Best used for ${card.bestUsedFor}. Annual fee: ${feeSummary} | The Live Time`;
   const url = shortInfo
     ? `https://${shortInfo.shortUrl}`
     : `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`;
@@ -135,7 +136,7 @@ export default async function CreditCardDetailPage({
                 </span>
                 {card.isLifetimeFree && (
                   <span className="rounded-md bg-emerald-50 px-2.5 py-0.5 font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
-                    Lifetime Free (Ã¢â€šÂ¹0)
+                    Lifetime Free (₹0)
                   </span>
                 )}
                 <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 dark:bg-amber-950/70 px-2.5 py-0.5 font-extrabold text-amber-800 dark:text-amber-200">
@@ -162,6 +163,18 @@ export default async function CreditCardDetailPage({
                 <p className="mt-1 font-bold text-slate-900 dark:text-white">
                   {card.bestUsedFor}
                 </p>
+                {Array.isArray(card.useCases) && card.useCases.length > 0 && (
+                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                    {card.useCases.map((uc) => (
+                      <span
+                        key={uc}
+                        className="whitespace-nowrap rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-indigo-800 ring-1 ring-inset ring-indigo-200"
+                      >
+                        {uc}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
