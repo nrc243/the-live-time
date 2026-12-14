@@ -100,8 +100,8 @@ export async function generateMetadata({
       .slice(0, 160);
     const previewDesc =
       shortDesc ||
-      `Explore ${cleanName}${locationLabel ? ` in ${locationLabel}` : ''} ? attraction details, location guide, and travel info.`;
-    const previewTitle = `${cleanName}${matched.city ? ` ? ${matched.city}` : ''} | The Live Time`;
+      `Explore ${cleanName}${locationLabel ? ` in ${locationLabel}` : ''} - attraction details, location guide, and travel info.`;
+    const previewTitle = `${cleanName}${matched.city ? ` - ${matched.city}` : ''} | The Live Time`;
     const canonicalUrl = `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(matched.slug)}`;
     const previewImageUrl = dbImageUrl || '/og-preview.png?v3';
 
