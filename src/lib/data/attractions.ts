@@ -1,3 +1,4 @@
+import { buildStateAttractionEnrichment } from '@/lib/state-attraction-enricher';
 import { connection } from 'next/server';
 import type {
   AttractionCardItem,
@@ -810,29 +811,32 @@ export async function getAttractionBySlug(
             },
           ]
         : [];
-
-      return {
+      const enriched = buildStateAttractionEnrichment(sRow);
+return {
         id: sRow.id,
         name: sRow.name,
         slug: sRow.slug,
         attractionType: sRow.primary_category || 'landmark',
         city: sRow.state_name,
         country: 'India',
-        description: sRow.short_summary || `${sRow.name} in ${sRow.state_name}, India.`,
+        description: enriched.description,
         rating: sRow.rating != null ? String(sRow.rating) : '4.5',
         ticketRequirements: Array.from(new Set(reqs)),
         partnerDeals: fallbackDeals,
         bankOffers: [],
         address: `${sRow.state_name}, India`,
         openingHours: [],
-        closures: [],
-        publicTransport: [],
+        closures: enriched.closures,
+        publicTransport: enriched.publicTransport,
         platformRatings: [],
         aboutDetails: {
           ratingSource: 'Curated',
+          suggestedDuration: enriched.suggestedDuration,
+          whatToExpect: enriched.whatToExpect,
+          history: enriched.history,
           highlights: sRow.is_unesco ? ['UNESCO World Heritage'] : [],
-          tips: [],
-          trivia: [],
+          tips: enriched.tips,
+          trivia: enriched.trivia,
         },
       } as AttractionDetailItem;
     } catch {
