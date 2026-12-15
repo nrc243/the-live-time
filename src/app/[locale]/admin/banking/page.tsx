@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { AdminNavBar } from '@/components/AdminNavBar';
 import type { BankingInstitutionItem } from '@/lib/banking-types';
+import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20';
@@ -33,6 +34,10 @@ export default function BankingAdminManagerPage() {
 
   const [banks, setBanks] = useState<BankingInstitutionItem[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [bankSearch, setBankSearch] = useState('');
+  const [bankCatFilter, setBankCatFilter] = useState('all');
+  const [bankPage, setBankPage] = useState(1);
+  const [bankPageSize, setBankPageSize] = useState(10);
   const [formState, setFormState] = useState<Record<string, unknown>>({});
 
   const setField = (key: string, value: unknown) => {
@@ -170,6 +175,20 @@ export default function BankingAdminManagerPage() {
       setLoading(false);
     }
   };
+
+  const filteredBanks = banks.filter((b) => {
+    if (bankCatFilter !== 'all' && b.bankCategory !== bankCatFilter) return false;
+    const q = bankSearch.trim().toLowerCase();
+    if (!q) return true;
+    return [b.name, b.slug, b.headOffice, b.bankCategory, b.heroProductName]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+      .includes(q);
+  });
+  const bankTotalPages = Math.max(1, Math.ceil(filteredBanks.length / bankPageSize));
+  const safeBankPage = Math.min(bankPage, bankTotalPages);
+  const pagedBanks = filteredBanks.slice((safeBankPage - 1) * bankPageSize, safeBankPage * bankPageSize);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
@@ -593,7 +612,34 @@ export default function BankingAdminManagerPage() {
 
             {/* Existing Banks List */}
             <div className="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200">
-              {banks.map((b) => (
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <input
+                  type="search"
+                  value={bankSearch}
+                  onChange={(e) => {
+                    setBankSearch(e.target.value);
+                    setBankPage(1);
+                  }}
+                  placeholder="Search bank name, city, category, savings product..."
+                  className="w-full max-w-sm rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC]"
+                />
+                <select
+                  value={bankCatFilter}
+                  onChange={(e) => {
+                    setBankCatFilter(e.target.value);
+                    setBankPage(1);
+                  }}
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-bold text-[#0F172A] dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC]"
+                >
+                  <option value="all">All Categories</option>
+                  {BANK_CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {pagedBanks.map((b) => (
                 <div
                   key={b.id}
                   className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs"
@@ -684,6 +730,14 @@ export default function BankingAdminManagerPage() {
                   </div>
                 </div>
               ))}
+              <AdminPaginationBar
+                totalItems={filteredBanks.length}
+                page={safeBankPage}
+                pageSize={bankPageSize}
+                onPageChange={setBankPage}
+                onPageSizeChange={setBankPageSize}
+                itemLabel="banks"
+              />
             </div>
           </>
         )}

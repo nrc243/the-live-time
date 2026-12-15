@@ -8,6 +8,7 @@ import {
   getCategoryLabel,
   type AffiliatePickItem,
 } from '@/lib/affiliate-categories';
+import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20';
@@ -50,6 +51,8 @@ export default function AffiliatePicksAdminPage() {
   const [filterCategory, setFilterCategory] = useState('all');
   const [filterStatus, setFilterStatus] = useState<'all' | 'active' | 'inactive'>('all');
   const [adminSearch, setAdminSearch] = useState('');
+  const [picksPage, setPicksPage] = useState(1);
+  const [picksPageSize, setPicksPageSize] = useState(10);
 
   const resetForm = () => {
     setEditingId(null);
@@ -264,6 +267,9 @@ export default function AffiliatePicksAdminPage() {
   }, [picks, filterCategory, filterStatus, adminSearch]);
 
   const activeCount = picks.filter((p) => p.isActive).length;
+  const picksTotalPages = Math.max(1, Math.ceil(filteredAdminPicks.length / picksPageSize));
+  const safePicksPage = Math.min(picksPage, picksTotalPages);
+  const pagedAdminPicks = filteredAdminPicks.slice((safePicksPage - 1) * picksPageSize, safePicksPage * picksPageSize);
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
@@ -655,7 +661,7 @@ export default function AffiliatePicksAdminPage() {
                     No affiliate picks found. Add your first link above!
                   </p>
                 ) : (
-                  filteredAdminPicks.map((item) => (
+                  pagedAdminPicks.map((item) => (
                     <div
                       key={item.id}
                       className={`flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between ${

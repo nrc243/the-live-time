@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 
 interface ActiveCampaign {
   id: string;
@@ -33,6 +34,9 @@ export default function KlookCampaignAdminPage() {
   );
   const [summaryNote, setSummaryNote] = useState('');
   const [expiresAt, setExpiresAt] = useState('');
+  const [klookSearch, setKlookSearch] = useState('');
+  const [klookPage, setKlookPage] = useState(1);
+  const [klookPageSize, setKlookPageSize] = useState(10);
 
   const loadCampaigns = async (authSecret: string) => {
     setLoading(true);
@@ -136,6 +140,20 @@ export default function KlookCampaignAdminPage() {
       setLoading(false);
     }
   };
+
+  const filteredCampaigns = campaigns.filter((c) => {
+    const q = klookSearch.trim().toLowerCase();
+    if (!q) return true;
+    return [c.title, c.couponCode, c.destinationUrl, c.expiresAt, c.lastVerifiedAt, c.clickCount]
+      .flat()
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+      .includes(q);
+  });
+  const klookTotalPages = Math.max(1, Math.ceil(filteredCampaigns.length / klookPageSize));
+  const safeKlookPage = Math.min(klookPage, klookTotalPages);
+  const pagedCampaigns = filteredCampaigns.slice((safeKlookPage - 1) * klookPageSize, safeKlookPage * klookPageSize);
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
@@ -320,7 +338,7 @@ export default function KlookCampaignAdminPage() {
                   No active Klook promo codes configured yet.
                 </p>
               ) : (
-                campaigns.map((camp) => (
+                pagedCampaigns.map((camp) => (
                   <div
                     key={camp.id}
                     className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs"

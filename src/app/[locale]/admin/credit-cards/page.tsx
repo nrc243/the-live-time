@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { AdminNavBar } from '@/components/AdminNavBar';
 import type { CreditCardItem } from '@/lib/credit-card-types';
+import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20';
@@ -23,6 +24,10 @@ export default function CreditCardsAdminPage() {
 
   const [cards, setCards] = useState<CreditCardItem[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [ccSearch, setCcSearch] = useState('');
+  const [ccStatusFilter, setCcStatusFilter] = useState<'all' | 'active' | 'inactive' | 'hero'>('all');
+  const [ccPage, setCcPage] = useState(1);
+  const [ccPageSize, setCcPageSize] = useState(10);
   const [formState, setFormState] = useState<Record<string, unknown>>({});
 
   const setField = (key: string, value: unknown) => {
@@ -173,6 +178,22 @@ export default function CreditCardsAdminPage() {
       setLoading(false);
     }
   };
+
+  const filteredCc = cards.filter((c) => {
+    if (ccStatusFilter === 'active' && !c.isActive) return false;
+    if (ccStatusFilter === 'inactive' && c.isActive) return false;
+    if (ccStatusFilter === 'hero' && !c.isHeroFeatured) return false;
+    const q = ccSearch.trim().toLowerCase();
+    if (!q) return true;
+    return [c.name, c.issuerBank, c.cardCategory, c.cardNetwork, c.bestUsedFor]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+      .includes(q);
+  });
+  const ccTotalPages = Math.max(1, Math.ceil(filteredCc.length / ccPageSize));
+  const safeCcPage = Math.min(ccPage, ccTotalPages);
+  const pagedCc = filteredCc.slice((safeCcPage - 1) * ccPageSize, safeCcPage * ccPageSize);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
@@ -625,7 +646,38 @@ export default function CreditCardsAdminPage() {
 
             {/* Existing Credit Cards List */}
             <div className="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200">
-              {cards.map((c) => (
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <input
+                  type="search"
+                  value={ccSearch}
+                  onChange={(e) => {
+                    setCcSearch(e.target.value);
+                    setCcPage(1);
+                  }}
+                  placeholder="Search card name, bank, network, category..."
+                  className="w-full max-w-sm rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC]"
+                />
+                <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+                  {(['all', 'active', 'inactive', 'hero'] as const).map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => {
+                        setCcStatusFilter(st);
+                        setCcPage(1);
+                      }}
+                      className={
+                        ccStatusFilter === st
+                          ? 'rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-white dark:bg-[#3B82F6]'
+                          : 'rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-[#475569] dark:border-white/10 dark:bg-[#1E293B] dark:text-slate-300'
+                      }
+                    >
+                      {st === 'all' ? 'All' : st === 'active' ? 'Active' : st === 'inactive' ? 'Draft' : 'Hero Spotlight'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {pagedCc.map((c) => (
                 <div
                   key={c.id}
                   className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs"
@@ -725,6 +777,14 @@ export default function CreditCardsAdminPage() {
                   </div>
                 </div>
               ))}
+              <AdminPaginationBar
+                totalItems={filteredCc.length}
+                page={safeCcPage}
+                pageSize={ccPageSize}
+                onPageChange={setCcPage}
+                onPageSizeChange={setCcPageSize}
+                itemLabel="cards"
+              />
             </div>
           </>
         )}

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { AdminNavBar } from '@/components/AdminNavBar';
 import { CURRENCY_OPTIONS } from '@/lib/currency';
+import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 
 const SESSION_KEY = 'tlt_admin_secret';
 
@@ -47,6 +48,8 @@ export default function AdminAttractionsPage() {
   const [savingId, setSavingId] = useState<string | null>(null);
   const [items, setItems] = useState<AdminAttractionRow[]>([]);
   const [search, setSearch] = useState('');
+  const [attrPage, setAttrPage] = useState(1);
+  const [attrPageSize, setAttrPageSize] = useState(10);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
 
@@ -219,6 +222,10 @@ export default function AdminAttractionsPage() {
     }
   };
 
+  const attrTotalPages = Math.max(1, Math.ceil(filtered.length / attrPageSize));
+  const safeAttrPage = Math.min(attrPage, attrTotalPages);
+  const pagedAttractions = filtered.slice((safeAttrPage - 1) * attrPageSize, safeAttrPage * attrPageSize);
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <AdminNavBar locale={locale} />
@@ -306,7 +313,7 @@ export default function AdminAttractionsPage() {
             )}
 
             <div className="mt-5 space-y-4">
-              {filtered.map((attr) => (
+              {pagedAttractions.map((attr) => (
                 <div
                   key={attr.id}
                   className="rounded-2xl border border-slate-200 bg-slate-50/40 p-4 sm:p-5"
@@ -448,6 +455,14 @@ export default function AdminAttractionsPage() {
                   )}
                 </div>
               ))}
+              <AdminPaginationBar
+                totalItems={filtered.length}
+                page={safeAttrPage}
+                pageSize={attrPageSize}
+                onPageChange={setAttrPage}
+                onPageSizeChange={setAttrPageSize}
+                itemLabel="attractions"
+              />
             </div>
           </>
         )}
