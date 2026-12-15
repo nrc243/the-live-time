@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation';
 import { AdminNavBar } from '@/components/AdminNavBar';
 import type { CreditCardItem } from '@/lib/credit-card-types';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
+import { AdminSubHeader } from '@/components/AdminSubHeader';
 
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20';
@@ -197,7 +198,7 @@ export default function CreditCardsAdminPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <AdminNavBar locale={locale} />
+      <AdminSubHeader locale={locale} currentSection="credit-cards" publicHref={'/' + locale + '/credit-cards'} />
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -677,106 +678,76 @@ export default function CreditCardsAdminPage() {
                   ))}
                 </div>
               </div>
-              {pagedCc.map((c) => (
-                <div
-                  key={c.id}
-                  className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded bg-slate-900 px-2 py-0.5 font-bold text-white">
-                        {c.cardCategory}
-                      </span>
-                      <span className="text-sm font-extrabold text-slate-900">
-                        {c.name}
-                      </span>
-                      <span className="rounded bg-orange-50 px-2 py-0.5 font-bold text-orange-800">
-                        Offset: ₹{c.feeOffsetSpend.toLocaleString('en-IN')}
-                      </span>
-                      <span className="rounded bg-amber-50 px-2 py-0.5 font-bold text-amber-800">
-                        {c.clickCount} clicks
-                      </span>
-                      {c.affiliateUrl ? (
-                        <span className="rounded bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700">
-                          Affiliate Link Active
-                        </span>
-                      ) : (
-                        <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-500">
-                          Official Link
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-1 text-slate-500">
-                      {c.issuerBank} &bull; Best for: {c.bestUsedFor}
-                    </div>
-                  </div>
 
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingId(c.id);
-                        setFormState({
-                          name: c.name,
-                          slug: c.slug,
-                          issuerBank: c.issuerBank,
-                          cardNetwork: c.cardNetwork,
-                          cardCategory: c.cardCategory,
-                          bestUsedFor: c.bestUsedFor,
-                          useCases: c.useCases.join(', '),
-                          complimentaryBenefits:
-                            c.complimentaryBenefits.join(', '),
-                          joiningFee: c.joiningFee,
-                          annualFee: c.annualFee,
-                          annualFeeWithGst: c.annualFeeWithGst,
-                          feeWaiverSpend: c.feeWaiverSpend,
-                          feeWaiverLabel: c.feeWaiverLabel,
-                          isLifetimeFree: c.isLifetimeFree,
-                          forexMarkup: c.forexMarkup,
-                          feeOffsetSpend: c.feeOffsetSpend,
-                          feeOffsetExplanation: c.feeOffsetExplanation,
-                          rewardUnitName: c.rewardUnitName,
-                          pointValueInr: String(c.pointValueInr),
-                          baseSpendUnit: c.baseSpendUnit,
-                          basePointsPerUnit: String(c.basePointsPerUnit),
-                          baseEarnLabel: c.baseEarnLabel,
-                          acceleratedSpendUnit: c.acceleratedSpendUnit,
-                          acceleratedPointsPerUnit: String(
-                            c.acceleratedPointsPerUnit
-                          ),
-                          acceleratedEarnLabel: c.acceleratedEarnLabel,
-                          fastTrackWays: c.fastTrackWays.join('\n'),
-                          keyFeatures: c.keyFeatures.join('\n'),
-                          complimentaryDetails: c.complimentaryDetails
-                            .map((d) => `${d.type} | ${d.title} | ${d.details}`)
-                            .join('\n'),
-                          exclusionsNotes: c.exclusionsNotes || '',
-                          rating: String(c.rating),
-                          imageUrl: c.imageUrl || '',
-                          officialUrl: c.officialUrl || '',
-                          affiliateUrl: c.affiliateUrl || '',
-                          sortOrder: c.sortOrder,
-                          isFeatured: c.isFeatured,
-                          isHeroFeatured: Boolean(c.isHeroFeatured),
-                          heroBadge: c.heroBadge || "EDITOR'S PICK",
-                          isActive: c.isActive,
-                        });
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700"
-                    >
-                      Edit / Add Affiliate Link
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(c.id, c.name)}
-                      className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              ))}
+              <div className="overflow-x-auto rounded-2xl border border-[#E2E8F0] dark:border-white/10">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-bold tracking-wider text-[#475569] uppercase dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
+                      <th className="px-4 py-3">Card &amp; Issuer</th>
+                      <th className="px-4 py-3">Category / Network</th>
+                      <th className="px-4 py-3">Annual Fee</th>
+                      <th className="px-4 py-3">Status &amp; Flags</th>
+                      <th className="px-4 py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0] dark:divide-white/10">
+                    {pagedCc.map((c) => (
+                      <tr key={c.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
+                        <td className="px-4 py-3">
+                          <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{c.name}</div>
+                          <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">{c.issuerBank}</div>
+                        </td>
+                        <td className="px-4 py-3 text-[#475569] dark:text-slate-300">
+                          <div>{c.cardCategory || 'General'}</div>
+                          <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">{c.cardNetwork || '—'}</div>
+                        </td>
+                        <td className="px-4 py-3 font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
+                          {c.isLifetimeFree ? 'LTF' : c.annualFee || '—'}
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="flex flex-wrap gap-1">
+                            <span className={c.isActive ? 'rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'rounded-md bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300'}>
+                              {c.isActive ? 'Active' : 'Draft'}
+                            </span>
+                            {c.isHeroFeatured && (
+                              <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                                {c.heroBadge || 'Hero Spotlight'}
+                              </span>
+                            )}
+                            {c.isFeatured && (
+                              <span className="rounded-md bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                                Featured
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="px-4 py-3 text-right">
+                          <div className="inline-flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingId(c.id);
+                                setFormState({ ...c });
+                              }}
+                              className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] hover:bg-blue-50 dark:border-white/15 dark:bg-[#111827] dark:text-[#60A5FA]"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(c.id, c.name)}
+                              className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
               <AdminPaginationBar
                 totalItems={filteredCc.length}
                 page={safeCcPage}

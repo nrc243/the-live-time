@@ -1,7 +1,9 @@
 'use client';
 
+import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
+import { AdminSubHeader } from '@/components/AdminSubHeader';
 
 interface ActiveCampaign {
   id: string;
@@ -16,8 +18,13 @@ interface ActiveCampaign {
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20';
 
+// locale helper
+const _placeholder = '';
 export default function KlookCampaignAdminPage() {
-  const [secret, setSecret] = useState('');
+  
+  const routeParams = useParams();
+  const locale = typeof routeParams?.locale === 'string' ? routeParams.locale : 'en';
+const [secret, setSecret] = useState('');
   const [unlocked, setUnlocked] = useState(false);
   const [campaigns, setCampaigns] = useState<ActiveCampaign[]>([]);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -157,6 +164,9 @@ export default function KlookCampaignAdminPage() {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl">
+        <AdminSubHeader locale={locale} currentSection="klook" publicHref={'/' + locale + '/klook'} />
+      </div>
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
         <h1 className="text-xl font-extrabold text-slate-900">
           Klook Affiliate Campaign Code Manager

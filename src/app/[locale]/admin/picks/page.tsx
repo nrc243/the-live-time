@@ -9,6 +9,7 @@ import {
   type AffiliatePickItem,
 } from '@/lib/affiliate-categories';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
+import { AdminSubHeader } from '@/components/AdminSubHeader';
 
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20';
@@ -273,6 +274,9 @@ export default function AffiliatePicksAdminPage() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl">
+        <AdminSubHeader locale={locale} currentSection="picks" publicHref={'/' + locale + '/affiliate-picks'} />
+      </div>
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>

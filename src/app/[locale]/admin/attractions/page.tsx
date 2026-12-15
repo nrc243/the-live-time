@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { AdminNavBar } from '@/components/AdminNavBar';
 import { CURRENCY_OPTIONS } from '@/lib/currency';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
+import { AdminSubHeader } from '@/components/AdminSubHeader';
 
 const SESSION_KEY = 'tlt_admin_secret';
 
@@ -228,7 +229,7 @@ export default function AdminAttractionsPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <AdminNavBar locale={locale} />
+      <AdminSubHeader locale={locale} currentSection="attractions" publicHref={'/' + locale + '/attractions'} />
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xs sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">

@@ -13,6 +13,7 @@ import type {
   AviationLoungeItem,
 } from '@/lib/aviation-types';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
+import { AdminSubHeader } from '@/components/AdminSubHeader';
 
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20';
@@ -265,7 +266,7 @@ export default function AviationAdminManagerPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <AdminNavBar locale={locale} />
+      <AdminSubHeader locale={locale} currentSection="aviation" publicHref={'/' + locale + '/aviation'} />
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
