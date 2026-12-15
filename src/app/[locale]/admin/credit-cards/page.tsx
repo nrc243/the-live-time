@@ -9,7 +9,7 @@ import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 import { AdminSubHeader } from '@/components/AdminSubHeader';
 
 const INPUT_CLASS =
-  'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20';
+  'mt-1 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] placeholder:text-slate-400 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20';
 
 
 export default function CreditCardsAdminPage() {
@@ -192,13 +192,13 @@ export default function CreditCardsAdminPage() {
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <AdminSubHeader locale={locale} currentSection="credit-cards" publicHref={'/' + locale + '/credit-cards'} />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A] shadow-xs dark:border-white/10 dark:bg-[#111827] dark:text-[#F8FAFC]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900">
+            <h1 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               Credit Cards &amp; Affiliate Links Manager ({cards.length})
             </h1>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
               Add/edit credit cards, paste affiliate links, update fee-offset
               spends, and refresh verification dates.
             </p>
@@ -206,7 +206,7 @@ export default function CreditCardsAdminPage() {
           <Link
             href={`/${locale}/credit-cards`}
             target="_blank"
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]"
           >
             View Live Credit Cards Page &rarr;
           </Link>
@@ -238,10 +238,10 @@ export default function CreditCardsAdminPage() {
           <>
             <form
               onSubmit={handleSave}
-              className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-5"
+              className="mt-5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-white/10 dark:bg-[#090D16]"
             >
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-sm font-extrabold text-slate-900">
+                <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   {editingId
                     ? 'Edit Credit Card & Affiliate Link'
                     : 'Add New Credit Card'}
@@ -259,7 +259,7 @@ export default function CreditCardsAdminPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Card Name *
                   </label>
                   <input
@@ -272,7 +272,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Issuing Bank *
                   </label>
                   <input
@@ -286,7 +286,7 @@ export default function CreditCardsAdminPage() {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Category *
                     </label>
                     <input
@@ -298,7 +298,7 @@ export default function CreditCardsAdminPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Network
                     </label>
                     <input
@@ -311,7 +311,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Best Used For Caption *
                   </label>
                   <input
@@ -324,7 +324,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Affiliate Destination URL (HTTPS — Primary CTA)
                   </label>
                   <input
@@ -337,7 +337,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Official Bank URL Fallback (HTTPS)
                   </label>
                   <input
@@ -349,7 +349,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Official Card Photo URL (HTTPS)
                   </label>
                   <input
@@ -361,7 +361,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Forex Markup
                   </label>
                   <input
@@ -374,7 +374,7 @@ export default function CreditCardsAdminPage() {
 
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Annual ₹
                     </label>
                     <input
@@ -386,7 +386,7 @@ export default function CreditCardsAdminPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Offset ₹
                     </label>
                     <input
@@ -400,7 +400,7 @@ export default function CreditCardsAdminPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Waiver ₹
                     </label>
                     <input
@@ -416,7 +416,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     USP Fee-Offset Explanation
                   </label>
                   <input
@@ -430,7 +430,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Use Cases (comma-separated)
                   </label>
                   <input
@@ -442,7 +442,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Complimentary Benefits Tags (comma-separated)
                   </label>
                   <input
@@ -457,7 +457,7 @@ export default function CreditCardsAdminPage() {
 
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Unit ₹
                     </label>
                     <input
@@ -471,7 +471,7 @@ export default function CreditCardsAdminPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Base RP
                     </label>
                     <input
@@ -485,7 +485,7 @@ export default function CreditCardsAdminPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Accel RP
                     </label>
                     <input
@@ -501,7 +501,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Base &amp; Accelerated Labels
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -527,7 +527,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Fast-Track Ways (one per line)
                   </label>
                   <textarea
@@ -539,7 +539,7 @@ export default function CreditCardsAdminPage() {
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Key Features (one per line)
                   </label>
                   <textarea
@@ -552,7 +552,7 @@ export default function CreditCardsAdminPage() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
+                <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#334155] dark:text-slate-300">
                   <label className="flex cursor-pointer items-center gap-1.5">
                     <input
                       type="checkbox"
@@ -582,7 +582,7 @@ export default function CreditCardsAdminPage() {
                     <span>Home Hero Banner Spotlight (Card of the Week)</span>
                   </label>
                   <div className="sm:col-span-2">
-                    <label className="mb-1 block text-xs font-semibold text-slate-700">
+                    <label className="mb-1 block text-xs font-semibold text-[#334155] dark:text-slate-300">
                       Hero Spotlight Badge Text
                     </label>
                     <input

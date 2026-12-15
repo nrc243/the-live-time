@@ -9,7 +9,7 @@ import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 import { AdminSubHeader } from '@/components/AdminSubHeader';
 
 const INPUT_CLASS =
-  'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20';
+  'mt-1 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] placeholder:text-slate-400 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20';
 
 
 const BANK_CATEGORIES = [
@@ -187,13 +187,13 @@ export default function BankingAdminManagerPage() {
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <AdminSubHeader locale={locale} currentSection="banking" publicHref={'/' + locale + '/banking'} />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A] shadow-xs dark:border-white/10 dark:bg-[#111827] dark:text-[#F8FAFC]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900">
+            <h1 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               Banking &amp; Savings Affiliate Manager ({banks.length})
             </h1>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
               Manage banks, savings interest rates, hero products, product
               lists, bank trivia, and tracked affiliate URLs.
             </p>
@@ -201,7 +201,7 @@ export default function BankingAdminManagerPage() {
           <Link
             href={`/${locale}/banking`}
             target="_blank"
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]"
           >
             View Live Banking Page &rarr;
           </Link>
@@ -233,10 +233,10 @@ export default function BankingAdminManagerPage() {
           <>
             <form
               onSubmit={handleSave}
-              className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-5"
+              className="mt-5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-white/10 dark:bg-[#090D16]"
             >
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-sm font-extrabold text-slate-900">
+                <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   {editingId ? 'Edit Bank & Affiliate Link' : 'Add New Bank'}
                 </h2>
                 {editingId && (
@@ -252,7 +252,7 @@ export default function BankingAdminManagerPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Bank Name *
                   </label>
                   <input
@@ -265,7 +265,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Bank Category *
                   </label>
                   <select
@@ -282,7 +282,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Head Office *
                   </label>
                   <input
@@ -296,7 +296,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Approx. Customers
                   </label>
                   <input
@@ -309,7 +309,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Branches Display Label
                   </label>
                   <input
@@ -323,7 +323,7 @@ export default function BankingAdminManagerPage() {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Branches #
                     </label>
                     <input
@@ -335,7 +335,7 @@ export default function BankingAdminManagerPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Rating (1-5)
                     </label>
                     <input
@@ -351,7 +351,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Max Interest Rate % (for Calculator) *
                   </label>
                   <input
@@ -366,7 +366,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Interest Rate Display Label *
                   </label>
                   <input
@@ -383,7 +383,7 @@ export default function BankingAdminManagerPage() {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Min Bal ₹
                     </label>
                     <input
@@ -397,7 +397,7 @@ export default function BankingAdminManagerPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Min Bal Label
                     </label>
                     <input
@@ -412,7 +412,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Affiliate Destination URL (HTTPS — Primary CTA)
                   </label>
                   <input
@@ -425,7 +425,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Official Website Fallback (HTTPS)
                   </label>
                   <input
@@ -438,7 +438,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Hero / Featured Product Name *
                   </label>
                   <input
@@ -452,7 +452,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Brand Logo URL (HTTPS)
                   </label>
                   <input
@@ -464,7 +464,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Hero Product Summary
                   </label>
                   <input
@@ -478,7 +478,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Products Offered (One per line: Category | Product Name | Highlight | Optional Affiliate URL)
                   </label>
                   <textarea
@@ -491,7 +491,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Key Highlights (one per line)
                   </label>
                   <textarea
@@ -503,7 +503,7 @@ export default function BankingAdminManagerPage() {
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Bank Trivia / Unique Story
                   </label>
                   <textarea
@@ -516,7 +516,7 @@ export default function BankingAdminManagerPage() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
+                <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#334155] dark:text-slate-300">
                   <label className="flex cursor-pointer items-center gap-1.5">
                     <input
                       type="checkbox"

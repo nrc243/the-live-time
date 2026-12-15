@@ -16,7 +16,7 @@ interface ActiveCampaign {
 }
 
 const INPUT_CLASS =
-  'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20';
+  'mt-1 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] placeholder:text-slate-400 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20';
 
 // locale helper
 const _placeholder = '';
@@ -166,11 +166,11 @@ const [secret, setSecret] = useState('');
       <div className="mx-auto max-w-6xl">
         <AdminSubHeader locale={locale} currentSection="klook" publicHref={'/' + locale + '/klook'} />
       </div>
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
-        <h1 className="text-xl font-extrabold text-slate-900">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A] shadow-xs dark:border-white/10 dark:bg-[#111827] dark:text-[#F8FAFC]">
+        <h1 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
           Klook Affiliate Campaign Code Manager
         </h1>
-        <p className="mt-1 text-xs text-slate-600">
+        <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
           Add verified campaign promo codes from affiliate.klook.com and match
           them only to eligible destinations &amp; attractions.
         </p>
@@ -202,7 +202,7 @@ const [secret, setSecret] = useState('');
             <form onSubmit={handleSaveCampaign} className="mt-6 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Klook Promo Code *
                   </label>
                   <input
@@ -216,7 +216,7 @@ const [secret, setSecret] = useState('');
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Campaign Title *
                   </label>
                   <input
@@ -230,7 +230,7 @@ const [secret, setSecret] = useState('');
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Target Countries (comma-separated, blank = all)
                   </label>
                   <input
@@ -243,7 +243,7 @@ const [secret, setSecret] = useState('');
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Target Cities (comma-separated, blank = all)
                   </label>
                   <input
@@ -256,7 +256,7 @@ const [secret, setSecret] = useState('');
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Excluded Attractions (comma-separated)
                   </label>
                   <input
@@ -268,7 +268,7 @@ const [secret, setSecret] = useState('');
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Expiry Date &amp; Time
                   </label>
                   <input
@@ -282,7 +282,7 @@ const [secret, setSecret] = useState('');
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Klook Affiliate Redirect URL
                   </label>
                   <input
@@ -295,7 +295,7 @@ const [secret, setSecret] = useState('');
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Deal Terms Note (shown on card)
                   </label>
                   <input
@@ -329,7 +329,7 @@ const [secret, setSecret] = useState('');
               </div>
             )}
 
-            <hr className="my-6 border-slate-200" />
+            <hr className="my-6 border-[#E2E8F0] dark:border-white/10" />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">

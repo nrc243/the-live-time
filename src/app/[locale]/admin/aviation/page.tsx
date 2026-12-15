@@ -16,7 +16,7 @@ import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 import { AdminSubHeader } from '@/components/AdminSubHeader';
 
 const INPUT_CLASS =
-  'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20';
+  'mt-1 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] placeholder:text-slate-400 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20';
 
 
 const TABS: Array<{ key: AviationEntityKey; label: string; publicPath: string }> = [
@@ -259,13 +259,13 @@ export default function AviationAdminManagerPage() {
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <AdminSubHeader locale={locale} currentSection="aviation" publicHref={'/' + locale + '/aviation'} />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A] shadow-xs dark:border-white/10 dark:bg-[#111827] dark:text-[#F8FAFC]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900">
+            <h1 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               Aviation Backend CMS
             </h1>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
               Manage Articles, Aircraft types, Airport Lounges, Country-wise
               Airlines, and Airline Credit Cards.
             </p>
@@ -273,7 +273,7 @@ export default function AviationAdminManagerPage() {
           <Link
             href={`/${locale}${currentTabMeta.publicPath}`}
             target="_blank"
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]"
           >
             View Live {currentTabMeta.label} &rarr;
           </Link>
@@ -337,10 +337,10 @@ export default function AviationAdminManagerPage() {
             {/* Dynamic Form */}
             <form
               onSubmit={handleSave}
-              className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-5"
+              className="mt-5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-white/10 dark:bg-[#090D16]"
             >
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-sm font-extrabold text-slate-900">
+                <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   {editingId ? `Edit ${currentTabMeta.label}` : `Add New ${currentTabMeta.label}`}
                 </h2>
                 {editingId && (
@@ -357,41 +357,41 @@ export default function AviationAdminManagerPage() {
               {activeTab === 'articles' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Article Title *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Article Title *</label>
                     <input type="text" required value={String(formState.title || '')} onChange={(e) => setField('title', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Category *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Category *</label>
                     <input type="text" required placeholder="e.g. Airport Guides, Flight Reviews, Miles & Points" value={String(formState.category || '')} onChange={(e) => setField('category', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">URL Slug (auto-generated if blank)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">URL Slug (auto-generated if blank)</label>
                     <input type="text" placeholder="my-article-slug" value={String(formState.slug || '')} onChange={(e) => setField('slug', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700">Author</label>
+                      <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Author</label>
                       <input type="text" value={String(formState.authorName || '')} onChange={(e) => setField('authorName', e.target.value)} className={INPUT_CLASS} />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700">Read Time (min)</label>
+                      <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Read Time (min)</label>
                       <input type="number" min={1} value={Number(formState.readTimeMinutes || 4)} onChange={(e) => setField('readTimeMinutes', e.target.value)} className={INPUT_CLASS} />
                     </div>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700">Short Summary</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Short Summary</label>
                     <input type="text" value={String(formState.summary || '')} onChange={(e) => setField('summary', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700">Article Content * (Use blank lines for paragraphs and ## for section headings)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Article Content * (Use blank lines for paragraphs and ## for section headings)</label>
                     <textarea rows={7} required value={String(formState.content || '')} onChange={(e) => setField('content', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Cover Image URL (HTTPS optional)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Cover Image URL (HTTPS optional)</label>
                     <input type="url" value={String(formState.coverImageUrl || '')} onChange={(e) => setField('coverImageUrl', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Tags (comma-separated)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Tags (comma-separated)</label>
                     <input type="text" placeholder="Lounge Access, Air India, Aviation" value={String(formState.tags || '')} onChange={(e) => setField('tags', e.target.value)} className={INPUT_CLASS} />
                   </div>
                 </div>
@@ -400,15 +400,15 @@ export default function AviationAdminManagerPage() {
               {activeTab === 'aircrafts' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Aircraft Model Name *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Aircraft Model Name *</label>
                     <input type="text" required placeholder="e.g. Airbus A350-900" value={String(formState.modelName || '')} onChange={(e) => setField('modelName', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Manufacturer *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Manufacturer *</label>
                     <input type="text" required placeholder="Airbus, Boeing, ATR, Embraer" value={String(formState.manufacturer || '')} onChange={(e) => setField('manufacturer', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Body Type *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Body Type *</label>
                     <select value={String(formState.bodyType || 'Wide-body')} onChange={(e) => setField('bodyType', e.target.value)} className={INPUT_CLASS}>
                       <option value="Wide-body">Wide-body</option>
                       <option value="Narrow-body">Narrow-body</option>
@@ -417,35 +417,35 @@ export default function AviationAdminManagerPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Typical Seat Capacity</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Typical Seat Capacity</label>
                     <input type="text" placeholder="e.g. 300 – 350 seats" value={String(formState.typicalSeats || '')} onChange={(e) => setField('typicalSeats', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Max Range (km)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Max Range (km)</label>
                     <input type="number" placeholder="e.g. 15000" value={String(formState.rangeKm ?? '')} onChange={(e) => setField('rangeKm', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Cruise Speed</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Cruise Speed</label>
                     <input type="text" placeholder="e.g. Mach 0.85 (903 km/h)" value={String(formState.cruiseSpeed || '')} onChange={(e) => setField('cruiseSpeed', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700">Cabin &amp; Passenger Highlights</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Cabin &amp; Passenger Highlights</label>
                     <input type="text" value={String(formState.cabinHighlights || '')} onChange={(e) => setField('cabinHighlights', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Operating Airlines (comma-separated)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Operating Airlines (comma-separated)</label>
                     <input type="text" placeholder="Air India, Singapore Airlines, Qatar Airways" value={String(formState.notableOperators || '')} onChange={(e) => setField('notableOperators', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Operating Countries (comma-separated)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Operating Countries (comma-separated)</label>
                     <input type="text" placeholder="India, Singapore, United States, United Kingdom" value={String(formState.operatingCountries || '')} onChange={(e) => setField('operatingCountries', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Image URL (HTTPS optional)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Image URL (HTTPS optional)</label>
                     <input type="url" value={String(formState.imageUrl || '')} onChange={(e) => setField('imageUrl', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Photo Credit / License</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Photo Credit / License</label>
                     <input type="text" placeholder="e.g. Wikimedia Commons (CC BY-SA 4.0)" value={String(formState.imageCredit || '')} onChange={(e) => setField('imageCredit', e.target.value)} className={INPUT_CLASS} />
                   </div>
                 </div>
@@ -454,45 +454,45 @@ export default function AviationAdminManagerPage() {
               {activeTab === 'lounges' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Lounge Name *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Lounge Name *</label>
                     <input type="text" required placeholder="e.g. The Lounge (International)" value={String(formState.loungeName || '')} onChange={(e) => setField('loungeName', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700">IATA Code *</label>
+                      <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">IATA Code *</label>
                       <input type="text" required maxLength={4} placeholder="AMD" value={String(formState.airportCode || '')} onChange={(e) => setField('airportCode', e.target.value.toUpperCase())} className={`${INPUT_CLASS} font-mono uppercase`} />
                     </div>
                     <div className="col-span-2">
-                      <label className="block text-xs font-bold text-slate-700">Airport Name *</label>
+                      <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Airport Name *</label>
                       <input type="text" required placeholder="Sardar Vallabhbhai Patel Intl" value={String(formState.airportName || '')} onChange={(e) => setField('airportName', e.target.value)} className={INPUT_CLASS} />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">City *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">City *</label>
                     <input type="text" required placeholder="Ahmedabad" value={String(formState.city || '')} onChange={(e) => setField('city', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Country *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Country *</label>
                     <input type="text" required placeholder="India" value={String(formState.country || '')} onChange={(e) => setField('country', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Terminal / Concourse</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Terminal / Concourse</label>
                     <input type="text" placeholder="Terminal 2 (International Departures)" value={String(formState.terminal || '')} onChange={(e) => setField('terminal', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Operating Hours</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Operating Hours</label>
                     <input type="text" placeholder="24 Hours" value={String(formState.operatingHours || '')} onChange={(e) => setField('operatingHours', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Access Networks (comma-separated)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Access Networks (comma-separated)</label>
                     <input type="text" placeholder="Priority Pass, DreamFolks, Visa Infinite" value={String(formState.accessNetworks || '')} onChange={(e) => setField('accessNetworks', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Amenities (comma-separated)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Amenities (comma-separated)</label>
                     <input type="text" placeholder="Hot Buffet, Showers, Wi-Fi" value={String(formState.amenities || '')} onChange={(e) => setField('amenities', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700">Eligible Cards &amp; Entry Note</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Eligible Cards &amp; Entry Note</label>
                     <input type="text" value={String(formState.eligibleCardsNote || '')} onChange={(e) => setField('eligibleCardsNote', e.target.value)} className={INPUT_CLASS} />
                   </div>
                 </div>
@@ -501,29 +501,29 @@ export default function AviationAdminManagerPage() {
               {activeTab === 'airlines' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Airline Name *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Airline Name *</label>
                     <input type="text" required placeholder="e.g. Air India" value={String(formState.name || '')} onChange={(e) => setField('name', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700">IATA Code</label>
+                      <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">IATA Code</label>
                       <input type="text" maxLength={3} placeholder="AI" value={String(formState.iataCode || '')} onChange={(e) => setField('iataCode', e.target.value.toUpperCase())} className={`${INPUT_CLASS} font-mono uppercase`} />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700">ICAO Code</label>
+                      <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">ICAO Code</label>
                       <input type="text" maxLength={4} placeholder="AIC" value={String(formState.icaoCode || '')} onChange={(e) => setField('icaoCode', e.target.value.toUpperCase())} className={`${INPUT_CLASS} font-mono uppercase`} />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Country *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Country *</label>
                     <input type="text" required placeholder="India" value={String(formState.country || '')} onChange={(e) => setField('country', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Region</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Region</label>
                     <input type="text" placeholder="South Asia, Southeast Asia, Middle East, Europe" value={String(formState.region || '')} onChange={(e) => setField('region', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Carrier Type</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Carrier Type</label>
                     <select value={String(formState.airlineType || 'Full-Service')} onChange={(e) => setField('airlineType', e.target.value)} className={INPUT_CLASS}>
                       <option value="Full-Service">Full-Service</option>
                       <option value="Low-Cost">Low-Cost</option>
@@ -532,7 +532,7 @@ export default function AviationAdminManagerPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Alliance</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Alliance</label>
                     <select value={String(formState.alliance || 'Independent')} onChange={(e) => setField('alliance', e.target.value)} className={INPUT_CLASS}>
                       <option value="Independent">Independent</option>
                       <option value="Star Alliance">Star Alliance</option>
@@ -541,23 +541,23 @@ export default function AviationAdminManagerPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Hub Airports (comma-separated IATA)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Hub Airports (comma-separated IATA)</label>
                     <input type="text" placeholder="DEL, BOM, BLR" value={String(formState.hubAirports || '')} onChange={(e) => setField('hubAirports', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Frequent Flyer Program</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Frequent Flyer Program</label>
                     <input type="text" placeholder="Maharaja Club" value={String(formState.loyaltyProgram || '')} onChange={(e) => setField('loyaltyProgram', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Official / Affiliate URL (HTTPS)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Official / Affiliate URL (HTTPS)</label>
                     <input type="url" placeholder="https://www.airindia.com" value={String(formState.websiteUrl || '')} onChange={(e) => setField('websiteUrl', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Brand Logo URL (HTTPS optional)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Brand Logo URL (HTTPS optional)</label>
                     <input type="url" placeholder="https://..." value={String(formState.logoUrl || '')} onChange={(e) => setField('logoUrl', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700">Fleet &amp; Route Notes</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Fleet &amp; Route Notes</label>
                     <input type="text" value={String(formState.notes || '')} onChange={(e) => setField('notes', e.target.value)} className={INPUT_CLASS} />
                   </div>
                 </div>
@@ -566,58 +566,58 @@ export default function AviationAdminManagerPage() {
               {activeTab === 'credit_cards' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Credit Card Name *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Credit Card Name *</label>
                     <input type="text" required placeholder="e.g. Axis Atlas Credit Card" value={String(formState.cardName || '')} onChange={(e) => setField('cardName', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Issuer Bank *</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Issuer Bank *</label>
                     <input type="text" required placeholder="e.g. Axis Bank, HDFC Bank, SBI Card" value={String(formState.issuerBank || '')} onChange={(e) => setField('issuerBank', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Country</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Country</label>
                     <input type="text" value={String(formState.country || 'India')} onChange={(e) => setField('country', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Card Network</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Card Network</label>
                     <input type="text" placeholder="Visa Infinite, Mastercard World, RuPay Select" value={String(formState.cardNetwork || '')} onChange={(e) => setField('cardNetwork', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Airline / Transfer Partners</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Airline / Transfer Partners</label>
                     <input type="text" placeholder="Air India, KrisFlyer, Qatar Avios" value={String(formState.airlinePartner || '')} onChange={(e) => setField('airlinePartner', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Annual Fee</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Annual Fee</label>
                     <input type="text" placeholder="₹5,000 + GST or ₹0 (Lifetime Free)" value={String(formState.annualFee || '')} onChange={(e) => setField('annualFee', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Flight / Travel Reward Rate</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Flight / Travel Reward Rate</label>
                     <input type="text" placeholder="5 EDGE Miles/₹100 on direct airlines" value={String(formState.rewardRate || '')} onChange={(e) => setField('rewardRate', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Lounge Access Benefit</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Lounge Access Benefit</label>
                     <input type="text" placeholder="12 Domestic + 6 International Priority Pass/yr" value={String(formState.loungeBenefit || '')} onChange={(e) => setField('loungeBenefit', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Forex Markup</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Forex Markup</label>
                     <input type="text" placeholder="0% (Zero Forex) or 1.99%" value={String(formState.forexMarkup || '')} onChange={(e) => setField('forexMarkup', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">Badge Text (optional)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Badge Text (optional)</label>
                     <input type="text" placeholder="Best Airline Transfer" value={String(formState.badgeText || '')} onChange={(e) => setField('badgeText', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700">Key Highlights (comma-separated)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Key Highlights (comma-separated)</label>
                     <input type="text" placeholder="1:2 miles transfer, Guest lounge visits included" value={String(formState.highlights || '')} onChange={(e) => setField('highlights', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700">Apply / Affiliate Link URL (HTTPS optional)</label>
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Apply / Affiliate Link URL (HTTPS optional)</label>
                     <input type="url" placeholder="https://..." value={String(formState.applyUrl || '')} onChange={(e) => setField('applyUrl', e.target.value)} className={INPUT_CLASS} />
                   </div>
                 </div>
               )}
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
+                <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#334155] dark:text-slate-300">
                   {activeTab === 'articles' ? (
                     <>
                       <label className="flex cursor-pointer items-center gap-2">

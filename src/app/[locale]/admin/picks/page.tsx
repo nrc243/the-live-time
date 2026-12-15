@@ -12,7 +12,7 @@ import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 import { AdminSubHeader } from '@/components/AdminSubHeader';
 
 const INPUT_CLASS =
-  'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20';
+  'mt-1 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] placeholder:text-slate-400 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20';
 
 
 export default function AffiliatePicksAdminPage() {
@@ -270,13 +270,13 @@ export default function AffiliatePicksAdminPage() {
       <div className="mx-auto max-w-6xl">
         <AdminSubHeader locale={locale} currentSection="picks" publicHref={'/' + locale + '/affiliate-picks'} />
       </div>
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A] shadow-xs dark:border-white/10 dark:bg-[#111827] dark:text-[#F8FAFC]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900">
+            <h1 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               Affiliate Picks Manager
             </h1>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
               Add, edit, activate, or remove curated affiliate products shown on
               the public Affiliate Picks page.
             </p>
@@ -285,7 +285,7 @@ export default function AffiliatePicksAdminPage() {
             <Link
               href={`/${locale}/picks`}
               target="_blank"
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+              className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]"
             >
               View Live Page &rarr;
             </Link>
@@ -295,7 +295,7 @@ export default function AffiliatePicksAdminPage() {
                 onClick={() => {
                   setUnlocked(false);
                 }}
-                className="rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200"
+                className="rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-[#334155] hover:bg-slate-200 dark:bg-[#1E293B] dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 Lock
               </button>
@@ -330,10 +330,10 @@ export default function AffiliatePicksAdminPage() {
             {/* Add / Edit Form */}
             <form
               onSubmit={handleSubmit}
-              className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/60 p-5"
+              className="mt-6 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-white/10 dark:bg-[#090D16]"
             >
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-sm font-extrabold text-slate-900">
+                <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   {editingId ? 'Edit Affiliate Pick' : 'Add New Affiliate Pick'}
                 </h2>
                 {editingId && (
@@ -349,7 +349,7 @@ export default function AffiliatePicksAdminPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Item Title *
                   </label>
                   <input
@@ -363,7 +363,7 @@ export default function AffiliatePicksAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Category *
                   </label>
                   <select
@@ -382,7 +382,7 @@ export default function AffiliatePicksAdminPage() {
 
                 {categoryPreset === '__custom__' && (
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Custom Category Name *
                     </label>
                     <input
@@ -397,7 +397,7 @@ export default function AffiliatePicksAdminPage() {
                 )}
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Merchant / Partner Name *
                   </label>
                   <input
@@ -411,7 +411,7 @@ export default function AffiliatePicksAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Affiliate Destination URL (HTTPS) *
                   </label>
                   <input
@@ -425,7 +425,7 @@ export default function AffiliatePicksAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Display Price Label (shown on card)
                   </label>
                   <input
@@ -439,7 +439,7 @@ export default function AffiliatePicksAdminPage() {
 
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-2">
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Numeric Price (for sorting)
                     </label>
                     <input
@@ -453,7 +453,7 @@ export default function AffiliatePicksAdminPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Currency
                     </label>
                     <select
@@ -472,7 +472,7 @@ export default function AffiliatePicksAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Highlight Badge (optional)
                   </label>
                   <input
@@ -485,7 +485,7 @@ export default function AffiliatePicksAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Coupon / Referral Code (optional)
                   </label>
                   <input
@@ -498,7 +498,7 @@ export default function AffiliatePicksAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Image URL (optional, R2 / CDN HTTPS link)
                   </label>
                   <input
@@ -512,7 +512,7 @@ export default function AffiliatePicksAdminPage() {
 
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-2">
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Search Tags (comma-separated)
                     </label>
                     <input
@@ -524,7 +524,7 @@ export default function AffiliatePicksAdminPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700">
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                       Sort Order
                     </label>
                     <input
@@ -537,7 +537,7 @@ export default function AffiliatePicksAdminPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Short Description / Why We Recommend It
                   </label>
                   <textarea
@@ -551,7 +551,7 @@ export default function AffiliatePicksAdminPage() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-5 text-xs font-bold text-slate-700">
+                <div className="flex flex-wrap items-center gap-5 text-xs font-bold text-[#334155] dark:text-slate-300">
                   <label className="flex cursor-pointer items-center gap-2">
                     <input
                       type="checkbox"
@@ -602,7 +602,7 @@ export default function AffiliatePicksAdminPage() {
             {/* Existing Picks Management List */}
             <div className="mt-8">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-sm font-extrabold text-slate-900">
+                <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   Manage Affiliate Links ({activeCount} active / {picks.length}{' '}
                   total)
                 </h2>
