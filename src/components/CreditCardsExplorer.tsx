@@ -408,7 +408,7 @@ export function CreditCardsExplorer({
 
         {/* Expandable Annual Spend Break-Even Simulator Drawer */}
         {showSimulator && (
-          <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50/70 p-3.5">
+          <div className="mt-3 rounded-xl border border-orange-200 dark:border-orange-500/30 bg-orange-50/70 dark:bg-orange-950/45 p-3.5">
             <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
               <div>
                 <div className="text-xs font-extrabold text-slate-900 dark:text-[#F8FAFC] sm:text-sm">
@@ -465,7 +465,7 @@ export function CreditCardsExplorer({
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                   onlyProfitable
                     ? 'bg-orange-600 text-white'
-                    : 'bg-white dark:bg-[#1E293B] text-orange-900 ring-1 ring-inset ring-orange-200 hover:bg-orange-100'
+                    : 'bg-white dark:bg-[#1E293B] text-orange-900 dark:text-orange-200 ring-1 ring-inset ring-orange-200 hover:bg-orange-100'
                 }`}
               >
                 <TrendingUp className="h-3.5 w-3.5" />
@@ -637,7 +637,7 @@ export function CreditCardsExplorer({
 
                     <div className="flex items-center gap-1.5">
                       <span className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-[#60A5FA] dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300" title="Detail views"><span>{detailClicks[`card:${card.id}`] ?? 0}</span><Eye className="h-3 w-3" /></span>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-extrabold text-amber-800 dark:text-amber-200 dark:bg-amber-950/60 dark:text-amber-300">
                         <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
                         <span>{card.rating.toFixed(1)}</span>
                       </span>
@@ -652,7 +652,7 @@ export function CreditCardsExplorer({
                   >
                     <CreditCardVisual card={card} />
 
-                    <h3 className="mt-3 text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] group-hover:text-indigo-700 sm:text-lg">
+                    <h3 className="mt-3 text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] group-hover:text-indigo-700 dark:text-indigo-300 sm:text-lg">
                       {card.name}
                     </h3>
                     <p className="text-xs font-semibold text-slate-500 dark:text-slate-300">
@@ -662,20 +662,20 @@ export function CreditCardsExplorer({
                   </Link>
 
                   {/* Prominent "Best used for" Caption */}
-                  <div className="mt-2.5 rounded-xl border border-indigo-100 bg-indigo-50/70 p-2.5 text-xs">
-                    <div className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">
+                  <div className="mt-2.5 rounded-xl border border-indigo-100 dark:border-indigo-500/25 bg-indigo-50/70 dark:bg-indigo-950/45 dark:bg-indigo-950/45 p-2.5 text-xs">
+                    <div className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
                       <Sparkles className="h-3 w-3" />
                       <span>Best used for</span>
                     </div>
                     <p className="mt-0.5 line-clamp-2 font-semibold leading-relaxed text-slate-800 dark:text-[#F8FAFC]">
-                      {card.bestUsedFor}
+                      {(card.bestUsedFor || '').replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&#39;/gi, "'")}
                     </p>
                   </div>
 
                   {/* Break-Even Spend Box (Without Milestone) vs Official Waiver */}
-                  <div className="mt-2.5 rounded-xl border border-orange-200 bg-orange-50/70 p-2.5 text-xs">
+                  <div className="mt-2.5 rounded-xl border border-orange-200 dark:border-orange-500/30 bg-orange-50/70 dark:bg-orange-950/45 p-2.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-extrabold text-orange-900">
+                      <span className="font-extrabold text-orange-900 dark:text-orange-200">
                         Break-Even Spend (No Milestone)
                       </span>
                       <span className="rounded bg-orange-600 px-2 py-0.5 text-[11px] font-black text-white tabular-nums">
@@ -683,7 +683,7 @@ export function CreditCardsExplorer({
                       </span>
                     </div>
 
-                    <div className="mt-1.5 grid grid-cols-2 gap-2 border-t border-orange-200/70 pt-1.5 text-[11px]">
+                    <div className="mt-1.5 grid grid-cols-2 gap-2 border-t border-orange-200/70 dark:border-orange-500/25 pt-1.5 text-[11px]">
                       <div>
                         <span className="text-slate-500">Annual Fee:</span>{' '}
                         <strong className="text-slate-900">
@@ -705,7 +705,7 @@ export function CreditCardsExplorer({
                     </div>
 
                     {showSimulator && (
-                      <div className="mt-1.5 border-t border-orange-200/70 pt-1.5 text-[11px]">
+                      <div className="mt-1.5 border-t border-orange-200/70 dark:border-orange-500/25 pt-1.5 text-[11px]">
                         {card.isLifetimeFree ? (
                           <span className="font-bold text-emerald-700">
                             ✓ ₹0 Fee • ~+{formatInr(annualRewardValue)}/yr base
@@ -742,7 +742,7 @@ export function CreditCardsExplorer({
                       {card.complimentaryBenefits.map((perk) => (
                         <span
                           key={perk}
-                          className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800"
+                          className="inline-flex items-center gap-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-200"
                         >
                           <CheckCircle2 className="h-3 w-3 text-emerald-600" />
                           <span>{perk}</span>
@@ -754,9 +754,9 @@ export function CreditCardsExplorer({
 
                 {/* Conditional Coupon Code (hidden when empty or not applicable) */}
                 {Boolean(card.couponCode && card.couponCode.trim()) && (
-                  <div className="mt-2.5 flex items-center justify-between rounded-lg border border-dashed border-amber-300 bg-amber-50/80 px-2.5 py-1.5 text-[11px]">
-                    <span className="font-semibold text-amber-800">Promo Code</span>
-                    <code className="font-mono font-bold text-amber-950">{card.couponCode?.trim()}</code>
+                  <div className="mt-2.5 flex items-center justify-between rounded-lg border border-dashed border-amber-300 dark:border-amber-500/35 bg-amber-50/80 dark:bg-amber-950/50 dark:bg-amber-950/50 px-2.5 py-1.5 text-[11px]">
+                    <span className="font-semibold text-amber-800 dark:text-amber-200">Promo Code</span>
+                    <code className="font-mono font-bold text-amber-950 dark:text-amber-100">{card.couponCode?.trim()}</code>
                   </div>
                 )}
 

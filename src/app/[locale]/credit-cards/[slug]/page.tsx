@@ -103,7 +103,7 @@ export default async function CreditCardDetailPage({
   );
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
+    <main className="min-h-screen bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] dark:text-slate-100">
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -140,7 +140,7 @@ export default async function CreditCardDetailPage({
                     Lifetime Free (₹0)
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 dark:bg-amber-950/70 px-2.5 py-0.5 font-extrabold text-amber-800 dark:text-amber-200">
+                <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 dark:bg-amber-950/50 dark:bg-amber-950/70 px-2.5 py-0.5 font-extrabold text-amber-800 dark:text-amber-200">
                   <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
                   <span>{card.rating.toFixed(1)} / 5</span>
                 </span>
@@ -156,7 +156,7 @@ export default async function CreditCardDetailPage({
               </div>
 
               {/* Best Used For Banner */}
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 text-xs sm:text-sm">
+              <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 dark:bg-indigo-950/45 p-3.5 text-xs sm:text-sm">
                 <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Best used for</span>
@@ -198,12 +198,12 @@ export default async function CreditCardDetailPage({
               </dd>
             </div>
 
-            <div className="rounded-xl bg-orange-50 dark:bg-orange-950/70/80 p-3.5 ring-1 ring-inset ring-orange-200">
+            <div className="rounded-xl bg-orange-50 dark:bg-orange-950/50 dark:bg-orange-950/70/80 p-3.5 ring-1 ring-inset ring-orange-200">
               <dt className="flex items-center gap-1 text-xs font-bold text-orange-800 dark:text-orange-200">
                 <Target className="h-3.5 w-3.5 text-orange-600" />
                 <span>Break-Even Spend</span>
               </dt>
-              <dd className="mt-1 text-sm font-black text-orange-900">
+              <dd className="mt-1 text-sm font-black text-orange-900 dark:text-orange-200">
                 {card.isLifetimeFree
                   ? '₹0 (No Fee)'
                   : `₹${card.feeOffsetSpend.toLocaleString('en-IN')}`}
@@ -233,7 +233,7 @@ export default async function CreditCardDetailPage({
         </section>
 
         {/* USP Breakdown: How to Offset Annual Fee Without Milestone */}
-        <section className="rounded-2xl border border-orange-200 bg-orange-50 dark:bg-orange-950/70/70 p-6 shadow-xs sm:p-7">
+        <section className="rounded-2xl border border-orange-200 dark:border-orange-500/30 bg-orange-50 dark:bg-orange-950/50 dark:bg-orange-950/70/70 p-6 shadow-xs sm:p-7">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-600 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
             <Percent className="h-3.5 w-3.5" />
             <span>Smart Fee-Recovery Math &bull; Without Milestone</span>
@@ -255,7 +255,7 @@ export default async function CreditCardDetailPage({
                 Reward Point Redemption Strategy
               </h2>
             </div>
-            <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
+            <span className="rounded-full bg-indigo-50 dark:bg-indigo-950/50 px-3 py-1 text-xs font-bold text-indigo-700">
               Unit: {card.rewardUnitName}
             </span>
           </div>
@@ -322,7 +322,7 @@ export default async function CreditCardDetailPage({
                         </td>
                         <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{tp.type}</td>
                         <td className="px-4 py-3">
-                          <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2.5 py-1 font-mono text-xs font-black text-indigo-800">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 dark:bg-indigo-950/50 px-2.5 py-1 font-mono text-xs font-black text-indigo-800">
                             <ArrowLeftRight className="h-3 w-3" />
                             <span>{tp.ratio}</span>
                           </span>
@@ -362,7 +362,7 @@ export default async function CreditCardDetailPage({
               {card.complimentaryDetails.map((perk, idx) => (
                 <div
                   key={`$<LinkedLoyaltyText locale={locale} text={perk.title} />-${idx}`}
-                  className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-4"
+                  className="rounded-xl border border-emerald-200/80 dark:border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-950/35 p-4"
                 >
                   <span className="rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
                     {perk.type}
@@ -398,8 +398,8 @@ export default async function CreditCardDetailPage({
             </ul>
           </section>
 
-          <section className="rounded-2xl border border-amber-200 bg-amber-50 dark:bg-amber-950/70/60 p-6 shadow-xs md:col-span-5">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-900 dark:text-amber-100">
+          <section className="rounded-2xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-950/50 dark:bg-amber-950/70/60 p-6 shadow-xs md:col-span-5">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 dark:bg-amber-900/60 px-2.5 py-0.5 text-xs font-extrabold text-amber-900 dark:text-amber-200 dark:text-amber-100">
               <AlertTriangle className="h-3.5 w-3.5" />
               <span>Important Exclusions & Caps</span>
             </div>
