@@ -1,3 +1,5 @@
+import LinkedCreditCardText from '@/components/LinkedCreditCardText';
+import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, CreditCard, Landmark, Plane, Sparkles } from 'lucide-react';
@@ -285,6 +287,8 @@ export default async function AirlinesLoyaltyPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const allCards = await getPublicCreditCards();
+  const cardSlugs = allCards.map((c) => ({ name: c.name, slug: c.slug }));
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
@@ -395,13 +399,13 @@ export default async function AirlinesLoyaltyPage({
                       className="rounded-lg border border-slate-200 bg-white p-3"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-slate-900">{opt.issuerAndCard}</span>
+                        <span className="text-xs font-bold text-slate-900"><LinkedCreditCardText text={opt.issuerAndCard} cards={cardSlugs} locale={locale} /></span>
                         <span className="shrink-0 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-extrabold text-emerald-700 border border-emerald-200">
                           {opt.ratio}
                         </span>
                       </div>
                       {opt.note && (
-                        <p className="mt-1 text-[11px] leading-snug text-slate-600">{opt.note}</p>
+                        <p className="mt-1 text-[11px] leading-snug text-slate-600"><LinkedCreditCardText text={opt.note} cards={cardSlugs} locale={locale} /></p>
                       )}
                     </div>
                   ))}
