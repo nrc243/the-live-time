@@ -126,6 +126,8 @@ export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
     affiliateUrl: r.affiliate_url ? String(r.affiliate_url) : null,
     clickCount: Number(r.click_count || 0),
     isFeatured: Boolean(r.is_featured),
+    isHeroFeatured: Boolean(r.is_hero_featured),
+    heroBadge: r.hero_badge ? String(r.hero_badge) : null,
     isActive: r.is_active !== false,
     sortOrder: Number(r.sort_order || 0),
     lastVerifiedAt: String(

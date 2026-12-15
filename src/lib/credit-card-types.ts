@@ -58,6 +58,8 @@ export interface CreditCardItem {
   itemType?: 'card' | 'attraction';
   clickCount: number;
   isFeatured: boolean;
+  isHeroFeatured?: boolean;
+  heroBadge?: string | null;
   isActive: boolean;
   sortOrder: number;
   lastVerifiedAt: string;

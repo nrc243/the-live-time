@@ -66,7 +66,7 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-900 dark:text-white dark:bg-[#0b1120] dark:text-slate-100">
+    <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC]">
       <Suspense fallback={<EditorialHomeSkeleton />}>
         <EditorialHomeContent locale={locale} />
       </Suspense>
