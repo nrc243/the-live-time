@@ -53,7 +53,7 @@ export function PointsEstimator() {
       id="points-tool"
       className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
     >
-      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left Explanation */}
           <div className="flex flex-col justify-between bg-slate-900 p-8 text-white lg:col-span-5 lg:p-10">
@@ -87,7 +87,7 @@ export function PointsEstimator() {
           <div className="p-8 lg:col-span-7 lg:p-10">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
                   1. Select Card / Bank Program
                 </label>
                 <select
@@ -96,7 +96,7 @@ export function PointsEstimator() {
                     setSelectedProgramId(e.target.value);
                     setPartnerIndex(0);
                   }}
-                  className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 shadow-xs focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+                  className="mt-2 w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-[#F8FAFC] shadow-xs focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
                 >
                   {PROGRAMS.map((program) => (
                     <option key={program.id} value={program.id}>
@@ -107,13 +107,13 @@ export function PointsEstimator() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
                   2. Transfer Partner
                 </label>
                 <select
                   value={partnerIndex}
                   onChange={(e) => setPartnerIndex(Number(e.target.value))}
-                  className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 shadow-xs focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
+                  className="mt-2 w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-[#F8FAFC] shadow-xs focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
                 >
                   {activeProgram.partners.map((partner, idx) => (
                     <option key={partner.name} value={idx}>
@@ -127,7 +127,7 @@ export function PointsEstimator() {
             {/* Points Slider & Numeric Input */}
             <div className="mt-6">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
                   3. Reward Points Balance
                 </label>
                 <input
@@ -139,7 +139,7 @@ export function PointsEstimator() {
                   onChange={(e) =>
                     setPoints(Math.max(0, Number(e.target.value) || 0))
                   }
-                  className="w-32 rounded-lg border border-slate-300 px-3 py-1 text-right font-mono text-sm font-bold text-slate-900"
+                  className="w-32 rounded-lg border border-slate-300 dark:border-white/15 px-3 py-1 text-right font-mono text-sm font-bold text-slate-900 dark:text-[#F8FAFC]"
                 />
               </div>
               <input
@@ -154,18 +154,18 @@ export function PointsEstimator() {
             </div>
 
             {/* Live Calculation Output */}
-            <div className="mt-7 grid grid-cols-1 gap-4 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200/80 sm:grid-cols-3">
+            <div className="mt-7 grid grid-cols-1 gap-4 rounded-2xl bg-slate-50 dark:bg-[#090D16] p-5 ring-1 ring-slate-200/80 sm:grid-cols-3">
               <div>
-                <span className="text-xs font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                   Transfer Ratio
                 </span>
-                <p className="mt-1 flex items-center gap-1.5 font-mono text-lg font-bold text-slate-900">
+                <p className="mt-1 flex items-center gap-1.5 font-mono text-lg font-bold text-slate-900 dark:text-[#F8FAFC]">
                   <ArrowRightLeft className="h-4 w-4 text-indigo-600" />
                   1 : {activePartner.ratio}
                 </p>
               </div>
               <div>
-                <span className="text-xs font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                   Partner Miles / Points
                 </span>
                 <p className="mt-1 font-mono text-xl font-bold text-indigo-600">
@@ -173,7 +173,7 @@ export function PointsEstimator() {
                 </p>
               </div>
               <div>
-                <span className="text-xs font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                   Est. Redemption Value
                 </span>
                 <p className="mt-1 font-mono text-xl font-bold text-emerald-600">

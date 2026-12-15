@@ -17,7 +17,7 @@ export function AdminNavBar({ locale }: { locale: string }) {
   ];
 
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-900 px-4 py-3 text-white shadow-xs">
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-900 px-4 py-3 text-white shadow-xs">
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="mr-2 rounded-md bg-orange-500 px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-white">
           Backend
@@ -33,7 +33,7 @@ export function AdminNavBar({ locale }: { locale: string }) {
               href={item.href}
               className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                 isActive
-                  ? 'bg-white text-slate-900 shadow-2xs'
+                  ? 'bg-white text-slate-900 dark:text-[#F8FAFC] shadow-2xs'
                   : 'text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >

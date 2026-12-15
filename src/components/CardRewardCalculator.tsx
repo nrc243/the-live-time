@@ -67,7 +67,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
           <span>Interactive Spend-to-Reward Calculator</span>
         </div>
 
-        <span className="rounded-lg bg-white px-3 py-1 text-xs font-bold text-slate-800 dark:text-slate-100 ring-1 ring-inset ring-slate-200">
+        <span className="rounded-lg bg-white dark:bg-[#111827] px-3 py-1 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] dark:text-slate-100 ring-1 ring-inset ring-slate-200">
           Est. Redemption Value:{' '}
           <strong className="text-emerald-700">
             {formatInr(calculation.estimatedValueInr)}
@@ -77,7 +77,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
         </span>
       </div>
 
-      <h2 className="mt-3 text-xl font-extrabold text-slate-900 sm:text-2xl">
+      <h2 className="mt-3 text-xl font-extrabold text-slate-900 dark:text-[#F8FAFC] sm:text-2xl">
         How much do you need to spend to earn{' '}
         <span className="text-indigo-700">
           {targetRewards.toLocaleString('en-IN')} {card.rewardUnitName}
@@ -86,11 +86,11 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
       </h2>
 
       {/* Slider + Presets */}
-      <div className="mt-4 rounded-xl border border-slate-200/90 bg-white p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600">
+      <div className="mt-4 rounded-xl border border-slate-200/90 bg-white dark:bg-[#111827] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-[#94A3B8]">
           <span>
             Target {card.rewardUnitName}:{' '}
-            <strong className="text-base text-slate-900">
+            <strong className="text-base text-slate-900 dark:text-[#F8FAFC]">
               {targetRewards.toLocaleString('en-IN')}
             </strong>
           </span>
@@ -127,15 +127,15 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
       {/* 3 Ways Breakdown: Regular Spend, Accelerated Spend & Fast-Track */}
       <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* 1. Regular Spend */}
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-2xs">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
             <Gauge className="h-4 w-4 text-slate-700 dark:text-slate-200" />
             <span>1. Regular Everyday Spend</span>
           </div>
-          <div className="mt-2 text-2xl font-black text-slate-900 tabular-nums">
+          <div className="mt-2 text-2xl font-black text-slate-900 dark:text-[#F8FAFC] tabular-nums">
             {formatInr(calculation.regularSpend)}
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+          <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
             Based on standard earn rate: <strong>{baseLabelText}</strong>
           </p>
         </div>
@@ -167,7 +167,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
             {card.fastTrackWays.map((tip) => (
               <li
                 key={tip}
-                className="flex items-start gap-2 text-xs leading-relaxed text-slate-800 dark:text-slate-100"
+                className="flex items-start gap-2 text-xs leading-relaxed text-slate-800 dark:text-[#F8FAFC] dark:text-slate-100"
               >
                 <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-500" />
                 <span>{tip}</span>

@@ -252,7 +252,7 @@ export function CreditCardsExplorer({
   return (
     <div className="space-y-4">
       {/* Compact Single-Bar Controls so Credit Cards appear immediately above the fold */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:p-3.5">
+      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-3 shadow-xs sm:p-3.5">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-12">
           {/* Search */}
           <div className="relative lg:col-span-4">
@@ -262,7 +262,7 @@ export function CreditCardsExplorer({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search card, bank, school fee, golf..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2 pr-3 pl-9 text-xs font-medium text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -275,7 +275,7 @@ export function CreditCardsExplorer({
               id="card-requirement-select"
               value={selectedUseCase}
               onChange={(e) => setSelectedUseCase(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-3 py-2 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
             >
               <option value="all">Spend Need: All Categories</option>
               {REQUIREMENT_USE_CASES.map((uc) => (
@@ -295,7 +295,7 @@ export function CreditCardsExplorer({
               id="card-perk-select"
               value={selectedPerk}
               onChange={(e) => setSelectedPerk(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-3 py-2 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
             >
               <option value="all">Complimentary Perk: Any</option>
               {COMPLIMENTARY_PERKS.map((perk) => (
@@ -323,7 +323,7 @@ export function CreditCardsExplorer({
                     | 'rating'
                 )
               }
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-3 py-2 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-indigo-600 focus:bg-white focus:outline-none sm:text-sm"
             >
               <option value="featured">Sort: Featured</option>
               <option value="lowestOffset">Lowest Break-Even</option>
@@ -359,7 +359,7 @@ export function CreditCardsExplorer({
             className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 font-bold transition ${
               onlyLtf
                 ? 'bg-emerald-600 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
             }`}
           >
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -372,7 +372,7 @@ export function CreditCardsExplorer({
             className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 font-bold transition ${
               onlyZeroForex
                 ? 'bg-blue-600 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
             }`}
           >
             <Globe className="h-3.5 w-3.5" />
@@ -385,7 +385,7 @@ export function CreditCardsExplorer({
             className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 font-bold transition ${
               showMoreFilters || selectedBank !== 'all' || onlyProfitable
                 ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -411,16 +411,16 @@ export function CreditCardsExplorer({
           <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50/70 p-3.5">
             <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
               <div>
-                <div className="text-xs font-extrabold text-slate-900 sm:text-sm">
+                <div className="text-xs font-extrabold text-slate-900 dark:text-[#F8FAFC] sm:text-sm">
                   Your Annual Card Spend:{' '}
                   <span className="text-orange-600">
                     {formatInr(plannedAnnualSpend)}/yr
                   </span>{' '}
-                  <span className="text-xs font-normal text-slate-500">
+                  <span className="text-xs font-normal text-slate-500 dark:text-[#94A3B8]">
                     (~{formatInr(plannedAnnualSpend / 12)}/mo)
                   </span>
                 </div>
-                <p className="mt-0.5 text-[11px] text-slate-600">
+                <p className="mt-0.5 text-[11px] text-slate-600 dark:text-[#94A3B8]">
                   See which cards recover their annual fee + GST at your spend
                   level without needing high waiver milestones.
                 </p>
@@ -448,7 +448,7 @@ export function CreditCardsExplorer({
                       className={`rounded-md px-2 py-0.5 text-[11px] font-bold transition ${
                         plannedAnnualSpend === preset
                           ? 'bg-orange-600 text-white'
-                          : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
+                          : 'bg-white text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
                       }`}
                     >
                       {formatInr(preset)}
@@ -480,13 +480,13 @@ export function CreditCardsExplorer({
 
         {/* Expandable Issuing Bank & Quick Pills Drawer */}
         {showMoreFilters && (
-          <div className="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs">
+          <div className="mt-3 space-y-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 p-3.5 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-bold text-slate-600">Issuing Bank:</span>
+              <span className="font-bold text-slate-600 dark:text-[#94A3B8]">Issuing Bank:</span>
               <select
                 value={selectedBank}
                 onChange={(e) => setSelectedBank(e.target.value)}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-bold text-slate-800"
+                className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-2.5 py-1.5 font-bold text-slate-800 dark:text-[#F8FAFC]"
               >
                 <option value="all">All Banks ({banks.length})</option>
                 {banks.map(([bank, count]) => (
@@ -498,7 +498,7 @@ export function CreditCardsExplorer({
             </div>
 
             <div>
-              <div className="mb-1.5 font-bold text-slate-600">
+              <div className="mb-1.5 font-bold text-slate-600 dark:text-[#94A3B8]">
                 Spend Requirements:
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -512,7 +512,7 @@ export function CreditCardsExplorer({
                     className={`rounded-full px-2.5 py-1 font-semibold transition ${
                       selectedUseCase === uc
                         ? 'bg-blue-600 text-white'
-                        : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
+                        : 'bg-white text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
                     }`}
                   >
                     {uc}
@@ -522,7 +522,7 @@ export function CreditCardsExplorer({
             </div>
 
             <div>
-              <div className="mb-1.5 flex items-center gap-1 font-bold text-slate-600">
+              <div className="mb-1.5 flex items-center gap-1 font-bold text-slate-600 dark:text-[#94A3B8]">
                 <Gift className="h-3.5 w-3.5 text-emerald-600" />
                 <span>Complimentary Perks:</span>
               </div>
@@ -550,12 +550,12 @@ export function CreditCardsExplorer({
       </div>
 
       {/* Compact Results Status Line */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-        <p className="font-bold text-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-[#94A3B8]">
+        <p className="font-bold text-slate-800 dark:text-[#F8FAFC]">
           Showing {filteredCards.length}{' '}
           {filteredCards.length === 1 ? 'credit card' : 'credit cards'}
         </p>
-        <p className="text-[11px] text-slate-500">
+        <p className="text-[11px] text-slate-500 dark:text-[#94A3B8]">
           Click <strong className="text-slate-700">View Details</strong> on any
           card for its interactive Reward Points Spend Calculator
         </p>
@@ -563,11 +563,11 @@ export function CreditCardsExplorer({
 
       {/* Credit Cards Grid — Highlighted Immediately Above the Fold */}
       {filteredCards.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <p className="text-base font-bold text-slate-900">
+        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] p-12 text-center">
+          <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
             No credit cards match your selected filters
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
             Try resetting your filters or adjusting the annual spend simulator.
           </p>
           <button
@@ -610,7 +610,7 @@ export function CreditCardsExplorer({
             return (
               <article
                 key={card.id}
-                className={`flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-xs transition hover:border-indigo-400 hover:shadow-md sm:p-5 ${
+                className={`flex flex-col justify-between rounded-2xl border bg-white dark:bg-[#111827] p-4 shadow-xs transition hover:border-indigo-400 hover:shadow-md sm:p-5 ${
                   card.isFeatured
                     ? 'border-indigo-200 ring-1 ring-indigo-100'
                     : 'border-slate-200'
@@ -636,7 +636,7 @@ export function CreditCardsExplorer({
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300" title="Detail views"><span>{detailClicks[`card:${card.id}`] ?? 0}</span><Eye className="h-3 w-3" /></span>
+                      <span className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-[#60A5FA] dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300" title="Detail views"><span>{detailClicks[`card:${card.id}`] ?? 0}</span><Eye className="h-3 w-3" /></span>
                       <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                         <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
                         <span>{card.rating.toFixed(1)}</span>
@@ -652,10 +652,10 @@ export function CreditCardsExplorer({
                   >
                     <CreditCardVisual card={card} />
 
-                    <h3 className="mt-3 text-base font-extrabold text-slate-900 group-hover:text-indigo-700 sm:text-lg">
+                    <h3 className="mt-3 text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] group-hover:text-indigo-700 sm:text-lg">
                       {card.name}
                     </h3>
-                    <p className="text-xs font-semibold text-slate-500">
+                    <p className="text-xs font-semibold text-slate-500 dark:text-[#94A3B8]">
                       {card.issuerBank} &bull; {card.cardNetwork} &bull; Forex:{' '}
                       {card.forexMarkup}
                     </p>
@@ -667,7 +667,7 @@ export function CreditCardsExplorer({
                       <Sparkles className="h-3 w-3" />
                       <span>Best used for</span>
                     </div>
-                    <p className="mt-0.5 line-clamp-2 font-semibold leading-relaxed text-slate-800">
+                    <p className="mt-0.5 line-clamp-2 font-semibold leading-relaxed text-slate-800 dark:text-[#F8FAFC]">
                       {card.bestUsedFor}
                     </p>
                   </div>
@@ -722,7 +722,7 @@ export function CreditCardsExplorer({
                             {netValue > 0 ? ` (+${formatInr(netValue)} net)` : ''}
                           </span>
                         ) : (
-                          <span className="font-semibold text-slate-600">
+                          <span className="font-semibold text-slate-600 dark:text-[#94A3B8]">
                             Needs{' '}
                             <strong className="text-slate-900">
                               {formatInr(
@@ -775,7 +775,7 @@ export function CreditCardsExplorer({
                       <Link
                         href={detailHref}
                         onClick={() => recordDetailClick(`${isAttraction ? 'attraction' : 'card'}:${card.id}`)}
-                        className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
+                        className="inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-3 py-2 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] transition hover:bg-slate-100"
                       >
                         View Details
                       </Link>
@@ -801,7 +801,7 @@ export function CreditCardsExplorer({
       )}
 
       {/* Bottom Verification Timestamp Caption */}
-      <div className="border-t border-slate-200 pt-4 text-center text-xs text-slate-500">
+      <div className="border-t border-slate-200 dark:border-white/10 pt-4 text-center text-xs text-slate-500 dark:text-[#94A3B8]">
         Card fees, reward rates, milestone rules, and complimentary benefits last
         verified &amp; updated on{' '}
         <strong className="text-slate-700">{latestUpdatedLabel}</strong>.

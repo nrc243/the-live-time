@@ -25,22 +25,22 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200/90 bg-white text-slate-600 transition-colors dark:border-slate-800/90 dark:bg-[#090D16] dark:text-slate-400">
+    <footer className="border-t border-slate-200/90 bg-white dark:bg-[#111827] text-slate-600 dark:text-[#94A3B8] transition-colors dark:border-slate-800/90 dark:bg-[#090D16] dark:text-slate-400">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <TheLiveTimeLogo href={`/${currentLocale}`} />
-            <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-500 sm:text-sm dark:text-slate-400">
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-500 dark:text-[#94A3B8] sm:text-sm dark:text-slate-400">
               Independent credit card insights, airport lounge access guides,
               aviation fleet analysis, and attraction price comparison across
               trusted partner platforms.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
               <a
                 href="https://x.com/the_live_time"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
+                className="rounded-lg border border-slate-200/80 bg-slate-50 dark:bg-[#090D16] px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 X (@the_live_time)
               </a>
@@ -48,7 +48,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
                 href="https://instagram.com/the_live_time"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
+                className="rounded-lg border border-slate-200/80 bg-slate-50 dark:bg-[#090D16] px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 Instagram
               </a>
@@ -56,7 +56,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
                 href="https://www.facebook.com/thelivetimenews/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
+                className="rounded-lg border border-slate-200/80 bg-slate-50 dark:bg-[#090D16] px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 Facebook
               </a>
@@ -64,7 +64,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
                 href="https://www.youtube.com/@the_live_time1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
+                className="rounded-lg border border-slate-200/80 bg-slate-50 dark:bg-[#090D16] px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 YouTube
               </a>
@@ -72,7 +72,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-bold tracking-wider text-slate-900 uppercase dark:text-slate-200">
+            <h3 className="text-xs font-bold tracking-wider text-slate-900 dark:text-[#F8FAFC] uppercase dark:text-slate-200">
               Platform
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
@@ -112,7 +112,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="text-xs font-bold tracking-wider text-slate-900 uppercase dark:text-slate-200">
+            <h3 className="text-xs font-bold tracking-wider text-slate-900 dark:text-[#F8FAFC] uppercase dark:text-slate-200">
               Legal &amp; Disclosures
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
@@ -168,7 +168,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
             cost to you. Prices and availability are subject to change on the
             destination booking site.
           </p>
-          <p className="mt-2 font-medium text-slate-500 dark:text-slate-400">
+          <p className="mt-2 font-medium text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
             &copy; {year} The Live Time (thelivetime.com). All rights reserved.{typeof clickCount === 'number' ? ` - 🔗 ${clickCount.toLocaleString()} ${clickCount === 1 ? 'Click' : 'Clicks'}` : ''}
           </p>
         </div>

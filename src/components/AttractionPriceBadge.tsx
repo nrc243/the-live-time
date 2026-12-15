@@ -41,12 +41,12 @@ export function AttractionPriceBadge({
 
   return (
     <div className="flex shrink-0 flex-col items-end gap-1">
-      <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-right">
-        <div className="text-base font-black text-slate-900 tabular-nums sm:text-lg">
+      <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/80 px-3 py-2 text-right">
+        <div className="text-base font-black text-slate-900 dark:text-[#F8FAFC] tabular-nums sm:text-lg">
           {formatPrice(price, normalizedCurrency)}
         </div>
         {selectedCurrency !== 'USD' && Number.isFinite(rawUsd) && rawUsd > 0 && (
-          <div className="text-[11px] font-semibold text-slate-500 tabular-nums">
+          <div className="text-[11px] font-semibold text-slate-500 dark:text-[#94A3B8] tabular-nums">
             ${rawUsd.toFixed(2)} USD
           </div>
         )}

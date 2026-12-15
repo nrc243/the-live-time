@@ -191,7 +191,7 @@ export default async function AttractionDetailPage({
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <Link
           href={`/${locale}`}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 transition hover:text-orange-600"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-[#94A3B8] dark:text-slate-300 transition hover:text-orange-600"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to attractions comparison</span>
@@ -207,10 +207,10 @@ export default async function AttractionDetailPage({
       </div>
 
       {/* Top Header Card */}
-      <section className="rounded-3xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0d1528] p-5 shadow-xs sm:p-6">
+      <section className="rounded-3xl border border-slate-200 dark:border-white/10 dark:border-slate-800/90 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-5 shadow-xs sm:p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-3xl">
               {attraction.name}
             </h1>
 
@@ -220,12 +220,12 @@ export default async function AttractionDetailPage({
                 <span>{formattedType}</span>
               </span>
 
-              <span className="inline-flex items-center rounded-full border border-slate-200 dark:border-slate-800 bg-slate-100/80 px-3 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <span className="inline-flex items-center rounded-full border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-slate-100/80 px-3 py-1 text-xs font-semibold text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
                 {attraction.city}, {attraction.country}
               </span>
 
               {primaryRating && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-blue-200/80 bg-blue-50 px-3 py-1 text-xs font-extrabold text-blue-700 tabular-nums">
+                <span className="inline-flex items-center gap-1 rounded-full border border-blue-200/80 bg-blue-50 px-3 py-1 text-xs font-extrabold text-blue-700 dark:text-[#60A5FA] tabular-nums">
                   <span>{primaryRating}</span>
                   <span className="font-medium text-blue-600/80">
                     in {primaryRatingSource}
@@ -244,17 +244,17 @@ export default async function AttractionDetailPage({
         </div>
 
         {/* Location & Hours Summary Box */}
-        <div className="mt-4 divide-y divide-slate-200/80 rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0b1120]/40">
-          <div className="flex items-center gap-2.5 px-4 py-3 text-sm text-slate-800">
-            <MapPin className="h-4 w-4 shrink-0 text-slate-600 dark:text-slate-300" />
+        <div className="mt-4 divide-y divide-slate-200/80 rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800/90 bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120]/40">
+          <div className="flex items-center gap-2.5 px-4 py-3 text-sm text-slate-800 dark:text-[#F8FAFC]">
+            <MapPin className="h-4 w-4 shrink-0 text-slate-600 dark:text-[#94A3B8] dark:text-slate-300" />
             <span className="font-medium">
               {attraction.address || `${attraction.city}, ${attraction.country}`}
             </span>
           </div>
 
           {hoursSummary && (
-            <div className="flex items-start gap-2.5 px-4 py-3 text-sm text-slate-800">
-              <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-slate-600 dark:text-slate-300" />
+            <div className="flex items-start gap-2.5 px-4 py-3 text-sm text-slate-800 dark:text-[#F8FAFC]">
+              <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-slate-600 dark:text-[#94A3B8] dark:text-slate-300" />
               <span className="font-medium">{hoursSummary}</span>
             </div>
           )}
@@ -269,18 +269,18 @@ export default async function AttractionDetailPage({
       />
 
       {/* Main Overview Card: Summary, Suggested Duration, What to Expect, Tips */}
-      <section className="mt-4 rounded-3xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0d1528] p-5 shadow-xs sm:p-6">
+      <section className="mt-4 rounded-3xl border border-slate-200 dark:border-white/10 dark:border-slate-800/90 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-5 shadow-xs sm:p-6">
         {attraction.description && (
-          <p className="text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+          <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-[15px]">
             {attraction.description}
           </p>
         )}
 
         {aboutDetails.suggestedDuration && (
-          <div className="mt-4 flex items-center gap-2 text-sm text-slate-800">
-            <Clock className="h-4 w-4 shrink-0 text-slate-500" />
+          <div className="mt-4 flex items-center gap-2 text-sm text-slate-800 dark:text-[#F8FAFC]">
+            <Clock className="h-4 w-4 shrink-0 text-slate-500 dark:text-[#94A3B8]" />
             <span className="text-slate-600 dark:text-slate-300">Suggested Duration</span>
-            <span className="font-bold text-slate-900 dark:text-white">
+            <span className="font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
               {aboutDetails.suggestedDuration}
             </span>
           </div>
@@ -288,10 +288,10 @@ export default async function AttractionDetailPage({
 
         {aboutDetails.whatToExpect && (
           <div className="mt-4">
-            <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+            <h2 className="text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
               What to Expect
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-slate-700">
+            <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
               {aboutDetails.whatToExpect}
             </p>
           </div>
@@ -299,8 +299,8 @@ export default async function AttractionDetailPage({
 
         {aboutDetails.tips.length > 0 && (
           <div className="mt-4">
-            <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">Tips</h2>
-            <ol className="mt-1.5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
+            <h2 className="text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">Tips</h2>
+            <ol className="mt-1.5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
               {aboutDetails.tips.map((tip, idx) => (
                 <li key={idx}>{tip}</li>
               ))}
@@ -313,14 +313,14 @@ export default async function AttractionDetailPage({
       {(aboutDetails.history ||
         aboutDetails.trivia.length > 0 ||
         attraction.closures.length > 0) && (
-        <section className="mt-4 rounded-3xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0d1528] p-5 shadow-xs sm:p-6">
+        <section className="mt-4 rounded-3xl border border-slate-200 dark:border-white/10 dark:border-slate-800/90 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-5 shadow-xs sm:p-6">
           {aboutDetails.history && (
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white">
+              <h2 className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
                 <History className="h-4 w-4 text-orange-600" />
                 <span>History &amp; Background</span>
               </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
                 {aboutDetails.history}
               </p>
             </div>
@@ -328,10 +328,10 @@ export default async function AttractionDetailPage({
 
           {aboutDetails.trivia.length > 0 && (
             <div className={aboutDetails.history ? 'mt-4' : ''}>
-              <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
                 Good to Know
               </h2>
-              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-slate-700">
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-200">
                 {aboutDetails.trivia.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
@@ -357,8 +357,8 @@ export default async function AttractionDetailPage({
 
       {/* Nearest Public Transport */}
       {attraction.publicTransport.length > 0 && (
-        <section className="mt-4 rounded-3xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0d1528] p-5 shadow-xs sm:p-6">
-          <h2 className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white">
+        <section className="mt-4 rounded-3xl border border-slate-200 dark:border-white/10 dark:border-slate-800/90 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-5 shadow-xs sm:p-6">
+          <h2 className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
             <Train className="h-4 w-4 text-orange-600" />
             <span>Nearby Public Transport</span>
           </h2>
@@ -366,14 +366,14 @@ export default async function AttractionDetailPage({
             {attraction.publicTransport.map((pt, idx) => (
               <li
                 key={idx}
-                className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-[#0b1120]/60 px-3 py-2"
+                className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-white/10 dark:border-slate-800/80 bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120]/60 px-3 py-2"
               >
                 <div className="min-w-0">
-                  <span className="font-bold text-slate-900 dark:text-white">{pt.mode}: </span>
+                  <span className="font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">{pt.mode}: </span>
                   <span className="text-slate-700">{pt.stationOrStop}</span>
                 </div>
                 {pt.walkOrRideTime && (
-                  <span className="shrink-0 rounded bg-white dark:bg-[#0d1528] px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 ring-1 ring-slate-200/80">
+                  <span className="shrink-0 rounded bg-white dark:bg-[#111827] dark:bg-[#0d1528] px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:text-[#94A3B8] dark:text-slate-300 ring-1 ring-slate-200/80">
                     {pt.walkOrRideTime}
                   </span>
                 )}

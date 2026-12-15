@@ -47,7 +47,7 @@ export function FreshnessBadge({
       )}
       <span className="text-slate-500" suppressHydrationWarning>
         {t('firstSpotted')}{' '}
-        <strong className="font-medium text-slate-700">
+        <strong className="font-medium text-slate-700 dark:text-slate-200">
           {nowMs !== null
             ? formatRelative(firstSeenAt, nowMs)
             : new Date(firstSeenAt).toISOString().slice(0, 10)}

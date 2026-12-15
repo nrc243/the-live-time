@@ -56,7 +56,7 @@ export function AviationArticlesGrid({
           key={art.id}
           href={`/${locale}/aviation/articles/${art.slug}`}
           onClick={() => recordArticleClick(art.id)}
-          className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-blue-300 hover:shadow-md dark:border-slate-800 dark:bg-[#0d1528]"
+          className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-5 shadow-xs transition hover:border-blue-300 hover:shadow-md dark:border-slate-800 dark:bg-[#0d1528]"
         >
           <div>
             {art.coverImageUrl && (
@@ -78,7 +78,7 @@ export function AviationArticlesGrid({
               </div>
 
               <span
-                className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300"
+                className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-[#60A5FA] dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300"
                 title="Article views"
               >
                 <span>{detailClicks[`article:${art.id}`] ?? 0}</span>
@@ -86,16 +86,16 @@ export function AviationArticlesGrid({
               </span>
             </div>
 
-            <h2 className="mt-2.5 text-lg font-extrabold leading-snug text-slate-900 dark:text-white">
+            <h2 className="mt-2.5 text-lg font-extrabold leading-snug text-slate-900 dark:text-[#F8FAFC] dark:text-white">
               {art.title}
             </h2>
             {art.summary && (
-              <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
                 {art.summary}
               </p>
             )}
           </div>
-          <div className="mt-4 border-t border-slate-100 pt-3 text-xs font-bold text-blue-600 dark:border-slate-800 dark:text-sky-400">
+          <div className="mt-4 border-t border-slate-100 pt-3 text-xs font-bold text-blue-600 dark:text-[#60A5FA] dark:border-slate-800 dark:text-sky-400">
             Read Full Article &rarr;
           </div>
         </Link>

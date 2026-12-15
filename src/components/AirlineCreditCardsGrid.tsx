@@ -51,7 +51,7 @@ export function AirlineCreditCardsGrid({
       {creditCards.map((card) => (
         <article
           key={card.id}
-          className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-xs dark:bg-[#0d1528] ${
+          className={`flex flex-col justify-between rounded-2xl border bg-white dark:bg-[#111827] p-5 shadow-xs dark:bg-[#0d1528] ${
             card.isFeatured
               ? 'border-blue-300 ring-1 ring-blue-100 dark:border-sky-500/40 dark:ring-sky-900/40'
               : 'border-slate-200 dark:border-slate-800'
@@ -72,7 +72,7 @@ export function AirlineCreditCardsGrid({
 
               <div className="flex items-center gap-1.5">
                 <span
-                  className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300"
+                  className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-[#60A5FA] dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300"
                   title="Detail views"
                 >
                   <span>{detailClicks[`airline-card:${card.id}`] ?? 0}</span>
@@ -85,32 +85,32 @@ export function AirlineCreditCardsGrid({
               </div>
             </div>
 
-            <h2 className="mt-2.5 text-lg font-extrabold text-slate-900 dark:text-white">
+            <h2 className="mt-2.5 text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
               {card.cardName}
             </h2>
             {card.airlinePartner && (
-              <p className="mt-0.5 text-xs font-semibold text-blue-600 dark:text-sky-400">
+              <p className="mt-0.5 text-xs font-semibold text-blue-600 dark:text-[#60A5FA] dark:text-sky-400">
                 Partners: {card.airlinePartner}
               </p>
             )}
 
-            <dl className="mt-3 space-y-2 rounded-xl bg-slate-50 p-3 text-xs dark:bg-[#0b1120]">
+            <dl className="mt-3 space-y-2 rounded-xl bg-slate-50 dark:bg-[#090D16] p-3 text-xs dark:bg-[#0b1120]">
               <div className="flex justify-between gap-2">
                 <dt className="text-slate-500 dark:text-slate-400">Annual Fee</dt>
-                <dd className="font-bold text-slate-900 dark:text-white">
+                <dd className="font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
                   {card.annualFee || '—'}
                 </dd>
               </div>
               <div className="flex justify-between gap-2">
                 <dt className="text-slate-500 dark:text-slate-400">Forex Markup</dt>
-                <dd className="font-bold text-slate-900 dark:text-white">
+                <dd className="font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
                   {card.forexMarkup || '—'}
                 </dd>
               </div>
               {card.rewardRate && (
                 <div>
                   <dt className="text-slate-500 dark:text-slate-400">Rewards</dt>
-                  <dd className="font-semibold text-slate-800 dark:text-slate-200">
+                  <dd className="font-semibold text-slate-800 dark:text-[#F8FAFC] dark:text-slate-200">
                     {card.rewardRate}
                   </dd>
                 </div>
@@ -118,7 +118,7 @@ export function AirlineCreditCardsGrid({
               {card.loungeBenefit && (
                 <div>
                   <dt className="text-slate-500 dark:text-slate-400">Lounge Access</dt>
-                  <dd className="font-semibold text-slate-800 dark:text-slate-200">
+                  <dd className="font-semibold text-slate-800 dark:text-[#F8FAFC] dark:text-slate-200">
                     {card.loungeBenefit}
                   </dd>
                 </div>
@@ -126,7 +126,7 @@ export function AirlineCreditCardsGrid({
             </dl>
 
             {card.highlights.length > 0 && (
-              <ul className="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+              <ul className="mt-3 space-y-1 text-xs text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
                 {card.highlights.map((h) => (
                   <li key={h}>&bull; {h}</li>
                 ))}

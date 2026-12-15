@@ -17,12 +17,12 @@ export default async function AffiliateDisclosurePage({
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 dark:bg-[#0b1120] dark:text-slate-100">
-      <article className="space-y-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1528] p-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300 shadow-xs sm:p-10">
+      <article className="space-y-6 rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-6 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8] dark:text-slate-300 shadow-xs sm:p-10">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
             Transparency Statement
           </span>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-3xl">
             Affiliate &amp; Advertising Disclosure
           </h1>
           <p className="mt-3">
@@ -34,7 +34,7 @@ export default async function AffiliateDisclosurePage({
         </div>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <h2 className="text-base font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
             How Affiliate Links Work
           </h2>
           <p>
@@ -53,7 +53,7 @@ export default async function AffiliateDisclosurePage({
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <h2 className="text-base font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
             Editorial &amp; Ranking Independence
           </h2>
           <p>
@@ -65,7 +65,7 @@ export default async function AffiliateDisclosurePage({
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <h2 className="text-base font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
             Display Advertising
           </h2>
           <p>

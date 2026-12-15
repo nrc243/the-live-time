@@ -244,7 +244,7 @@ export function AttractionBookingSection({
             {couponTickets.map((ticket) => (
               <div
                 key={ticket.key}
-                className="flex w-[285px] shrink-0 flex-col justify-between gap-2.5 rounded-2xl border-2 border-dashed border-orange-300 bg-white p-3 shadow-2xs sm:w-[325px]"
+                className="flex w-[285px] shrink-0 flex-col justify-between gap-2.5 rounded-2xl border-2 border-dashed border-orange-300 bg-white dark:bg-[#111827] p-3 shadow-2xs sm:w-[325px]"
               >
                 <div className="flex items-start justify-between gap-2.5">
                   <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -254,7 +254,7 @@ export function AttractionBookingSection({
                       size="sm"
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-xs font-bold text-slate-900">
+                      <div className="truncate text-xs font-bold text-slate-900 dark:text-[#F8FAFC]">
                         {decodeText(ticket.providerName)}
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-1">
@@ -284,11 +284,11 @@ export function AttractionBookingSection({
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-dashed border-slate-200 pt-2 text-[11px]">
+                <div className="flex items-center justify-between gap-2 border-t border-dashed border-slate-200 dark:border-white/10 pt-2 text-[11px]">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
                     {typeof ticket.estimatedAfterCode === 'number' &&
                     ticket.estimatedAfterCode > 0 ? (
-                      <span className="font-bold text-slate-800 tabular-nums">
+                      <span className="font-bold text-slate-800 dark:text-[#F8FAFC] tabular-nums">
                         Est. after code:{' '}
                         <span className="text-emerald-700">
                           {formatPrice(
@@ -303,7 +303,7 @@ export function AttractionBookingSection({
                       </span>
                     )}
                     {ticket.expiresLabel && (
-                      <span className="inline-flex items-center gap-1 text-slate-500">
+                      <span className="inline-flex items-center gap-1 text-slate-500 dark:text-[#94A3B8]">
                         <Calendar className="h-3 w-3 text-slate-400" />
                         {ticket.expiresLabel}
                       </span>
@@ -332,10 +332,10 @@ export function AttractionBookingSection({
       {sortedDeals.length > 0 && (
         <section className="rounded-3xl border border-slate-200/90 bg-slate-50/70 p-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <h2 className="text-sm font-extrabold text-slate-900">
+            <h2 className="text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC]">
               Compare &amp; Book Across OTAs
             </h2>
-            <span className="text-xs font-medium text-slate-500">
+            <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
               {sortedDeals.length}{' '}
               {sortedDeals.length === 1 ? 'partner' : 'partners'}
             </span>
@@ -345,7 +345,7 @@ export function AttractionBookingSection({
             {sortedDeals.map((deal) => (
               <div
                 key={deal.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-2xs"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white dark:bg-[#111827] px-3.5 py-2.5 shadow-2xs"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <PartnerLogo
@@ -354,10 +354,10 @@ export function AttractionBookingSection({
                     size="sm"
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-xs font-bold text-slate-900">
+                    <div className="truncate text-xs font-bold text-slate-900 dark:text-[#F8FAFC]">
                       {decodeText(deal.partnerName)}
                     </div>
-                    <div className="truncate text-[11px] text-slate-500 tabular-nums">
+                    <div className="truncate text-[11px] text-slate-500 dark:text-[#94A3B8] tabular-nums">
                       {typeof deal.dealPrice === 'number' && deal.dealPrice > 0
                         ? formatPrice(deal.dealPrice, deal.currency)
                         : decodeText(deal.dealSummary) ||

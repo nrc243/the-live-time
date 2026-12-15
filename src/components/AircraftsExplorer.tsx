@@ -29,7 +29,7 @@ function AircraftPhotoBanner({ aircraft }: { aircraft: AviationAircraftItem }) {
     return (
       <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-br from-sky-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] px-4 text-center">
         <Plane className="h-9 w-9 text-indigo-400/80" />
-        <span className="mt-1.5 text-[11px] font-bold tracking-wide text-slate-500">
+        <span className="mt-1.5 text-[11px] font-bold tracking-wide text-slate-500 dark:text-[#94A3B8]">
           {aircraft.manufacturer} &bull; {aircraft.bodyType}
         </span>
       </div>
@@ -37,7 +37,7 @@ function AircraftPhotoBanner({ aircraft }: { aircraft: AviationAircraftItem }) {
   }
 
   return (
-    <div className="group/photo relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
+    <div className="group/photo relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100 dark:bg-[#1E293B]">
       <img
         src={aircraft.imageUrl}
         alt={aircraft.modelName}
@@ -191,7 +191,7 @@ export function AircraftsExplorer({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs sm:p-5">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -200,7 +200,7 @@ export function AircraftsExplorer({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search aircraft name (A350, 787, C919) or operating airline..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3.5 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2.5 pr-3.5 pl-9 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -214,7 +214,7 @@ export function AircraftsExplorer({
                 id="aircraft-manufacturer"
                 value={selectedManufacturer}
                 onChange={(e) => setSelectedManufacturer(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none sm:text-sm"
+                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-indigo-500 focus:bg-white focus:outline-none sm:text-sm"
               >
                 <option value="all">
                   All Manufacturers ({manufacturers.length})
@@ -238,7 +238,7 @@ export function AircraftsExplorer({
                 id="aircraft-country"
                 value={selectedCountry}
                 onChange={(e) => setSelectedCountry(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none sm:text-sm"
+                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-indigo-500 focus:bg-white focus:outline-none sm:text-sm"
               >
                 <option value="all">
                   All Operating Countries ({countries.length})
@@ -254,7 +254,7 @@ export function AircraftsExplorer({
         </div>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3 text-xs">
-          <span className="mr-1 font-semibold text-slate-500">
+          <span className="mr-1 font-semibold text-slate-500 dark:text-[#94A3B8]">
             Manufacturer:
           </span>
           <button
@@ -263,7 +263,7 @@ export function AircraftsExplorer({
             className={`rounded-full px-3 py-1 font-bold transition ${
               selectedManufacturer === 'all'
                 ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
             }`}
           >
             All ({enrichedAircrafts.length})
@@ -276,7 +276,7 @@ export function AircraftsExplorer({
               className={`rounded-full px-3 py-1 font-semibold transition ${
                 selectedManufacturer === mfr
                   ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
               }`}
             >
               {mfr} ({count})
@@ -286,14 +286,14 @@ export function AircraftsExplorer({
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 font-semibold text-slate-500">Category:</span>
+            <span className="mr-1 font-semibold text-slate-500 dark:text-[#94A3B8]">Category:</span>
             <button
               type="button"
               onClick={() => setSelectedBodyType('all')}
               className={`rounded-lg px-2.5 py-1 font-semibold transition ${
                 selectedBodyType === 'all'
                   ? 'bg-blue-600 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
               }`}
             >
               Any
@@ -306,7 +306,7 @@ export function AircraftsExplorer({
                 className={`rounded-lg px-2.5 py-1 font-semibold transition ${
                   selectedBodyType === bt
                     ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
                 }`}
               >
                 {bt}
@@ -326,17 +326,17 @@ export function AircraftsExplorer({
         </div>
       </div>
 
-      <div className="text-xs font-bold text-slate-800 sm:text-sm">
+      <div className="text-xs font-bold text-slate-800 dark:text-[#F8FAFC] sm:text-sm">
         Showing {filteredAircrafts.length}{' '}
         {filteredAircrafts.length === 1 ? 'aircraft type' : 'aircraft types'}
       </div>
 
       {filteredAircrafts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <p className="text-base font-bold text-slate-900">
+        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] p-12 text-center">
+          <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
             No aircraft types match your filter criteria
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
             Try clearing your search or switching back to All Manufacturers /
             All Countries.
           </p>
@@ -353,7 +353,7 @@ export function AircraftsExplorer({
           {filteredAircrafts.map((ac) => (
             <article
               key={ac.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-md"
             >
               <div>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -367,17 +367,17 @@ export function AircraftsExplorer({
 
                 <AircraftPhotoBanner aircraft={ac} />
 
-                <h2 className="mt-3.5 text-lg font-extrabold text-slate-900">
+                <h2 className="mt-3.5 text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC]">
                   {ac.modelName}
                 </h2>
 
-                <dl className="mt-3 grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 p-3 text-xs">
+                <dl className="mt-3 grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 dark:bg-[#090D16] p-3 text-xs">
                   <div>
                     <dt className="flex items-center gap-1 text-slate-400">
                       <Users className="h-3 w-3" />
                       <span>Capacity</span>
                     </dt>
-                    <dd className="mt-0.5 font-bold text-slate-800">
+                    <dd className="mt-0.5 font-bold text-slate-800 dark:text-[#F8FAFC]">
                       {ac.typicalSeats || 'Varies'}
                     </dd>
                   </div>
@@ -386,7 +386,7 @@ export function AircraftsExplorer({
                       <Navigation className="h-3 w-3" />
                       <span>Max Range</span>
                     </dt>
-                    <dd className="mt-0.5 font-bold text-slate-800">
+                    <dd className="mt-0.5 font-bold text-slate-800 dark:text-[#F8FAFC]">
                       {ac.rangeKm ? `${ac.rangeKm.toLocaleString()} km` : '—'}
                     </dd>
                   </div>
@@ -395,14 +395,14 @@ export function AircraftsExplorer({
                       <Gauge className="h-3 w-3" />
                       <span>Cruise Speed</span>
                     </dt>
-                    <dd className="mt-0.5 font-bold text-slate-800">
+                    <dd className="mt-0.5 font-bold text-slate-800 dark:text-[#F8FAFC]">
                       {ac.cruiseSpeed || '—'}
                     </dd>
                   </div>
                 </dl>
 
                 {ac.cabinHighlights && (
-                  <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
                     {ac.cabinHighlights}
                   </p>
                 )}
@@ -411,7 +411,7 @@ export function AircraftsExplorer({
               <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-3">
                 {ac.notableOperators.length > 0 && (
                   <div>
-                    <div className="flex items-center gap-1 text-[11px] font-bold text-slate-700">
+                    <div className="flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-slate-200">
                       <Plane className="h-3 w-3 text-orange-500" />
                       <span>
                         Operating Airlines ({ac.notableOperators.length})
@@ -441,8 +441,8 @@ export function AircraftsExplorer({
                 )}
 
                 {ac.resolvedCountries.length > 0 && (
-                  <div className="text-[11px] text-slate-500">
-                    <strong className="font-semibold text-slate-700">
+                  <div className="text-[11px] text-slate-500 dark:text-[#94A3B8]">
+                    <strong className="font-semibold text-slate-700 dark:text-slate-200">
                       Key Countries:
                     </strong>{' '}
                     {ac.resolvedCountries.join(', ')}

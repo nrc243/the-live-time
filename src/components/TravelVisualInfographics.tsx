@@ -854,7 +854,7 @@ export function HeroSavingsInfographic({
                 className="h-1 flex-1 overflow-hidden rounded-full bg-white/35"
               >
                 <div
-                  className={`h-full rounded-full bg-white transition-all duration-500 ${idx <= activeIndex ? 'w-full' : 'w-0'
+                  className={`h-full rounded-full bg-white dark:bg-[#111827] transition-all duration-500 ${idx <= activeIndex ? 'w-full' : 'w-0'
                     }`}
                 />
               </button>
@@ -893,7 +893,7 @@ export function HeroSavingsInfographic({
             className="pointer-events-none absolute right-6 top-14 z-20"
             style={{ animation: 'tltPlaneGlide 4s ease-in-out infinite' }}
           >
-            <div className="flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-slate-900 shadow-sm">
+            <div className="flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-slate-900 dark:text-[#F8FAFC] shadow-sm">
               <span>✈️</span>
               <span>{currentStop.city}</span>
             </div>
@@ -919,7 +919,7 @@ export function HeroSavingsInfographic({
               <HappyTouristCharacter />
             </div>
 
-            <div className="mb-3 max-w-[190px] rounded-2xl rounded-bl-xs bg-white/95 p-2.5 text-slate-900 shadow-md backdrop-blur-xs">
+            <div className="mb-3 max-w-[190px] rounded-2xl rounded-bl-xs bg-white/95 p-2.5 text-slate-900 dark:text-[#F8FAFC] shadow-md backdrop-blur-xs">
               <div className="flex items-center gap-1.5">
                 <span className="rounded bg-orange-100 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-orange-700">
                   {currentStop.country}
@@ -928,7 +928,7 @@ export function HeroSavingsInfographic({
                   {currentStop.city}
                 </span>
               </div>
-              <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-600">
+              <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-600 dark:text-[#94A3B8]">
                 {currentStop.tagline}
               </p>
               <div className="mt-1 inline-block rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
@@ -1117,8 +1117,8 @@ export function HowItWorksInfographic() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 pt-2 pb-0 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <h2 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-slate-500">
+      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-5 shadow-xs">
+        <h2 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
           {t('howTitle')}
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -1133,10 +1133,10 @@ export function HowItWorksInfographic() {
                 {step.icon}
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-900">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
                   {step.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
                   {step.desc}
                 </p>
               </div>

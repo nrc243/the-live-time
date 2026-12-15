@@ -177,7 +177,7 @@ export function AffiliatePicksExplorer({
     return (
       <article
         key={pick.id}
-        className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-4 shadow-xs transition hover:shadow-md ${
+        className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-white dark:bg-[#111827] p-4 shadow-xs transition hover:shadow-md ${
           pick.isFeatured
             ? 'border-orange-300/90 ring-1 ring-orange-100'
             : 'border-slate-200/90 hover:border-indigo-300'
@@ -186,7 +186,7 @@ export function AffiliatePicksExplorer({
         <div>
           {/* Top badges */}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+            <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-[#1E293B] px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">
               {pick.merchantName}
             </span>
 
@@ -207,7 +207,7 @@ export function AffiliatePicksExplorer({
 
           {/* Optional Product Image */}
           {pick.imageUrl && (
-            <div className="mb-3 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-50">
+            <div className="mb-3 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#090D16]">
               <img
                 src={pick.imageUrl}
                 alt={pick.title}
@@ -223,12 +223,12 @@ export function AffiliatePicksExplorer({
           </div>
 
           {/* Title & Description */}
-          <h3 className="text-base font-extrabold leading-snug text-slate-900">
+          <h3 className="text-base font-extrabold leading-snug text-slate-900 dark:text-[#F8FAFC]">
             {pick.title}
           </h3>
 
           {pick.description && (
-            <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
               {pick.description}
             </p>
           )}
@@ -239,7 +239,7 @@ export function AffiliatePicksExplorer({
               {pick.tags.slice(0, 4).map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 rounded bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-slate-500 ring-1 ring-inset ring-slate-200/70"
+                  className="inline-flex items-center gap-1 rounded bg-slate-50 dark:bg-[#090D16] px-2 py-0.5 text-[10px] font-medium text-slate-500 dark:text-[#94A3B8] ring-1 ring-inset ring-slate-200/70"
                 >
                   <Tag className="h-2.5 w-2.5 text-slate-400" />
                   {tag}
@@ -259,7 +259,7 @@ export function AffiliatePicksExplorer({
               <button
                 type="button"
                 onClick={() => handleCopy(pick.couponCode!)}
-                className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 text-[11px] font-bold text-orange-700 shadow-2xs ring-1 ring-orange-200 hover:bg-orange-100"
+                className="inline-flex items-center gap-1 rounded bg-white dark:bg-[#111827] px-2 py-0.5 text-[11px] font-bold text-orange-700 shadow-2xs ring-1 ring-orange-200 hover:bg-orange-100"
               >
                 {copiedCode === pick.couponCode ? (
                   <>
@@ -279,11 +279,11 @@ export function AffiliatePicksExplorer({
           <div className="flex items-center justify-between gap-2">
             <div>
               {pick.priceLabel ? (
-                <div className="text-base font-black tracking-tight text-slate-900">
+                <div className="text-base font-black tracking-tight text-slate-900 dark:text-[#F8FAFC]">
                   {pick.priceLabel}
                 </div>
               ) : pick.numericPrice !== null ? (
-                <div className="text-base font-black tracking-tight text-slate-900">
+                <div className="text-base font-black tracking-tight text-slate-900 dark:text-[#F8FAFC]">
                   {pick.currency} {pick.numericPrice.toLocaleString('en-IN')}
                 </div>
               ) : (
@@ -319,7 +319,7 @@ export function AffiliatePicksExplorer({
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Disclosure Strip */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600 shadow-2xs">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-2.5 text-xs text-slate-600 dark:text-[#94A3B8] shadow-2xs">
         <span>
           Curated products, travel gear &amp; financial tools vetted by{' '}
           <strong className="text-slate-900">The Live Time</strong>. Outbound
@@ -335,7 +335,7 @@ export function AffiliatePicksExplorer({
       </div>
 
       {/* Search, Sort & Filter Controls */}
-      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+      <div className="mb-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           {/* Search Input */}
           <div className="relative md:col-span-5">
@@ -345,7 +345,7 @@ export function AffiliatePicksExplorer({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search gear, eSIM, brand, tag, or promo code..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3.5 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2 pr-3.5 pl-9 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:border-orange-500 focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -353,7 +353,7 @@ export function AffiliatePicksExplorer({
           <div className="flex items-center gap-2 md:col-span-4">
             <label
               htmlFor="picks-sort"
-              className="shrink-0 text-xs font-semibold text-slate-500"
+              className="shrink-0 text-xs font-semibold text-slate-500 dark:text-[#94A3B8]"
             >
               Sort:
             </label>
@@ -361,7 +361,7 @@ export function AffiliatePicksExplorer({
               id="picks-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:border-orange-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-3 py-2 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-orange-500 focus:outline-none"
             >
               <option value="recommended">Recommended (Featured First)</option>
               <option value="newest">Newest Added</option>
@@ -379,7 +379,7 @@ export function AffiliatePicksExplorer({
               className={`rounded-xl px-3 py-2 text-xs font-bold transition ${
                 viewMode === 'grouped'
                   ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  : 'bg-slate-100 text-slate-600 dark:text-[#94A3B8] hover:bg-slate-200'
               }`}
             >
               By Category
@@ -390,7 +390,7 @@ export function AffiliatePicksExplorer({
               className={`rounded-xl px-3 py-2 text-xs font-bold transition ${
                 viewMode === 'grid'
                   ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  : 'bg-slate-100 text-slate-600 dark:text-[#94A3B8] hover:bg-slate-200'
               }`}
             >
               All Grid ({filteredPicks.length})
@@ -406,7 +406,7 @@ export function AffiliatePicksExplorer({
             className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
               selectedCategory === 'all'
                 ? 'bg-orange-500 text-white shadow-2xs'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
             }`}
           >
             All Categories ({initialPicks.length})
@@ -420,7 +420,7 @@ export function AffiliatePicksExplorer({
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 selectedCategory === cat.slug
                   ? 'bg-orange-500 text-white shadow-2xs'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
               }`}
             >
               {cat.label} ({cat.count})
@@ -429,13 +429,13 @@ export function AffiliatePicksExplorer({
         </div>
 
         {/* Quick Toggles */}
-        <div className="mt-3 flex flex-wrap lg:flex-nowrap items-center gap-4 text-xs text-slate-600">
+        <div className="mt-3 flex flex-wrap lg:flex-nowrap items-center gap-4 text-xs text-slate-600 dark:text-[#94A3B8]">
           <label className="flex cursor-pointer items-center gap-1.5 font-medium">
             <input
               type="checkbox"
               checked={featuredOnly}
               onChange={(e) => setFeaturedOnly(e.target.checked)}
-              className="rounded border-slate-300 text-orange-500 focus:ring-orange-500"
+              className="rounded border-slate-300 dark:border-white/15 text-orange-500 focus:ring-orange-500"
             />
             <span>Featured Picks Only</span>
           </label>
@@ -444,7 +444,7 @@ export function AffiliatePicksExplorer({
               type="checkbox"
               checked={couponOnly}
               onChange={(e) => setCouponOnly(e.target.checked)}
-              className="rounded border-slate-300 text-orange-500 focus:ring-orange-500"
+              className="rounded border-slate-300 dark:border-white/15 text-orange-500 focus:ring-orange-500"
             />
             <span>With Promo Code Only</span>
           </label>
@@ -470,11 +470,11 @@ export function AffiliatePicksExplorer({
 
       {/* Results Display */}
       {filteredPicks.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <p className="text-base font-bold text-slate-900">
+        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] p-12 text-center">
+          <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
             No active affiliate picks match your filters yet
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
             Try clearing your search or switching back to All Categories.
           </p>
         </div>
@@ -482,11 +482,11 @@ export function AffiliatePicksExplorer({
         <div className="space-y-10">
           {groupedSections.map((section) => (
             <section key={section.slug}>
-              <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-2">
-                <h2 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+              <div className="mb-4 flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-2">
+                <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-xl">
                   {section.label}
                 </h2>
-                <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-xs font-bold text-slate-700">
+                <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:text-slate-200">
                   {section.items.length}{' '}
                   {section.items.length === 1 ? 'item' : 'items'}
                 </span>

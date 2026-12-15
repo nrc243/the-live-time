@@ -76,7 +76,7 @@ export function BankBrandBanner({
   );
 
   const compactWrapperClass =
-    'flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs';
+    'flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-3 shadow-2xs';
 
   if (stage === 'primary' && bank.logoUrl) {
     if (compact) {
@@ -100,7 +100,7 @@ export function BankBrandBanner({
     if (detectedSquare) {
       return (
         <div className="group/logo relative flex aspect-[16/9] w-full items-center justify-center gap-3.5 overflow-hidden rounded-xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/80 to-emerald-50/40 px-5 shadow-2xs">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xs">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white dark:bg-[#111827] p-2 shadow-xs">
             <img
               src={bank.logoUrl}
               alt={`${bank.name} logo`}
@@ -114,7 +114,7 @@ export function BankBrandBanner({
             />
           </div>
           <div className="min-w-0 text-left">
-            <div className="line-clamp-2 text-base font-black tracking-tight text-slate-900">
+            <div className="line-clamp-2 text-base font-black tracking-tight text-slate-900 dark:text-[#F8FAFC]">
               {bank.name}
             </div>
             <div className="mt-0.5 text-[11px] font-bold text-emerald-700">
@@ -126,7 +126,7 @@ export function BankBrandBanner({
     }
 
     return (
-      <div className="group/logo relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white px-6 py-4 shadow-2xs">
+      <div className="group/logo relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white dark:bg-[#111827] px-6 py-4 shadow-2xs">
         <img
           src={bank.logoUrl}
           alt={`${bank.name} official logo`}
@@ -170,7 +170,7 @@ export function BankBrandBanner({
 
     return (
       <div className="group/logo relative flex aspect-[16/9] w-full items-center justify-center gap-3.5 overflow-hidden rounded-xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/80 to-emerald-50/40 px-5 shadow-2xs">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-xs">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white dark:bg-[#111827] p-2.5 shadow-xs">
           <img
             src={faviconUrl}
             alt={`${bank.name} logo`}
@@ -181,7 +181,7 @@ export function BankBrandBanner({
           />
         </div>
         <div className="min-w-0 text-left">
-          <div className="line-clamp-2 text-base font-black tracking-tight text-slate-900">
+          <div className="line-clamp-2 text-base font-black tracking-tight text-slate-900 dark:text-[#F8FAFC]">
             {bank.name}
           </div>
           <div className="mt-0.5 text-[11px] font-bold text-emerald-700">
@@ -197,7 +197,7 @@ export function BankBrandBanner({
       className={
         compact
           ? 'flex h-20 w-28 shrink-0 items-center justify-center rounded-2xl bg-slate-900 font-mono text-lg font-black text-emerald-400'
-          : 'relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 px-5 text-center text-white'
+          : 'relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 px-5 text-center text-white'
       }
     >
       <span className="font-mono text-xl font-black tracking-widest text-emerald-400">
@@ -348,11 +348,11 @@ export function BankingExplorer({
               <Calculator className="h-3.5 w-3.5" />
               <span>Live Yearly Interest Estimator</span>
             </div>
-            <h2 className="mt-1.5 text-base font-extrabold text-slate-900 sm:text-lg">
+            <h2 className="mt-1.5 text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] sm:text-lg">
               Compare Estimated Annual Interest on{' '}
               <span className="text-emerald-700">{formatInr(calcBalance)}</span>
             </h2>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-600 dark:text-[#94A3B8]">
               Slide your planned savings balance to see annual interest earnings
               updated live across every bank card below.
             </p>
@@ -378,7 +378,7 @@ export function BankingExplorer({
                   className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                     calcBalance === preset
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
+                      : 'bg-white text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
                   }`}
                 >
                   {formatInr(preset)}
@@ -391,14 +391,14 @@ export function BankingExplorer({
 
       {/* Quick-Open Partner Savings Accounts Strip */}
       {partnerSavingsBanks.length > 0 && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+        <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-extrabold text-orange-800">
                 <Sparkles className="h-3 w-3" />
                 <span>Top Partner Savings Accounts</span>
               </span>
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="text-xs font-semibold text-slate-500 dark:text-[#94A3B8]">
                 Instant online Video KYC &bull; Direct referral offers
               </span>
             </div>
@@ -414,7 +414,7 @@ export function BankingExplorer({
                   <div className="flex items-center justify-between gap-2">
                     <Link
                       href={`/${locale}/banking/${pb.slug}`}
-                      className="truncate text-sm font-extrabold text-slate-900 hover:text-emerald-700"
+                      className="truncate text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] hover:text-emerald-700"
                     >
                       {pb.name}
                     </Link>
@@ -422,7 +422,7 @@ export function BankingExplorer({
                       {pb.minBalanceAmount === 0 ? '₹0 Bal' : `₹${pb.minBalanceAmount.toLocaleString('en-IN')}`}
                     </span>
                   </div>
-                  <p className="mt-1 line-clamp-1 text-xs font-semibold text-slate-600">
+                  <p className="mt-1 line-clamp-1 text-xs font-semibold text-slate-600 dark:text-[#94A3B8]">
                     {pb.heroProductName}
                   </p>
                   <p className="mt-1 text-xs font-extrabold text-emerald-700">
@@ -442,7 +442,7 @@ export function BankingExplorer({
                   </a>
                   <Link
                     href={`/${locale}/banking/${pb.slug}`}
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                    className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-2.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100"
                   >
                     Details
                   </Link>
@@ -454,7 +454,7 @@ export function BankingExplorer({
       )}
 
       {/* Search, Bank Type Pills & Attribute Filters */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs sm:p-5">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -463,7 +463,7 @@ export function BankingExplorer({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search bank name, head office city, zero balance, or product..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3.5 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2.5 pr-3.5 pl-9 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -477,7 +477,7 @@ export function BankingExplorer({
                 id="bank-category-select"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
+                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
               >
                 <option value="all">
                   All Bank Categories ({initialBanks.length})
@@ -508,7 +508,7 @@ export function BankingExplorer({
                     | 'rating'
                 )
               }
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
+              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
             >
               <option value="featured">Sort: Featured &amp; Popular</option>
               <option value="interest">Sort: Highest Interest Rate</option>
@@ -527,7 +527,7 @@ export function BankingExplorer({
             className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold transition ${
               selectedCategory === 'all'
                 ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
             }`}
           >
             All ({initialBanks.length})
@@ -540,7 +540,7 @@ export function BankingExplorer({
               className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition ${
                 selectedCategory === cat
                   ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
               }`}
             >
               {cat}s ({categoryCounts.get(cat) || 0})
@@ -551,14 +551,14 @@ export function BankingExplorer({
         {/* Attribute Filter Toggles */}
         <div className="mt-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-slate-500">Quick Filters:</span>
+            <span className="font-semibold text-slate-500 dark:text-[#94A3B8]">Quick Filters:</span>
             <button
               type="button"
               onClick={() => setOnlyScheduled((p) => !p)}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
                 onlyScheduled
                   ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
               }`}
             >
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -571,7 +571,7 @@ export function BankingExplorer({
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
                 onlyZeroBalance
                   ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
               }`}
             >
               <Wallet className="h-3.5 w-3.5" />
@@ -584,7 +584,7 @@ export function BankingExplorer({
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
                 onlyDigital
                   ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
               }`}
             >
               <Smartphone className="h-3.5 w-3.5" />
@@ -605,12 +605,12 @@ export function BankingExplorer({
       </div>
 
       {/* Results Count */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 sm:text-sm">
-        <p className="font-bold text-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-[#94A3B8] sm:text-sm">
+        <p className="font-bold text-slate-800 dark:text-[#F8FAFC]">
           Showing {filteredBanks.length}{' '}
           {filteredBanks.length === 1 ? 'bank' : 'banks'}
         </p>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
           Click any bank card to view full product suite, highlights &amp; bank
           trivia
         </p>
@@ -618,11 +618,11 @@ export function BankingExplorer({
 
       {/* Banks Grid */}
       {filteredBanks.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <p className="text-base font-bold text-slate-900">
+        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] p-12 text-center">
+          <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
             No banks match your selected filters
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
             Try clearing your search or toggling off one of the quick filters.
           </p>
           <button
@@ -642,7 +642,7 @@ export function BankingExplorer({
             return (
               <article
                 key={bank.id}
-                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-xs transition hover:border-emerald-400 hover:shadow-md ${
+                className={`flex flex-col justify-between rounded-2xl border bg-white dark:bg-[#111827] p-5 shadow-xs transition hover:border-emerald-400 hover:shadow-md ${
                   bank.isFeatured
                     ? 'border-emerald-300 ring-1 ring-emerald-100'
                     : 'border-slate-200'
@@ -664,7 +664,7 @@ export function BankingExplorer({
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300" title="Detail views"><span>{detailClicks[`bank:${bank.id}`] ?? 0}</span><Eye className="h-3 w-3" /></span>
+                      <span className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-[#60A5FA] dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300" title="Detail views"><span>{detailClicks[`bank:${bank.id}`] ?? 0}</span><Eye className="h-3 w-3" /></span>
                       <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                         <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
                         <span>{bank.rating.toFixed(1)}</span>
@@ -682,10 +682,10 @@ export function BankingExplorer({
 
                     <div className="mt-3.5 flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-emerald-700">
+                        <h3 className="text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] group-hover:text-emerald-700">
                           {bank.name}
                         </h3>
-                        <p className="mt-0.5 flex items-center gap-1 text-xs font-medium text-slate-500">
+                        <p className="mt-0.5 flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
                           <MapPin className="h-3 w-3 shrink-0 text-orange-500" />
                           <span>
                             HQ: {bank.headOffice}
@@ -702,7 +702,7 @@ export function BankingExplorer({
                   </Link>
 
                   {/* 4 Key Institutional & Account Metrics */}
-                  <dl className="mt-3.5 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs">
+                  <dl className="mt-3.5 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 dark:bg-[#090D16] p-3 text-xs">
                     <div>
                       <dt className="flex items-center gap-1 text-[11px] text-slate-400">
                         <Percent className="h-3 w-3 text-emerald-600" />
@@ -718,7 +718,7 @@ export function BankingExplorer({
                         <Wallet className="h-3 w-3 text-indigo-600" />
                         <span>Min Balance</span>
                       </dt>
-                      <dd className="mt-0.5 truncate font-bold text-slate-800" title={bank.minBalanceLabel}>
+                      <dd className="mt-0.5 truncate font-bold text-slate-800 dark:text-[#F8FAFC]" title={bank.minBalanceLabel}>
                         {bank.minBalanceAmount === 0
                           ? '₹0 (Zero Balance)'
                           : `₹${bank.minBalanceAmount.toLocaleString('en-IN')} AMB`}
@@ -730,7 +730,7 @@ export function BankingExplorer({
                         <Users className="h-3 w-3 text-sky-600" />
                         <span>Approx. Customers</span>
                       </dt>
-                      <dd className="mt-0.5 font-bold text-slate-800">
+                      <dd className="mt-0.5 font-bold text-slate-800 dark:text-[#F8FAFC]">
                         {bank.approxCustomers || '—'}
                       </dd>
                     </div>
@@ -740,7 +740,7 @@ export function BankingExplorer({
                         <Building2 className="h-3 w-3 text-orange-500" />
                         <span>Branches</span>
                       </dt>
-                      <dd className="mt-0.5 truncate font-bold text-slate-800" title={bank.branchesDisplay || ''}>
+                      <dd className="mt-0.5 truncate font-bold text-slate-800 dark:text-[#F8FAFC]" title={bank.branchesDisplay || ''}>
                         {bank.branchesDisplay ||
                           (bank.branchesCount > 0
                             ? `${bank.branchesCount.toLocaleString('en-IN')}+`
@@ -760,16 +760,16 @@ export function BankingExplorer({
                   </div>
 
                   {/* Featured Product Spotlight */}
-                  <div className="mt-3 rounded-xl border border-slate-200/80 bg-white p-3">
+                  <div className="mt-3 rounded-xl border border-slate-200/80 bg-white dark:bg-[#111827] p-3">
                     <div className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">
                       <Sparkles className="h-3 w-3" />
                       <span>Featured Product</span>
                     </div>
-                    <p className="mt-0.5 text-xs font-extrabold text-slate-900">
+                    <p className="mt-0.5 text-xs font-extrabold text-slate-900 dark:text-[#F8FAFC]">
                       {bank.heroProductName}
                     </p>
                     {bank.heroProductSummary && (
-                      <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-600">
+                      <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-600 dark:text-[#94A3B8]">
                         {bank.heroProductSummary}
                       </p>
                     )}
@@ -781,7 +781,7 @@ export function BankingExplorer({
                   <Link
                     href={`/${locale}/banking/${bank.slug}`}
                     onClick={() => recordDetailClick(`bank:${bank.id}`)}
-                    className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
+                    className="inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-3 py-2.5 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] transition hover:bg-slate-100"
                   >
                     View Details
                   </Link>
