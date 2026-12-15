@@ -50,7 +50,7 @@ export function TheLiveTimeLogo({
 
       <div className="flex flex-col leading-none">
         <span className="text-[22px] font-extrabold tracking-tight text-slate-900 dark:text-white">
-          The<span className="text-blue-600 dark:text-blue-400">Live</span>Time
+          The<span className="text-[#1D4ED8] dark:text-blue-400">Live</span>Time
         </span>
         {showTagline && (
           <span className="mt-1 text-[9.5px] font-bold tracking-[0.14em] text-slate-500 uppercase dark:text-slate-400">

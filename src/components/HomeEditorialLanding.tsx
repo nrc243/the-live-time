@@ -15,6 +15,7 @@ import {
   Moon,
   Ticket,
   Check,
+  CheckCircle2,
   Copy,
   MapPin,
   Clock,
@@ -219,7 +220,10 @@ export function HomeEditorialLanding({
     return sorted.slice(0, 4);
   }, [creditCards]);
 
-  const heroCard = featuredCards[0] ?? null;
+  const heroCard = useMemo(() => {
+    const flagged = creditCards.find((c) => Boolean(c.isHeroFeatured));
+    return flagged ?? featuredCards[0] ?? null;
+  }, [creditCards, featuredCards]);
 
   const briefItems = useMemo(() => {
     if (articles.length > 0) {
@@ -288,7 +292,7 @@ export function HomeEditorialLanding({
   return (
     <div
       className={`min-h-screen transition-colors duration-300 ${
-        isDark ? 'bg-[#0b1120] text-slate-100' : 'bg-[#f8fafc] text-slate-900'
+        isDark ? 'bg-[#090D16] text-slate-100' : 'bg-[#F8FAFC] text-slate-900'
       }`}
     >
 
@@ -296,173 +300,251 @@ export function HomeEditorialLanding({
       <section
         className={`relative overflow-hidden border-b ${
           isDark
-            ? 'border-slate-800/80 bg-gradient-to-br from-[#0b1120] via-[#111c38] to-[#172554]'
-            : 'border-slate-200/80 bg-gradient-to-br from-[#eef4ff] via-[#f8fafc] to-[#fff4eb]'
+            ? 'border-white/10 bg-[#090D16]'
+            : 'border-[#E2E8F0] bg-[#F8FAFC]'
         }`}
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-[440px] w-[440px] rounded-full blur-3xl"
+          style={{
+            background: isDark
+              ? 'radial-gradient(circle, rgba(30,41,59,0.8) 0%, rgba(9,13,22,0) 72%)'
+              : 'radial-gradient(circle, rgba(239,246,255,1) 0%, rgba(248,250,252,0) 72%)',
+          }}
+        />
+
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-14">
+          {/* Left Column: Option A Analytical Positioning (No Search Dropdowns) */}
           <div className="lg:col-span-7">
-            <h1
-              className={`text-3xl font-extrabold tracking-tight sm:text-5xl lg:leading-[1.12] ${
-                isDark ? 'text-white' : 'text-slate-900'
+            <span
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wider uppercase ${
+                isDark
+                  ? 'border-sky-400/25 bg-[#111827] text-[#60A5FA]'
+                  : 'border-blue-200 bg-white text-[#1D4ED8]'
               }`}
             >
-              Smart Credit Cards.
-              <br />
-              Seamless Travel.
-              <br />
-              <span className={isDark ? 'text-sky-400' : 'text-blue-700'}>
-                Live Aviation Insights.
+              INDIA&apos;S CREDIT CARD, LOUNGE &amp; AVIATION INTELLIGENCE
+            </span>
+
+            <h1
+              className={`mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl lg:leading-[1.12] ${
+                isDark ? 'text-[#F8FAFC]' : 'text-[#0F172A]'
+              }`}
+            >
+              Decode Rewards.{' '}
+              <span className={isDark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'}>
+                Elevate Every Mile.
               </span>
             </h1>
 
             <p
-              className={`mt-4 max-w-xl text-sm leading-relaxed sm:text-base ${
-                isDark ? 'text-slate-300' : 'text-slate-600'
+              className={`mt-4 max-w-2xl text-sm leading-relaxed sm:text-base ${
+                isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
               }`}
             >
-              Your definitive hub for Indian credit card rewards, airport lounge
-              access, fleet analysis, and curated travel deals.
+              Unbiased reward rate math, verified Indian airport lounge access
+              rules, and deep-dive commercial fleet guides?built for smarter
+              spenders and frequent flyers.
             </p>
 
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href={`/${locale}/credit-cards`}
+                className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold text-white shadow-sm transition sm:text-sm ${
+                  isDark
+                    ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
+                    : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                }`}
+              >
+                <span>Explore 250+ Credit Cards</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+
+              <Link
+                href={`/${locale}/aviation/lounges`}
+                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-bold transition sm:text-sm ${
+                  isDark
+                    ? 'border-white/15 bg-[#111827] text-[#F8FAFC] hover:border-white/25'
+                    : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-slate-50'
+                }`}
+              >
+                <span>Check Lounge Access</span>
+              </Link>
+            </div>
+
             <div
-              className={`mt-7 grid grid-cols-1 gap-4 rounded-2xl border p-4 sm:grid-cols-2 ${
-                isDark
-                  ? 'border-slate-700/80 bg-slate-900/75 shadow-xl shadow-black/20 backdrop-blur'
-                  : 'border-slate-200/90 bg-white/95 shadow-lg shadow-slate-200/60 backdrop-blur'
+              className={`mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold ${
+                isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
               }`}
             >
-              <div>
-                <label
-                  className={`block text-xs font-bold ${
-                    isDark ? 'text-slate-200' : 'text-slate-800'
-                  }`}
-                >
-                  Quick Lounge Check
-                </label>
-                <select
-                  value={selectedAirport}
-                  onChange={(e) => setSelectedAirport(e.target.value)}
-                  className={`mt-1.5 w-full rounded-xl border px-3 py-2 text-xs font-medium focus:outline-none ${
-                    isDark
-                      ? 'border-slate-700 bg-slate-800 text-slate-100'
-                      : 'border-slate-200 bg-slate-50 text-slate-800'
-                  }`}
-                >
-                  <option value="">Select Airport (e.g. Mumbai T2)</option>
-                  {airportOptions.map(([label, code]) => (
-                    <option key={label} value={code}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-                <Link
-                  href={`/${locale}/aviation/lounges`}
-                  className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
-                >
-                  <span>Check Lounges</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-
-              <div>
-                <label
-                  className={`block text-xs font-bold ${
-                    isDark ? 'text-slate-200' : 'text-slate-800'
-                  }`}
-                >
-                  Card Finder
-                </label>
-                <select
-                  value={selectedBank}
-                  onChange={(e) => setSelectedBank(e.target.value)}
-                  className={`mt-1.5 w-full rounded-xl border px-3 py-2 text-xs font-medium focus:outline-none ${
-                    isDark
-                      ? 'border-slate-700 bg-slate-800 text-slate-100'
-                      : 'border-slate-200 bg-slate-50 text-slate-800'
-                  }`}
-                >
-                  <option value="">Select Bank</option>
-                  {bankOptions.map((bank) => (
-                    <option key={bank} value={bank}>
-                      {bank}
-                    </option>
-                  ))}
-                </select>
-                <Link
-                  href={`/${locale}/credit-cards`}
-                  className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
-                >
-                  <span>Explore Bank Cards</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2
+                  className={`h-3.5 w-3.5 ${isDark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'}`}
+                />
+                <span>Real Reward Math</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2
+                  className={`h-3.5 w-3.5 ${isDark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'}`}
+                />
+                <span>Verified Lounge Rules</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2
+                  className={`h-3.5 w-3.5 ${isDark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'}`}
+                />
+                <span>Fleet &amp; Seat Guides</span>
+              </span>
             </div>
           </div>
 
+          {/* Right Column: Card of the Week Spotlight */}
           <div className="lg:col-span-5">
             <div
-              className={`relative rounded-3xl border p-6 ${
+              className={`group relative rounded-3xl border p-5 transition duration-300 sm:p-6 ${
                 isDark
-                  ? 'border-indigo-500/20 bg-gradient-to-br from-slate-900/90 via-indigo-950/70 to-slate-900/90 shadow-2xl shadow-indigo-950/50'
-                  : 'border-white/90 bg-white/80 shadow-xl shadow-blue-900/10 backdrop-blur'
+                  ? 'border-white/10 bg-[#111827] shadow-2xl shadow-black/40 hover:border-sky-400/30'
+                  : 'border-[#E2E8F0] bg-white shadow-lg shadow-slate-200/70 hover:shadow-xl'
               }`}
             >
-              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-800 p-5 text-white shadow-xl ring-1 ring-white/15">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-orange-500 text-[10px] font-black text-white">
-                      TLT
-                    </span>
-                    <span className="text-xs font-bold tracking-wide text-slate-200">
-                      TheLiveTime
-                    </span>
-                  </div>
-                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-amber-300 uppercase">
-                    Elite
-                  </span>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between">
-                  <div className="h-7 w-10 rounded-md bg-gradient-to-tr from-amber-300 to-yellow-100 opacity-90" />
-                  <Plane className="h-8 w-8 -rotate-12 text-sky-300/90" />
-                </div>
-
-                <div className="mt-5">
-                  <p className="text-sm font-bold text-white">
-                    {heroCard ? heroCard.name : 'Regalia Gold / Atlas Travel'}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-slate-300">
-                    {heroCard
-                      ? `${heroCard.issuerBank} • ${heroCard.forexMarkup || 'Low Forex'}`
-                      : '5X Travel Rewards • Airport Lounge Access'}
-                  </p>
-                </div>
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-extrabold tracking-wider uppercase ${
+                    isDark
+                      ? 'bg-amber-400/15 text-amber-300 ring-1 ring-amber-300/25'
+                      : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
+                  }`}
+                >
+                  <span>?</span>
+                  <span>{heroCard?.heroBadge || "EDITOR'S PICK"}</span>
+                </span>
+                <span
+                  className={`text-[11px] font-semibold ${
+                    isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
+                  }`}
+                >
+                  Card of the Week
+                </span>
               </div>
 
+              {/* Card Artwork Pedestal */}
               <div
-                className={`mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold ${
-                  isDark ? 'text-slate-300' : 'text-slate-600'
+                className={`mt-4 overflow-hidden rounded-2xl p-3.5 transition duration-300 group-hover:-translate-y-0.5 ${
+                  isDark
+                    ? 'bg-[#090D16]/80 ring-1 ring-white/15'
+                    : 'bg-[#F1F5F9] ring-1 ring-slate-200/80'
                 }`}
               >
-                <span>5X Rewards</span>
-                <span>•</span>
-                <span>Lounge Access</span>
-                <span>•</span>
-                <span>Zero Forex</span>
+                {heroCard?.imageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={heroCard.imageUrl}
+                    alt={heroCard.name}
+                    className="mx-auto h-40 w-full rounded-xl object-cover shadow-md transition duration-300 group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <div className="flex h-40 flex-col justify-between rounded-xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-800 p-4 text-white shadow-md ring-1 ring-white/15">
+                    <div className="flex items-center justify-between text-[10px] font-bold tracking-wider text-slate-300 uppercase">
+                      <span>{heroCard?.issuerBank || 'HDFC Bank'}</span>
+                      <span>{heroCard?.cardNetwork || 'Visa'}</span>
+                    </div>
+                    <div className="h-6 w-9 rounded bg-gradient-to-tr from-amber-300 to-yellow-100 opacity-90" />
+                    <div>
+                      <p className="text-sm font-extrabold">
+                        {heroCard?.name || 'HDFC Regalia Gold Credit Card'}
+                      </p>
+                      <p className="text-[11px] text-slate-300">
+                        {heroCard?.bestUsedFor || 'Travel, Lounges & Lifestyle'}
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <Link
-                href={
+              <div className="mt-4">
+                <h2
+                  className={`text-base font-extrabold ${
+                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F172A]'
+                  }`}
+                >
+                  {heroCard?.name || 'HDFC Regalia Gold Credit Card'}
+                </h2>
+                <p
+                  className={`mt-0.5 text-xs ${
+                    isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
+                  }`}
+                >
+                  {heroCard?.issuerBank || 'HDFC Bank'} ?{' '}
+                  {heroCard?.cardCategory || 'Travel & Lifestyle'}
+                </p>
+              </div>
+
+              {/* 3 Micro-Pillars */}
+              <div className="mt-3.5 grid grid-cols-3 gap-2 text-center">
+                {[
+                  heroCard?.acceleratedEarnLabel || heroCard?.baseEarnLabel || '4X-5X Reward Rate',
+                  heroCard?.complimentaryBenefits?.[0] || '12 Complimentary Lounges',
                   heroCard
-                    ? `/${locale}/credit-cards/${heroCard.slug}`
-                    : `/${locale}/credit-cards`
-                }
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700"
-              >
-                <span>Apply for Preferred Card</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+                    ? heroCard.isLifetimeFree
+                      ? 'Lifetime Free'
+                      : `?${Number(heroCard.annualFee || 0).toLocaleString('en-IN')} Annual Fee`
+                    : '?2,500 Annual Fee',
+                ].map((pillar, i) => (
+                  <div
+                    key={i}
+                    className={`rounded-xl border px-2 py-2 text-[11px] font-bold leading-tight ${
+                      isDark
+                        ? 'border-white/10 bg-[#090D16]/70 text-[#F8FAFC]'
+                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]'
+                    }`}
+                  >
+                    <span className="line-clamp-2">{pillar}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Action Row */}
+              <div className="mt-4 flex flex-col gap-2">
+                {(heroCard?.affiliateUrl || heroCard?.officialUrl) ? (
+                  <a
+                    href={(heroCard.affiliateUrl || heroCard.officialUrl)!}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm transition ${
+                      isDark
+                        ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
+                        : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                    }`}
+                  >
+                    <span>Apply Now</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  <Link
+                    href={heroCard ? `/${locale}/credit-cards/${heroCard.slug}` : `/${locale}/credit-cards`}
+                    className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm transition ${
+                      isDark
+                        ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
+                        : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                    }`}
+                  >
+                    <span>Apply Now</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
+
+                {heroCard && (
+                  <Link
+                    href={`/${locale}/credit-cards/${heroCard.slug}`}
+                    className={`text-center text-xs font-bold transition hover:underline ${
+                      isDark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'
+                    }`}
+                  >
+                    View Full Breakdown
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -472,8 +554,8 @@ export function HomeEditorialLanding({
         <div
           className={`grid grid-cols-1 gap-3 rounded-2xl border p-3 sm:grid-cols-2 lg:grid-cols-4 ${
             isDark
-              ? 'border-slate-800 bg-slate-900/80'
-              : 'border-slate-200/90 bg-white shadow-xs'
+              ? 'border-white/10 bg-[#111827]'
+              : 'border-[#E2E8F0] bg-white shadow-xs'
           }`}
         >
           <Link
@@ -482,7 +564,7 @@ export function HomeEditorialLanding({
               isDark ? 'hover:bg-slate-800/80' : 'hover:bg-slate-50'
             }`}
           >
-            <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600">
+            <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-[#1D4ED8]">
               <CreditCard className="h-4 w-4" />
             </span>
             <div>
@@ -574,8 +656,8 @@ export function HomeEditorialLanding({
             href={`/${locale}/aviation/articles`}
             className={`inline-flex items-center gap-1 text-xs font-bold ${
               isDark
-                ? 'text-sky-400 hover:text-sky-300'
-                : 'text-blue-600 hover:text-blue-700'
+                ? 'text-[#60A5FA] hover:text-sky-300'
+                : 'text-[#1D4ED8] hover:text-blue-700'
             }`}
           >
             <span>All Briefs</span>
@@ -587,8 +669,8 @@ export function HomeEditorialLanding({
           <div
             className={`overflow-hidden rounded-2xl border lg:col-span-6 ${
               isDark
-                ? 'border-slate-800 bg-slate-900/90'
-                : 'border-slate-200/90 bg-white shadow-xs'
+                ? 'border-white/10 bg-[#111827]'
+                : 'border-[#E2E8F0] bg-white shadow-xs'
             }`}
           >
             <div className="relative flex h-56 items-center justify-center overflow-hidden bg-gradient-to-br from-sky-700 via-blue-800 to-indigo-950 p-6 text-white">
@@ -720,8 +802,8 @@ export function HomeEditorialLanding({
               key={card.id}
               className={`flex flex-col justify-between rounded-2xl border p-4 transition ${
                 isDark
-                  ? 'border-slate-800 bg-slate-900/90 hover:border-slate-700'
-                  : 'border-slate-200/90 bg-white shadow-xs hover:shadow-md'
+                  ? 'border-white/10 bg-[#111827] hover:border-slate-700'
+                  : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-md'
               }`}
             >
               <div>
@@ -756,13 +838,13 @@ export function HomeEditorialLanding({
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-slate-200/60 pt-3 dark:border-slate-800">
+              <div className="mt-4 flex items-center justify-between border-t border-slate-200/60 pt-3 dark:border-white/10">
                 <Link
                   href={`/${locale}/credit-cards/${card.slug}`}
                   className={`inline-flex items-center gap-1 text-xs font-bold ${
                     isDark
-                      ? 'text-sky-400 hover:text-sky-300'
-                      : 'text-blue-600 hover:text-blue-700'
+                      ? 'text-[#60A5FA] hover:text-sky-300'
+                      : 'text-[#1D4ED8] hover:text-blue-700'
                   }`}
                 >
                   <span>Apply / Details</span>
@@ -790,8 +872,8 @@ export function HomeEditorialLanding({
             href={`/${locale}/aviation/aircrafts`}
             className={`inline-flex items-center gap-1 text-xs font-bold ${
               isDark
-                ? 'text-sky-400 hover:text-sky-300'
-                : 'text-blue-600 hover:text-blue-700'
+                ? 'text-[#60A5FA] hover:text-sky-300'
+                : 'text-[#1D4ED8] hover:text-blue-700'
             }`}
           >
             <span>Explore Fleet</span>
@@ -804,15 +886,15 @@ export function HomeEditorialLanding({
             href={`/${locale}/aviation/aircrafts`}
             className={`group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-2xl border p-5 lg:col-span-6 ${
               isDark
-                ? 'border-slate-800 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950'
-                : 'border-slate-200/90 bg-gradient-to-br from-sky-100 via-white to-blue-50 shadow-xs'
+                ? 'border-white/10 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950'
+                : 'border-[#E2E8F0] bg-gradient-to-br from-sky-100 via-white to-blue-50 shadow-xs'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="rounded-full bg-blue-600/15 px-3 py-1 text-[10px] font-bold tracking-wider text-blue-600 uppercase dark:text-sky-300">
+              <span className="rounded-full bg-blue-600/15 px-3 py-1 text-[10px] font-bold tracking-wider text-[#1D4ED8] uppercase dark:text-sky-300">
                 Widebody Flagship
               </span>
-              <Plane className="h-8 w-8 text-blue-600/80 transition group-hover:translate-x-1 dark:text-sky-400" />
+              <Plane className="h-8 w-8 text-[#1D4ED8]/80 transition group-hover:translate-x-1 dark:text-[#60A5FA]" />
             </div>
 
             <div className="mt-8">
@@ -838,8 +920,8 @@ export function HomeEditorialLanding({
               href={`/${locale}/aviation/aircrafts`}
               className={`flex items-center justify-between rounded-2xl border p-4 transition ${
                 isDark
-                  ? 'border-slate-800 bg-slate-900/90 hover:border-slate-700'
-                  : 'border-slate-200/90 bg-white shadow-xs hover:shadow-sm'
+                  ? 'border-white/10 bg-[#111827] hover:border-slate-700'
+                  : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-sm'
               }`}
             >
               <div>
@@ -864,8 +946,8 @@ export function HomeEditorialLanding({
               href={`/${locale}/aviation/lounges`}
               className={`flex items-center justify-between rounded-2xl border p-4 transition ${
                 isDark
-                  ? 'border-slate-800 bg-slate-900/90 hover:border-slate-700'
-                  : 'border-slate-200/90 bg-white shadow-xs hover:shadow-sm'
+                  ? 'border-white/10 bg-[#111827] hover:border-slate-700'
+                  : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-sm'
               }`}
             >
               <div>
@@ -891,8 +973,8 @@ export function HomeEditorialLanding({
         <div
           className={`rounded-2xl border p-5 ${
             isDark
-              ? 'border-slate-800 bg-slate-900/80'
-              : 'border-slate-200/90 bg-white shadow-xs'
+              ? 'border-white/10 bg-[#111827]'
+              : 'border-[#E2E8F0] bg-white shadow-xs'
           }`}
         >
           <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
@@ -912,8 +994,8 @@ export function HomeEditorialLanding({
                 href={`/${locale}/attractions`}
                 className={`mt-2.5 inline-flex items-center gap-1 text-xs font-bold ${
                   isDark
-                    ? 'text-sky-400 hover:text-sky-300'
-                    : 'text-blue-600 hover:text-blue-700'
+                    ? 'text-[#60A5FA] hover:text-sky-300'
+                    : 'text-[#1D4ED8] hover:text-blue-700'
                 }`}
               >
                 <span>Explore {attractions.length || 127} Attractions</span>
@@ -932,7 +1014,7 @@ export function HomeEditorialLanding({
                     key={item.id}
                     className={`flex flex-col justify-between rounded-xl border p-3.5 ${
                       isDark
-                        ? 'border-slate-800 bg-slate-950/70'
+                        ? 'border-white/10 bg-slate-950/70'
                         : 'border-slate-200/80 bg-slate-50/70'
                     }`}
                   >
@@ -980,7 +1062,7 @@ export function HomeEditorialLanding({
                       <Link
                         href={`/${locale}/attractions/${item.slug}`}
                         className={`text-[11px] font-bold ${
-                          isDark ? 'text-sky-400' : 'text-blue-600'
+                          isDark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'
                         }`}
                       >
                         Compare →
@@ -1011,8 +1093,8 @@ export function HomeEditorialLanding({
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-1 text-xs font-bold ${
               isDark
-                ? 'text-sky-400 hover:text-sky-300'
-                : 'text-blue-600 hover:text-blue-700'
+                ? 'text-[#60A5FA] hover:text-sky-300'
+                : 'text-[#1D4ED8] hover:text-blue-700'
             }`}
           >
             <span>Join the Conversation on X</span>
@@ -1029,8 +1111,8 @@ export function HomeEditorialLanding({
               rel="noopener noreferrer"
               className={`flex flex-col justify-between rounded-2xl border p-4 transition ${
                 isDark
-                  ? 'border-slate-800 bg-slate-900/90 hover:border-slate-700'
-                  : 'border-slate-200/90 bg-white shadow-xs hover:shadow-md'
+                  ? 'border-white/10 bg-[#111827] hover:border-slate-700'
+                  : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-md'
               }`}
             >
               <div>

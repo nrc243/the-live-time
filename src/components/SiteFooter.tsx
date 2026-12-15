@@ -25,7 +25,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200/90 bg-white text-slate-600 transition-colors dark:border-slate-800/90 dark:bg-[#0b1120] dark:text-slate-400">
+    <footer className="border-t border-slate-200/90 bg-white text-slate-600 transition-colors dark:border-slate-800/90 dark:bg-[#090D16] dark:text-slate-400">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -79,7 +79,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/credit-cards`}
-                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Credit Cards
                 </Link>
@@ -87,7 +87,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/aviation/lounges`}
-                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Lounge Finder
                 </Link>
@@ -95,7 +95,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/aviation`}
-                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Aviation Hub
                 </Link>
@@ -103,7 +103,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/attractions`}
-                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Attractions &amp; Deals
                 </Link>
@@ -119,7 +119,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/about`}
-                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   About Us
                 </Link>
@@ -127,7 +127,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/contact`}
-                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Contact Us
                 </Link>
@@ -135,7 +135,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/privacy-policy`}
-                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Privacy Policy
                 </Link>
@@ -143,7 +143,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/terms`}
-                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Terms of Service
                 </Link>
@@ -151,7 +151,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               <li>
                 <Link
                   href={`/${currentLocale}/affiliate-disclosure`}
-                  className="transition hover:text-blue-600 dark:hover:text-sky-400"
+                  className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Affiliate &amp; Advertising Disclosure
                 </Link>
