@@ -46,6 +46,9 @@ export default function AviationAdminManagerPage() {
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formState, setFormState] = useState<Record<string, unknown>>({});
+  const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const setField = (key: string, value: unknown) => {
     setFormState((prev) => ({ ...prev, [key]: value }));
@@ -252,6 +255,70 @@ export default function AviationAdminManagerPage() {
       setLoading(false);
     }
   };
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredArticles = normalizedQuery
+    ? articles.filter((item) =>
+        [item.title, item.slug, item.category, item.authorName, ...(item.tags || [])]
+          .filter(Boolean)
+          .some((v) => String(v).toLowerCase().includes(normalizedQuery))
+      )
+    : articles;
+
+  const filteredAircrafts = normalizedQuery
+    ? aircrafts.filter((item) =>
+        [item.modelName, item.slug, item.manufacturer, item.bodyType, ...(item.notableOperators || [])]
+          .filter(Boolean)
+          .some((v) => String(v).toLowerCase().includes(normalizedQuery))
+      )
+    : aircrafts;
+
+  const filteredLounges = normalizedQuery
+    ? lounges.filter((item) =>
+        [item.loungeName, item.airportCode, item.airportName, item.city, item.country, item.terminal]
+          .filter(Boolean)
+          .some((v) => String(v).toLowerCase().includes(normalizedQuery))
+      )
+    : lounges;
+
+  const filteredAirlines = normalizedQuery
+    ? airlines.filter((item) =>
+        [item.name, item.iataCode, item.icaoCode, item.country, item.alliance, item.loyaltyProgram]
+          .filter(Boolean)
+          .some((v) => String(v).toLowerCase().includes(normalizedQuery))
+      )
+    : airlines;
+
+  const filteredCreditCards = normalizedQuery
+    ? creditCards.filter((item) =>
+        [item.cardName, item.issuerBank, item.country, item.airlinePartner, item.cardNetwork]
+          .filter(Boolean)
+          .some((v) => String(v).toLowerCase().includes(normalizedQuery))
+      )
+    : creditCards;
+
+  const activeFilteredCount =
+    activeTab === 'articles' ? filteredArticles.length :
+    activeTab === 'aircrafts' ? filteredAircrafts.length :
+    activeTab === 'lounges' ? filteredLounges.length :
+    activeTab === 'airlines' ? filteredAirlines.length :
+    filteredCreditCards.length;
+
+  const totalPages = Math.max(1, Math.ceil(activeFilteredCount / pageSize));
+  const safePage = Math.min(Math.max(1, currentPage), totalPages);
+  const pageStart = (safePage - 1) * pageSize;
+  const pageEnd = pageStart + pageSize;
+
+  const pagedArticles = filteredArticles.slice(pageStart, pageEnd);
+  const pagedAircrafts = filteredAircrafts.slice(pageStart, pageEnd);
+  const pagedLounges = filteredLounges.slice(pageStart, pageEnd);
+  const pagedAirlines = filteredAirlines.slice(pageStart, pageEnd);
+  const pagedCreditCards = filteredCreditCards.slice(pageStart, pageEnd);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeTab, searchQuery, pageSize]);
 
   const currentTabMeta = TABS.find((t) => t.key === activeTab) || TABS[0];
 
@@ -659,7 +726,21 @@ export default function AviationAdminManagerPage() {
               </div>
             )}
 
-            {/* Existing Records List (Tabular View) */}
+            {/* Search & Tabular View with Pagination */}
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search current tab records..."
+                className="w-full max-w-sm rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500"
+              />
+              <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+                {activeFilteredCount} matching record{activeFilteredCount === 1 ? '' : 's'}
+              </span>
+            </div>
+
+{/* Existing Records List (Tabular View) */}
             <div className="mt-6 overflow-x-auto rounded-xl border border-[#E2E8F0] dark:border-white/10">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
@@ -672,7 +753,7 @@ export default function AviationAdminManagerPage() {
                 </thead>
                 <tbody className="divide-y divide-[#E2E8F0] dark:divide-white/10">
                   {activeTab === 'articles' &&
-                    articles.map((item) => (
+                    pagedArticles.map((item) => (
                       <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
                         <td className="px-4 py-3">
                           <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.title}</div>
@@ -708,7 +789,7 @@ export default function AviationAdminManagerPage() {
                     ))}
 
                   {activeTab === 'aircrafts' &&
-                    aircrafts.map((item) => (
+                    pagedAircrafts.map((item) => (
                       <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
                         <td className="px-4 py-3">
                           <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.modelName}</div>
@@ -745,7 +826,7 @@ export default function AviationAdminManagerPage() {
                     ))}
 
                   {activeTab === 'lounges' &&
-                    lounges.map((item) => (
+                    pagedLounges.map((item) => (
                       <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
                         <td className="px-4 py-3 font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.loungeName}</td>
                         <td className="px-4 py-3">
@@ -780,7 +861,7 @@ export default function AviationAdminManagerPage() {
                     ))}
 
                   {activeTab === 'airlines' &&
-                    airlines.map((item) => (
+                    pagedAirlines.map((item) => (
                       <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
                         <td className="px-4 py-3 font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.name}</td>
                         <td className="px-4 py-3">
@@ -817,7 +898,7 @@ export default function AviationAdminManagerPage() {
                     ))}
 
                   {activeTab === 'credit_cards' &&
-                    creditCards.map((item) => (
+                    pagedCreditCards.map((item) => (
                       <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
                         <td className="px-4 py-3 font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.cardName}</td>
                         <td className="px-4 py-3">
@@ -856,6 +937,14 @@ export default function AviationAdminManagerPage() {
                 </tbody>
               </table>
             </div>
+
+            <AdminPaginationBar
+              totalItems={activeFilteredCount}
+              page={safePage}
+              pageSize={pageSize}
+              onPageChange={setCurrentPage}
+              onPageSizeChange={setPageSize}
+            />
           </>
         )}
       </div>
