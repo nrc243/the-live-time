@@ -3,23 +3,23 @@ import { createAdminSessionCookie, verifyAdminCredentials } from '@/lib/admin-au
 import {
   checkLoginRateLimit,
   clearFailedLoginAttempts,
+  consumeLoginRateLimit,
   getClientIp,
-  recordFailedLoginAttempt,
 } from '@/lib/login-rate-limit';
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
-  const limit = await checkLoginRateLimit(ip);
+  const preCheck = await checkLoginRateLimit(ip);
 
-  if (!limit.allowed) {
+  if (!preCheck.allowed) {
     return NextResponse.json(
       {
-        error: 'Too many failed login attempts. Please try again in ' + limit.retryAfterSeconds + ' seconds.',
+        error: 'Too many failed login attempts. Please try again in ' + preCheck.retryAfterSeconds + ' seconds.',
       },
       {
         status: 429,
         headers: {
-          'Retry-After': String(limit.retryAfterSeconds),
+          'Retry-After': String(preCheck.retryAfterSeconds),
         },
       }
     );
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     const password = String(body?.password || '').trim();
 
     if (!identifier || !password) {
-      const status = await recordFailedLoginAttempt(ip);
+      const status = await consumeLoginRateLimit(ip);
       return NextResponse.json(
         {
           error: status.blocked
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     }
 
     if (!verifyAdminCredentials(identifier, password)) {
-      const status = await recordFailedLoginAttempt(ip);
+      const status = await consumeLoginRateLimit(ip);
       return NextResponse.json(
         {
           error: status.blocked
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
     response.cookies.set(cookie.name, cookie.value, cookie.options);
     return response;
   } catch {
-    await recordFailedLoginAttempt(ip);
+    await consumeLoginRateLimit(ip);
     return NextResponse.json({ error: 'Unable to process login request.' }, { status: 500 });
   }
 }
