@@ -628,12 +628,12 @@ export default function AffiliatePicksAdminPage() {
                     type="search"
                     placeholder="Filter list..."
                     value={adminSearch}
-                    onChange={(e) => setAdminSearch(e.target.value)}
+                    onChange={(e) => { setAdminSearch(e.target.value); setPicksPage(1); }}
                     className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-slate-800"
                   />
                   <select
                     value={filterCategory}
-                    onChange={(e) => setFilterCategory(e.target.value)}
+                    onChange={(e) => { setFilterCategory(e.target.value); setPicksPage(1); }}
                     className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-800"
                   >
                     <option value="all">All Categories</option>
@@ -645,112 +645,118 @@ export default function AffiliatePicksAdminPage() {
                   </select>
                   <select
                     value={filterStatus}
-                    onChange={(e) =>
-                      setFilterStatus(
-                        e.target.value as 'all' | 'active' | 'inactive'
-                      )
-                    }
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-800"
-                  >
-                    <option value="all">All Status</option>
-                    <option value="active">Active Only</option>
-                    <option value="inactive">Hidden Only</option>
-                  </select>
+                    onChange={(e) => {
+                      setFilterStatus(e.target.value as 'all' | 'active' | 'inactive');
+                      setPicksPage(1);
+                    }}
+                    className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 font-semibold text-[#0F172A] dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC]"
+                  ></select>
                 </div>
               </div>
 
-              <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200">
-                {filteredAdminPicks.length === 0 ? (
-                  <p className="p-6 text-center text-xs text-slate-500">
-                    No affiliate picks found. Add your first link above!
-                  </p>
-                ) : (
-                  pagedAdminPicks.map((item) => (
-                    <div
-                      key={item.id}
-                      className={`flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between ${
-                        item.isActive ? 'bg-white' : 'bg-slate-50 opacity-75'
-                      }`}
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                          <span
-                            className={`rounded-full px-2 py-0.5 font-bold ${
-                              item.isActive
-                                ? 'bg-emerald-100 text-emerald-800'
-                                : 'bg-slate-200 text-slate-600'
-                            }`}
-                          >
-                            {item.isActive ? 'Active' : 'Hidden'}
-                          </span>
-                          {item.isFeatured && (
-                            <span className="rounded-full bg-orange-100 px-2 py-0.5 font-bold text-orange-800">
-                              Featured
+              <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] dark:border-white/10">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-bold tracking-wider text-[#475569] uppercase dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
+                      <th className="px-4 py-3">Pick &amp; Destination</th>
+                      <th className="px-4 py-3">Merchant &amp; Category</th>
+                      <th className="px-4 py-3">Price &amp; Clicks</th>
+                      <th className="px-4 py-3">Status</th>
+                      <th className="px-4 py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0] dark:divide-white/10">
+                    {filteredAdminPicks.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="px-4 py-6 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
+                          No affiliate picks found. Add your first link above!
+                        </td>
+                      </tr>
+                    ) : (
+                      pagedAdminPicks.map((item) => (
+                        <tr
+                          key={item.id}
+                          className={item.isActive ? 'hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50' : 'bg-slate-50/70 opacity-80 dark:bg-[#090D16]/50'}
+                        >
+                          <td className="px-4 py-3">
+                            <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.title}</div>
+                            <div className="max-w-xs truncate text-[11px] text-[#475569] dark:text-[#94A3B8]">{item.destinationUrl}</div>
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{item.merchantName}</div>
+                            <span className="mt-0.5 inline-block rounded-md bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+                              {getCategoryLabel(item.category)}
                             </span>
-                          )}
-                          <span className="rounded bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-700">
-                            {getCategoryLabel(item.category)}
-                          </span>
-                          <span className="font-bold text-slate-700">
-                            {item.merchantName}
-                          </span>
-                          {item.priceLabel && (
-                            <span className="font-extrabold text-slate-900">
-                              &bull; {item.priceLabel}
-                            </span>
-                          )}
-                        </div>
-
-                        <p className="mt-1 truncate text-sm font-bold text-slate-900">
-                          {item.title}
-                        </p>
-                        <p className="mt-0.5 truncate text-[11px] text-slate-400">
-                          {item.destinationUrl} &bull; {item.clickCount} clicks
-                        </p>
-                      </div>
-
-                      <div className="flex shrink-0 flex-wrap items-center gap-1.5 text-xs">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleQuickPatch(item.id, {
-                              isActive: !item.isActive,
-                            })
-                          }
-                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-100"
-                        >
-                          {item.isActive ? 'Hide' : 'Activate'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleQuickPatch(item.id, {
-                              isFeatured: !item.isFeatured,
-                            })
-                          }
-                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-100"
-                        >
-                          {item.isFeatured ? 'Unpin' : 'Feature'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => startEdit(item)}
-                          className="rounded-lg bg-indigo-50 px-2.5 py-1.5 font-bold text-indigo-700 hover:bg-indigo-100"
-                        >
-                          Edit
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(item)}
-                          className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 hover:bg-rose-100"
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </div>
-                  ))
-                )}
+                          </td>
+                          <td className="px-4 py-3 tabular-nums">
+                            <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.priceLabel || '—'}</div>
+                            <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">{item.clickCount} clicks</div>
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="flex flex-wrap gap-1">
+                              <span
+                                className={
+                                  item.isActive
+                                    ? 'rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                    : 'rounded-md bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                                }
+                              >
+                                {item.isActive ? 'Active' : 'Hidden'}
+                              </span>
+                              {item.isFeatured && (
+                                <span className="rounded-md bg-orange-100 px-2 py-0.5 text-[10px] font-bold text-orange-800 dark:bg-orange-950 dark:text-orange-300">
+                                  Featured
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3 text-right">
+                            <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => handleQuickPatch(item.id, { isActive: !item.isActive })}
+                                className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                              >
+                                {item.isActive ? 'Hide' : 'Activate'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleQuickPatch(item.id, { isFeatured: !item.isFeatured })}
+                                className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                              >
+                                {item.isFeatured ? 'Unpin' : 'Feature'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => startEdit(item)}
+                                className="rounded-lg border border-[#E2E8F0] bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-950/60 dark:text-indigo-300"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(item)}
+                                className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
               </div>
+
+              <AdminPaginationBar
+                totalItems={filteredAdminPicks.length}
+                page={safePicksPage}
+                pageSize={picksPageSize}
+                onPageChange={setPicksPage}
+                onPageSizeChange={setPicksPageSize}
+                itemLabel="picks"
+              />
             </div>
           </>
         )}

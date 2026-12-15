@@ -611,8 +611,8 @@ export default function BankingAdminManagerPage() {
               </div>
             )}
 
-            {/* Existing Banks List */}
-            <div className="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200">
+            {/* Existing Banks List (Tabular View) */}
+            <div className="mt-6 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-2xs dark:border-white/10 dark:bg-[#111827]">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <input
                   type="search"
@@ -640,97 +640,117 @@ export default function BankingAdminManagerPage() {
                   ))}
                 </select>
               </div>
-              {pagedBanks.map((b) => (
-                <div
-                  key={b.id}
-                  className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded bg-slate-900 px-2 py-0.5 font-bold text-white">
-                        {b.bankCategory}
-                      </span>
-                      <span className="text-sm font-extrabold text-slate-900">
-                        {b.name}
-                      </span>
-                      <span className="rounded bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700">
-                        {b.interestRateLabel}
-                      </span>
-                      <span className="rounded bg-amber-50 px-2 py-0.5 font-bold text-amber-800">
-                        {b.clickCount} clicks
-                      </span>
-                      {b.affiliateUrl ? (
-                        <span className="rounded bg-indigo-50 px-2 py-0.5 font-bold text-indigo-700">
-                          Affiliate Link Set
-                        </span>
-                      ) : (
-                        <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-500">
-                          Using Official Site
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-1 text-slate-500">
-                      Hero: {b.heroProductName} &bull; HQ: {b.headOffice}
-                    </div>
-                  </div>
 
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingId(b.id);
-                        setFormState({
-                          name: b.name,
-                          slug: b.slug,
-                          bankCategory: b.bankCategory,
-                          isScheduled: b.isScheduled,
-                          isDigitalOnly: b.isDigitalOnly,
-                          isZeroBalance: b.isZeroBalance,
-                          headOffice: b.headOffice,
-                          approxCustomers: b.approxCustomers || '',
-                          branchesCount: b.branchesCount,
-                          branchesDisplay: b.branchesDisplay || '',
-                          foundedYear: b.foundedYear ?? '',
-                          rating: String(b.rating),
-                          interestRateMax: String(b.interestRateMax),
-                          interestRateLabel: b.interestRateLabel,
-                          minBalanceAmount: b.minBalanceAmount,
-                          minBalanceLabel: b.minBalanceLabel,
-                          heroProductName: b.heroProductName,
-                          heroProductSummary: b.heroProductSummary || '',
-                          heroProductPerks: b.heroProductPerks.join('\n'),
-                          productsOffered: b.productsOffered
-                            .map(
-                              (p) =>
-                                `${p.category} | ${p.name} | ${p.highlight}${p.applyUrl ? ` | ${p.applyUrl}` : ''}`
-                            )
-                            .join('\n'),
-                          keyHighlights: b.keyHighlights.join('\n'),
-                          bankTrivia: b.bankTrivia || '',
-                          logoUrl: b.logoUrl || '',
-                          websiteUrl: b.websiteUrl || '',
-                          affiliateUrl: b.affiliateUrl || '',
-                          badgeText: b.badgeText || '',
-                          sortOrder: b.sortOrder,
-                          isFeatured: b.isFeatured,
-                          isActive: b.isActive,
-                        });
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className="rounded-lg bg-emerald-50 px-3 py-1.5 font-bold text-emerald-700"
-                    >
-                      Edit / Add Affiliate Link
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(b.id, b.name)}
-                      className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              ))}
+              <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] dark:border-white/10">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-bold tracking-wider text-[#475569] uppercase dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
+                      <th className="px-4 py-3">Institution</th>
+                      <th className="px-4 py-3">Category &amp; HQ</th>
+                      <th className="px-4 py-3">Rate &amp; Hero Product</th>
+                      <th className="px-4 py-3">Link &amp; Clicks</th>
+                      <th className="px-4 py-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0] dark:divide-white/10">
+                    {pagedBanks.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="px-4 py-6 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
+                          No banks match your current search or category filter.
+                        </td>
+                      </tr>
+                    ) : (
+                      pagedBanks.map((b) => (
+                        <tr key={b.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
+                          <td className="px-4 py-3">
+                            <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{b.name}</div>
+                            <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">/{b.slug}</div>
+                          </td>
+                          <td className="px-4 py-3 text-[#475569] dark:text-slate-300">
+                            <div className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{b.bankCategory}</div>
+                            <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">{b.headOffice}</div>
+                          </td>
+                          <td className="px-4 py-3">
+                            <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                              {b.interestRateLabel}
+                            </span>
+                            <div className="mt-1 text-[11px] text-[#475569] dark:text-[#94A3B8]">{b.heroProductName}</div>
+                          </td>
+                          <td className="px-4 py-3 tabular-nums">
+                            <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{b.clickCount} clicks</div>
+                            {b.affiliateUrl ? (
+                              <span className="mt-0.5 inline-block rounded-md bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+                                Affiliate Link Set
+                              </span>
+                            ) : (
+                              <span className="mt-0.5 inline-block rounded-md bg-slate-200 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                                Official Site
+                              </span>
+                            )}
+                          </td>
+                          <td className="px-4 py-3 text-right">
+                            <div className="inline-flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingId(b.id);
+                                  setFormState({
+                                    name: b.name,
+                                    slug: b.slug,
+                                    bankCategory: b.bankCategory,
+                                    isScheduled: b.isScheduled,
+                                    isDigitalOnly: b.isDigitalOnly,
+                                    isZeroBalance: b.isZeroBalance,
+                                    headOffice: b.headOffice,
+                                    approxCustomers: b.approxCustomers || '',
+                                    branchesCount: b.branchesCount,
+                                    branchesDisplay: b.branchesDisplay || '',
+                                    foundedYear: b.foundedYear ?? '',
+                                    rating: String(b.rating),
+                                    interestRateMax: String(b.interestRateMax),
+                                    interestRateLabel: b.interestRateLabel,
+                                    minBalanceAmount: b.minBalanceAmount,
+                                    minBalanceLabel: b.minBalanceLabel,
+                                    heroProductName: b.heroProductName,
+                                    heroProductSummary: b.heroProductSummary || '',
+                                    heroProductPerks: b.heroProductPerks.join('\n'),
+                                    productsOffered: b.productsOffered
+                                      .map(
+                                        (p) => p.category + ' | ' + p.name + ' | ' + p.highlight + (p.applyUrl ? ' | ' + p.applyUrl : '')
+                                      )
+                                      .join('\n'),
+                                    keyHighlights: b.keyHighlights.join('\n'),
+                                    bankTrivia: b.bankTrivia || '',
+                                    logoUrl: b.logoUrl || '',
+                                    websiteUrl: b.websiteUrl || '',
+                                    affiliateUrl: b.affiliateUrl || '',
+                                    badgeText: b.badgeText || '',
+                                    sortOrder: b.sortOrder,
+                                    isFeatured: b.isFeatured,
+                                    isActive: b.isActive,
+                                  });
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                                }}
+                                className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] hover:bg-blue-50 dark:border-white/15 dark:bg-[#111827] dark:text-[#60A5FA]"
+                              >
+                                Edit Link
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(b.id, b.name)}
+                                className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
               <AdminPaginationBar
                 totalItems={filteredBanks.length}
                 page={safeBankPage}
