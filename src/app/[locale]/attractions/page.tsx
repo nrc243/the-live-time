@@ -13,7 +13,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'Metadata' });
 
   return {
-    title: `Attraction Ticket Price Comparison & Deals | ${t('title')}`,
+    title: `Attractions | ${t('title')}`,
     description: t('description'),
   };
 }
@@ -49,7 +49,7 @@ async function AttractionsContent({ locale }: { locale: string }) {
       <section className="border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] dark:border-slate-800 dark:bg-[#0d1528]">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
           <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-2xl">
-            Attractions & Deals
+            Attractions
           </h1>
           <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
             {t('heroSubtitle')}

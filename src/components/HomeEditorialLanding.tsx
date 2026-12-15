@@ -56,7 +56,7 @@ const FALLBACK_BRIEFS: Array<{
       'High-end cabin architecture, long-haul route economics, and what next-generation widebodies mean for Indian premium flyers.',
     slug: '',
     readTimeMinutes: 6,
-    coverImageUrl: null,
+    coverImageUrl: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'brief-2',
@@ -66,7 +66,7 @@ const FALLBACK_BRIEFS: Array<{
       'Billing cycle flexibility, network portability, and reward valuation rules cardholders should watch.',
     slug: '',
     readTimeMinutes: 4,
-    coverImageUrl: null,
+    coverImageUrl: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'brief-3',
@@ -86,7 +86,7 @@ const FALLBACK_BRIEFS: Array<{
       'Cabin pressure, seat pitch, business class suites, and range comparison across international corridors.',
     slug: '',
     readTimeMinutes: 5,
-    coverImageUrl: null,
+    coverImageUrl: 'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'brief-5',
@@ -96,7 +96,7 @@ const FALLBACK_BRIEFS: Array<{
       'Pairing milestone travel cards with accelerated online cashback cards for maximum transfer value.',
     slug: '',
     readTimeMinutes: 7,
-    coverImageUrl: null,
+    coverImageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
   },
 ];
 
@@ -236,7 +236,13 @@ export function HomeEditorialLanding({
           'Detailed editorial breakdown, route strategy, and card-linked travel insights.',
         slug: a.slug,
         readTimeMinutes: a.readTimeMinutes || 5,
-        coverImageUrl: a.coverImageUrl,
+        coverImageUrl: a.coverImageUrl || [
+          'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1540339832862-474599807836?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+        ][articles.indexOf(a) % 5],
       }));
     }
     return FALLBACK_BRIEFS;

@@ -77,23 +77,30 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'attractions', labelKey: 'navAttractions', href: '/attractions', enabled: true },
-  { id: 'credit-cards', labelKey: 'navCreditCards', href: '/credit-cards', enabled: true },
-  { id: 'banking', labelKey: 'navBanking', href: '/banking', enabled: true },
+  { id: 'credit-cards', label: 'Credit Cards', href: '/credit-cards', enabled: true },
+  {
+    id: 'points-miles',
+    label: 'Points & Miles',
+    href: '/airlines-loyalty',
+    enabled: true,
+    children: [
+      { label: 'Airline Loyalty Programmes', href: '/airlines-loyalty' },
+      { label: 'Hotel Chain Programmes', href: '/hotels' },
+    ],
+  },
   {
     id: 'aviation',
-    labelKey: 'navAviation',
+    label: 'Aviation Hub',
     href: '/aviation',
     enabled: true,
     children: [
-      { label: 'Aviation Hub', href: '/aviation' },
-      { label: 'Aircrafts', href: '/aviation/aircrafts' },
-      { label: 'Airport Lounges', href: '/aviation/lounges' },
-      { label: 'Airlines', href: '/aviation/airlines' },
+      { label: 'Airport Lounge List', href: '/aviation/lounges' },
+      { label: 'Airlines List', href: '/aviation/airlines' },
+      { label: 'Aircraft Type List', href: '/aviation/aircrafts' },
     ],
   },
-  { id: 'articles', label: 'Articles', href: '/aviation/articles', enabled: true },
-  { id: 'picks', labelKey: 'navPicks', href: '/picks', enabled: true },
+  { id: 'attractions', label: 'Attractions & Places', href: '/attractions', enabled: true },
+  { id: 'affiliate-picks', label: 'Affiliate Picks', href: '/affiliate-picks', enabled: true },
 ];
 
 const LOCALES = [
