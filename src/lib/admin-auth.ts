@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
+import { getAdminAccount, verifyPasswordAgainstHash } from '@/lib/admin-credentials';
 
 export const ADMIN_SESSION_COOKIE = 'tlt_admin_session';
 
@@ -90,43 +91,38 @@ function timingSafeEquals(a: string, b: string): boolean {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-export function verifyAdminCredentials(identifier: string, password: string): boolean {
+export async function verifyAdminCredentials(identifier: string, password: string): Promise<boolean> {
   const cleanId = identifier.trim().toLowerCase();
   const cleanPass = password.trim();
   if (!cleanId || !cleanPass) return false;
 
+  const account = await getAdminAccount();
   const allowedUsers = [
+    account.username,
+    account.email,
     process.env.ADMIN_USERNAME,
     process.env.ADMIN_EMAIL,
   ]
     .filter((v): v is string => Boolean(v && v.trim()))
     .map((v) => v.trim().toLowerCase());
 
-  const expectedPassword = (process.env.ADMIN_PASSWORD || '').trim();
-  const expectedPasswordHash = (process.env.ADMIN_PASSWORD_HASH || '').trim();
-
-  if (!expectedPassword && !expectedPasswordHash) {
-    return false;
-  }
-
   const userMatches = allowedUsers.some((u) => timingSafeEquals(cleanId, u));
   if (!userMatches) return false;
 
-  if (expectedPasswordHash) {
-    // Supports "salt:hexhash" scrypt format or plain sha256 hex
-    if (expectedPasswordHash.includes(':')) {
-      const [salt, keyHex] = expectedPasswordHash.split(':');
-      if (!salt || !keyHex) return false;
-      const derived = crypto.scryptSync(cleanPass, salt, 64);
-      const expectedBuf = Buffer.from(keyHex, 'hex');
-      if (derived.length !== expectedBuf.length) return false;
-      return crypto.timingSafeEqual(derived, expectedBuf);
-    }
-    const shaHex = crypto.createHash('sha256').update(cleanPass).digest('hex');
-    return timingSafeEquals(shaHex.toLowerCase(), expectedPasswordHash.toLowerCase());
+  if (verifyPasswordAgainstHash(cleanPass, account.passwordHash)) {
+    return true;
   }
 
-  return timingSafeEquals(cleanPass, expectedPassword);
+  const expectedPassword = (process.env.ADMIN_PASSWORD || '').trim();
+  const expectedPasswordHash = (process.env.ADMIN_PASSWORD_HASH || '').trim();
+  if (expectedPasswordHash && verifyPasswordAgainstHash(cleanPass, expectedPasswordHash)) {
+    return true;
+  }
+  if (expectedPassword && timingSafeEquals(cleanPass, expectedPassword)) {
+    return true;
+  }
+
+  return false;
 }
 
 export async function hasValidAdminSessionCookie(): Promise<boolean> {

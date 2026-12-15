@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { ArrowUpRight, Building2, CreditCard, ExternalLink, Lock, Plane, RefreshCw, Search, Sparkles, Tag, Ticket } from 'lucide-react';
@@ -27,6 +27,20 @@ export default function AdminDashboardHubPage() {
   const [unlocked, setUnlocked] = useState(false);
   const [summary, setSummary] = useState<AdminSummary | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showForgotReset, setShowForgotReset] = useState(false);
+  const [resetIdentifier, setResetIdentifier] = useState('');
+  const [resetTokenInput, setResetTokenInput] = useState('');
+  const [resetNewPassword, setResetNewPassword] = useState('');
+  const [resetFeedback, setResetFeedback] = useState<string | null>(null);
+  const [resetSubmitting, setResetSubmitting] = useState(false);
+
+  const [showAccountSettings, setShowAccountSettings] = useState(false);
+  const [accountUsername, setAccountUsername] = useState('');
+  const [accountEmail, setAccountEmail] = useState('');
+  const [currentPasswordInput, setCurrentPasswordInput] = useState('');
+  const [newPasswordInput, setNewPasswordInput] = useState('');
+  const [accountFeedback, setAccountFeedback] = useState<string | null>(null);
+  const [accountSaving, setAccountSaving] = useState(false);
   const [syncingKkday, setSyncingKkday] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
@@ -81,6 +95,106 @@ export default function AdminDashboardHubPage() {
       setStatusMsg('Unable to sign in right now.');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const loadAccountProfile = async () => {
+    try {
+      const res = await fetch('/api/admin/auth/account', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data?.username === 'string') setAccountUsername(data.username);
+      if (typeof data?.email === 'string') setAccountEmail(data.email);
+    } catch {
+      // ignore profile load failure
+    }
+  };
+
+  useEffect(() => {
+    if (unlocked) {
+      void loadAccountProfile();
+    }
+  }, [unlocked]);
+
+  const handleRequestResetToken = async () => {
+    setResetSubmitting(true);
+    setResetFeedback(null);
+    try {
+      const res = await fetch('/api/admin/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier: resetIdentifier.trim() || username.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setResetFeedback(data?.error || 'Could not generate reset token.');
+      } else {
+        if (typeof data?.resetToken === 'string') setResetTokenInput(data.resetToken);
+        setResetFeedback(data?.message || 'Reset token ready.');
+      }
+    } catch {
+      setResetFeedback('Unable to send reset request right now.');
+    } finally {
+      setResetSubmitting(false);
+    }
+  };
+
+  const handleResetPasswordSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setResetSubmitting(true);
+    setResetFeedback(null);
+    try {
+      const res = await fetch('/api/admin/auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: resetTokenInput.trim(), newPassword: resetNewPassword }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setResetFeedback(data?.error || 'Password reset failed.');
+      } else {
+        setResetNewPassword('');
+        setResetFeedback(data?.message || 'Password updated. Sign in with your new password.');
+      }
+    } catch {
+      setResetFeedback('Unable to reset password right now.');
+    } finally {
+      setResetSubmitting(false);
+    }
+  };
+
+  const handleUpdateAccount = async (e: FormEvent) => {
+    e.preventDefault();
+    setAccountSaving(true);
+    setAccountFeedback(null);
+    try {
+      const res = await fetch('/api/admin/auth/account', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: accountUsername.trim(),
+          email: accountEmail.trim(),
+          currentPassword: currentPasswordInput,
+          newPassword: newPasswordInput.trim() || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAccountFeedback(data?.error || 'Could not update account credentials.');
+      } else {
+        if (typeof data?.username === 'string') {
+          setAccountUsername(data.username);
+          setUsername(data.username);
+        }
+        if (typeof data?.email === 'string') setAccountEmail(data.email);
+        setCurrentPasswordInput('');
+        setNewPasswordInput('');
+        setAccountFeedback('Admin username, email, and/or password updated.');
+      }
+    } catch {
+      setAccountFeedback('Error saving account credentials.');
+    } finally {
+      setAccountSaving(false);
     }
   };
 
@@ -263,6 +377,13 @@ export default function AdminDashboardHubPage() {
                 >
                   <RefreshCw className={loading ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />
                   <span>Refresh</span>
+                </button>
+                <button
+                  type='button'
+                  onClick={() => setShowAccountSettings((v) => !v)}
+                  className='inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700'
+                >
+                  <span>{showAccountSettings ? 'Close Account' : 'Username & Password'}</span>
                 </button>
                 <button
                   type='button'
@@ -466,6 +587,59 @@ export default function AdminDashboardHubPage() {
               </div>
             </div>
           )}
+
+          {unlocked && showAccountSettings ? (
+            <div className="mt-6 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-white/10 dark:bg-[#090D16]">
+              <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Admin Username, Email &amp; Password</h2>
+              <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
+                Enter your current password to update your admin username, recovery email, or password.
+              </p>
+              <form onSubmit={handleUpdateAccount} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <input
+                  type="text"
+                  value={accountUsername}
+                  onChange={(e) => setAccountUsername(e.target.value)}
+                  placeholder="Admin username"
+                  required
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                />
+                <input
+                  type="email"
+                  value={accountEmail}
+                  onChange={(e) => setAccountEmail(e.target.value)}
+                  placeholder="Recovery email"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                />
+                <input
+                  type="password"
+                  value={currentPasswordInput}
+                  onChange={(e) => setCurrentPasswordInput(e.target.value)}
+                  placeholder="Current password *"
+                  required
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                />
+                <input
+                  type="password"
+                  value={newPasswordInput}
+                  onChange={(e) => setNewPasswordInput(e.target.value)}
+                  placeholder="New password (optional)"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                />
+                <div className="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center gap-3">
+                  <button
+                    type="submit"
+                    disabled={accountSaving}
+                    className="rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-bold text-white hover:bg-[#1E40AF] disabled:opacity-60 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+                  >
+                    {accountSaving ? 'Saving...' : 'Save Credentials'}
+                  </button>
+                  {accountFeedback ? (
+                    <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">{accountFeedback}</span>
+                  ) : null}
+                </div>
+              </form>
+            </div>
+          ) : null}
 
           {statusMsg ? (
             <div

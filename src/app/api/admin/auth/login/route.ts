@@ -45,7 +45,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!verifyAdminCredentials(identifier, password)) {
+    if (!(await verifyAdminCredentials(identifier, password))) {
       const status = await consumeLoginRateLimit(ip);
       return NextResponse.json(
         {
