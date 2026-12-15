@@ -53,6 +53,26 @@ function parseDiscountScore(
   return { label: 'PROMO CODE', score: 10 };
 }
 
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function resolveDirectBookingHref(offerId: string | null | undefined): string | null {
+  if (!offerId) return null;
+  const trimmed = offerId.trim();
+  if (!trimmed || trimmed.startsWith('sa-info-offer-')) return null;
+  if (UUID_RE.test(trimmed)) {
+    return `/go/${encodeURIComponent(trimmed)}`;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return null;
+    if (parsed.hostname.toLowerCase().includes('wikipedia.org')) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
 export function AttractionBookingSection({
   attractionName,
   partnerDeals,
@@ -70,7 +90,7 @@ export function AttractionBookingSection({
   };
 
   const directDeals = partnerDeals.filter(
-    (d) => Boolean(d.offerId && d.offerId.trim() && !d.offerId.startsWith('sa-info-offer-'))
+    (d) => Boolean(resolveDirectBookingHref(d.offerId))
   );
   if (directDeals.length === 0 && bankOffers.length === 0) {
     return null;
@@ -120,7 +140,7 @@ export function AttractionBookingSection({
     estimatedAfterCode: number | null;
     baseCurrency: string;
     expiresLabel: string | null;
-    goHref: string;
+    goHref: string | null;
   }> = [];
 
   const seenCodes = new Set<string>();
@@ -167,7 +187,7 @@ export function AttractionBookingSection({
       estimatedAfterCode: estPrice,
       baseCurrency: (deal.currency || benchmarkCurrency).toUpperCase(),
       expiresLabel,
-      goHref: deal.offerId ? `/go/${encodeURIComponent(deal.offerId)}` : '#',
+      goHref: resolveDirectBookingHref(deal.offerId),
     });
   }
 
@@ -206,7 +226,7 @@ export function AttractionBookingSection({
       estimatedAfterCode: estPrice,
       baseCurrency: benchmarkCurrency,
       expiresLabel: null,
-      goHref: targetOfferId ? `/go/${encodeURIComponent(targetOfferId)}` : '#',
+      goHref: resolveDirectBookingHref(targetOfferId),
     });
   }
 
@@ -290,15 +310,17 @@ export function AttractionBookingSection({
                     )}
                   </div>
 
-                  <a
-                    href={ticket.goHref}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-orange-600"
-                  >
-                    <span>Book</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </a>
+                  {ticket.goHref && (
+                    <a
+                      href={ticket.goHref}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-orange-600"
+                    >
+                      <span>Book</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
@@ -344,19 +366,17 @@ export function AttractionBookingSection({
                   </div>
                 </div>
 
-                <a
-                  href={
-                    deal.offerId
-                      ? `/go/${encodeURIComponent(deal.offerId)}`
-                      : '#'
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-orange-600"
-                >
-                  <span>Book</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
+                {resolveDirectBookingHref(deal.offerId) && (
+                  <a
+                    href={resolveDirectBookingHref(deal.offerId)!}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-orange-600"
+                  >
+                    <span>Book</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
             ))}
           </div>

@@ -1093,7 +1093,7 @@ export function AttractionComparisonExplorer({
                                   </div>
                                 </div>
                                 <a
-                                  href={`/go/${deal.offerId}?attraction=${encodeURIComponent(attraction.slug)}`}
+                                  href={/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(deal.offerId || '') ? `/go/${deal.offerId}?attraction=${encodeURIComponent(attraction.slug)}` : (deal.offerId && /^https:\/\//i.test(deal.offerId) && !deal.offerId.toLowerCase().includes('wikipedia.org') ? deal.offerId : undefined)}
                                   target="_blank"
                                   rel="noopener noreferrer sponsored"
                                   onClick={() => handlePartnerClick(deal.offerId)}
