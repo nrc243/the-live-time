@@ -51,11 +51,11 @@ const [secret, setSecret] = useState('');
     setIsError(false);
     try {
       const res = await fetch('/api/admin/klook-campaigns', {
-        headers: { Authorization: `Bearer ${authSecret}` },
+        credentials: 'same-origin', cache: 'no-store',
       });
       if (!res.ok) {
         setIsError(true);
-        setStatusMsg('Invalid CRON_SECRET.');
+        setStatusMsg('Admin session expired. Please sign in on the main Admin page.');
         setUnlocked(false);
         return;
       }
@@ -81,8 +81,7 @@ const [secret, setSecret] = useState('');
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${secret}`,
-        },
+                  },
         body: JSON.stringify({
           code,
           title: title || `Klook Promo (${code.toUpperCase()})`,
@@ -135,7 +134,7 @@ const [secret, setSecret] = useState('');
         `/api/admin/klook-campaigns?code=${encodeURIComponent(promoCode)}`,
         {
           method: 'DELETE',
-          headers: { Authorization: `Bearer ${secret}` },
+          credentials: 'same-origin', cache: 'no-store',
         }
       );
       const data = await res.json();
@@ -177,35 +176,28 @@ const [secret, setSecret] = useState('');
         </p>
 
         {!unlocked ? (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              loadCampaigns(secret);
-            }}
-            className="mt-5 flex flex-wrap items-end gap-3"
-          >
-            <div className="flex-1">
-              <label className="block text-xs font-bold text-slate-700">
-                Admin Secret (CRON_SECRET)
-              </label>
-              <input
-                type="password"
-                required
-                placeholder="Paste CRON_SECRET from .env.local"
-                value={secret}
-                onChange={(e) => setSecret(e.target.value)}
-                className={INPUT_CLASS}
-              />
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center dark:border-white/10 dark:bg-[#090D16]">
+              <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Klook Campaigns Requires Admin Session</h2>
+              <p className="mt-1.5 text-xs text-[#475569] dark:text-[#94A3B8]">
+                Sign in with your admin credentials on the main Admin portal to access this section.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="../admin"
+                  className="rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+                >
+                  Go to Admin Sign-In
+                </a>
+                <button
+                  type="button"
+                  onClick={() => void loadCampaigns('')}
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                >
+                  Retry Session Check
+                </button>
+              </div>
             </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-600"
-            >
-              {loading ? 'Checking...' : 'Unlock Manager'}
-            </button>
-          </form>
-        ) : (
+          ) : (
           <>
             <form onSubmit={handleSaveCampaign} className="mt-6 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -11,7 +11,6 @@ import { AdminSubHeader } from '@/components/AdminSubHeader';
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 [color-scheme:light] focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20';
 
-const SESSION_KEY = 'tlt_admin_secret';
 
 const BANK_CATEGORIES = [
   'Public Sector Bank',
@@ -27,7 +26,6 @@ export default function BankingAdminManagerPage() {
   const params = useParams();
   const locale = typeof params?.locale === 'string' ? params.locale : 'en';
 
-  const [secret, setSecret] = useState('');
   const [unlocked, setUnlocked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -86,20 +84,18 @@ export default function BankingAdminManagerPage() {
     setIsError(false);
     try {
       const res = await fetch('/api/admin/banking', {
-        headers: { Authorization: `Bearer ${authSecret}` },
+        credentials: 'same-origin', cache: 'no-store',
       });
       const data = await res.json();
       if (!res.ok) {
         setIsError(true);
-        setStatusMsg(data.error || 'Invalid CRON_SECRET.');
+        setStatusMsg(data.error || 'Admin session expired. Please sign in on the main Admin page.');
         setUnlocked(false);
-        sessionStorage.removeItem(SESSION_KEY);
         return;
       }
       setBanks(Array.isArray(data.banks) ? data.banks : []);
       setUnlocked(true);
-      sessionStorage.setItem(SESSION_KEY, authSecret);
-      resetForm();
+            resetForm();
     } catch {
       setIsError(true);
       setStatusMsg('Failed to connect to Banking Admin API.');
@@ -109,13 +105,10 @@ export default function BankingAdminManagerPage() {
   };
 
   useEffect(() => {
-    const saved = sessionStorage.getItem(SESSION_KEY);
-    if (saved) {
-      setSecret(saved);
-      loadBanks(saved);
-    } else {
-      resetForm();
-    }
+    void fetch('/api/admin/auth/session', { credentials: 'same-origin', cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadBanks(''); } })
+          .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -130,8 +123,7 @@ export default function BankingAdminManagerPage() {
         method: editingId ? 'PATCH' : 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${secret}`,
-        },
+                  },
         body: JSON.stringify({
           ...(editingId ? { id: editingId } : {}),
           data: formState,
@@ -162,7 +154,7 @@ export default function BankingAdminManagerPage() {
         `/api/admin/banking?id=${encodeURIComponent(id)}`,
         {
           method: 'DELETE',
-          headers: { Authorization: `Bearer ${secret}` },
+          credentials: 'same-origin', cache: 'no-store',
         }
       );
       const data = await res.json();
@@ -216,35 +208,28 @@ export default function BankingAdminManagerPage() {
         </div>
 
         {!unlocked ? (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              loadBanks(secret);
-            }}
-            className="mt-5 flex max-w-xl flex-wrap items-end gap-3"
-          >
-            <div className="flex-1">
-              <label className="block text-xs font-bold text-slate-700">
-                Admin Secret (CRON_SECRET)
-              </label>
-              <input
-                type="password"
-                required
-                placeholder="Paste CRON_SECRET from .env.local"
-                value={secret}
-                onChange={(e) => setSecret(e.target.value)}
-                className={INPUT_CLASS}
-              />
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center dark:border-white/10 dark:bg-[#090D16]">
+              <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Banking CMS Requires Admin Session</h2>
+              <p className="mt-1.5 text-xs text-[#475569] dark:text-[#94A3B8]">
+                Sign in with your admin credentials on the main Admin portal to access this section.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="../admin"
+                  className="rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+                >
+                  Go to Admin Sign-In
+                </a>
+                <button
+                  type="button"
+                  onClick={() => void loadBanks('')}
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                >
+                  Retry Session Check
+                </button>
+              </div>
             </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700"
-            >
-              {loading ? 'Unlocking...' : 'Unlock Banking CMS'}
-            </button>
-          </form>
-        ) : (
+          ) : (
           <>
             <form
               onSubmit={handleSave}
