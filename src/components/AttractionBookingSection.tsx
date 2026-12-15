@@ -303,7 +303,7 @@ export function AttractionBookingSection({
                       </span>
                     )}
                     {ticket.expiresLabel && (
-                      <span className="inline-flex items-center gap-1 text-slate-500 dark:text-[#94A3B8]">
+                      <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-300">
                         <Calendar className="h-3 w-3 text-slate-400" />
                         {ticket.expiresLabel}
                       </span>
@@ -335,7 +335,7 @@ export function AttractionBookingSection({
             <h2 className="text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC]">
               Compare &amp; Book Across OTAs
             </h2>
-            <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-300">
               {sortedDeals.length}{' '}
               {sortedDeals.length === 1 ? 'partner' : 'partners'}
             </span>
@@ -357,7 +357,7 @@ export function AttractionBookingSection({
                     <div className="truncate text-xs font-bold text-slate-900 dark:text-[#F8FAFC]">
                       {decodeText(deal.partnerName)}
                     </div>
-                    <div className="truncate text-[11px] text-slate-500 dark:text-[#94A3B8] tabular-nums">
+                    <div className="truncate text-[11px] text-slate-500 dark:text-slate-300 tabular-nums">
                       {typeof deal.dealPrice === 'number' && deal.dealPrice > 0
                         ? formatPrice(deal.dealPrice, deal.currency)
                         : decodeText(deal.dealSummary) ||

@@ -416,11 +416,11 @@ export function CreditCardsExplorer({
                   <span className="text-orange-600">
                     {formatInr(plannedAnnualSpend)}/yr
                   </span>{' '}
-                  <span className="text-xs font-normal text-slate-500 dark:text-[#94A3B8]">
+                  <span className="text-xs font-normal text-slate-500 dark:text-slate-300">
                     (~{formatInr(plannedAnnualSpend / 12)}/mo)
                   </span>
                 </div>
-                <p className="mt-0.5 text-[11px] text-slate-600 dark:text-[#94A3B8]">
+                <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">
                   See which cards recover their annual fee + GST at your spend
                   level without needing high waiver milestones.
                 </p>
@@ -482,7 +482,7 @@ export function CreditCardsExplorer({
         {showMoreFilters && (
           <div className="mt-3 space-y-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 p-3.5 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-bold text-slate-600 dark:text-[#94A3B8]">Issuing Bank:</span>
+              <span className="font-bold text-slate-600 dark:text-slate-300">Issuing Bank:</span>
               <select
                 value={selectedBank}
                 onChange={(e) => setSelectedBank(e.target.value)}
@@ -498,7 +498,7 @@ export function CreditCardsExplorer({
             </div>
 
             <div>
-              <div className="mb-1.5 font-bold text-slate-600 dark:text-[#94A3B8]">
+              <div className="mb-1.5 font-bold text-slate-600 dark:text-slate-300">
                 Spend Requirements:
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -522,7 +522,7 @@ export function CreditCardsExplorer({
             </div>
 
             <div>
-              <div className="mb-1.5 flex items-center gap-1 font-bold text-slate-600 dark:text-[#94A3B8]">
+              <div className="mb-1.5 flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300">
                 <Gift className="h-3.5 w-3.5 text-emerald-600" />
                 <span>Complimentary Perks:</span>
               </div>
@@ -550,12 +550,12 @@ export function CreditCardsExplorer({
       </div>
 
       {/* Compact Results Status Line */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-[#94A3B8]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
         <p className="font-bold text-slate-800 dark:text-[#F8FAFC]">
           Showing {filteredCards.length}{' '}
           {filteredCards.length === 1 ? 'credit card' : 'credit cards'}
         </p>
-        <p className="text-[11px] text-slate-500 dark:text-[#94A3B8]">
+        <p className="text-[11px] text-slate-500 dark:text-slate-300">
           Click <strong className="text-slate-700">View Details</strong> on any
           card for its interactive Reward Points Spend Calculator
         </p>
@@ -567,7 +567,7 @@ export function CreditCardsExplorer({
           <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
             No credit cards match your selected filters
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
             Try resetting your filters or adjusting the annual spend simulator.
           </p>
           <button
@@ -655,7 +655,7 @@ export function CreditCardsExplorer({
                     <h3 className="mt-3 text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] group-hover:text-indigo-700 sm:text-lg">
                       {card.name}
                     </h3>
-                    <p className="text-xs font-semibold text-slate-500 dark:text-[#94A3B8]">
+                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-300">
                       {card.issuerBank} &bull; {card.cardNetwork} &bull; Forex:{' '}
                       {card.forexMarkup}
                     </p>
@@ -722,7 +722,7 @@ export function CreditCardsExplorer({
                             {netValue > 0 ? ` (+${formatInr(netValue)} net)` : ''}
                           </span>
                         ) : (
-                          <span className="font-semibold text-slate-600 dark:text-[#94A3B8]">
+                          <span className="font-semibold text-slate-600 dark:text-slate-300">
                             Needs{' '}
                             <strong className="text-slate-900">
                               {formatInr(
@@ -801,7 +801,7 @@ export function CreditCardsExplorer({
       )}
 
       {/* Bottom Verification Timestamp Caption */}
-      <div className="border-t border-slate-200 dark:border-white/10 pt-4 text-center text-xs text-slate-500 dark:text-[#94A3B8]">
+      <div className="border-t border-slate-200 dark:border-white/10 pt-4 text-center text-xs text-slate-500 dark:text-slate-300">
         Card fees, reward rates, milestone rules, and complimentary benefits last
         verified &amp; updated on{' '}
         <strong className="text-slate-700">{latestUpdatedLabel}</strong>.

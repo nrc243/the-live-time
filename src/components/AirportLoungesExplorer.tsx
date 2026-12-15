@@ -161,7 +161,7 @@ export function AirportLoungesExplorer({
             <span className="rounded-lg bg-amber-100 px-2.5 py-1 font-mono text-xs font-black text-amber-900">
               {lng.airportCode}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 dark:text-[#94A3B8]">
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 dark:text-slate-300">
               <MapPin className="h-3.5 w-3.5 text-orange-500" />
               {lng.city}, {lng.country}
             </span>
@@ -178,14 +178,14 @@ export function AirportLoungesExplorer({
         <h3 className="mt-2.5 text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] sm:text-lg">
           {lng.loungeName}
         </h3>
-        <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+        <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-300">
           {lng.airportName}
           {lng.terminal ? ` • ${lng.terminal}` : ''}
         </p>
 
         {lng.operatingHours && (
           <div className="mt-2 inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-[#1E293B] px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
-            <Clock className="h-3 w-3 text-slate-500 dark:text-[#94A3B8]" />
+            <Clock className="h-3 w-3 text-slate-500 dark:text-slate-300" />
             <span>{lng.operatingHours}</span>
           </div>
         )}
@@ -217,7 +217,7 @@ export function AirportLoungesExplorer({
             {lng.amenities.map((am) => (
               <span
                 key={am}
-                className="rounded bg-slate-100 dark:bg-[#1E293B] px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-[#94A3B8]"
+                className="rounded bg-slate-100 dark:bg-[#1E293B] px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300"
               >
                 {am}
               </span>
@@ -330,7 +330,7 @@ export function AirportLoungesExplorer({
         {/* Access Network Filter + View Mode */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-semibold text-slate-500 dark:text-[#94A3B8]">Access:</span>
+            <span className="font-semibold text-slate-500 dark:text-slate-300">Access:</span>
             <button
               type="button"
               onClick={() => setSelectedNetwork('all')}
@@ -380,7 +380,7 @@ export function AirportLoungesExplorer({
       </div>
 
       {/* Results Count Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-[#94A3B8] sm:text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
         <p className="font-bold text-slate-800 dark:text-[#F8FAFC]">
           Showing {filteredLounges.length}{' '}
           {filteredLounges.length === 1 ? 'lounge' : 'lounges'} across{' '}
@@ -395,7 +395,7 @@ export function AirportLoungesExplorer({
           <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
             No airport lounges matched your filter criteria
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
             Try clearing your search term or selecting All Countries / All
             Cities.
           </p>
@@ -419,7 +419,7 @@ export function AirportLoungesExplorer({
                   <h2 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] sm:text-lg">
                     {group.airportName}
                   </h2>
-                  <span className="text-xs font-semibold text-slate-500 dark:text-[#94A3B8]">
+                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-300">
                     ({group.city}, {group.country})
                   </span>
                 </div>

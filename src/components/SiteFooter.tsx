@@ -25,12 +25,12 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200/90 bg-white dark:bg-[#111827] text-slate-600 dark:text-[#94A3B8] transition-colors dark:border-slate-800/90 dark:bg-[#090D16] dark:text-slate-400">
+    <footer className="border-t border-slate-200/90 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 transition-colors dark:border-slate-800/90 dark:bg-[#090D16] dark:text-slate-400">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <TheLiveTimeLogo href={`/${currentLocale}`} />
-            <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-500 dark:text-[#94A3B8] sm:text-sm dark:text-slate-400">
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-500 dark:text-slate-300 sm:text-sm dark:text-slate-400">
               Independent credit card insights, airport lounge access guides,
               aviation fleet analysis, and attraction price comparison across
               trusted partner platforms.

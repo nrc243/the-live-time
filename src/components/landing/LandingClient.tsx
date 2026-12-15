@@ -213,7 +213,7 @@ export function LandingClient({
             {attraction.name}
           </h3>
           {attraction.description && (
-            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {attraction.description}
             </p>
           )}
@@ -225,7 +225,7 @@ export function LandingClient({
                 <ClipboardList className="h-4 w-4 text-indigo-600" />
                 {tAttr('requirementsTitle')}
               </div>
-              <ul className="mt-2.5 grid grid-cols-1 gap-2 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-2.5 grid grid-cols-1 gap-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:grid-cols-2 lg:grid-cols-3">
                 {attraction.ticketRequirements.map((req, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
@@ -276,7 +276,7 @@ export function LandingClient({
                     )}
                   </div>
 
-                  <p className="text-xs font-medium leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                  <p className="text-xs font-medium leading-relaxed text-slate-600 dark:text-slate-300">
                     {deal.ticketTierName}
                     {deal.dealSummary ? ` — ${deal.dealSummary}` : ''}
                   </p>
@@ -326,7 +326,7 @@ export function LandingClient({
                   </div>
 
                   {deal.isSample ? (
-                    <span className="rounded-xl bg-slate-100 dark:bg-[#1E293B] px-4 py-2.5 text-xs font-semibold text-slate-600 dark:text-[#94A3B8]">
+                    <span className="rounded-xl bg-slate-100 dark:bg-[#1E293B] px-4 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
                       {tAttr('previewLink')}
                     </span>
                   ) : (
@@ -375,7 +375,7 @@ export function LandingClient({
                         {cardOffer.offerHeadline}
                       </span>
                       {convertedMinSpend && (
-                        <span className="ml-1.5 text-[11px] font-medium text-slate-500 dark:text-[#94A3B8]">
+                        <span className="ml-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-300">
                           ({tAttr('minSpend', { amount: convertedMinSpend })})
                         </span>
                       )}
@@ -430,7 +430,7 @@ export function LandingClient({
               </span>
             </h1>
 
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
               {tHero('subtitle')}
             </p>
 
@@ -449,7 +449,7 @@ export function LandingClient({
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="mr-1 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-500 dark:text-[#94A3B8] hover:bg-slate-100"
+                    className="mr-1 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-500 dark:text-slate-300 hover:bg-slate-100"
                   >
                     {tHero('clear')}
                   </button>
@@ -474,7 +474,7 @@ export function LandingClient({
               className={`rounded-full px-4 py-2 text-xs font-semibold leading-relaxed transition ${
                 selectedCategory === 'all'
                   ? 'bg-slate-900 text-white'
-                  : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-[#94A3B8] hover:border-slate-300'
+                  : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:border-slate-300'
               }`}
             >
               {tFilters('all')}
@@ -490,7 +490,7 @@ export function LandingClient({
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold leading-relaxed transition ${
                     active
                       ? 'bg-blue-600 text-white shadow-xs'
-                      : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-[#94A3B8] hover:border-indigo-300 hover:text-indigo-700'
+                      : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:border-indigo-300 hover:text-indigo-700'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -504,7 +504,7 @@ export function LandingClient({
           <div className="flex flex-col justify-between gap-3 pt-1 lg:flex-row lg:items-center">
             {/* Country Filter Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-[#94A3B8]">
+              <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-300">
                 <Globe2 className="h-3.5 w-3.5 text-indigo-600" />
               </span>
               <button
@@ -513,7 +513,7 @@ export function LandingClient({
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   selectedCountry === 'all'
                     ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
-                    : 'bg-white text-slate-600 dark:text-[#94A3B8] ring-1 ring-slate-200 hover:bg-slate-50'
+                    : 'bg-white text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
                 }`}
               >
                 {tFilters('allCountries')} ({attractions.length})
@@ -529,7 +529,7 @@ export function LandingClient({
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                       active
                         ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
-                        : 'bg-white text-slate-600 dark:text-[#94A3B8] ring-1 ring-slate-200 hover:bg-slate-50'
+                        : 'bg-white text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
                     }`}
                   >
                     {country} ({count})
@@ -568,7 +568,7 @@ export function LandingClient({
                 </button>
               )}
 
-              <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-300">
                 {tFilters('showingCount', { count: filteredAttractions.length })}
               </span>
             </div>
@@ -608,7 +608,7 @@ export function LandingClient({
                       <h2 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC]">
                         {group.country}
                       </h2>
-                      <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
+                      <p className="text-xs text-slate-500 dark:text-slate-300">
                         {Array.from(group.cities).join(' • ')}
                       </p>
                     </div>
@@ -637,13 +637,13 @@ export function LandingClient({
 
       {/* FOOTER */}
       <footer className="mt-auto border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-slate-500 dark:text-[#94A3B8] sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-slate-500 dark:text-slate-300 sm:flex-row sm:px-6 lg:px-8">
           <div>
             <span className="font-bold text-slate-900 dark:text-[#F8FAFC]">The Live Time</span> —{' '}
             {tFooter('tagline')}
           </div>
           <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1 text-slate-600 dark:text-[#94A3B8]">
+            <span className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300">
               <Lock className="h-3.5 w-3.5 text-emerald-600" />
               {tFooter('allowlisted')}
             </span>

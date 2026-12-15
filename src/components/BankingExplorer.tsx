@@ -352,7 +352,7 @@ export function BankingExplorer({
               Compare Estimated Annual Interest on{' '}
               <span className="text-emerald-700">{formatInr(calcBalance)}</span>
             </h2>
-            <p className="text-xs text-slate-600 dark:text-[#94A3B8]">
+            <p className="text-xs text-slate-600 dark:text-slate-300">
               Slide your planned savings balance to see annual interest earnings
               updated live across every bank card below.
             </p>
@@ -398,7 +398,7 @@ export function BankingExplorer({
                 <Sparkles className="h-3 w-3" />
                 <span>Top Partner Savings Accounts</span>
               </span>
-              <span className="text-xs font-semibold text-slate-500 dark:text-[#94A3B8]">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-300">
                 Instant online Video KYC &bull; Direct referral offers
               </span>
             </div>
@@ -422,7 +422,7 @@ export function BankingExplorer({
                       {pb.minBalanceAmount === 0 ? '₹0 Bal' : `₹${pb.minBalanceAmount.toLocaleString('en-IN')}`}
                     </span>
                   </div>
-                  <p className="mt-1 line-clamp-1 text-xs font-semibold text-slate-600 dark:text-[#94A3B8]">
+                  <p className="mt-1 line-clamp-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
                     {pb.heroProductName}
                   </p>
                   <p className="mt-1 text-xs font-extrabold text-emerald-700">
@@ -551,7 +551,7 @@ export function BankingExplorer({
         {/* Attribute Filter Toggles */}
         <div className="mt-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-slate-500 dark:text-[#94A3B8]">Quick Filters:</span>
+            <span className="font-semibold text-slate-500 dark:text-slate-300">Quick Filters:</span>
             <button
               type="button"
               onClick={() => setOnlyScheduled((p) => !p)}
@@ -605,12 +605,12 @@ export function BankingExplorer({
       </div>
 
       {/* Results Count */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-[#94A3B8] sm:text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
         <p className="font-bold text-slate-800 dark:text-[#F8FAFC]">
           Showing {filteredBanks.length}{' '}
           {filteredBanks.length === 1 ? 'bank' : 'banks'}
         </p>
-        <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
+        <p className="text-xs text-slate-500 dark:text-slate-300">
           Click any bank card to view full product suite, highlights &amp; bank
           trivia
         </p>
@@ -622,7 +622,7 @@ export function BankingExplorer({
           <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
             No banks match your selected filters
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
             Try clearing your search or toggling off one of the quick filters.
           </p>
           <button
@@ -685,7 +685,7 @@ export function BankingExplorer({
                         <h3 className="text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] group-hover:text-emerald-700">
                           {bank.name}
                         </h3>
-                        <p className="mt-0.5 flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+                        <p className="mt-0.5 flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-300">
                           <MapPin className="h-3 w-3 shrink-0 text-orange-500" />
                           <span>
                             HQ: {bank.headOffice}
@@ -769,7 +769,7 @@ export function BankingExplorer({
                       {bank.heroProductName}
                     </p>
                     {bank.heroProductSummary && (
-                      <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                      <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
                         {bank.heroProductSummary}
                       </p>
                     )}

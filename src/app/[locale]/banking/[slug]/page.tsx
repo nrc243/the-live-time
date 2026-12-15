@@ -148,7 +148,7 @@ export default async function BankDetailPage({
           {/* 4 Institutional & Account Stats */}
           <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-6 sm:grid-cols-4">
             <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
-              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-300">
                 <Percent className="h-3.5 w-3.5 text-emerald-600" />
                 <span>Savings Interest</span>
               </dt>
@@ -158,7 +158,7 @@ export default async function BankDetailPage({
             </div>
 
             <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
-              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-300">
                 <Wallet className="h-3.5 w-3.5 text-indigo-600" />
                 <span>Minimum Balance</span>
               </dt>
@@ -168,7 +168,7 @@ export default async function BankDetailPage({
             </div>
 
             <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
-              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-300">
                 <Users className="h-3.5 w-3.5 text-sky-600" />
                 <span>Approx. Customers</span>
               </dt>
@@ -178,7 +178,7 @@ export default async function BankDetailPage({
             </div>
 
             <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
-              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-300">
                 <Building2 className="h-3.5 w-3.5 text-orange-500" />
                 <span>Branches / Network</span>
               </dt>
@@ -248,7 +248,7 @@ export default async function BankDetailPage({
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-xl">
               Products Offered by {bank.name}
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
               Explore savings accounts, credit cards, deposits, and lending
               products available from {bank.name}.
             </p>
@@ -346,7 +346,7 @@ export default async function BankDetailPage({
                   <div className="mt-1 text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
                     {rel.name}
                   </div>
-                  <div className="mt-0.5 text-xs text-slate-500 dark:text-[#94A3B8]">
+                  <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-300">
                     {rel.heroProductName}
                   </div>
                 </Link>

@@ -87,7 +87,7 @@ export function PointsEstimator() {
           <div className="p-8 lg:col-span-7 lg:p-10">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-300">
                   1. Select Card / Bank Program
                 </label>
                 <select
@@ -107,7 +107,7 @@ export function PointsEstimator() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-300">
                   2. Transfer Partner
                 </label>
                 <select
@@ -127,7 +127,7 @@ export function PointsEstimator() {
             {/* Points Slider & Numeric Input */}
             <div className="mt-6">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-300">
                   3. Reward Points Balance
                 </label>
                 <input
@@ -156,7 +156,7 @@ export function PointsEstimator() {
             {/* Live Calculation Output */}
             <div className="mt-7 grid grid-cols-1 gap-4 rounded-2xl bg-slate-50 dark:bg-[#090D16] p-5 ring-1 ring-slate-200/80 sm:grid-cols-3">
               <div>
-                <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-300">
                   Transfer Ratio
                 </span>
                 <p className="mt-1 flex items-center gap-1.5 font-mono text-lg font-bold text-slate-900 dark:text-[#F8FAFC]">
@@ -165,7 +165,7 @@ export function PointsEstimator() {
                 </p>
               </div>
               <div>
-                <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-300">
                   Partner Miles / Points
                 </span>
                 <p className="mt-1 font-mono text-xl font-bold text-indigo-600">
@@ -173,7 +173,7 @@ export function PointsEstimator() {
                 </p>
               </div>
               <div>
-                <span className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-300">
                   Est. Redemption Value
                 </span>
                 <p className="mt-1 font-mono text-xl font-bold text-emerald-600">

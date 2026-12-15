@@ -928,7 +928,7 @@ export function HeroSavingsInfographic({
                   {currentStop.city}
                 </span>
               </div>
-              <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-600 dark:text-[#94A3B8]">
+              <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-600 dark:text-slate-300">
                 {currentStop.tagline}
               </p>
               <div className="mt-1 inline-block rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
@@ -1118,7 +1118,7 @@ export function HowItWorksInfographic() {
   return (
     <section className="mx-auto max-w-7xl px-4 pt-2 pb-0 sm:px-6 lg:px-8">
       <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-5 shadow-xs">
-        <h2 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
+        <h2 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-300">
           {t('howTitle')}
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -1136,7 +1136,7 @@ export function HowItWorksInfographic() {
                 <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
                   {step.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   {step.desc}
                 </p>
               </div>

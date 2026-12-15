@@ -87,7 +87,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
 
       {/* Slider + Presets */}
       <div className="mt-4 rounded-xl border border-slate-200/90 bg-white dark:bg-[#111827] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-[#94A3B8]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
           <span>
             Target {card.rewardUnitName}:{' '}
             <strong className="text-base text-slate-900 dark:text-[#F8FAFC]">
@@ -135,7 +135,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
           <div className="mt-2 text-2xl font-black text-slate-900 dark:text-[#F8FAFC] tabular-nums">
             {formatInr(calculation.regularSpend)}
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+          <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
             Based on standard earn rate: <strong>{baseLabelText}</strong>
           </p>
         </div>

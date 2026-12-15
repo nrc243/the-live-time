@@ -147,7 +147,7 @@ export function ShareShortUrlBar({
         rel="noopener noreferrer"
         aria-label="Share on X"
         title="Share on X"
-        className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-800 dark:text-[#F8FAFC] transition hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 bg-white text-slate-700 hover:bg-slate-50 dark:bg-[#1E293B] dark:text-slate-200 dark:hover:bg-slate-700 transition hover:border-slate-900 hover:bg-slate-900 hover:text-white"
       >
         <svg viewBox="0 0 24 24" className="h-3 w-3 fill-current" aria-hidden="true">
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />

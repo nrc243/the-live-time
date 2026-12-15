@@ -53,7 +53,7 @@ export function TheLiveTimeLogo({
           The<span className="text-[#1D4ED8] dark:text-blue-400">Live</span>Time
         </span>
         {showTagline && (
-          <span className="mt-1 text-[9.5px] font-bold tracking-[0.14em] text-slate-500 dark:text-[#94A3B8] uppercase dark:text-slate-400">
+          <span className="mt-1 text-[9.5px] font-bold tracking-[0.14em] text-slate-500 dark:text-slate-300 uppercase dark:text-slate-400">
             CARDS - POINTS - TRAVEL
           </span>
         )}
@@ -191,7 +191,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
                   className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-400"
                 >
                   <span>{item.labelKey ? t(item.labelKey) : item.label}</span>
-                  <span className="rounded bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-[#94A3B8]">
+                  <span className="rounded bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-300">
                     {t('badgeSoon')}
                   </span>
                 </span>
@@ -262,7 +262,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
           <div
             role="group"
             aria-label="Theme mode switch"
-            className="inline-flex items-center rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#1E293B] p-0.5 text-xs font-semibold text-slate-600 dark:text-[#94A3B8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+            className="inline-flex items-center rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#1E293B] p-0.5 text-xs font-semibold text-slate-600 dark:text-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
           >
             <button
               type="button"

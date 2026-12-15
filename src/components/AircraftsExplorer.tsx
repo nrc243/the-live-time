@@ -29,7 +29,7 @@ function AircraftPhotoBanner({ aircraft }: { aircraft: AviationAircraftItem }) {
     return (
       <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-br from-sky-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] px-4 text-center">
         <Plane className="h-9 w-9 text-indigo-400/80" />
-        <span className="mt-1.5 text-[11px] font-bold tracking-wide text-slate-500 dark:text-[#94A3B8]">
+        <span className="mt-1.5 text-[11px] font-bold tracking-wide text-slate-500 dark:text-slate-300">
           {aircraft.manufacturer} &bull; {aircraft.bodyType}
         </span>
       </div>
@@ -254,7 +254,7 @@ export function AircraftsExplorer({
         </div>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3 text-xs">
-          <span className="mr-1 font-semibold text-slate-500 dark:text-[#94A3B8]">
+          <span className="mr-1 font-semibold text-slate-500 dark:text-slate-300">
             Manufacturer:
           </span>
           <button
@@ -286,7 +286,7 @@ export function AircraftsExplorer({
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 font-semibold text-slate-500 dark:text-[#94A3B8]">Category:</span>
+            <span className="mr-1 font-semibold text-slate-500 dark:text-slate-300">Category:</span>
             <button
               type="button"
               onClick={() => setSelectedBodyType('all')}
@@ -336,7 +336,7 @@ export function AircraftsExplorer({
           <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
             No aircraft types match your filter criteria
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
             Try clearing your search or switching back to All Manufacturers /
             All Countries.
           </p>
@@ -402,7 +402,7 @@ export function AircraftsExplorer({
                 </dl>
 
                 {ac.cabinHighlights && (
-                  <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+                  <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                     {ac.cabinHighlights}
                   </p>
                 )}
@@ -441,7 +441,7 @@ export function AircraftsExplorer({
                 )}
 
                 {ac.resolvedCountries.length > 0 && (
-                  <div className="text-[11px] text-slate-500 dark:text-[#94A3B8]">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-300">
                     <strong className="font-semibold text-slate-700 dark:text-slate-200">
                       Key Countries:
                     </strong>{' '}

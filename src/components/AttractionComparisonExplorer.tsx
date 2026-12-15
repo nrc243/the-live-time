@@ -549,7 +549,7 @@ export function AttractionComparisonExplorer({
                 <span className="group-open:hidden">Show</span>
                 <span className="hidden group-open:inline">Hide</span>
                 <svg
-                  className="h-4 w-4 text-slate-500 dark:text-[#94A3B8] transition-transform duration-200 group-open:rotate-180 dark:text-slate-300"
+                  className="h-4 w-4 text-slate-500 dark:text-slate-300 transition-transform duration-200 group-open:rotate-180 dark:text-slate-300"
                   viewBox="0 0 20 20"
                   fill="currentColor"
                   aria-hidden="true"
@@ -755,7 +755,7 @@ export function AttractionComparisonExplorer({
               <p className="text-sm font-semibold text-slate-800 dark:text-[#F8FAFC]">
                 {t('emptyTitle')}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
                 {t('emptySubtitle')}
               </p>
             </div>
@@ -867,7 +867,7 @@ export function AttractionComparisonExplorer({
                           )}
 
                           {totalClicks >= 5 && (
-                            <span className="inline-flex items-center gap-1 rounded-md border border-slate-200/70 bg-slate-100/70 px-2 py-0.5 text-[11px] font-medium text-slate-500 dark:text-[#94A3B8]">
+                            <span className="inline-flex items-center gap-1 rounded-md border border-slate-200/70 bg-slate-100/70 px-2 py-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-300">
                               <Flame className="h-3 w-3 text-slate-400" />
                               {t('travelersCompared', { count: totalClicks })}
                             </span>
@@ -884,7 +884,7 @@ export function AttractionComparisonExplorer({
                         </h3>
 
                         {attraction.description && (
-                          <p className="mt-1 line-clamp-2 text-xs leading-snug text-slate-600 dark:text-[#94A3B8] mb-0">
+                          <p className="mt-1 line-clamp-2 text-xs leading-snug text-slate-600 dark:text-slate-300 mb-0">
                             {decodeText(attraction.description)}
                           </p>
                         )}
@@ -899,7 +899,7 @@ export function AttractionComparisonExplorer({
                               {formatPrice(benchmarkPrice, benchmarkCurrency)}
                             </div>
                             {currency !== 'USD' && rawUsdBenchmark !== null && (
-                              <div className="text-[11px] font-semibold text-slate-500 dark:text-[#94A3B8] tabular-nums">
+                              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-300 tabular-nums">
                                 ${rawUsdBenchmark.toFixed(2)} USD
                               </div>
                             )}
@@ -998,7 +998,7 @@ export function AttractionComparisonExplorer({
                                         </span>
                                       </span>
                                     ) : (
-                                      <span className="font-medium text-slate-500 dark:text-[#94A3B8]">
+                                      <span className="font-medium text-slate-500 dark:text-slate-300">
                                         Apply code at checkout
                                       </span>
                                     )}
@@ -1011,7 +1011,7 @@ export function AttractionComparisonExplorer({
 
                                   <div className="flex shrink-0 items-center gap-1.5">
                                     {ticket.expiryLabel && (
-                                      <span className="hidden items-center gap-0.5 text-[10px] font-medium text-slate-500 dark:text-[#94A3B8] sm:inline-flex">
+                                      <span className="hidden items-center gap-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-300 sm:inline-flex">
                                         <CalendarClock className="h-3 w-3" />
                                         {ticket.expiryLabel}
                                       </span>
@@ -1043,7 +1043,7 @@ export function AttractionComparisonExplorer({
                           <span className="text-xs font-bold text-slate-800 dark:text-[#F8FAFC]">
                             Compare &amp; Book Across OTAs
                           </span>
-                          <span className="text-[11px] font-medium text-slate-500 dark:text-[#94A3B8]">
+                          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-300">
                             {otaOptions.length}{' '}
                             {otaOptions.length === 1 ? 'partner' : 'partners'}
                           </span>
@@ -1081,7 +1081,7 @@ export function AttractionComparisonExplorer({
                                     <div className="truncate text-xs font-bold text-slate-900 dark:text-[#F8FAFC]">
                                       {deal.partnerName}
                                     </div>
-                                    <div className="line-clamp-1 text-[11px] font-semibold text-slate-600 dark:text-[#94A3B8] tabular-nums">
+                                    <div className="line-clamp-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
                                       {typeof deal.dealPrice === 'number' &&
                                       deal.dealPrice > 0
                                         ? `${formatPrice(

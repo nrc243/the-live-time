@@ -294,14 +294,14 @@ export default async function HotelChainsPage({
       </div>
 
       <header className="mb-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-sm">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
           <Building2 className="h-4 w-4 text-slate-700 dark:text-slate-200" />
           <span>Transfer Partners - Global &amp; Indian Hotel Loyalty Directory</span>
         </div>
         <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-3xl">
           Hotel Loyalty Programs, Milestones &amp; Transfer Options
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
           Explore individual hotel loyalty programs, flagship brands, launch dates, historic milestones, and credit card transfer options.
         </p>
 
@@ -333,10 +333,10 @@ export default async function HotelChainsPage({
                     {chain.name}
                   </span>
                 </div>
-                <p className="mt-1 text-xs font-medium text-slate-500 dark:text-[#94A3B8]">HQ: {chain.headquarters}</p>
+                <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-300">HQ: {chain.headquarters}</p>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 dark:bg-[#090D16] px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10">
-                <Calendar className="h-3.5 w-3.5 text-slate-500 dark:text-[#94A3B8]" />
+                <Calendar className="h-3.5 w-3.5 text-slate-500 dark:text-slate-300" />
                 <span>{chain.launchDate}</span>
               </div>
             </div>
@@ -344,7 +344,7 @@ export default async function HotelChainsPage({
             <div className="mt-4 grid gap-6 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-7">
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
                     Program Overview &amp; Flagship Brands
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-200">{chain.businessDetails}</p>
@@ -361,7 +361,7 @@ export default async function HotelChainsPage({
                 </div>
 
                 <div>
-                  <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8]">
+                  <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
                     <Landmark className="h-3.5 w-3.5" />
                     <span>Historic Milestones</span>
                   </h3>
@@ -394,7 +394,7 @@ export default async function HotelChainsPage({
                         </span>
                       </div>
                       {opt.note && (
-                        <p className="mt-1 text-[11px] leading-snug text-slate-600 dark:text-[#94A3B8]"><LinkedCreditCardText text={opt.note} cards={cardSlugs} locale={locale} /></p>
+                        <p className="mt-1 text-[11px] leading-snug text-slate-600 dark:text-slate-300"><LinkedCreditCardText text={opt.note} cards={cardSlugs} locale={locale} /></p>
                       )}
                     </div>
                   ))}

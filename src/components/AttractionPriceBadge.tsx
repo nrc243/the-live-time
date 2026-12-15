@@ -46,7 +46,7 @@ export function AttractionPriceBadge({
           {formatPrice(price, normalizedCurrency)}
         </div>
         {selectedCurrency !== 'USD' && Number.isFinite(rawUsd) && rawUsd > 0 && (
-          <div className="text-[11px] font-semibold text-slate-500 dark:text-[#94A3B8] tabular-nums">
+          <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-300 tabular-nums">
             ${rawUsd.toFixed(2)} USD
           </div>
         )}
