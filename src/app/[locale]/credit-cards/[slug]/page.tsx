@@ -15,6 +15,7 @@ import {
   Star,
   Trophy,
 } from 'lucide-react';
+import type { CreditCardItem } from '@/lib/credit-card-types';
 import {
   getPublicCreditCardBySlug,
   getPublicCreditCards,
@@ -25,6 +26,7 @@ import { getShortInfoBySlug } from '@/lib/short-urls';
 import { ApplyCardButton } from '@/components/ApplyCardButton';
 import {
   BreakEvenGaugePanel,
+  MobileStickyApplyBar,
   SpendAndRewardEstimator,
 } from '@/components/CardDetailInteractiveSuite';
 
@@ -100,8 +102,8 @@ export default async function CreditCardDetailPage({
 
   if (!card) notFound();
 
-  const relatedCards = allCards
-    .filter((c) => c.id !== card.id && c.cardCategory === card.cardCategory)
+  const relatedCards: CreditCardItem[] = allCards
+    .filter((c: CreditCardItem) => c.id !== card.id && c.cardCategory === card.cardCategory)
     .slice(0, 3);
 
   const updatedDateFormatted = new Date(card.lastVerifiedAt).toLocaleDateString(
@@ -132,7 +134,7 @@ export default async function CreditCardDetailPage({
     'Milestone & spend-based perks as per card schedule.';
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC]">
+    <main className="min-h-screen bg-[#F8FAFC] pb-20 text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC] sm:pb-0">
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         {/* Top Back + Share Bar */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
@@ -189,33 +191,24 @@ export default async function CreditCardDetailPage({
                 </p>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-white/10 dark:bg-[#090D16]">
-                <CreditCardVisual card={card} large />
+              <div className="mx-auto flex max-h-56 w-full max-w-md items-center justify-center overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-white/10 dark:bg-[#090D16]">
+                <div className="max-h-48 w-full [&>div]:max-h-48 [&>div>img]:mx-auto [&>div>img]:max-h-44 [&>div>img]:w-auto [&>div>img]:object-contain">
+                  <CreditCardVisual card={card} large />
+                </div>
               </div>
 
               <div className="space-y-2.5 pt-1">
-                <div className="w-full">
-                  <ApplyCardButton
-                    cardId={card.id}
-                    label="Apply on Official Partner Portal"
-                  />
-                </div>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:items-center">
+                  <div className="w-full [&>a]:w-full [&>a]:justify-center [&>button]:w-full [&>button]:justify-center">
+                    <ApplyCardButton cardId={card.id} label="Apply Now" />
+                  </div>
 
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   <Link
-                    href={`/${locale}/credit-cards`}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700"
+                    href={`/${locale}/credit-cards/compare?cards=${encodeURIComponent(card.slug)}`}
+                    className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-extrabold text-[#0F172A] transition hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700"
                   >
                     <Plus className="h-3.5 w-3.5" />
-                    <span>Compare Cards</span>
-                  </Link>
-
-                  <Link
-                    href={`/${locale}/airlines-loyalty`}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700"
-                  >
-                    <Plane className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
-                    <span>Loyalty &amp; Miles</span>
+                    <span>Compare Card</span>
                   </Link>
                 </div>
 
@@ -434,6 +427,7 @@ export default async function CreditCardDetailPage({
           .
         </footer>
       </div>
+      <MobileStickyApplyBar card={card} />
     </main>
   );
 }
