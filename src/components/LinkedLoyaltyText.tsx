@@ -24,14 +24,14 @@ const LOYALTY_LINK_RULES: LoyaltyLinkRule[] = [
   { pattern: /Shangri-La\s+Circle/gi, pathSuffix: '/hotels#shangri-la-circle' },
 
   // Airline Loyalty Programs (/airlines-loyalty#<id>)
-  { pattern: /(?:Maharaja\s+Club|Flying\s+Returns)/gi, pathSuffix: '/airlines-loyalty#maharaja-club' },
+  { pattern: /(?:Air\s+India\s+)?(?:Maharaja\s+Club|Maharaja\s+Points?|Flying\s+Returns)/gi, pathSuffix: '/airlines-loyalty#maharaja-club' },
   { pattern: /IndiGo\s+BluChip/gi, pathSuffix: '/airlines-loyalty#indigo-bluchip' },
-  { pattern: /KrisFlyer/gi, pathSuffix: '/airlines-loyalty#krisflyer' },
+  { pattern: /(?:Singapore\s+Airlines\s+)?KrisFlyer/gi, pathSuffix: '/airlines-loyalty#krisflyer' },
   { pattern: /(?:The\s+British\s+Airways\s+Club|British\s+Airways\s+(?:Club|Executive\s+Club)|\bBA\s+Avios\b)/gi, pathSuffix: '/airlines-loyalty#british-airways-club' },
   { pattern: /(?:Qatar\s+(?:Airways\s+)?Privilege\s+Club|Privilege\s+Club|\bQatar\s+Avios\b)/gi, pathSuffix: '/airlines-loyalty#qatar-privilege-club' },
   { pattern: /Finnair\s+Plus/gi, pathSuffix: '/airlines-loyalty#finnair-plus' },
   { pattern: /Avios/gi, pathSuffix: '/airlines-loyalty#british-airways-club' },
-  { pattern: /(?:Cathay\s*\(\s*Asia\s+Miles\s*\)|Asia\s+Miles)/gi, pathSuffix: '/airlines-loyalty#asia-miles' },
+  { pattern: /(?:Cathay\s+Pacific(?:\s+Asia\s+Miles?)?|Cathay\s*\(\s*Asia\s+Miles?\s*\)|Asia\s+Miles?)/gi, pathSuffix: '/airlines-loyalty#asia-miles' },
   { pattern: /Flying\s+Blue/gi, pathSuffix: '/airlines-loyalty#flying-blue' },
   { pattern: /Virgin\s+(?:Atlantic\s+)?(?:Flying\s+Club|Points)/gi, pathSuffix: '/airlines-loyalty#virgin-flying-club' },
   { pattern: /Aeroplan/gi, pathSuffix: '/airlines-loyalty#aeroplan' },
