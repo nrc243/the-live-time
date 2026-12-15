@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { getPublicCreditCards } from '@/lib/data/credit-cards';
@@ -57,7 +58,28 @@ export default async function CreditCardsHubPage({
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-        <CreditCardsExplorer initialCards={cards} locale={locale} />
+        <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
+          <div className="text-xs font-semibold text-slate-700">
+            Transfer Partners: compare loyalty programs, milestones &amp; transfer ratios
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={`/${locale}/hotels`}
+              className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-slate-800"
+            >
+              <span>Hotel Chains ?</span>
+            </Link>
+            <Link
+              href={`/${locale}/airlines-loyalty`}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 transition hover:bg-slate-100"
+            >
+              <span>Airline Miles &amp; Programs ?</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+      <CreditCardsExplorer initialCards={cards} locale={locale} />
       </div>
     </main>
   );
