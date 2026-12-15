@@ -69,11 +69,14 @@ export function AttractionBookingSection({
     setTimeout(() => setCopiedCode(null), 2000);
   };
 
-  if (partnerDeals.length === 0 && bankOffers.length === 0) {
+  const directDeals = partnerDeals.filter(
+    (d) => Boolean(d.offerId && d.offerId.trim() && !d.offerId.startsWith('sa-info-offer-'))
+  );
+  if (directDeals.length === 0 && bankOffers.length === 0) {
     return null;
   }
 
-  const sortedDeals = [...partnerDeals].sort((a, b) => {
+  const sortedDeals = [...directDeals].sort((a, b) => {
     const aPrice = a.dealPrice ?? Number.POSITIVE_INFINITY;
     const bPrice = b.dealPrice ?? Number.POSITIVE_INFINITY;
     return aPrice - bPrice;

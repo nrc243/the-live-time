@@ -537,29 +537,32 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
           ? row.coupon_code.trim()
           : null;
 
+      const directBookingUrl =
+        (row.affiliate_url && row.affiliate_url.trim()) ||
+        (row.official_url && row.official_url.trim()) ||
+        null;
       const hasAffiliate = Boolean(row.affiliate_url && row.affiliate_url.trim().length > 0);
-      const partnerDeals: PartnerDealItem[] = [
-        {
-          id: hasAffiliate ? `sa-deal-${row.id}` : `sa-info-${row.id}`,
-          offerId: (row.affiliate_url && row.affiliate_url.trim()) || (row.official_url && row.official_url.trim()) || (row.wikipedia_url && row.wikipedia_url.trim()) || `sa-info-offer-${row.id}`,
-          partnerName: hasAffiliate ? `${row.state_name} Travel` : row.state_name,
-          partnerSlug: hasAffiliate ? 'india-state-tourism' : 'india-state-guide',
-          isViatorBenchmark: false,
-          isManualOverride: false,
-          ticketTierName: row.is_unesco
-            ? 'UNESCO World Heritage'
-            : (row.primary_category || 'Tourist Attraction'),
-          dealPrice: null,
-          originalPrice: null,
-          currency: 'INR',
-          couponCode: cleanCoupon,
-          dealSummary: row.short_summary || `${row.state_name} (${row.state_code})`,
-          firstSeenAt: toIsoOrNull(row.updated_at) ?? nowIso,
-          lastVerifiedAt: toIsoOrNull(row.updated_at),
-          expiresAt: null,
-          clickCount: 0,
-        },
-      ];
+      const partnerDeals: PartnerDealItem[] = directBookingUrl
+        ? [
+            {
+              id: hasAffiliate ? `sa-deal-${row.id}` : `sa-off-${row.id}`,
+              offerId: directBookingUrl,
+              partnerName: hasAffiliate ? `${row.state_name} Travel` : 'Official Site',
+              partnerSlug: hasAffiliate ? 'india-state-tourism' : 'official-site',
+              ticketTierName: 'Standard Entry',
+              isViatorBenchmark: false,
+              isManualOverride: false,
+              dealPrice: null,
+              originalPrice: null,
+              currency: 'INR',
+              couponCode: cleanCoupon,
+              dealSummary: row.short_summary || `Official booking & info for ${row.name}`,
+              firstSeenAt: row.updated_at || new Date().toISOString(),
+              expiresAt: null,
+              clickCount: 0,
+            },
+          ]
+        : [];
 
       const reqs: string[] = [
         `${row.state_name} (${row.state_code})`,
@@ -767,7 +770,6 @@ export async function getAttractionBySlug(
       const externalUrl =
         (sRow.affiliate_url && sRow.affiliate_url.trim()) ||
         (sRow.official_url && sRow.official_url.trim()) ||
-        (sRow.wikipedia_url && sRow.wikipedia_url.trim()) ||
         null;
 
       const cleanCoupon =
@@ -788,11 +790,7 @@ export async function getAttractionBySlug(
             {
               id: `sa-ext-${sRow.id}`,
               offerId: externalUrl,
-              partnerName: sRow.affiliate_url
-                ? `${sRow.state_name} Travel`
-                : sRow.official_url
-                  ? 'Official Site'
-                  : 'Wikipedia Guide',
+              partnerName: sRow.affiliate_url ? `${sRow.state_name} Travel` : 'Official Site',
               partnerSlug: 'india-state-tourism',
               isViatorBenchmark: false,
               isManualOverride: false,
