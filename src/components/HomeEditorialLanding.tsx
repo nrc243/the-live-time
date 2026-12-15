@@ -134,6 +134,73 @@ const CARD_GRADIENTS = [
   'from-blue-900 via-indigo-800 to-sky-700',
 ];
 
+const R2_CARD_BASE = (
+  process.env.NEXT_PUBLIC_R2_PUBLIC_URL ||
+  'https://pub-2cc7e62dac4e483f99ea3ee1009b49a7.r2.dev'
+).replace(/\/+$/, '');
+
+function resolveCardArtworkUrl(card?: { slug?: string; imageUrl?: string | null } | null): string | null {
+  const direct = card?.imageUrl?.trim();
+  if (direct) return direct;
+  const slug = card?.slug?.trim();
+  if (slug && R2_CARD_BASE) return `${R2_CARD_BASE}/cards/${slug}.png`;
+  return null;
+}
+
+function SpotlightCardArtwork({
+  card,
+  className = 'mx-auto h-40 w-full rounded-xl object-cover shadow-md transition duration-300 group-hover:scale-[1.02]',
+  fallbackTitle,
+  fallbackSubtitle,
+}: {
+  card?: {
+    name?: string;
+    slug?: string;
+    imageUrl?: string | null;
+    issuerBank?: string;
+    cardNetwork?: string;
+    bestUsedFor?: string;
+  } | null;
+  className?: string;
+  fallbackTitle?: string;
+  fallbackSubtitle?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  const url = resolveCardArtworkUrl(card);
+
+  if (url && !failed) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={url}
+        alt={card?.name || fallbackTitle || 'Featured Credit Card'}
+        loading="eager"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className={className}
+      />
+    );
+  }
+
+  return (
+    <div className="flex h-40 flex-col justify-between rounded-xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-800 p-4 text-white shadow-md ring-1 ring-white/15">
+      <div className="flex items-center justify-between text-[10px] font-bold tracking-wider text-slate-300 uppercase">
+        <span>{card?.issuerBank || 'HDFC Bank'}</span>
+        <span>{card?.cardNetwork || 'Visa'}</span>
+      </div>
+      <div className="h-6 w-9 rounded bg-gradient-to-tr from-amber-300 to-yellow-100 opacity-90" />
+      <div>
+        <p className="text-sm font-extrabold">
+          {card?.name || fallbackTitle || 'HDFC Regalia Gold Credit Card'}
+        </p>
+        <p className="text-[11px] text-slate-300">
+          {card?.bestUsedFor || fallbackSubtitle || 'Travel, Lounges & Lifestyle'}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function HomeEditorialLanding({
   locale,
   creditCards,
@@ -407,149 +474,190 @@ export function HomeEditorialLanding({
 
           {/* Right Column: Card of the Week Spotlight */}
           <div className="lg:col-span-5">
-            <div
-              className={`group relative rounded-3xl border p-5 transition duration-300 sm:p-6 ${
-                isDark
-                  ? 'border-white/10 bg-[#111827] shadow-2xl shadow-black/40 hover:border-sky-400/30'
-                  : 'border-[#E2E8F0] bg-white shadow-lg shadow-slate-200/70 hover:shadow-xl'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-extrabold tracking-wider uppercase ${
-                    isDark
-                      ? 'bg-amber-400/15 text-amber-300 ring-1 ring-amber-300/25'
-                      : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
-                  }`}
-                >
-                  <span>?</span>
-                  <span>{heroCard?.heroBadge || "EDITOR'S PICK"}</span>
-                </span>
-                <span
-                  className={`text-[11px] font-semibold ${
-                    isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
-                  }`}
-                >
-                  Card of the Week
-                </span>
-              </div>
+            <style jsx>{`
+              @keyframes tltWaveRing {
+                0% {
+                  transform: scale(0.985);
+                  opacity: 0.65;
+                }
+                50% {
+                  transform: scale(1.02);
+                  opacity: 0.25;
+                }
+                100% {
+                  transform: scale(1.045);
+                  opacity: 0;
+                }
+              }
+              @keyframes tltWaveSweep {
+                0% {
+                  transform: translateX(-120%) skewX(-18deg);
+                }
+                100% {
+                  transform: translateX(220%) skewX(-18deg);
+                }
+              }
+              .tlt-wave-pulse {
+                animation: tltWaveRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+              }
+              .tlt-wave-pulse-delayed {
+                animation: tltWaveRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) 1.4s infinite;
+              }
+              .tlt-wave-sweep {
+                animation: tltWaveSweep 3.6s ease-in-out infinite;
+              }
+            `}</style>
 
-              {/* Card Artwork Pedestal */}
+            <div className="relative">
+              {/* Continuous outward wave ripples */}
               <div
-                className={`mt-4 overflow-hidden rounded-2xl p-3.5 transition duration-300 group-hover:-translate-y-0.5 ${
+                aria-hidden="true"
+                className={`pointer-events-none absolute -inset-1.5 rounded-[28px] border-2 tlt-wave-pulse ${
+                  isDark ? 'border-sky-400/45' : 'border-blue-500/35'
+                }`}
+              />
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute -inset-2.5 rounded-[32px] border tlt-wave-pulse-delayed ${
+                  isDark ? 'border-amber-300/35' : 'border-indigo-400/30'
+                }`}
+              />
+
+              <div
+                className={`group relative overflow-hidden rounded-3xl border p-5 transition duration-300 sm:p-6 ${
                   isDark
-                    ? 'bg-[#090D16]/80 ring-1 ring-white/15'
-                    : 'bg-[#F1F5F9] ring-1 ring-slate-200/80'
+                    ? 'border-sky-400/30 bg-[#111827] shadow-2xl shadow-sky-950/60'
+                    : 'border-blue-200/90 bg-white shadow-xl shadow-blue-500/10'
                 }`}
               >
-                {heroCard?.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={heroCard.imageUrl}
-                    alt={heroCard.name}
+                {/* Continuous moving wave sheen across the spotlight card */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 tlt-wave-sweep ${
+                    isDark
+                      ? 'bg-gradient-to-r from-transparent via-sky-400/12 to-transparent'
+                      : 'bg-gradient-to-r from-transparent via-blue-400/15 to-transparent'
+                  }`}
+                />
+
+                <div className="relative flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-extrabold tracking-wider uppercase ${
+                      isDark
+                        ? 'bg-amber-400/15 text-amber-300 ring-1 ring-amber-300/25'
+                        : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
+                    }`}
+                  >
+                    <span>★</span>
+                    <span>{heroCard?.heroBadge || "EDITOR'S PICK"}</span>
+                  </span>
+                  <span
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${
+                      isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
+                    }`}
+                  >
+                    <span className="h-2 w-2 animate-ping rounded-full bg-blue-500" />
+                    <span>Card of the Week</span>
+                  </span>
+                </div>
+
+                {/* Card Artwork Pedestal */}
+                <div
+                  className={`relative mt-4 overflow-hidden rounded-2xl p-3.5 transition duration-300 group-hover:-translate-y-0.5 ${
+                    isDark
+                      ? 'bg-[#090D16]/85 ring-1 ring-sky-400/20'
+                      : 'bg-[#F1F5F9] ring-1 ring-blue-200/80'
+                  }`}
+                >
+                  <SpotlightCardArtwork
+                    card={heroCard}
                     className="mx-auto h-40 w-full rounded-xl object-cover shadow-md transition duration-300 group-hover:scale-[1.02]"
                   />
-                ) : (
-                  <div className="flex h-40 flex-col justify-between rounded-xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-800 p-4 text-white shadow-md ring-1 ring-white/15">
-                    <div className="flex items-center justify-between text-[10px] font-bold tracking-wider text-slate-300 uppercase">
-                      <span>{heroCard?.issuerBank || 'HDFC Bank'}</span>
-                      <span>{heroCard?.cardNetwork || 'Visa'}</span>
+                </div>
+
+                <div className="relative mt-4">
+                  <h2
+                    className={`text-base font-extrabold ${
+                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F172A]'
+                    }`}
+                  >
+                    {heroCard?.name || 'HDFC Regalia Gold Credit Card'}
+                  </h2>
+                  <p
+                    className={`mt-0.5 text-xs ${
+                      isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
+                    }`}
+                  >
+                    {heroCard?.issuerBank || 'HDFC Bank'} •{' '}
+                    {heroCard?.cardCategory || 'Travel & Lifestyle'}
+                  </p>
+                </div>
+
+                {/* 3 Micro-Pillars */}
+                <div className="relative mt-3.5 grid grid-cols-3 gap-2 text-center">
+                  {[
+                    heroCard?.acceleratedEarnLabel || heroCard?.baseEarnLabel || '4X-5X Reward Rate',
+                    heroCard?.complimentaryBenefits?.[0] || '12 Complimentary Lounges',
+                    heroCard
+                      ? heroCard.isLifetimeFree
+                        ? 'Lifetime Free'
+                        : `₹${Number(heroCard.annualFee || 0).toLocaleString('en-IN')} Annual Fee`
+                      : '₹2,500 Annual Fee',
+                  ].map((pillar, i) => (
+                    <div
+                      key={i}
+                      className={`rounded-xl border px-2 py-2 text-[11px] font-bold leading-tight ${
+                        isDark
+                          ? 'border-white/10 bg-[#090D16]/70 text-[#F8FAFC]'
+                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]'
+                      }`}
+                    >
+                      <span className="line-clamp-2">{pillar}</span>
                     </div>
-                    <div className="h-6 w-9 rounded bg-gradient-to-tr from-amber-300 to-yellow-100 opacity-90" />
-                    <div>
-                      <p className="text-sm font-extrabold">
-                        {heroCard?.name || 'HDFC Regalia Gold Credit Card'}
-                      </p>
-                      <p className="text-[11px] text-slate-300">
-                        {heroCard?.bestUsedFor || 'Travel, Lounges & Lifestyle'}
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
+                  ))}
+                </div>
 
-              <div className="mt-4">
-                <h2
-                  className={`text-base font-extrabold ${
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F172A]'
-                  }`}
-                >
-                  {heroCard?.name || 'HDFC Regalia Gold Credit Card'}
-                </h2>
-                <p
-                  className={`mt-0.5 text-xs ${
-                    isDark ? 'text-[#94A3B8]' : 'text-[#475569]'
-                  }`}
-                >
-                  {heroCard?.issuerBank || 'HDFC Bank'} ?{' '}
-                  {heroCard?.cardCategory || 'Travel & Lifestyle'}
-                </p>
-              </div>
+                {/* Action Row */}
+                <div className="relative mt-4 flex flex-col gap-2">
+                  {(heroCard?.affiliateUrl || heroCard?.officialUrl) ? (
+                    <a
+                      href={(heroCard.affiliateUrl || heroCard.officialUrl)!}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm transition ${
+                        isDark
+                          ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
+                          : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                      }`}
+                    >
+                      <span>Apply Now</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={heroCard ? `/${locale}/credit-cards/${heroCard.slug}` : `/${locale}/credit-cards`}
+                      className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm transition ${
+                        isDark
+                          ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
+                          : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                      }`}
+                    >
+                      <span>Apply Now</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
 
-              {/* 3 Micro-Pillars */}
-              <div className="mt-3.5 grid grid-cols-3 gap-2 text-center">
-                {[
-                  heroCard?.acceleratedEarnLabel || heroCard?.baseEarnLabel || '4X-5X Reward Rate',
-                  heroCard?.complimentaryBenefits?.[0] || '12 Complimentary Lounges',
-                  heroCard
-                    ? heroCard.isLifetimeFree
-                      ? 'Lifetime Free'
-                      : `?${Number(heroCard.annualFee || 0).toLocaleString('en-IN')} Annual Fee`
-                    : '?2,500 Annual Fee',
-                ].map((pillar, i) => (
-                  <div
-                    key={i}
-                    className={`rounded-xl border px-2 py-2 text-[11px] font-bold leading-tight ${
-                      isDark
-                        ? 'border-white/10 bg-[#090D16]/70 text-[#F8FAFC]'
-                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]'
-                    }`}
-                  >
-                    <span className="line-clamp-2">{pillar}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Action Row */}
-              <div className="mt-4 flex flex-col gap-2">
-                {(heroCard?.affiliateUrl || heroCard?.officialUrl) ? (
-                  <a
-                    href={(heroCard.affiliateUrl || heroCard.officialUrl)!}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm transition ${
-                      isDark
-                        ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
-                        : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
-                    }`}
-                  >
-                    <span>Apply Now</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                ) : (
-                  <Link
-                    href={heroCard ? `/${locale}/credit-cards/${heroCard.slug}` : `/${locale}/credit-cards`}
-                    className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm transition ${
-                      isDark
-                        ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
-                        : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
-                    }`}
-                  >
-                    <span>Apply Now</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                )}
-
-                {heroCard && (
-                  <Link
-                    href={`/${locale}/credit-cards/${heroCard.slug}`}
-                    className={`text-center text-xs font-bold transition hover:underline ${
-                      isDark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'
-                    }`}
-                  >
-                    View Full Breakdown
-                  </Link>
-                )}
+                  {heroCard && (
+                    <Link
+                      href={`/${locale}/credit-cards/${heroCard.slug}`}
+                      className={`text-center text-xs font-bold transition hover:underline ${
+                        isDark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'
+                      }`}
+                    >
+                      View Full Breakdown
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -813,25 +921,11 @@ export function HomeEditorialLanding({
               }`}
             >
               <div>
-                <div
-                  className={`relative h-36 overflow-hidden rounded-xl bg-gradient-to-br ${
-                    CARD_GRADIENTS[idx % CARD_GRADIENTS.length]
-                  } p-4 text-white shadow-inner`}
-                >
-                  <div className="flex items-center justify-between text-[10px] font-bold uppercase opacity-90">
-                    <span>{card.issuerBank}</span>
-                    <span>{card.cardNetwork}</span>
-                  </div>
-                  <div className="mt-8">
-                    <p className="line-clamp-1 text-sm font-extrabold">
-                      {card.name}
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-white/80">
-                      {card.isLifetimeFree
-                        ? 'Lifetime Free'
-                        : `Fee: ₹${card.annualFee.toLocaleString()}`}
-                    </p>
-                  </div>
+                <div className="relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-900/70">
+                  <SpotlightCardArtwork
+                    card={card}
+                    className="h-36 w-full rounded-xl object-cover transition duration-300 hover:scale-[1.03]"
+                  />
                 </div>
 
                 <h3 className="mt-3 text-sm font-extrabold">{card.name}</h3>
