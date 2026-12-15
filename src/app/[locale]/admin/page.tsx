@@ -324,6 +324,18 @@ export default function AdminDashboardHubPage() {
         cta: 'Manage Affiliate Picks',
         quickLinks: [{ label: 'Public Picks', href: '/' + locale + '/affiliate-picks', external: true }] as QuickLinkItem[],
       },
+      {
+        id: 'x-posts',
+        group: 'deals' as const,
+        badge: 'X HIGHLIGHTS',
+        badgeClass: 'bg-sky-600 text-white dark:bg-sky-500 dark:text-white',
+        icon: Sparkles,
+        title: 'Highlighted X Posts (@the_live_time)',
+        description: 'Pick and order specific X posts to feature in the Live on X section on the landing page.',
+        href: '/' + locale + '/admin/x-posts',
+        cta: 'Manage X Posts',
+        quickLinks: [{ label: 'View on X', href: 'https://x.com/the_live_time', external: true }] as QuickLinkItem[],
+      },
     ],
     [locale]
   );
