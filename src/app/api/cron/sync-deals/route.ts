@@ -141,9 +141,49 @@ async function saveCheckpoint(
   }
 }
 
+
+async function pruneExpiredAdminLoginAttempts(): Promise<number> {
+  const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '').trim();
+  if (!supabaseUrl || !serviceKey) return 0;
+
+  const nowIso = new Date().toISOString();
+  const staleCutoffIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const headers = {
+    apikey: serviceKey,
+    Authorization: 'Bearer ' + serviceKey,
+    Prefer: 'return=representation',
+  };
+
+  let pruned = 0;
+  try {
+    const expiredRes = await fetch(
+      supabaseUrl + '/rest/v1/admin_login_attempts?blocked_until=lt.' + encodeURIComponent(nowIso),
+      { method: 'DELETE', headers, cache: 'no-store' }
+    );
+    if (expiredRes.ok) {
+      const deleted = (await expiredRes.json()) as unknown[];
+      if (Array.isArray(deleted)) pruned += deleted.length;
+    }
+
+    const staleRes = await fetch(
+      supabaseUrl + '/rest/v1/admin_login_attempts?blocked_until=is.null&updated_at=lt.' + encodeURIComponent(staleCutoffIso),
+      { method: 'DELETE', headers, cache: 'no-store' }
+    );
+    if (staleRes.ok) {
+      const deletedStale = (await staleRes.json()) as unknown[];
+      if (Array.isArray(deletedStale)) pruned += deletedStale.length;
+    }
+  } catch {
+    // Non-blocking cleanup step
+  }
+  return pruned;
+}
 export async function GET(request: Request) {
   if (!isValidCronSecret(request.headers.get('authorization'))) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const prunedLoginAttempts = await pruneExpiredAdminLoginAttempts();
+
+    return NextResponse.json({ prunedLoginAttempts, error: 'Unauthorized' }, { status: 401 });
   }
 
   const startedAt = Date.now();
