@@ -253,6 +253,13 @@ function buildCardRecord(
   if (!isUpdate || data.isFeatured !== undefined) {
     record.is_featured = Boolean(data.isFeatured);
   }
+  if (!isUpdate || data.isHeroFeatured !== undefined) {
+    record.is_hero_featured = Boolean(data.isHeroFeatured);
+  }
+  if (!isUpdate || data.heroBadge !== undefined) {
+    const cleanBadge = String(data.heroBadge || '').trim();
+    record.hero_badge = cleanBadge || null;
+  }
   if (!isUpdate || data.isActive !== undefined) {
     record.is_active = data.isActive !== false;
   }
@@ -284,40 +291,49 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const body = (await request.json().catch(() => null)) as {
-    data?: Record<string, unknown>;
-  } | null;
+  try {
+    const body = await request.json();
+    const data = (body?.data && typeof body.data === 'object' ? body.data : body) as Record<string, unknown>;
+    const record = buildCardRecord(data, false);
+    if (!record.name || !record.issuer_bank) {
+      return NextResponse.json({ error: 'Card name and issuer bank are required.' }, { status: 400 });
+    }
 
-  if (!body?.data?.name || !body?.data?.issuerBank) {
-    return NextResponse.json(
-      { error: 'Card name and issuing bank are required' },
-      { status: 400 }
-    );
+    const { url, key } = resolveCardsSupabaseConfig();
+    if (record.is_hero_featured === true) {
+      await fetch(`${url}/rest/v1/credit_cards?is_hero_featured=eq.true`, {
+        method: 'PATCH',
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ is_hero_featured: false }),
+      });
+    }
+
+    const res = await fetch(`${url}/rest/v1/credit_cards`, {
+      method: 'POST',
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation',
+      },
+      body: JSON.stringify(record),
+    });
+
+    const text = await res.text();
+    if (!res.ok) {
+      return NextResponse.json({ error: text || 'Failed to create credit card.' }, { status: res.status });
+    }
+    const rows = text ? JSON.parse(text) : [];
+    const created = Array.isArray(rows) ? rows[0] : rows;
+    return NextResponse.json({ ok: true, item: created ? mapCreditCardRow(created) : null }, { status: 201 });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Failed to create credit card.';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-
-  const { url, key } = resolveCardsSupabaseConfig();
-  const record = buildCardRecord(body.data, false);
-
-  const res = await fetch(`${url}/rest/v1/credit_cards`, {
-    method: 'POST',
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
-    },
-    body: JSON.stringify([record]),
-  });
-
-  if (!res.ok) {
-    return NextResponse.json(
-      { error: `Create failed: ${await res.text()}` },
-      { status: 500 }
-    );
-  }
-
-  const cards = await fetchAllCardsAdmin(url, key);
-  return NextResponse.json({ ok: true, cards });
 }
 
 export async function PATCH(request: Request) {
@@ -325,39 +341,51 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const body = (await request.json().catch(() => null)) as {
-    id?: string;
-    data?: Record<string, unknown>;
-  } | null;
+  try {
+    const body = await request.json();
+    const id = String(body?.id || '').trim();
+    if (!id) {
+      return NextResponse.json({ error: 'Card id is required for update.' }, { status: 400 });
+    }
 
-  const id = body?.id || '';
-  if (!isValidUuid(id) || !body?.data) {
-    return NextResponse.json({ error: 'Invalid payload' }, { status: 400 });
+    const data = (body?.data && typeof body.data === 'object' ? body.data : body) as Record<string, unknown>;
+    const record = buildCardRecord(data, true);
+    const { url, key } = resolveCardsSupabaseConfig();
+
+    if (record.is_hero_featured === true) {
+      await fetch(`${url}/rest/v1/credit_cards?is_hero_featured=eq.true&id=neq.${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ is_hero_featured: false }),
+      });
+    }
+
+    const res = await fetch(`${url}/rest/v1/credit_cards?id=eq.${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation',
+      },
+      body: JSON.stringify(record),
+    });
+
+    const text = await res.text();
+    if (!res.ok) {
+      return NextResponse.json({ error: text || 'Failed to update credit card.' }, { status: res.status });
+    }
+    const rows = text ? JSON.parse(text) : [];
+    const updated = Array.isArray(rows) ? rows[0] : rows;
+    return NextResponse.json({ ok: true, item: updated ? mapCreditCardRow(updated) : null });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Failed to update credit card.';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-
-  const { url, key } = resolveCardsSupabaseConfig();
-  const record = buildCardRecord(body.data, true);
-
-  const res = await fetch(`${url}/rest/v1/credit_cards?id=eq.${id}`, {
-    method: 'PATCH',
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
-    },
-    body: JSON.stringify(record),
-  });
-
-  if (!res.ok) {
-    return NextResponse.json(
-      { error: `Update failed: ${await res.text()}` },
-      { status: 500 }
-    );
-  }
-
-  const cards = await fetchAllCardsAdmin(url, key);
-  return NextResponse.json({ ok: true, cards });
 }
 
 export async function DELETE(request: Request) {

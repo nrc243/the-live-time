@@ -1,9 +1,21 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { AdminNavBar } from '@/components/AdminNavBar';
+import {
+  ArrowUpRight,
+  Building2,
+  CreditCard,
+  ExternalLink,
+  Lock,
+  Plane,
+  RefreshCw,
+  Search,
+  Sparkles,
+  Tag,
+  Ticket,
+} from 'lucide-react';
 
 const SESSION_KEY = 'tlt_admin_secret';
 
@@ -17,6 +29,8 @@ interface AdminSummary {
   activeOffersCount: number;
 }
 
+type ManagerGroup = 'all' | 'finance' | 'aviation' | 'deals';
+
 export default function AdminDashboardHubPage() {
   const params = useParams();
   const locale = typeof params?.locale === 'string' ? params.locale : 'en';
@@ -28,6 +42,8 @@ export default function AdminDashboardHubPage() {
   const [syncingKkday, setSyncingKkday] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
+  const [activeGroup, setActiveGroup] = useState<ManagerGroup>('all');
+  const [filterQuery, setFilterQuery] = useState('');
 
   const loadSummary = async (authSecret: string) => {
     setLoading(true);
@@ -94,296 +110,363 @@ export default function AdminDashboardHubPage() {
     }
   };
 
+  const managers = useMemo(
+    () => [
+      {
+        id: 'credit-cards',
+        group: 'finance' as const,
+        badge: 'CREDIT CARDS',
+        badgeClass: 'bg-blue-600 text-white dark:bg-[#3B82F6] dark:text-white',
+        icon: CreditCard,
+        title: 'Credit Cards & Hero Spotlight',
+        description:
+          'Manage Indian credit cards, Home Hero Banner Spotlight (Card of the Week), featured list order, fees, and affiliate URLs.',
+        href: `/${locale}/admin/credit-cards`,
+        cta: 'Manage Credit Cards',
+        quickLinks: [{ label: 'Public Cards', href: `/${locale}/credit-cards`, external: true }],
+      },
+      {
+        id: 'banking',
+        group: 'finance' as const,
+        badge: 'BANKING & SAVINGS',
+        badgeClass: 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-white',
+        icon: Building2,
+        title: 'Savings Accounts & Banks',
+        description:
+          'Update savings account referral links, interest rate slabs, hero products, and Indian bank directory details.',
+        href: `/${locale}/admin/banking`,
+        cta: 'Manage Banks',
+        quickLinks: [{ label: 'Public Banking', href: `/${locale}/banking`, external: true }],
+      },
+      {
+        id: 'aviation',
+        group: 'aviation' as const,
+        badge: 'AVIATION CMS',
+        badgeClass: 'bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white',
+        icon: Plane,
+        title: 'Aviation Content & Directories',
+        description:
+          'Publish Aviation Articles, edit Aircraft fleet specs, maintain Airport Lounges, Airlines, and Airline Loyalty cards.',
+        href: `/${locale}/admin/aviation`,
+        cta: 'Manage Aviation',
+        quickLinks: [
+          { label: 'Articles', href: '/' + locale + '/admin/aviation?tab=articles', external: false },
+          { label: 'Aircrafts', href: '/' + locale + '/admin/aviation?tab=aircrafts', external: false },
+          { label: 'Lounges', href: '/' + locale + '/admin/aviation?tab=lounges', external: false },
+          { label: 'Airlines', href: '/' + locale + '/admin/aviation?tab=airlines', external: false },
+        ] as Array<{ label: string; href: string; external?: boolean }>,
+      },
+      {
+        id: 'attractions',
+        group: 'deals' as const,
+        badge: 'ATTRACTIONS',
+        badgeClass: 'bg-amber-600 text-white dark:bg-amber-500 dark:text-white',
+        icon: Ticket,
+        title: 'Attractions & Partner Offers',
+        description:
+          'Control attraction listings, ticket pricing, availability status, and verified Viator, Klook & KKday booking rows.',
+        href: `/${locale}/admin/attractions`,
+        cta: 'Manage Attractions',
+        quickLinks: [{ label: 'Public Attractions', href: `/${locale}/attractions`, external: true }],
+      },
+      {
+        id: 'klook',
+        group: 'deals' as const,
+        badge: 'PROMO CAMPAIGNS',
+        badgeClass: 'bg-teal-600 text-white dark:bg-teal-500 dark:text-white',
+        icon: Tag,
+        title: 'Klook Promo Campaigns',
+        description:
+          'Apply or revoke destination-specific Klook discount promo codes across eligible attraction comparison cards.',
+        href: `/${locale}/admin/klook`,
+        cta: 'Manage Klook Promos',
+        quickLinks: [],
+      },
+      {
+        id: 'picks',
+        group: 'deals' as const,
+        badge: 'AFFILIATE PICKS',
+        badgeClass: 'bg-orange-600 text-white dark:bg-orange-500 dark:text-white',
+        icon: Sparkles,
+        title: 'Affiliate Picks Catalog',
+        description:
+          'Curate category-wise travel gear, eSIMs, forex tools, and lifestyle recommendations for the Affiliate Picks page.',
+        href: `/${locale}/admin/picks`,
+        cta: 'Manage Affiliate Picks',
+        quickLinks: [{ label: 'Public Picks', href: `/${locale}/affiliate-picks`, external: true }],
+      },
+    ],
+    [locale]
+  );
+
+  const visibleManagers = useMemo(() => {
+    const q = filterQuery.trim().toLowerCase();
+    return managers.filter((m) => {
+      if (activeGroup !== 'all' && m.group !== activeGroup) return false;
+      if (!q) return true;
+      return `${m.badge} ${m.title} ${m.description}`.toLowerCase().includes(q);
+    });
+  }, [managers, activeGroup, filterQuery]);
+
+  const statCards = useMemo(() => {
+    if (!summary) return [];
+    return [
+      { label: 'Articles', val: summary.articlesCount, href: `/${locale}/admin/aviation?tab=articles` },
+      { label: 'Aircrafts', val: summary.aircraftsCount, href: `/${locale}/admin/aviation?tab=aircrafts` },
+      { label: 'Lounges', val: summary.loungesCount, href: `/${locale}/admin/aviation?tab=lounges` },
+      { label: 'Airlines', val: summary.airlinesCount, href: `/${locale}/admin/aviation?tab=airlines` },
+      { label: 'Airline Cards', val: summary.creditCardsCount, href: `/${locale}/admin/aviation?tab=credit_cards` },
+      { label: 'Affiliate Picks', val: summary.affiliatePicksCount, href: `/${locale}/admin/picks` },
+      { label: 'Attraction Offers', val: summary.activeOffersCount, href: `/${locale}/admin/attractions` },
+    ];
+  }, [summary, locale]);
+
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <AdminNavBar locale={locale} />
-
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-xs sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span className="inline-flex rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700 ring-1 ring-inset ring-orange-200">
-              The Live Time &bull; Control Center
-            </span>
-            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
-              Backend Data Management Hub
-            </h1>
-            <p className="mt-1 text-xs text-slate-600 sm:text-sm">
-              Central workspace to manage Aviation content, Affiliate Picks,
-              Klook promo campaigns, and partner feed sync jobs.
-            </p>
-          </div>
-
-          {unlocked && (
-            <button
-              type="button"
-              onClick={() => {
-                sessionStorage.removeItem(SESSION_KEY);
-                setSecret('');
-                setUnlocked(false);
-              }}
-              className="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-200"
-            >
-              Lock Admin Session
-            </button>
-          )}
-        </div>
-
-        {!unlocked ? (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              loadSummary(secret);
-            }}
-            className="mt-6 flex max-w-xl flex-wrap items-end gap-3"
-          >
-            <div className="flex-1">
-              <label className="block text-xs font-bold text-slate-700">
-                Admin Secret (CRON_SECRET)
-              </label>
-              <input
-                type="password"
-                required
-                placeholder="Paste CRON_SECRET from .env.local"
-                value={secret}
-                onChange={(e) => setSecret(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-orange-500 focus:outline-none"
-              />
+    <main className="min-h-screen bg-[#F8FAFC] px-4 py-8 text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC] sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl space-y-6">
+        <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-xs dark:border-white/10 dark:bg-[#111827] sm:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold tracking-wider text-[#1D4ED8] uppercase dark:border-sky-400/25 dark:bg-[#090D16] dark:text-[#60A5FA]">
+                The Live Time &bull; Control Center
+              </span>
+              <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-3xl">
+                Backend Management Hub
+              </h1>
+              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8] sm:text-sm">
+                Manage credit cards, hero spotlights, banking offers, aviation directories, attractions, and partner sync jobs from one workspace.
+              </p>
             </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-600"
-            >
-              {loading ? 'Unlocking...' : 'Unlock All Managers'}
-            </button>
-          </form>
-        ) : (
-          <>
-            {/* Quick Stat Strip */}
-            {summary && (
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-                {[
-                  { label: 'Articles', val: summary.articlesCount },
-                  { label: 'Aircrafts', val: summary.aircraftsCount },
-                  { label: 'Lounges', val: summary.loungesCount },
-                  { label: 'Airlines', val: summary.airlinesCount },
-                  { label: 'Airline Cards', val: summary.creditCardsCount },
-                  { label: 'Affiliate Picks', val: summary.affiliatePicksCount },
-                  { label: 'Attraction Offers', val: summary.activeOffersCount },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-3 text-center"
-                  >
-                    <div className="text-xl font-black text-slate-900 tabular-nums">
-                      {stat.val}
-                    </div>
-                    <div className="mt-0.5 text-[11px] font-semibold text-slate-500">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
+
+            {unlocked && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => loadSummary(secret)}
+                  disabled={loading}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 disabled:opacity-60 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+                  <span>Refresh</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sessionStorage.removeItem(SESSION_KEY);
+                    setSecret('');
+                    setUnlocked(false);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-950"
+                >
+                  <Lock className="h-3.5 w-3.5" />
+                  <span>Lock Session</span>
+                </button>
               </div>
             )}
+          </div>
 
-            {/* Primary Backend Management Cards */}
-            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {/* Credit Cards & Affiliate Links CMS */}
-              <div className="flex flex-col justify-between rounded-2xl border border-sky-200 bg-sky-50/40 p-5">
-                <div>
-                  <span className="rounded-md bg-sky-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                    Credit Cards
-                  </span>
-                  <h2 className="mt-2.5 text-base font-extrabold text-slate-900">
-                    Credit Cards &amp; Affiliate Links
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Add or edit Indian credit cards, fees, waivers, forex markups, active/draft status, and affiliate application URLs.
-                  </p>
-                </div>
-                <Link
-                  href={`/${locale}/admin/credit-cards`}
-                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-sky-700"
-                >
-                  Open Credit Cards Manager &rarr;
-                </Link>
+          {!unlocked ? (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                loadSummary(secret);
+              }}
+              className="mt-6 flex max-w-xl flex-wrap items-end gap-3"
+            >
+              <div className="flex-1">
+                <label className="block text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                  Admin Secret (CRON_SECRET)
+                </label>
+                <input
+                  type="password"
+                  required
+                  placeholder="Paste CRON_SECRET from .env.local"
+                  value={secret}
+                  onChange={(e) => setSecret(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:focus:border-[#60A5FA]"
+                />
               </div>
-              {/* Banking & Savings Affiliate CMS */}
-              <div className="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
-                <div>
-                  <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                    Banking &amp; Savings
-                  </span>
-                  <h2 className="mt-2.5 text-base font-extrabold text-slate-900">
-                    Savings Accounts &amp; Banks
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Paste savings account affiliate links, update interest rates, hero products, product suites, and bank trivia.
-                  </p>
+              <button
+                type="submit"
+                disabled={loading}
+                className="rounded-xl bg-[#1D4ED8] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-[#1E40AF] disabled:opacity-60 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+              >
+                {loading ? 'Unlocking...' : 'Unlock Workspace'}
+              </button>
+            </form>
+          ) : (
+            <>
+              {statCards.length > 0 && (
+                <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+                  {statCards.map((stat) => (
+                    <Link
+                      key={stat.label}
+                      href={stat.href}
+                      className="group rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-center transition hover:-translate-y-0.5 hover:border-[#1D4ED8]/40 hover:bg-white dark:border-white/10 dark:bg-[#090D16] dark:hover:border-sky-400/40 dark:hover:bg-[#1E293B]"
+                    >
+                      <div className="text-xl font-black text-[#0F172A] tabular-nums group-hover:text-[#1D4ED8] dark:text-[#F8FAFC] dark:group-hover:text-[#60A5FA]">
+                        {stat.val}
+                      </div>
+                      <div className="mt-0.5 text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8]">
+                        {stat.label}
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-                <Link
-                  href={`/${locale}/admin/banking`}
-                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-emerald-700"
-                >
-                  Open Banking Manager &rarr;
-                </Link>
+              )}
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-5 dark:border-white/10">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(
+                    [
+                      { id: 'all', label: 'All Managers (6)' },
+                      { id: 'finance', label: 'Cards & Banking' },
+                      { id: 'aviation', label: 'Aviation CMS' },
+                      { id: 'deals', label: 'Attractions & Picks' },
+                    ] as const
+                  ).map((tab) => {
+                    const active = activeGroup === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setActiveGroup(tab.id)}
+                        className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                          active
+                            ? 'bg-[#1D4ED8] text-white dark:bg-[#3B82F6] dark:text-white'
+                            : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-white/10 dark:bg-[#1E293B] dark:text-slate-300 dark:hover:text-white'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="relative w-full sm:w-64">
+                  <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]" />
+                  <input
+                    type="search"
+                    value={filterQuery}
+                    onChange={(e) => setFilterQuery(e.target.value)}
+                    placeholder="Filter workspace tools..."
+                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-3 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-[#60A5FA]"
+                  />
+                </div>
               </div>
-              {/* 1. Aviation CMS */}
-              <div className="flex flex-col justify-between rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5">
-                <div>
-                  <span className="rounded-md bg-indigo-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                    Aviation CMS
-                  </span>
-                  <h2 className="mt-2.5 text-base font-extrabold text-slate-900">
-                    Aviation Content &amp; Directories
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Write and publish Aviation Articles, edit Aircraft specs,
-                    add Airport Lounges, update Country-wise Airlines, and
-                    curate Airline Credit Cards.
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold text-indigo-800">
-                    <Link href={`/${locale}/admin/aviation?tab=articles`} className="rounded bg-white px-2 py-0.5 ring-1 ring-indigo-200 hover:bg-indigo-100">
-                      Articles
-                    </Link>
-                    <Link href={`/${locale}/admin/aviation?tab=aircrafts`} className="rounded bg-white px-2 py-0.5 ring-1 ring-indigo-200 hover:bg-indigo-100">
-                      Aircrafts
-                    </Link>
-                    <Link href={`/${locale}/admin/aviation?tab=lounges`} className="rounded bg-white px-2 py-0.5 ring-1 ring-indigo-200 hover:bg-indigo-100">
-                      Lounges
-                    </Link>
-                    <Link href={`/${locale}/admin/aviation?tab=airlines`} className="rounded bg-white px-2 py-0.5 ring-1 ring-indigo-200 hover:bg-indigo-100">
-                      Airlines
-                    </Link>
-                    <Link href={`/${locale}/admin/aviation?tab=credit_cards`} className="rounded bg-white px-2 py-0.5 ring-1 ring-indigo-200 hover:bg-indigo-100">
-                      Airline Cards
-                    </Link>
+
+              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {visibleManagers.map((mgr) => {
+                  const Icon = mgr.icon;
+                  return (
+                    <div
+                      key={mgr.id}
+                      className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/70 p-5 transition hover:-translate-y-0.5 hover:border-[#1D4ED8]/40 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-[#090D16]/80 dark:hover:border-sky-400/35 dark:hover:bg-[#162032]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold tracking-wider uppercase ${mgr.badgeClass}`}
+                          >
+                            {mgr.badge}
+                          </span>
+                          <Icon className="h-4 w-4 text-[#475569] dark:text-[#94A3B8]" />
+                        </div>
+
+                        <h2 className="mt-3 text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                          {mgr.title}
+                        </h2>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                          {mgr.description}
+                        </p>
+
+                        {mgr.quickLinks.length > 0 && (
+                          <div className="mt-3 flex flex-wrap gap-1.5">
+                            {mgr.quickLinks.map((ql) =>
+                              ql.external ? (
+                                <a
+                                  key={ql.label}
+                                  href={ql.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#475569] transition hover:text-[#1D4ED8] dark:border-white/10 dark:bg-[#1E293B] dark:text-slate-200 dark:hover:text-[#60A5FA]"
+                                >
+                                  <span>{ql.label}</span>
+                                  <ExternalLink className="h-2.5 w-2.5" />
+                                </a>
+                              ) : (
+                                <Link
+                                  key={ql.label}
+                                  href={ql.href}
+                                  className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#475569] transition hover:text-[#1D4ED8] dark:border-white/10 dark:bg-[#1E293B] dark:text-slate-200 dark:hover:text-[#60A5FA]"
+                                >
+                                  {ql.label}
+                                </Link>
+                              )
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      <Link
+                        href={mgr.href}
+                        className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition hover:bg-[#1E40AF] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+                      >
+                        <span>{mgr.cta}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-white/10 dark:bg-[#090D16]">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                      Partner Feed Sync &amp; Quick Tools
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
+                      Run on-demand partner link generation and inspect your live XML sitemap.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={syncingKkday}
+                      onClick={handleTriggerKkdaySync}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white transition hover:bg-slate-800 disabled:opacity-60 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:ring-1 dark:ring-white/15 dark:hover:bg-slate-700"
+                    >
+                      <RefreshCw className={`h-3.5 w-3.5 ${syncingKkday ? 'animate-spin' : ''}`} />
+                      <span>{syncingKkday ? 'Syncing KKday Links...' : 'Sync KKday Attraction Links'}</span>
+                    </button>
+                    <a
+                      href="/sitemap.xml"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]"
+                    >
+                      <span>Sitemap.xml</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
                   </div>
                 </div>
-
-                <Link
-                  href={`/${locale}/admin/aviation`}
-                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-indigo-700"
-                >
-                  Open Aviation Manager &rarr;
-                </Link>
               </div>
+            </>
+          )}
 
-              {/* 2. Affiliate Picks Manager */}
-              <div className="flex flex-col justify-between rounded-2xl border border-orange-200 bg-orange-50/40 p-5">
-                <div>
-                  <span className="rounded-md bg-orange-500 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                    Affiliate Links
-                  </span>
-                  <h2 className="mt-2.5 text-base font-extrabold text-slate-900">
-                    Affiliate Picks Catalog
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Add, edit, or hide category-wise affiliate links (Travel
-                    Gear, eSIMs, Credit Cards, Forex, Tech) displayed under the
-                    public Affiliate Picks menu.
-                  </p>
-                </div>
-
-                <Link
-                  href={`/${locale}/admin/picks`}
-                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-orange-500 px-4 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-orange-600"
-                >
-                  Open Affiliate Picks Manager &rarr;
-                </Link>
-              </div>
-
-              {/* 3. Klook Campaign Promo Codes */}
-              <div className="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
-                <div>
-                  <span className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                    Attraction Deals
-                  </span>
-                  <h2 className="mt-2.5 text-base font-extrabold text-slate-900">
-                    Klook Promo Campaigns
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Apply or revoke destination-specific Klook promo codes across
-                    eligible attraction cards on the main comparison feed.
-                  </p>
-                </div>
-
-                <Link
-                  href={`/${locale}/admin/klook`}
-                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-emerald-700"
-                >
-                  Open Klook Campaign Manager &rarr;
-                </Link>
-              </div>
-              {/* Attractions & Passes Manager */}
-              <div className="flex flex-col justify-between rounded-2xl border border-amber-200 bg-amber-50/40 p-5">
-                <div>
-                  <span className="rounded-md bg-amber-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                    Attractions &amp; Passes
-                  </span>
-                  <h2 className="mt-2.5 text-base font-extrabold text-slate-900">
-                    Attractions &amp; Pass Offers
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    Manage attraction listings, pass pricing, availability status, and partner offer rows.
-                  </p>
-                </div>
-                <Link
-                  href={`/${locale}/admin/attractions`}
-                  className="mt-5 inline-flex items-center justify-center rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow-2xs hover:bg-amber-700"
-                >
-                  Open Attractions Manager &rarr;
-                </Link>
-              </div>
+          {statusMsg && (
+            <div
+              className={`mt-5 rounded-xl border px-4 py-3 text-xs font-semibold ${
+                isError
+                  ? 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/60 dark:text-rose-200'
+                  : 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/60 dark:text-emerald-200'
+              }`}
+            >
+              {statusMsg}
             </div>
-
-            {/* Partner Sync & Quick Operations */}
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    Partner Feed Sync &amp; Quick Tools
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Run on-demand partner link generation without opening a
-                    terminal.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={syncingKkday}
-                    onClick={handleTriggerKkdaySync}
-                    className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 disabled:opacity-60"
-                  >
-                    {syncingKkday
-                      ? 'Syncing KKday Links...'
-                      : 'Sync KKday Attraction Links'}
-                  </button>
-                  <a
-                    href="/sitemap.xml"
-                    target="_blank"
-                    className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
-                  >
-                    View Sitemap.xml
-                  </a>
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-
-        {statusMsg && (
-          <div
-            className={`mt-5 rounded-xl border px-4 py-3 text-xs font-semibold ${
-              isError
-                ? 'border-rose-200 bg-rose-50 text-rose-800'
-                : 'border-emerald-200 bg-emerald-50 text-emerald-800'
-            }`}
-          >
-            {statusMsg}
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </main>
   );

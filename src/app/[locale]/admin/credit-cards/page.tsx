@@ -67,6 +67,8 @@ export default function CreditCardsAdminPage() {
       affiliateUrl: '',
       sortOrder: 0,
       isFeatured: false,
+      isHeroFeatured: false,
+      heroBadge: "EDITOR'S PICK",
       isActive: true,
     });
   };
@@ -564,6 +566,26 @@ export default function CreditCardsAdminPage() {
                     />
                     <span>Featured</span>
                   </label>
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-amber-800">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(formState.isHeroFeatured)}
+                      onChange={(e) => setField('isHeroFeatured', e.target.checked)}
+                    />
+                    <span>Home Hero Banner Spotlight (Card of the Week)</span>
+                  </label>
+                  <div className="sm:col-span-2">
+                    <label className="mb-1 block text-xs font-semibold text-slate-700">
+                      Hero Spotlight Badge Text
+                    </label>
+                    <input
+                      type="text"
+                      value={String(formState.heroBadge || '')}
+                      onChange={(e) => setField('heroBadge', e.target.value)}
+                      placeholder="e.g. EDITOR'S PICK or LIMITED TIME OFFER"
+                      className={INPUT_CLASS}
+                    />
+                  </div>
                   <label className="flex cursor-pointer items-center gap-1.5">
                     <input
                       type="checkbox"
@@ -683,6 +705,8 @@ export default function CreditCardsAdminPage() {
                           affiliateUrl: c.affiliateUrl || '',
                           sortOrder: c.sortOrder,
                           isFeatured: c.isFeatured,
+                          isHeroFeatured: Boolean(c.isHeroFeatured),
+                          heroBadge: c.heroBadge || "EDITOR'S PICK",
                           isActive: c.isActive,
                         });
                         window.scrollTo({ top: 0, behavior: 'smooth' });
