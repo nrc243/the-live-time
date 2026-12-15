@@ -32,13 +32,13 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     headquarters: 'Bethesda, Maryland, USA',
     businessDetails:
       "World's largest hotel company by room count (~8,800+ properties across 30+ brands in 140+ countries), spanning luxury resorts to extended-stay and select-service hotels.",
-    flagshipBrands: ['The Ritz-Carlton', 'St. Regis', 'JW Marriott', 'W Hotels', 'Westin', 'Sheraton', 'Le M?ridien', 'Courtyard', 'Fairfield'],
+    flagshipBrands: ['The Ritz-Carlton', 'St. Regis', 'JW Marriott', 'W Hotels', 'Westin', 'Sheraton', 'Le Meridien', 'Courtyard', 'Fairfield'],
     launchDate: '1927 (company founded) - 1957 (first hotel) - Feb 2019 (Marriott Bonvoy)',
     milestones: [
       '1927: J. Willard Marriott opened a 9-seat A&W root beer stand in Washington, D.C.',
       '1957: Opened Twin Bridges Motor Hotel in Arlington, Virginia.',
       '1995: Acquired controlling stake in The Ritz-Carlton Hotel Company.',
-      '2016?2019: Completed $13B Starwood acquisition and merged SPG, Marriott Rewards, and Ritz-Carlton Rewards into Marriott Bonvoy.',
+      '2016-2019: Completed $13B Starwood acquisition and merged SPG, Marriott Rewards, and Ritz-Carlton Rewards into Marriott Bonvoy.',
     ],
     transferOptions: [
       { issuerAndCard: 'Amex India (Platinum, Plat Travel, Gold, MRCC)', ratio: '1 : 1', note: 'Up to 9,00,000 MR/yr; 5th night free on award stays' },
@@ -52,17 +52,17 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     loyaltyProgram: 'ALL - Accor Live Limitless',
     headquarters: 'Issy-les-Moulineaux (Paris), France',
     businessDetails:
-      'Largest hospitality group in Europe and a major midscale-to-luxury operator across India and APAC (~5,600+ properties across 45+ brands). Fixed revenue-based redemption (2,000 ALL points =-40).',
-    flagshipBrands: ['Raffles', 'Fairmont', 'Sofitel', 'Pullman', 'Swiss?tel', 'Novotel', 'Grand Mercure', 'Mercure', 'ibis'],
+      'Largest hospitality group in Europe and a major midscale-to-luxury operator across India and APAC (~5,600+ properties across 45+ brands). Fixed revenue-based redemption (2,000 ALL points = EUR 40).',
+    flagshipBrands: ['Raffles', 'Fairmont', 'Sofitel', 'Pullman', 'Swissotel', 'Novotel', 'Grand Mercure', 'Mercure', 'ibis'],
     launchDate: '1967 (Novotel founded) - Dec 2019 (ALL - Accor Live Limitless)',
     milestones: [
-      '1967: Paul Dubrule and G?rard P?lisson opened the first Novotel in Lille, France.',
-      '1974?1980: Pioneered standardized economy hotels with ibis (1974) and acquired luxury brand Sofitel (1980).',
-      '2016: Acquired FRHI Hotels & Resorts (Fairmont, Raffles, Swiss?tel).',
+      '1967: Paul Dubrule and Gerard Pelisson opened the first Novotel in Lille, France.',
+      '1974-1980: Pioneered standardized economy hotels with ibis (1974) and acquired luxury brand Sofitel (1980).',
+      '2016: Acquired FRHI Hotels & Resorts (Fairmont, Raffles, Swissotel).',
       'Jul 2026: Launched two-way points conversion between ALL and IndiGo BluChips.',
     ],
     transferOptions: [
-      { issuerAndCard: 'HSBC India (TravelOne / Premier)', ratio: '1 : 1', note: '~?1.85??2.00 value per ALL point at Sofitel/Fairmont/Novotel' },
+      { issuerAndCard: 'HSBC India (TravelOne / Premier)', ratio: '1 : 1', note: '~Rs. 1.85 - Rs. 2.00 value per ALL point at Sofitel/Fairmont/Novotel' },
       { issuerAndCard: 'HDFC Bank (Infinia / DCB Metal / Regalia Gold)', ratio: '2 : 1', note: '2 HDFC RP = 1 ALL point via SmartBuy' },
       { issuerAndCard: 'Axis Bank (Atlas / Magnus / Magnus for Burgundy)', ratio: '1 : 2 / 5 : 4', note: 'Subject to Travel EDGE Group A caps & active roster' },
     ],
@@ -80,7 +80,7 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
       '1919: Conrad Hilton purchased his first hotel, The Mobley, in Cisco, Texas.',
       '1943: Became the first coast-to-coast hotel chain in the United States.',
       '1959: Invented the modern airport hotel concept with San Francisco Airport Hilton.',
-      '2024?2026: Launched the world?s first hotel loyalty debit card (UK) and co-branded cards in Canada and China.',
+      "2024-2026: Launched the world's first hotel loyalty debit card (UK) and co-branded cards in Canada and China.",
     ],
     transferOptions: [
       { issuerAndCard: 'Amex India (All Membership Rewards Cards)', ratio: '2 : 3', note: '1,000 Amex MR = 1,500 Hilton Honors points (5th night free on points)' },
@@ -120,7 +120,7 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     milestones: [
       '1957: Jay Pritzker purchased the Hyatt House motel adjacent to Los Angeles International Airport.',
       '1967: Debuted the soaring atrium lobby design at Hyatt Regency Atlanta.',
-      '2018?2021: Acquired Two Roads Hospitality (Alila, Thompson) and Apple Leisure Group.',
+      '2018-2021: Acquired Two Roads Hospitality (Alila, Thompson) and Apple Leisure Group.',
     ],
     transferOptions: [
       { issuerAndCard: 'Indian Bank Cards', ratio: 'No Direct Partner', note: 'Neither Amex India nor HDFC/Axis transfer directly to Hyatt' },
@@ -138,11 +138,11 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     launchDate: '1975 (Chola Sheraton, Chennai) - Jan 2025 (Listed Standalone Entity)',
     milestones: [
       '1975: Entered hospitality with Hotel Chola in Chennai.',
-      '2011: Became the world?s largest chain of LEED Platinum-certified green luxury hotels.',
+      "2011: Became the world's largest chain of LEED Platinum-certified green luxury hotels.",
       'Jan 2025: Demerged from ITC Limited and listed independently on NSE & BSE.',
     ],
     transferOptions: [
-      { issuerAndCard: 'HDFC Bank (Infinia / Diners Club Black)', ratio: '1 : 1', note: '1 Club ITC Green Point =-1 value on stays & dining' },
+      { issuerAndCard: 'HDFC Bank (Infinia / Diners Club Black)', ratio: '1 : 1', note: '1 Club ITC Green Point = Rs. 1 value on stays & dining' },
       { issuerAndCard: 'Axis Bank (Magnus / Reserve / Atlas)', ratio: '5 : 2', note: 'Check Travel EDGE for active partner status' },
     ],
   },
@@ -153,12 +153,12 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     headquarters: 'Mumbai, Maharashtra, India',
     businessDetails:
       "South Asia's largest hospitality company (~340+ hotels in operation and pipeline) spanning iconic palaces, business hotels, homestays, and lean-luxe properties.",
-    flagshipBrands: ['Taj', 'SeleQtions', 'Vivanta', 'Gateway', 'Ginger', 'am - Stays & Trails'],
+    flagshipBrands: ['Taj', 'SeleQtions', 'Vivanta', 'Gateway', 'Ginger', 'ama Stays & Trails'],
     launchDate: '1902 (incorporated) - Dec 16, 1903 (The Taj Mahal Palace, Mumbai)',
     milestones: [
-      '1903: Jamsetji Tata opened The Taj Mahal Palace in Mumbai as India?s first international-standard luxury hotel.',
-      '1970s?1980s: Expanded across Rajasthan palaces (Lake Palace Udaipur, Rambagh Palace) and international gateways (London, New York).',
-      '2022: Integrated Taj InnerCircle into Tata NeuPass (1 NeuCoin =-1).',
+      "1903: Jamsetji Tata opened The Taj Mahal Palace in Mumbai as India's first international-standard luxury hotel.",
+      '1970s-1980s: Expanded across Rajasthan palaces (Lake Palace Udaipur, Rambagh Palace) and international gateways (London, New York).',
+      '2022: Integrated Taj InnerCircle into Tata NeuPass (1 NeuCoin = Rs. 1).',
     ],
     transferOptions: [
       { issuerAndCard: 'Tata Neu Infinity / Plus HDFC Credit Cards', ratio: 'Direct Earn (up to 10%)', note: 'NeuCoins redeem 1:1 across Taj, Vivanta, SeleQtions & Ginger' },
@@ -189,7 +189,7 @@ export default async function HotelChainsPage({
             href={`/${locale}/airlines-loyalty`}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
           >
-            <span>Airline Miles &amp; Programs-</span>
+            <span>Airline Miles &amp; Programs -&gt;</span>
           </Link>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 border border-amber-200">

@@ -33,9 +33,9 @@ const AIRLINE_PROGRAMS: AirlineProgramEntry[] = [
       "Flagship frequent flyer program of India's full-service legacy carrier, offering points earn and redemption across Air India, Air India Express, and Star Alliance partner airlines.",
     launchDate: '1993 (Flying Returns launched) - Late 2024 (Rebranded to Maharaja Club)',
     milestones: [
-      '1993: Launched Flying Returns as one of India?s earliest frequent flyer programs.',
+      "1993: Launched Flying Returns as one of India's earliest frequent flyer programs.",
       '2014: Joined Star Alliance, connecting members to 25+ global airline partners.',
-      '2024?2026: Modernized under Tata ownership into Maharaja Club with expanded redemption partners.',
+      '2024-2026: Modernized under Tata ownership into Maharaja Club with expanded redemption partners.',
     ],
     transferOptions: [
       { issuerAndCard: 'HDFC Bank (Infinia / Diners Club Black)', ratio: '1 : 1', note: 'Via SmartBuy Miles Transfer' },
@@ -48,7 +48,7 @@ const AIRLINE_PROGRAMS: AirlineProgramEntry[] = [
     airlineName: 'Singapore Airlines',
     alliance: 'Star Alliance',
     businessDetails:
-      'One of Asia-Pacific?s premier frequent flyer currencies, widely prized for Saver award availability on Singapore Airlines, Scoot, and Star Alliance long-haul cabins.',
+      "One of Asia-Pacific's premier frequent flyer currencies, widely prized for Saver award availability on Singapore Airlines, Scoot, and Star Alliance long-haul cabins.",
     launchDate: 'Feb 1999 (launched alongside PPS Club)',
     milestones: [
       '1999: Replaced earlier Passages/PPS structures with the unified KrisFlyer program.',
@@ -71,7 +71,7 @@ const AIRLINE_PROGRAMS: AirlineProgramEntry[] = [
     launchDate: '1998 (BA Executive Club) - Nov 2011 (Avios currency introduced)',
     milestones: [
       '2011: Replaced BA Miles and Iberia Plus points with the unified Avios currency.',
-      '2022?2024: Qatar Airways Privilege Club and Finnair Plus adopted Avios with 1:1 account linking.',
+      '2022-2024: Qatar Airways Privilege Club and Finnair Plus adopted Avios with 1:1 account linking.',
     ],
     transferOptions: [
       { issuerAndCard: 'HSBC India (TravelOne / Premier)', ratio: '1 : 1', note: 'Direct transfer to Finnair Plus / British Airways Avios' },
@@ -85,11 +85,11 @@ const AIRLINE_PROGRAMS: AirlineProgramEntry[] = [
     airlineName: 'Air France & KLM',
     alliance: 'SkyTeam',
     businessDetails:
-      'Joint loyalty program of Air France and KLM featuring monthly Promo Rewards (up to 25%?50% off award miles) and wide SkyTeam redemptions.',
-    launchDate: 'Jun 2005 (merged Air France Fr?quence Plus & KLM Flying Dutchman)',
+      'Joint loyalty program of Air France and KLM featuring monthly Promo Rewards (up to 25%-50% off award miles) and wide SkyTeam redemptions.',
+    launchDate: 'Jun 2005 (merged Air France Frequence Plus & KLM Flying Dutchman)',
     milestones: [
-      '2005: Created after the Air France?KLM merger to unify two legacy programs.',
-      '2018?2026: Expanded dynamic award pricing and monthly Promo Rewards across Europe & North America.',
+      '2005: Created after the Air France-KLM merger to unify two legacy programs.',
+      '2018-2026: Expanded dynamic award pricing and monthly Promo Rewards across Europe & North America.',
     ],
     transferOptions: [
       { issuerAndCard: 'Amex India (MR Cards)', ratio: '2 : 1', note: '2 Amex MR = 1 Flying Blue Mile' },
@@ -106,7 +106,7 @@ const AIRLINE_PROGRAMS: AirlineProgramEntry[] = [
     launchDate: 'Feb 1999 (launched as Asia Miles)',
     milestones: [
       '1999: Launched as a multi-partner travel rewards currency in Asia.',
-      '2020?2023: Merged Marco Polo Club tiers directly into the unified Cathay membership program.',
+      '2020-2023: Merged Marco Polo Club tiers directly into the unified Cathay membership program.',
     ],
     transferOptions: [
       { issuerAndCard: 'HSBC India (TravelOne / Premier)', ratio: '1 : 1', note: 'Direct transfer option' },
@@ -137,7 +137,7 @@ export default async function AirlinesLoyaltyPage({
             href={`/${locale}/hotels`}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
           >
-            <span>Hotel Chains &amp; Ratios-</span>
+            <span>Hotel Chains &amp; Ratios -&gt;</span>
           </Link>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800 border border-sky-200">
