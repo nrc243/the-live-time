@@ -27,3 +27,45 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+/* === TLT Eye-Soothing Dark Mode Surface & Pill Guard === */
+html.dark {
+  --background: #090D16;
+  --foreground: #F8FAFC;
+}
+
+/* Prevent washed-out white/light-slate pills, price boxes, and panels in dark mode */
+html.dark :is(button, a, div, section, aside, span, article, dl, form, nav, header, footer)[class*="bg-white"]:not([class*="dark:bg-"]):not([data-card-art]) {
+  background-color: #111827 !important;
+}
+
+html.dark :is(button, a, span)[class*="bg-white"]:not([class*="dark:bg-"]):not([data-card-art]) {
+  background-color: #1E293B !important;
+  color: #E2E8F0 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html.dark :is(button, a, div, section, aside, span, article, dl)[class*="bg-slate-50"]:not([class*="dark:bg-"]):not([data-card-art]),
+html.dark :is(button, a, div, section, aside, span, article, dl)[class*="bg-slate-100"]:not([class*="dark:bg-"]):not([data-card-art]),
+html.dark :is(button, a, div, section, aside, span, article, dl)[class*="bg-slate-200"]:not([class*="dark:bg-"]):not([data-card-art]) {
+  background-color: #1E293B !important;
+  color: #E2E8F0 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Fix light gradient boxes (e.g. price box & OTA comparison strip) in dark mode */
+html.dark [class*="from-slate-50"]:not([class*="dark:from-"]),
+html.dark [class*="from-slate-100"]:not([class*="dark:from-"]),
+html.dark [class*="from-white"]:not([class*="dark:from-"]) {
+  --tw-gradient-from: #162032 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: #0F172A var(--tw-gradient-to-position) !important;
+  background-image: linear-gradient(to bottom right, #162032, #0F172A) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Ensure muted slate text inside dark surfaces stays legible */
+html.dark [class*="text-slate-400"]:not([class*="dark:text-"]),
+html.dark [class*="text-slate-500"]:not([class*="dark:text-"]),
+html.dark [class*="text-slate-600"]:not([class*="dark:text-"]) {
+  color: #CBD5E1 !important;
+}
