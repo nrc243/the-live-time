@@ -1,3 +1,4 @@
+import { mergeDynamicCardTransfers } from '@/lib/loyalty-card-matcher';
 import LinkedCreditCardText from '@/components/LinkedCreditCardText';
 import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import type { Metadata } from 'next';
@@ -381,7 +382,7 @@ export default async function HotelChainsPage({
                   <span>Direct Credit Card Transfer Options</span>
                 </h3>
                 <div className="mt-3 space-y-2.5">
-                  {chain.transferOptions.map((opt) => (
+                  {mergeDynamicCardTransfers(chain.id, chain.transferOptions, allCards).map((opt) => (
                     <div
                       key={opt.issuerAndCard}
                       className="rounded-lg border border-slate-200 bg-white p-3"

@@ -15,15 +15,32 @@ const CARD_ALIAS_RULES: AliasRule[] = [
   { pattern: /Magnus\s+for\s+Burgundy|\bM4B\b/gi, slugKeywords: ['magnus-for-burgundy', 'burgundy'] },
   { pattern: /Diners\s+Club\s+Black|\bDCB(?:\s+Metal)?\b/gi, slugKeywords: ['diners-club-black', 'dcb'] },
   { pattern: /Regalia\s+Gold/gi, slugKeywords: ['regalia-gold'] },
+  { pattern: /Regalia\b/gi, slugKeywords: ['regalia'] },
   { pattern: /BizBlack|Biz\s+Black/gi, slugKeywords: ['bizblack', 'biz-black'] },
   { pattern: /Infinia/gi, slugKeywords: ['infinia'] },
+  { pattern: /HDFC\s+Marriott\s+Bonvoy/gi, slugKeywords: ['marriott-bonvoy'] },
   { pattern: /Tata\s+Neu\s+Infinity/gi, slugKeywords: ['tata-neu-infinity', 'neu-infinity'] },
   { pattern: /Tata\s+Neu\s+Plus/gi, slugKeywords: ['tata-neu-plus', 'neu-plus'] },
   { pattern: /TravelOne|Travel\s+One/gi, slugKeywords: ['travelone', 'travel-one'] },
   { pattern: /HSBC\s+Premier|\bPremier\b/gi, slugKeywords: ['hsbc-premier', 'premier'] },
   { pattern: /Axis\s+Atlas|\bAtlas\b/gi, slugKeywords: ['atlas'] },
+  { pattern: /Axis\s+Horizon|\bHorizon\b/gi, slugKeywords: ['horizon'] },
+  { pattern: /Axis\s+Olympus|\bOlympus\b/gi, slugKeywords: ['olympus'] },
   { pattern: /Axis\s+Magnus|\bMagnus\b/gi, slugKeywords: ['magnus'] },
   { pattern: /Axis\s+Reserve|\bReserve\b/gi, slugKeywords: ['reserve'] },
+  { pattern: /Emeralde\s+Private\s+Metal|\bEPM\b/gi, slugKeywords: ['emeralde-private', 'emeralde'] },
+  { pattern: /ICICI\s+Sapphiro|\bSapphiro\b/gi, slugKeywords: ['sapphiro'] },
+  { pattern: /IDFC\s+FIRST\s+Mayura|\bMayura\b/gi, slugKeywords: ['mayura'] },
+  { pattern: /IDFC\s+FIRST\s+Ashva|\bAshva\b/gi, slugKeywords: ['ashva'] },
+  { pattern: /IDFC\s+FIRST\s+Wealth/gi, slugKeywords: ['idfc-first-wealth', 'wealth'] },
+  { pattern: /IDFC\s+FIRST\s+Select/gi, slugKeywords: ['idfc-first-select', 'select'] },
+  { pattern: /AU\s+Zenith\+|\bZenith\+\b/gi, slugKeywords: ['zenith-plus', 'zenith'] },
+  { pattern: /SBI\s+Card\s+MILES|SBI\s+Miles/gi, slugKeywords: ['sbi-card-miles', 'miles'] },
+  { pattern: /SBI\s+Card\s+ELITE|SBI\s+Elite/gi, slugKeywords: ['sbi-card-elite', 'elite'] },
+  { pattern: /SBI\s+Aurum|\bAurum\b/gi, slugKeywords: ['aurum'] },
+  { pattern: /IndusInd\s+Avios/gi, slugKeywords: ['indusind-avios', 'avios'] },
+  { pattern: /IndusInd\s+Pinnacle|\bPinnacle\b/gi, slugKeywords: ['pinnacle'] },
+  { pattern: /Pioneer\s+Heritage/gi, slugKeywords: ['pioneer-heritage', 'heritage'] },
   { pattern: /Plat(?:inum)?\s+Travel/gi, slugKeywords: ['platinum-travel'] },
   { pattern: /Amex\s+Platinum|Platinum\s+Charge/gi, slugKeywords: ['platinum-charge', 'amex-platinum'] },
   { pattern: /\bMRCC\b|Membership\s+Rewards\s+Credit\s+Card/gi, slugKeywords: ['membership-rewards', 'mrcc'] },
@@ -38,15 +55,12 @@ function resolveSlug(
   const lowerMatch = matchedText.toLowerCase().trim();
   const lowerCtx = contextText.toLowerCase();
 
-  // 1. Direct full/substring match against live card names
   const direct = cards.find((c) => c.name.toLowerCase() === lowerMatch);
   if (direct) return direct.slug;
 
-  // 2. Match via alias keywords
   for (const rule of CARD_ALIAS_RULES) {
     rule.pattern.lastIndex = 0;
     if (rule.pattern.test(matchedText)) {
-      // Avoid matching generic "Gold" to Regalia Gold unless context is Amex
       if (lowerMatch === 'gold' && !lowerCtx.includes('amex')) {
         continue;
       }
