@@ -150,7 +150,7 @@ export default async function CreditCardDetailPage({
                 <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-3xl">
                   {card.name}
                 </h1>
-                <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-[#94A3B8] dark:text-slate-400 sm:text-sm">
+                <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300 sm:text-sm">
                   Issued by {card.issuerBank} &bull; Network: {card.cardNetwork}
                 </p>
               </div>
@@ -187,7 +187,7 @@ export default async function CreditCardDetailPage({
           {/* 4 Key Fee & Forex Metrics */}
           <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 dark:border-slate-800 pt-6 sm:grid-cols-4">
             <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
-              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
+              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
                 <Wallet className="h-3.5 w-3.5 text-slate-700 dark:text-slate-200" />
                 <span>Joining / Annual Fee</span>
               </dt>
@@ -211,7 +211,7 @@ export default async function CreditCardDetailPage({
             </div>
 
             <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
-              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
+              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                 <span>Official Waiver Spend</span>
               </dt>
@@ -221,7 +221,7 @@ export default async function CreditCardDetailPage({
             </div>
 
             <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
-              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
+              <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
                 <Globe className="h-3.5 w-3.5 text-sky-600" />
                 <span>Forex Markup</span>
               </dt>
@@ -263,7 +263,7 @@ export default async function CreditCardDetailPage({
           {/* Redemption Options Grid */}
           {card.redemptionOptions.length > 0 && (
             <div className="mt-4">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
                 Ways to Redeem {card.rewardUnitName}
               </h3>
               <div className="mt-2.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -283,7 +283,7 @@ export default async function CreditCardDetailPage({
                       )}
                     </div>
                     {opt.notes && (
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                         <LinkedLoyaltyText locale={locale} text={opt.notes} />
                       </p>
                     )}
@@ -306,7 +306,7 @@ export default async function CreditCardDetailPage({
             {card.transferPartners.length > 0 ? (
               <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-white/10 dark:border-slate-800">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-[#0b1120] text-[11px] font-bold uppercase text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
+                  <thead className="bg-slate-50 dark:bg-[#0b1120] text-[11px] font-bold uppercase text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
                     <tr>
                       <th className="px-4 py-2.5">Programme / Hotel Chain</th>
                       <th className="px-4 py-2.5">Type</th>
@@ -320,14 +320,14 @@ export default async function CreditCardDetailPage({
                         <td className="px-4 py-3 font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
                           {tp.program}
                         </td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">{tp.type}</td>
+                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{tp.type}</td>
                         <td className="px-4 py-3">
                           <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2.5 py-1 font-mono text-xs font-black text-indigo-800">
                             <ArrowLeftRight className="h-3 w-3" />
                             <span>{tp.ratio}</span>
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
                           <LinkedLoyaltyText locale={locale} text={tp.notes} />
                         </td>
                       </tr>
@@ -336,7 +336,7 @@ export default async function CreditCardDetailPage({
                 </table>
               </div>
             ) : (
-              <p className="mt-2 rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5 text-xs text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+              <p className="mt-2 rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5 text-xs text-slate-600 dark:text-slate-300">
                 No direct airline or hotel point transfer partners on this card
                 (redeemable via direct cashback or issuer reward options
                 above).
@@ -370,7 +370,7 @@ export default async function CreditCardDetailPage({
                   <h3 className="mt-2 text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
                     {perk.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                     <LinkedLoyaltyText locale={locale} text={perk.details} />
                   </p>
                 </div>
@@ -432,7 +432,7 @@ export default async function CreditCardDetailPage({
                   <div className="mt-1 text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
                     {rel.name}
                   </div>
-                  <div className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
+                  <div className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
                     Break-Even Spend:{' '}
                     {rel.isLifetimeFree
                       ? '₹0 (LTF)'
@@ -445,7 +445,7 @@ export default async function CreditCardDetailPage({
         )}
 
         {/* Bottom Last Updated Caption */}
-        <div className="border-t border-slate-200 dark:border-white/10 dark:border-slate-800 pt-4 text-center text-xs text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
+        <div className="border-t border-slate-200 dark:border-white/10 dark:border-slate-800 pt-4 text-center text-xs text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
           Card terms, fees, caps, and reward rules last verified & updated
           on <strong className="text-slate-700 dark:text-slate-200">{updatedDateFormatted}</strong>.
         </div>

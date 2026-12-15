@@ -72,7 +72,7 @@ export function AviationArticlesGrid({
                 <span className="rounded bg-indigo-50 px-2 py-0.5 font-bold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
                   {art.category}
                 </span>
-                <span className="text-slate-400">
+                <span className="text-slate-500 dark:text-slate-300">
                   {art.readTimeMinutes} min read
                 </span>
               </div>
@@ -90,7 +90,7 @@ export function AviationArticlesGrid({
               {art.title}
             </h2>
             {art.summary && (
-              <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+              <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                 {art.summary}
               </p>
             )}

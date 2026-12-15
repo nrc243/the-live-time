@@ -309,7 +309,7 @@ export function AirlinesExplorer({
       <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs sm:p-5">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
             <input
               type="search"
               value={searchQuery}
@@ -324,7 +324,7 @@ export function AirlinesExplorer({
               Filter by Country
             </label>
             <div className="relative">
-              <Globe className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Globe className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
               <select
                 id="airline-country"
                 value={selectedCountry}
@@ -348,7 +348,7 @@ export function AirlinesExplorer({
               Filter by Alliance Group
             </label>
             <div className="relative">
-              <ShieldCheck className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <ShieldCheck className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
               <select
                 id="airline-alliance"
                 value={selectedAlliance}

@@ -545,7 +545,7 @@ export function AttractionComparisonExplorer({
                   </span>
                 )}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
                 <span className="group-open:hidden">Show</span>
                 <span className="hidden group-open:inline">Hide</span>
                 <svg
@@ -578,7 +578,7 @@ export function AttractionComparisonExplorer({
                   )}
                 </div>
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="shrink-0 font-semibold text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">{t('sortBy')}</span>
+                  <span className="shrink-0 font-semibold text-slate-600 dark:text-slate-300">{t('sortBy')}</span>
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
@@ -605,7 +605,7 @@ export function AttractionComparisonExplorer({
 
               {/* All Destinations Filter */}
               <div>
-                <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+                <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300">
                   Destinations
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
@@ -667,7 +667,7 @@ export function AttractionComparisonExplorer({
             </div>
             
 
-            <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+            <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300">
               {t('stackableBankCard')}
             </h3>
             <div className="flex flex-wrap gap-1.5">
@@ -699,7 +699,7 @@ export function AttractionComparisonExplorer({
                 <span className="rounded-md bg-blue-600 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
                   {t('liveBankOffers')}
                 </span>
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
                   {featuredBankOffers.length}
                 </span>
               </div>
@@ -731,7 +731,7 @@ export function AttractionComparisonExplorer({
                         </button>
                       )}
                     </div>
-                    <p className="mt-1.5 leading-snug text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+                    <p className="mt-1.5 leading-snug text-slate-600 dark:text-slate-300">
                       {decodeText(bo.offerHeadline)}
                     </p>
                   </div>
@@ -867,8 +867,8 @@ export function AttractionComparisonExplorer({
                           )}
 
                           {totalClicks >= 5 && (
-                            <span className="inline-flex items-center gap-1 rounded-md border border-slate-200/70 bg-slate-100/70 px-2 py-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-300">
-                              <Flame className="h-3 w-3 text-slate-400" />
+                            <span className="inline-flex items-center gap-1 rounded-md border border-slate-200/70 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-[#1E293B] dark:text-slate-200">
+                              <Flame className="h-3 w-3 text-slate-500 dark:text-slate-300" />
                               {t('travelersCompared', { count: totalClicks })}
                             </span>
                           )}
@@ -904,7 +904,7 @@ export function AttractionComparisonExplorer({
                               </div>
                             )}
                             {showViatorCaption && (
-                              <div className="mt-0.5 text-[10px] font-medium text-slate-400">
+                              <div className="mt-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-300">
                                 Viator benchmark
                               </div>
                             )}
@@ -913,7 +913,7 @@ export function AttractionComparisonExplorer({
 
                         <span
                           suppressHydrationWarning
-                          className="text-[11px] font-medium text-slate-400"
+                          className="text-[11px] font-medium text-slate-500 dark:text-slate-300"
                         >
                           Updated at: {updatedAtLabel}
                         </span>

@@ -117,7 +117,7 @@ export default async function BankDetailPage({
                   {bank.name}
                 </h1>
 
-                <p className="mt-1 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 dark:text-[#94A3B8] dark:text-slate-300 sm:text-sm">
+                <p className="mt-1 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5 text-orange-500" />
                     <span>Head Office: {bank.headOffice}</span>
@@ -139,7 +139,7 @@ export default async function BankDetailPage({
                 <span>Apply / Open Account</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-              <span className="text-center text-[11px] text-slate-400">
+              <span className="text-center text-[11px] text-slate-500 dark:text-slate-300">
                 Redirects to official partner portal
               </span>
             </div>
@@ -267,7 +267,7 @@ export default async function BankDetailPage({
                       {prod.name}
                     </h3>
                     {prod.highlight && (
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                         {prod.highlight}
                       </p>
                     )}

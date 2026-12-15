@@ -51,7 +51,7 @@ export function AttractionPriceBadge({
           </div>
         )}
         {showViatorCaption && (
-          <div className="mt-0.5 text-[10px] font-medium text-slate-400">
+          <div className="mt-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-300">
             Viator benchmark
           </div>
         )}
@@ -60,7 +60,7 @@ export function AttractionPriceBadge({
       {updatedAtLabel && (
         <span
           suppressHydrationWarning
-          className="text-[11px] font-medium text-slate-400"
+          className="text-[11px] font-medium text-slate-500 dark:text-slate-300"
         >
           Updated at: {updatedAtLabel}
         </span>

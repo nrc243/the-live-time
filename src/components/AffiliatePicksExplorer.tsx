@@ -241,7 +241,7 @@ export function AffiliatePicksExplorer({
                   key={tag}
                   className="inline-flex items-center gap-1 rounded bg-slate-50 dark:bg-[#090D16] px-2 py-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-300 ring-1 ring-inset ring-slate-200/70"
                 >
-                  <Tag className="h-2.5 w-2.5 text-slate-400" />
+                  <Tag className="h-2.5 w-2.5 text-slate-500 dark:text-slate-300" />
                   {tag}
                 </span>
               ))}
@@ -291,7 +291,7 @@ export function AffiliatePicksExplorer({
                   Check Partner Offer
                 </div>
               )}
-              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-400">
+              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-500 dark:text-slate-300">
                 <TrendingUp className="h-3 w-3 text-indigo-500" />
                 <span>
                   {clicks.toLocaleString('en-IN')}{' '}
@@ -339,7 +339,7 @@ export function AffiliatePicksExplorer({
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           {/* Search Input */}
           <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
             <input
               type="search"
               value={searchQuery}

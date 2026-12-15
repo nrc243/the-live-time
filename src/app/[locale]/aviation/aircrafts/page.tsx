@@ -25,7 +25,7 @@ export default async function AircraftsPage({
           <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-2xl">
             Commercial Aircraft Types
           </h1>
-          <p className="mt-0.5 text-xs text-slate-600 dark:text-[#94A3B8] dark:text-slate-300 sm:text-sm">
+          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
             Filter passenger aircraft by model name, manufacturer, operating
             airlines, and country.
           </p>

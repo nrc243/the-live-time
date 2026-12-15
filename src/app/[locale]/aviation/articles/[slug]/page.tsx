@@ -100,7 +100,7 @@ export default async function AviationArticleDetailPage({
           </h1>
 
           {article.summary && (
-            <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600 dark:text-[#94A3B8] dark:text-slate-300 sm:text-base">
+            <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
               {article.summary}
             </p>
           )}
@@ -133,7 +133,7 @@ export default async function AviationArticleDetailPage({
               {article.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md bg-slate-100 dark:bg-[#1E293B] px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-[#94A3B8] dark:text-slate-300"
+                  className="rounded-md bg-slate-100 dark:bg-[#1E293B] px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300"
                 >
                   #{tag}
                 </span>

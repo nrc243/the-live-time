@@ -308,7 +308,7 @@ export function LandingClient({
 
                   <div className="text-right">
                     {convertedOriginal && (
-                      <span className="block font-mono text-xs text-slate-400 line-through">
+                      <span className="block font-mono text-xs text-slate-500 dark:text-slate-300 line-through">
                         {convertedOriginal.formatted}
                       </span>
                     )}
@@ -316,7 +316,7 @@ export function LandingClient({
                       {convertedDeal.formatted}
                     </span>
                     {convertedDeal.isConverted && (
-                      <span className="block text-[10px] font-medium text-slate-400">
+                      <span className="block text-[10px] font-medium text-slate-500 dark:text-slate-300">
                         {tAttr('billedIn', {
                           currency: deal.currency,
                           amount: deal.dealPrice,
@@ -437,7 +437,7 @@ export function LandingClient({
             {/* Search Input */}
             <div className="mx-auto mt-7 max-w-2xl">
               <div className="flex items-center rounded-2xl border border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] p-2 shadow-md shadow-slate-200/50 focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-600/10">
-                <Search className="ml-3 h-5 w-5 shrink-0 text-slate-400" />
+                <Search className="ml-3 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-300" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -513,7 +513,7 @@ export function LandingClient({
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   selectedCountry === 'all'
                     ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
-                    : 'bg-white text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
+                    : 'bg-white dark:bg-[#1E293B] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
                 }`}
               >
                 {tFilters('allCountries')} ({attractions.length})
@@ -529,7 +529,7 @@ export function LandingClient({
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                       active
                         ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
-                        : 'bg-white text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
+                        : 'bg-white dark:bg-[#1E293B] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
                     }`}
                   >
                     {country} ({count})

@@ -115,7 +115,7 @@ export function Navbar({
                     <span>{tNav('allDeals')}</span>
                   </a>
 
-                  <div className="my-1.5 border-t border-slate-100 px-3 pt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="my-1.5 border-t border-slate-100 px-3 pt-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
                     {tNav('browseByCategory')}
                   </div>
 
@@ -264,7 +264,7 @@ export function Navbar({
           </div>
 
           <div className="border-t border-slate-100 pt-2">
-            <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
               {tNav('browseByCategory')}
             </p>
             <div className="grid grid-cols-1 gap-1">

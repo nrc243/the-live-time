@@ -256,7 +256,7 @@ export function CreditCardsExplorer({
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-12">
           {/* Search */}
           <div className="relative lg:col-span-4">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
             <input
               type="search"
               value={searchQuery}
@@ -448,7 +448,7 @@ export function CreditCardsExplorer({
                       className={`rounded-md px-2 py-0.5 text-[11px] font-bold transition ${
                         plannedAnnualSpend === preset
                           ? 'bg-orange-600 text-white'
-                          : 'bg-white text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
+                          : 'bg-white dark:bg-[#1E293B] text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
                       }`}
                     >
                       {formatInr(preset)}
@@ -465,7 +465,7 @@ export function CreditCardsExplorer({
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                   onlyProfitable
                     ? 'bg-orange-600 text-white'
-                    : 'bg-white text-orange-900 ring-1 ring-inset ring-orange-200 hover:bg-orange-100'
+                    : 'bg-white dark:bg-[#1E293B] text-orange-900 ring-1 ring-inset ring-orange-200 hover:bg-orange-100'
                 }`}
               >
                 <TrendingUp className="h-3.5 w-3.5" />
@@ -512,7 +512,7 @@ export function CreditCardsExplorer({
                     className={`rounded-full px-2.5 py-1 font-semibold transition ${
                       selectedUseCase === uc
                         ? 'bg-blue-600 text-white'
-                        : 'bg-white text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
+                        : 'bg-white dark:bg-[#1E293B] text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
                     }`}
                   >
                     {uc}

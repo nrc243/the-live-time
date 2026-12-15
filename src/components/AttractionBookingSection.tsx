@@ -304,7 +304,7 @@ export function AttractionBookingSection({
                     )}
                     {ticket.expiresLabel && (
                       <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-300">
-                        <Calendar className="h-3 w-3 text-slate-400" />
+                        <Calendar className="h-3 w-3 text-slate-500 dark:text-slate-300" />
                         {ticket.expiresLabel}
                       </span>
                     )}

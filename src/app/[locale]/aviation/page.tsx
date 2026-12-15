@@ -78,7 +78,7 @@ export default async function AviationHubPage({
           <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-2xl">
             Aviation Guides, Fleet Specs, Lounges &amp; Airline Cards
           </h1>
-          <p className="mt-0.5 text-xs text-slate-600 dark:text-[#94A3B8] dark:text-slate-300 sm:text-sm">
+          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
             Editorial flight guides, aircraft comparisons, airport lounge access rules, country-wise airlines, and airline reward cards.
           </p>
         </div>
@@ -98,14 +98,14 @@ export default async function AviationHubPage({
                   <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
                     {sec.count} {sec.unit}
                   </span>
-                  <span className="text-sm font-bold text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-indigo-600">
+                  <span className="text-sm font-bold text-slate-500 dark:text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-indigo-600">
                     &rarr;
                   </span>
                 </div>
                 <h2 className="mt-3 text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white group-hover:text-indigo-600">
                   {sec.title}
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   {sec.desc}
                 </p>
               </div>
@@ -145,12 +145,12 @@ export default async function AviationHubPage({
                       {art.title}
                     </h3>
                     {art.summary && (
-                      <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+                      <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                         {art.summary}
                       </p>
                     )}
                   </div>
-                  <div className="mt-4 text-[11px] font-semibold text-slate-400">
+                  <div className="mt-4 text-[11px] font-semibold text-slate-500 dark:text-slate-300">
                     {art.readTimeMinutes} min read &bull; Read Article &rarr;
                   </div>
                 </Link>

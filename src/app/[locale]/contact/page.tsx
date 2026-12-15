@@ -24,7 +24,7 @@ export default async function ContactPage({
         <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-3xl">
           Contact The Live Time
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-[#94A3B8] dark:text-slate-300 sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
           Have a question about an attraction listing, want to report an
           expired promo code, or interested in a brand partnership? Reach out
           using any of the channels below.

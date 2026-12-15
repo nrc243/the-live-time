@@ -25,7 +25,7 @@ export default async function AviationArticlesPage({
           <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-2xl">
             Aviation Articles &amp; Guides
           </h1>
-          <p className="mt-0.5 text-xs text-slate-600 dark:text-[#94A3B8] dark:text-slate-300 sm:text-sm">
+          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
             Editorial insights on airlines, airport lounges, fleet tech, and miles
             optimization.
           </p>

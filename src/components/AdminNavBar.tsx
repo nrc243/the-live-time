@@ -33,7 +33,7 @@ export function AdminNavBar({ locale }: { locale: string }) {
               href={item.href}
               className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                 isActive
-                  ? 'bg-white text-slate-900 dark:text-[#F8FAFC] shadow-2xs'
+                  ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-[#F8FAFC] shadow-2xs'
                   : 'text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >

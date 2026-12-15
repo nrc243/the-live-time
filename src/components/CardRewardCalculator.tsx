@@ -128,7 +128,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
       <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* 1. Regular Spend */}
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-2xs">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
             <Gauge className="h-4 w-4 text-slate-700 dark:text-slate-200" />
             <span>1. Regular Everyday Spend</span>
           </div>

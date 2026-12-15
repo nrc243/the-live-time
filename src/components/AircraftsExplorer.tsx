@@ -194,7 +194,7 @@ export function AircraftsExplorer({
       <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs sm:p-5">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
             <input
               type="search"
               value={searchQuery}
@@ -209,7 +209,7 @@ export function AircraftsExplorer({
               Filter by Manufacturer
             </label>
             <div className="relative">
-              <Factory className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Factory className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
               <select
                 id="aircraft-manufacturer"
                 value={selectedManufacturer}
@@ -233,7 +233,7 @@ export function AircraftsExplorer({
               Filter by Operating Country
             </label>
             <div className="relative">
-              <Globe className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Globe className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
               <select
                 id="aircraft-country"
                 value={selectedCountry}
@@ -373,7 +373,7 @@ export function AircraftsExplorer({
 
                 <dl className="mt-3 grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 dark:bg-[#090D16] p-3 text-xs">
                   <div>
-                    <dt className="flex items-center gap-1 text-slate-400">
+                    <dt className="flex items-center gap-1 text-slate-500 dark:text-slate-300">
                       <Users className="h-3 w-3" />
                       <span>Capacity</span>
                     </dt>
@@ -382,7 +382,7 @@ export function AircraftsExplorer({
                     </dd>
                   </div>
                   <div>
-                    <dt className="flex items-center gap-1 text-slate-400">
+                    <dt className="flex items-center gap-1 text-slate-500 dark:text-slate-300">
                       <Navigation className="h-3 w-3" />
                       <span>Max Range</span>
                     </dt>
@@ -391,7 +391,7 @@ export function AircraftsExplorer({
                     </dd>
                   </div>
                   <div className="col-span-2">
-                    <dt className="flex items-center gap-1 text-slate-400">
+                    <dt className="flex items-center gap-1 text-slate-500 dark:text-slate-300">
                       <Gauge className="h-3 w-3" />
                       <span>Cruise Speed</span>
                     </dt>

@@ -54,7 +54,7 @@ export function FreshnessBadge({
         </strong>
       </span>
       {lastVerifiedAt && (
-        <span className="text-slate-400" suppressHydrationWarning>
+        <span className="text-slate-500 dark:text-slate-300" suppressHydrationWarning>
           • {t('verified')}{' '}
           {nowMs !== null ? formatRelative(lastVerifiedAt, nowMs) : t('today')}
         </span>

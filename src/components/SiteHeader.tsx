@@ -53,7 +53,7 @@ export function TheLiveTimeLogo({
           The<span className="text-[#1D4ED8] dark:text-blue-400">Live</span>Time
         </span>
         {showTagline && (
-          <span className="mt-1 text-[9.5px] font-bold tracking-[0.14em] text-slate-500 dark:text-slate-300 uppercase dark:text-slate-400">
+          <span className="mt-1 text-[9.5px] font-bold tracking-[0.14em] text-slate-500 dark:text-slate-300 uppercase dark:text-slate-500 dark:text-slate-300">
             CARDS - POINTS - TRAVEL
           </span>
         )}
@@ -188,7 +188,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
               return (
                 <span
                   key={item.id}
-                  className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-400"
+                  className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-500 dark:text-slate-300"
                 >
                   <span>{item.labelKey ? t(item.labelKey) : item.label}</span>
                   <span className="rounded bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-300">
@@ -270,8 +270,8 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
               aria-label="Light mode"
               className={`inline-flex items-center gap-1 rounded-full px-2 py-1 transition ${
                 !isDark
-                  ? 'bg-white text-slate-900 dark:text-[#F8FAFC] shadow-2xs'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-white dark:bg-[#1E293B] text-slate-900 dark:text-[#F8FAFC] shadow-2xs'
+                  : 'text-slate-500 dark:text-slate-300 hover:text-white'
               }`}
             >
               <Sun className="h-3.5 w-3.5 text-amber-500" />

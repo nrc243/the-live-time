@@ -378,7 +378,7 @@ export function BankingExplorer({
                   className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                     calcBalance === preset
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-white text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
+                      : 'bg-white dark:bg-[#1E293B] text-slate-700 dark:text-slate-200 ring-1 ring-inset ring-slate-200 hover:bg-slate-100'
                   }`}
                 >
                   {formatInr(preset)}
@@ -457,7 +457,7 @@ export function BankingExplorer({
       <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs sm:p-5">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
             <input
               type="search"
               value={searchQuery}
@@ -472,7 +472,7 @@ export function BankingExplorer({
               Bank Category
             </label>
             <div className="relative">
-              <Landmark className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Landmark className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
               <select
                 id="bank-category-select"
                 value={selectedCategory}
@@ -704,7 +704,7 @@ export function BankingExplorer({
                   {/* 4 Key Institutional & Account Metrics */}
                   <dl className="mt-3.5 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 dark:bg-[#090D16] p-3 text-xs">
                     <div>
-                      <dt className="flex items-center gap-1 text-[11px] text-slate-400">
+                      <dt className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-300">
                         <Percent className="h-3 w-3 text-emerald-600" />
                         <span>Interest Rate</span>
                       </dt>
@@ -714,7 +714,7 @@ export function BankingExplorer({
                     </div>
 
                     <div>
-                      <dt className="flex items-center gap-1 text-[11px] text-slate-400">
+                      <dt className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-300">
                         <Wallet className="h-3 w-3 text-indigo-600" />
                         <span>Min Balance</span>
                       </dt>
@@ -726,7 +726,7 @@ export function BankingExplorer({
                     </div>
 
                     <div>
-                      <dt className="flex items-center gap-1 text-[11px] text-slate-400">
+                      <dt className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-300">
                         <Users className="h-3 w-3 text-sky-600" />
                         <span>Approx. Customers</span>
                       </dt>
@@ -736,7 +736,7 @@ export function BankingExplorer({
                     </div>
 
                     <div>
-                      <dt className="flex items-center gap-1 text-[11px] text-slate-400">
+                      <dt className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-300">
                         <Building2 className="h-3 w-3 text-orange-500" />
                         <span>Branches</span>
                       </dt>

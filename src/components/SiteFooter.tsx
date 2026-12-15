@@ -25,17 +25,17 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200/90 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 transition-colors dark:border-slate-800/90 dark:bg-[#090D16] dark:text-slate-400">
+    <footer className="border-t border-slate-200/90 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 transition-colors dark:border-slate-800/90 dark:bg-[#090D16] dark:text-slate-500 dark:text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <TheLiveTimeLogo href={`/${currentLocale}`} />
-            <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-500 dark:text-slate-300 sm:text-sm dark:text-slate-400">
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-500 dark:text-slate-300 sm:text-sm dark:text-slate-500 dark:text-slate-300">
               Independent credit card insights, airport lounge access guides,
               aviation fleet analysis, and attraction price comparison across
               trusted partner platforms.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600 dark:text-[#94A3B8] dark:text-slate-300">
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
               <a
                 href="https://x.com/the_live_time"
                 target="_blank"
@@ -160,7 +160,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-slate-200/70 pt-6 text-xs leading-relaxed text-slate-400 dark:border-slate-800/80 dark:text-slate-500">
+        <div className="mt-8 border-t border-slate-200/70 pt-6 text-xs leading-relaxed text-slate-500 dark:text-slate-300 dark:border-slate-800/80 dark:text-slate-500">
           <p>
             Disclosure: The Live Time does not sell tickets or process bookings
             directly. Outbound Compare &amp; Go links redirect to official
@@ -168,7 +168,7 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
             cost to you. Prices and availability are subject to change on the
             destination booking site.
           </p>
-          <p className="mt-2 font-medium text-slate-500 dark:text-[#94A3B8] dark:text-slate-400">
+          <p className="mt-2 font-medium text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
             &copy; {year} The Live Time (thelivetime.com). All rights reserved.{typeof clickCount === 'number' ? ` - 🔗 ${clickCount.toLocaleString()} ${clickCount === 1 ? 'Click' : 'Clicks'}` : ''}
           </p>
         </div>
