@@ -339,48 +339,83 @@ const [secret, setSecret] = useState('');
 
             <hr className="my-6 border-slate-200" />
 
-            <h2 className="text-sm font-bold text-slate-900">
-              Active Klook Campaign Codes ({campaigns.length})
-            </h2>
-            <div className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-200">
-              {campaigns.length === 0 ? (
-                <p className="p-4 text-xs text-slate-500">
-                  No active Klook promo codes configured yet.
-                </p>
-              ) : (
-                pagedCampaigns.map((camp) => (
-                  <div
-                    key={camp.id}
-                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs"
-                  >
-                    <div>
-                      <span className="rounded bg-orange-100 px-2 py-0.5 font-mono font-bold text-orange-800">
-                        {camp.couponCode}
-                      </span>
-                      <span className="ml-2 font-semibold text-slate-900">
-                        {camp.title}
-                      </span>
-                      <div className="mt-1 text-slate-500">
-                        {camp.expiresAt
-                          ? `Expires: ${new Date(camp.expiresAt).toLocaleString()}`
-                          : 'No expiry set'}{' '}
-                        • {camp.clickCount} clicks
-                      </div>
-                    </div>
-
-                    {camp.couponCode && (
-                      <button
-                        type="button"
-                        onClick={() => handleRevoke(camp.couponCode!)}
-                        className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700 hover:bg-rose-100"
-                      >
-                        Revoke
-                      </button>
-                    )}
-                  </div>
-                ))
-              )}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                Active Klook Campaign Codes ({filteredCampaigns.length} / {campaigns.length})
+              </h2>
+              <input
+                type="search"
+                value={klookSearch}
+                onChange={(e) => {
+                  setKlookSearch(e.target.value);
+                  setKlookPage(1);
+                }}
+                placeholder="Search code, campaign, country, city..."
+                className="w-full max-w-xs rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC]"
+              />
             </div>
+
+            <div className="mt-4 overflow-x-auto rounded-xl border border-[#E2E8F0] dark:border-white/10">
+              <table className="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-bold tracking-wider text-[#475569] uppercase dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
+                    <th className="px-4 py-3">Promo Code</th>
+                    <th className="px-4 py-3">Campaign &amp; Note</th>
+                    <th className="px-4 py-3">Expiry &amp; Clicks</th>
+                    <th className="px-4 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0] dark:divide-white/10">
+                  {pagedCampaigns.length === 0 ? (
+                    <tr>
+                      <td colSpan={4} className="px-4 py-6 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
+                        No Klook promo codes match your filter.
+                      </td>
+                    </tr>
+                  ) : (
+                    pagedCampaigns.map((camp) => (
+                      <tr key={camp.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
+                        <td className="px-4 py-3">
+                          <span className="rounded-md bg-orange-100 px-2 py-0.5 font-mono text-[11px] font-bold text-orange-800 dark:bg-orange-950 dark:text-orange-300">
+                            {camp.couponCode}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{camp.title}</div>
+                          
+                        </td>
+                        <td className="px-4 py-3 tabular-nums text-[#475569] dark:text-slate-300">
+                          <div>
+                            {camp.expiresAt ? 'Expires: ' + new Date(camp.expiresAt).toLocaleString() : 'No expiry set'}
+                          </div>
+                          <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">{camp.clickCount} clicks</div>
+                        </td>
+                        <td className="px-4 py-3 text-right">
+                          {camp.couponCode ? (
+                            <button
+                              type="button"
+                              onClick={() => handleRevoke(camp.couponCode!)}
+                              className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300"
+                            >
+                              Revoke
+                            </button>
+                          ) : null}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            <AdminPaginationBar
+              totalItems={filteredCampaigns.length}
+              page={safeKlookPage}
+              pageSize={klookPageSize}
+              onPageChange={setKlookPage}
+              onPageSizeChange={setKlookPageSize}
+              itemLabel="campaigns"
+            />
           </>
         )}
       </div>

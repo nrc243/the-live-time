@@ -288,174 +288,126 @@ export default function AdminAttractionsPage() {
           </form>
         ) : (
           <>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-              <input
-                type="search"
-                placeholder="Search attraction, city, country, or slug..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full max-w-md rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-              />
-              <span className="text-xs font-bold text-slate-500">
-                Showing {filtered.length} of {items.length} master attractions
-              </span>
-            </div>
-
-            {statusMsg && (
-              <div
-                className={`mt-4 rounded-xl border px-4 py-3 text-xs font-semibold ${
-                  isError
-                    ? 'border-rose-200 bg-rose-50 text-rose-800'
-                    : 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                }`}
-              >
-                {statusMsg}
-              </div>
-            )}
-
-            <div className="mt-5 space-y-4">
-              {pagedAttractions.map((attr) => (
-                <div
-                  key={attr.id}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/40 p-4 sm:p-5"
-                >
-                  <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-bold text-slate-700">
-                          {attr.city}, {attr.country}
-                        </span>
-                        <span className="rounded bg-slate-200/80 px-2 py-0.5 font-mono text-[11px] text-slate-700">
-                          {attr.slug}
-                        </span>
-                        <span className="rounded bg-indigo-50 px-2 py-0.5 font-bold text-indigo-700">
-                          {attr.totalClicks.toLocaleString('en-IN')} clicks
-                        </span>
-                        {attr.rating && (
-                          <span className="rounded bg-amber-50 px-2 py-0.5 font-bold text-amber-800">
-                            ★ {attr.rating}
-                          </span>
-                        )}
-                      </div>
-                      <h2 className="mt-1 text-base font-extrabold text-slate-900">
-                        {attr.name}
-                      </h2>
-                      {attr.description && (
-                        <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">
-                          {attr.description}
-                        </p>
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      disabled={savingId === attr.id}
-                      onClick={() => handleToggleActive(attr)}
-                      className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
-                        attr.isActive
-                          ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                          : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-                      }`}
-                    >
-                      {attr.isActive ? 'Active (Live)' : 'Hidden (Off)'}
-                    </button>
-                  </div>
-
-                  {attr.deals.length > 0 && (
-                    <div className="mt-4 space-y-2.5 border-t border-slate-200/80 pt-3">
-                      {attr.deals.map((deal) => (
-                        <div
-                          key={deal.id}
-                          className="grid grid-cols-1 gap-2.5 rounded-xl border border-slate-200 bg-white p-3 text-xs md:grid-cols-12 md:items-end"
-                        >
-                          <div className="md:col-span-3">
-                            <div className="font-extrabold text-slate-900">
-                              {deal.partner_name}
+            <div className="mt-6 space-y-4">
+              <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] dark:border-white/10">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-bold tracking-wider text-[#475569] uppercase dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
+                      <th className="px-4 py-3">Attraction &amp; Location</th>
+                      <th className="px-4 py-3">Visibility</th>
+                      <th className="px-4 py-3">Partner Deal Overrides</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0] dark:divide-white/10">
+                    {pagedAttractions.length === 0 ? (
+                      <tr>
+                        <td colSpan={3} className="px-4 py-6 text-center text-xs text-[#475569] dark:text-[#94A3B8]">
+                          No attractions match your current search.
+                        </td>
+                      </tr>
+                    ) : (
+                      pagedAttractions.map((attr) => (
+                        <tr key={attr.id} className="align-top hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
+                          <td className="px-4 py-3">
+                            <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{attr.name}</div>
+                            <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
+                              {[attr.city, attr.country].filter(Boolean).join(', ') || 'Global'}
                             </div>
-                            <div className="truncate text-[11px] text-slate-500">
-                              {deal.ticket_tier_name}
-                            </div>
-                            {deal.partner_type === 'manual' && (
-                              <span className="mt-1 inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
-                                Manual Override Active
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="md:col-span-2">
-                            <label className="block text-[10px] font-bold uppercase text-slate-500">
-                              Price Override
-                            </label>
-                            <input
-                              type="number"
-                              step="0.01"
-                              value={priceDrafts[deal.id] ?? ''}
-                              onChange={(e) =>
-                                setPriceDrafts((prev) => ({
-                                  ...prev,
-                                  [deal.id]: e.target.value,
-                                }))
-                              }
-                              className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono text-xs text-slate-900"
-                            />
-                          </div>
-
-                          <div className="md:col-span-2">
-                            <label className="block text-[10px] font-bold uppercase text-slate-500">
-                              Currency
-                            </label>
-                            <select
-                              value={currencyDrafts[deal.id] ?? deal.currency}
-                              onChange={(e) =>
-                                setCurrencyDrafts((prev) => ({
-                                  ...prev,
-                                  [deal.id]: e.target.value,
-                                }))
-                              }
-                              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-semibold text-slate-900"
-                            >
-                              {CURRENCY_OPTIONS.map((c) => (
-                                <option key={c.code} value={c.code}>
-                                  {c.code}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-
-                          <div className="md:col-span-3">
-                            <label className="block text-[10px] font-bold uppercase text-slate-500">
-                              Destination URL (https)
-                            </label>
-                            <input
-                              type="url"
-                              value={urlDrafts[deal.id] ?? ''}
-                              onChange={(e) =>
-                                setUrlDrafts((prev) => ({
-                                  ...prev,
-                                  [deal.id]: e.target.value,
-                                }))
-                              }
-                              placeholder="https://..."
-                              className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
-                            />
-                          </div>
-
-                          <div className="flex justify-end md:col-span-2">
+                            {attr.description ? (
+                              <p className="mt-1 line-clamp-2 max-w-xs text-[11px] text-[#475569] dark:text-[#94A3B8]">
+                                {attr.description}
+                              </p>
+                            ) : null}
+                          </td>
+                          <td className="px-4 py-3">
                             <button
                               type="button"
-                              disabled={savingId === deal.id}
-                              onClick={() => handleSaveDealOverride(attr.id, deal)}
-                              className="w-full rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800"
+                              disabled={savingId === attr.id}
+                              onClick={() => handleToggleActive(attr)}
+                              className={
+                                attr.isActive
+                                  ? 'rounded-xl bg-emerald-600 px-3 py-1.5 text-[11px] font-extrabold text-white transition hover:bg-emerald-700'
+                                  : 'rounded-xl bg-slate-200 px-3 py-1.5 text-[11px] font-extrabold text-slate-700 transition hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-300'
+                              }
                             >
-                              {savingId === deal.id ? 'Saving...' : 'Save Deal'}
+                              {attr.isActive ? 'Active (Live)' : 'Hidden (Off)'}
                             </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
+                          </td>
+                          <td className="px-4 py-3">
+                            {attr.deals.length === 0 ? (
+                              <span className="text-[11px] text-[#475569] dark:text-[#94A3B8]">No partner deals</span>
+                            ) : (
+                              <div className="space-y-2">
+                                {attr.deals.map((deal) => (
+                                  <div
+                                    key={deal.id}
+                                    className="grid grid-cols-1 gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 sm:grid-cols-12 sm:items-end dark:border-white/10 dark:bg-[#090D16]"
+                                  >
+                                    <div className="sm:col-span-3">
+                                      <div className="font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">{deal.partner_name}</div>
+                                      <div className="truncate text-[11px] text-[#475569] dark:text-[#94A3B8]">{deal.ticket_tier_name}</div>
+                                      {deal.partner_type === 'manual' ? (
+                                        <span className="mt-0.5 inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
+                                          Manual Override
+                                        </span>
+                                      ) : null}
+                                    </div>
+                                    <div className="sm:col-span-2">
+                                      <label className="block text-[10px] font-bold uppercase text-[#475569] dark:text-[#94A3B8]">Price</label>
+                                      <input
+                                        type="number"
+                                        step="0.01"
+                                        value={priceDrafts[deal.id] ?? ''}
+                                        onChange={(e) => setPriceDrafts((prev) => ({ ...prev, [deal.id]: e.target.value }))}
+                                        className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 font-mono text-xs text-[#0F172A] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                                      />
+                                    </div>
+                                    <div className="sm:col-span-2">
+                                      <label className="block text-[10px] font-bold uppercase text-[#475569] dark:text-[#94A3B8]">Currency</label>
+                                      <select
+                                        value={currencyDrafts[deal.id] ?? deal.currency}
+                                        onChange={(e) => setCurrencyDrafts((prev) => ({ ...prev, [deal.id]: e.target.value }))}
+                                        className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-xs font-semibold text-[#0F172A] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                                      >
+                                        {CURRENCY_OPTIONS.map((c) => (
+                                          <option key={c.code} value={c.code}>
+                                            {c.code}
+                                          </option>
+                                        ))}
+                                      </select>
+                                    </div>
+                                    <div className="sm:col-span-3">
+                                      <label className="block text-[10px] font-bold uppercase text-[#475569] dark:text-[#94A3B8]">URL (https)</label>
+                                      <input
+                                        type="url"
+                                        value={urlDrafts[deal.id] ?? ''}
+                                        onChange={(e) => setUrlDrafts((prev) => ({ ...prev, [deal.id]: e.target.value }))}
+                                        placeholder='https://...'
+                                        className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-xs text-[#0F172A] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                                      />
+                                    </div>
+                                    <div className="flex justify-end sm:col-span-2">
+                                      <button
+                                        type="button"
+                                        disabled={savingId === deal.id}
+                                        onClick={() => handleSaveDealOverride(attr.id, deal)}
+                                        className="w-full rounded-lg bg-[#0F172A] px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+                                      >
+                                        {savingId === deal.id ? 'Saving...' : 'Save Deal'}
+                                      </button>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+
               <AdminPaginationBar
                 totalItems={filtered.length}
                 page={safeAttrPage}
