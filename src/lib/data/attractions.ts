@@ -873,8 +873,9 @@ return {
   const partnerDeals: PartnerDealItem[] = [];
   for (const deal of deals) {
     const brand = brandById.get(deal.brand_id);
-    const offer = deal.offer_id ? offerById.get(deal.offer_id) : undefined;
-    if (!brand) continue;
+      const offer = deal.offer_id ? offerById.get(deal.offer_id) : undefined;
+      if (!brand) continue;
+      if (deal.offer_id && offerById.size > 0 && !offer) continue;
 
     const isViator = brand.slug.toLowerCase().includes('viator');
     const isManualOverride =
