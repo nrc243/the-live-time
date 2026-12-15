@@ -1,3 +1,4 @@
+import LinkedLoyaltyText from '@/components/LinkedLoyaltyText';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -241,7 +242,7 @@ export default async function CreditCardDetailPage({
             How to Offset the Annual Fee on {card.name}
           </h2>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm">
-            {card.feeOffsetExplanation}
+            <LinkedLoyaltyText locale={locale} text={card.feeOffsetExplanation} />
           </p>
         </section>
 
@@ -268,7 +269,7 @@ export default async function CreditCardDetailPage({
               <div className="mt-2.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 {card.redemptionOptions.map((opt, idx) => (
                   <div
-                    key={`${opt.channel}-${idx}`}
+                    key={`$<LinkedLoyaltyText locale={locale} text={opt.channel} />-${idx}`}
                     className="rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0b1120]/70 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -283,7 +284,7 @@ export default async function CreditCardDetailPage({
                     </div>
                     {opt.notes && (
                       <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                        {opt.notes}
+                        <LinkedLoyaltyText locale={locale} text={opt.notes} />
                       </p>
                     )}
                   </div>
@@ -315,7 +316,7 @@ export default async function CreditCardDetailPage({
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white dark:bg-[#0d1528]">
                     {card.transferPartners.map((tp, idx) => (
-                      <tr key={`${tp.program}-${idx}`}>
+                      <tr key={`$<LinkedLoyaltyText locale={locale} text={tp.program} />-${idx}`}>
                         <td className="px-4 py-3 font-extrabold text-slate-900 dark:text-white">
                           {tp.program}
                         </td>
@@ -327,7 +328,7 @@ export default async function CreditCardDetailPage({
                           </span>
                         </td>
                         <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
-                          {tp.notes}
+                          <LinkedLoyaltyText locale={locale} text={tp.notes} />
                         </td>
                       </tr>
                     ))}
@@ -360,7 +361,7 @@ export default async function CreditCardDetailPage({
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {card.complimentaryDetails.map((perk, idx) => (
                 <div
-                  key={`${perk.title}-${idx}`}
+                  key={`$<LinkedLoyaltyText locale={locale} text={perk.title} />-${idx}`}
                   className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-4"
                 >
                   <span className="rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
@@ -370,7 +371,7 @@ export default async function CreditCardDetailPage({
                     {perk.title}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    {perk.details}
+                    <LinkedLoyaltyText locale={locale} text={perk.details} />
                   </p>
                 </div>
               ))}
@@ -391,7 +392,7 @@ export default async function CreditCardDetailPage({
                   className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                  <span>{feat}</span>
+                  <span><LinkedLoyaltyText locale={locale} text={feat} /></span>
                 </li>
               ))}
             </ul>
@@ -406,8 +407,8 @@ export default async function CreditCardDetailPage({
               Good to Know Before You Swipe
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm">
-              {card.exclusionsNotes ||
-                'Standard bank exclusions apply on fuel, rent, wallet loads, and cash advances.'}
+              <LinkedLoyaltyText locale={locale} text={card.exclusionsNotes ||
+                'Standard bank exclusions apply on fuel, rent, wallet loads, and cash advances.'} />
             </p>
           </section>
         </div>
@@ -456,16 +457,16 @@ export default async function CreditCardDetailPage({
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link
-              href="/en/hotels"
+              href={`/${locale}/hotels`}
               className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-slate-800"
             >
-              <span>Hotel Chains ?</span>
+              <span>Hotel Chains -&gt;</span>
             </Link>
             <Link
-              href="/en/airlines-loyalty"
+              href={`/${locale}/airlines-loyalty`}
               className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 transition hover:bg-slate-100"
             >
-              <span>Airline Miles &amp; Programs ?</span>
+              <span>Airline Miles &amp; Programs -&gt;</span>
             </Link>
           </div>
         </div>
