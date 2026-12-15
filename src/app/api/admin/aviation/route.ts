@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import sanitizeHtml from 'sanitize-html';
 import {
-  isValidCronSecret,
+  hasAdminSessionOrCron, isValidCronSecret,
   isValidUuid,
   sanitizePlainText,
 } from '@/lib/security';
@@ -439,7 +439,7 @@ function buildDbRecord(
 }
 
 export async function GET(request: Request) {
-  if (!isValidCronSecret(request.headers.get('authorization'))) {
+  if (!(await hasAdminSessionOrCron(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -454,7 +454,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!isValidCronSecret(request.headers.get('authorization'))) {
+  if (!(await hasAdminSessionOrCron(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -495,7 +495,7 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!isValidCronSecret(request.headers.get('authorization'))) {
+  if (!(await hasAdminSessionOrCron(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -538,7 +538,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (!isValidCronSecret(request.headers.get('authorization'))) {
+  if (!(await hasAdminSessionOrCron(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

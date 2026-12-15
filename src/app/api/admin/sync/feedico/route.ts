@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { isValidCronSecret } from '@/lib/security';
+import { hasAdminSessionOrCron, isValidCronSecret } from '@/lib/security';
 import { syncFeedicoBatch } from '@/lib/sync/feedico';
 
 export async function POST(request: Request) {
-  if (!isValidCronSecret(request.headers.get('authorization'))) {
+  if (!(await hasAdminSessionOrCron(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

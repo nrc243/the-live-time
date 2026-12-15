@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
-  isValidCronSecret,
+  hasAdminSessionOrCron, isValidCronSecret,
   isValidUuid,
   sanitizePlainText,
 } from '@/lib/security';
@@ -97,7 +97,7 @@ async function fetchAllPicks(url: string, key: string) {
 }
 
 export async function GET(request: Request) {
-  if (!isValidCronSecret(request.headers.get('authorization'))) {
+  if (!(await hasAdminSessionOrCron(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -112,7 +112,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!isValidCronSecret(request.headers.get('authorization'))) {
+  if (!(await hasAdminSessionOrCron(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -199,7 +199,7 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!isValidCronSecret(request.headers.get('authorization'))) {
+  if (!(await hasAdminSessionOrCron(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -300,7 +300,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (!isValidCronSecret(request.headers.get('authorization'))) {
+  if (!(await hasAdminSessionOrCron(request))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

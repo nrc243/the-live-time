@@ -1,3 +1,5 @@
+import { cookies } from 'next/headers';
+import { ADMIN_SESSION_COOKIE, verifySessionToken } from '@/lib/admin-auth';
 ﻿import { createHash, timingSafeEqual } from 'node:crypto';
 import sanitizeHtml from 'sanitize-html';
 
@@ -171,4 +173,15 @@ export function hashIpAddress(ip: string | null): string | null {
     if (!ip) return null;
     const salt = process.env.BETTER_AUTH_SECRET || 'tlt-default-salt';
     return createHash('sha256').update(`${salt}:${ip}`).digest('hex');
+}
+
+export async function hasAdminSessionOrCron(request: Request): Promise<boolean> {
+  try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
+    if (verifySessionToken(token)) return true;
+  } catch {
+    // ignore outside request cookie scope
+  }
+  return isValidCronSecret(request.headers.get('authorization'));
 }
