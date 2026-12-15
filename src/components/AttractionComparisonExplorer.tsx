@@ -575,7 +575,11 @@ const benchmarkPrice = benchmarkDeal
                     benchmarkCurrency,
                   }) => {
       const hasViatorBenchmark = Boolean((item.partnerDeals || []).find((d) => d.isViatorBenchmark && typeof d.dealPrice === "number" && d.dealPrice > 0));
-                    const ratingNum = Number(item.rating || 0);
+                    const ratingNum = Number(item.rating || 0);
+                    const totalClicks = (item.partnerDeals || []).reduce(
+                      (sum, d) => sum + (Number(d.clickCount) || 0),
+                      0
+                    );
                     const promoCode = cleanCopy(bestDeal?.couponCode);
 
                     return (
