@@ -33,7 +33,7 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     businessDetails:
       "World's largest hotel company by room count (~8,800+ properties across 30+ brands in 140+ countries), spanning luxury resorts to extended-stay and select-service hotels.",
     flagshipBrands: ['The Ritz-Carlton', 'St. Regis', 'JW Marriott', 'W Hotels', 'Westin', 'Sheraton', 'Le M?ridien', 'Courtyard', 'Fairfield'],
-    launchDate: '1927 (company founded) ? 1957 (first hotel) ? Feb 2019 (Marriott Bonvoy)',
+    launchDate: '1927 (company founded) - 1957 (first hotel) - Feb 2019 (Marriott Bonvoy)',
     milestones: [
       '1927: J. Willard Marriott opened a 9-seat A&W root beer stand in Washington, D.C.',
       '1957: Opened Twin Bridges Motor Hotel in Arlington, Virginia.',
@@ -49,12 +49,12 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
   {
     id: 'accor-all',
     name: 'Accor S.A.',
-    loyaltyProgram: 'ALL ? Accor Live Limitless',
+    loyaltyProgram: 'ALL - Accor Live Limitless',
     headquarters: 'Issy-les-Moulineaux (Paris), France',
     businessDetails:
-      'Largest hospitality group in Europe and a major midscale-to-luxury operator across India and APAC (~5,600+ properties across 45+ brands). Fixed revenue-based redemption (2,000 ALL points = ?40).',
+      'Largest hospitality group in Europe and a major midscale-to-luxury operator across India and APAC (~5,600+ properties across 45+ brands). Fixed revenue-based redemption (2,000 ALL points =-40).',
     flagshipBrands: ['Raffles', 'Fairmont', 'Sofitel', 'Pullman', 'Swiss?tel', 'Novotel', 'Grand Mercure', 'Mercure', 'ibis'],
-    launchDate: '1967 (Novotel founded) ? Dec 2019 (ALL ? Accor Live Limitless)',
+    launchDate: '1967 (Novotel founded) - Dec 2019 (ALL - Accor Live Limitless)',
     milestones: [
       '1967: Paul Dubrule and G?rard P?lisson opened the first Novotel in Lille, France.',
       '1974?1980: Pioneered standardized economy hotels with ibis (1974) and acquired luxury brand Sofitel (1980).',
@@ -75,7 +75,7 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     businessDetails:
       'Leading global hospitality company (~9,600+ properties and ~1.4 million rooms across 28 brands in 144 countries and territories).',
     flagshipBrands: ['Waldorf Astoria', 'Conrad', 'LXR Hotels & Resorts', 'Hilton', 'Curio Collection', 'DoubleTree', 'Embassy Suites', 'Hampton'],
-    launchDate: '1919 (first hotel) ? 1987 (Hilton Honors)',
+    launchDate: '1919 (first hotel) - 1987 (Hilton Honors)',
     milestones: [
       '1919: Conrad Hilton purchased his first hotel, The Mobley, in Cisco, Texas.',
       '1943: Became the first coast-to-coast hotel chain in the United States.',
@@ -95,7 +95,7 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     businessDetails:
       'Global hotel operator and franchisor (~6,500+ hotels across 19+ brands) spanning ultra-luxury wellness resorts to high-frequency business hotels.',
     flagshipBrands: ['Six Senses', 'Regent', 'InterContinental', 'Kimpton', 'Vignette Collection', 'Crowne Plaza', 'Holiday Inn', 'Holiday Inn Express'],
-    launchDate: '1946 (InterContinental) ? 1952 (Holiday Inn) ? 2022 (IHG One Rewards)',
+    launchDate: '1946 (InterContinental) - 1952 (Holiday Inn) - 2022 (IHG One Rewards)',
     milestones: [
       '1946: Pan American Airways founder Juan Trippe launched InterContinental Hotels.',
       '1952: Kemmons Wilson opened the first Holiday Inn in Memphis, Tennessee.',
@@ -116,7 +116,7 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     businessDetails:
       'High-value global luxury, resort, and lifestyle hospitality company (~1,350+ properties across 30+ brands) with an award chart offering strong per-point redemption value.',
     flagshipBrands: ['Park Hyatt', 'Alila', 'Andaz', 'Miraval', 'Grand Hyatt', 'Hyatt Regency', 'Thompson Hotels', 'Hyatt Centric', 'Hyatt Place'],
-    launchDate: '1957 (company founded) ? Mar 2017 (World of Hyatt)',
+    launchDate: '1957 (company founded) - Mar 2017 (World of Hyatt)',
     milestones: [
       '1957: Jay Pritzker purchased the Hyatt House motel adjacent to Los Angeles International Airport.',
       '1967: Debuted the soaring atrium lobby design at Hyatt Regency Atlanta.',
@@ -135,14 +135,14 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     businessDetails:
       "India's premier luxury hospitality chain (~140+ properties across 6 brands) renowned for LEED Platinum sustainable luxury hotels and fine-dining destinations.",
     flagshipBrands: ['ITC Hotels', 'Mementos', 'Welcomhotel', 'Storii', 'Fortune', 'WelcomHeritage'],
-    launchDate: '1975 (Chola Sheraton, Chennai) ? Jan 2025 (Listed Standalone Entity)',
+    launchDate: '1975 (Chola Sheraton, Chennai) - Jan 2025 (Listed Standalone Entity)',
     milestones: [
       '1975: Entered hospitality with Hotel Chola in Chennai.',
       '2011: Became the world?s largest chain of LEED Platinum-certified green luxury hotels.',
       'Jan 2025: Demerged from ITC Limited and listed independently on NSE & BSE.',
     ],
     transferOptions: [
-      { issuerAndCard: 'HDFC Bank (Infinia / Diners Club Black)', ratio: '1 : 1', note: '1 Club ITC Green Point = ?1 value on stays & dining' },
+      { issuerAndCard: 'HDFC Bank (Infinia / Diners Club Black)', ratio: '1 : 1', note: '1 Club ITC Green Point =-1 value on stays & dining' },
       { issuerAndCard: 'Axis Bank (Magnus / Reserve / Atlas)', ratio: '5 : 2', note: 'Check Travel EDGE for active partner status' },
     ],
   },
@@ -153,12 +153,12 @@ const HOTEL_CHAINS: HotelChainEntry[] = [
     headquarters: 'Mumbai, Maharashtra, India',
     businessDetails:
       "South Asia's largest hospitality company (~340+ hotels in operation and pipeline) spanning iconic palaces, business hotels, homestays, and lean-luxe properties.",
-    flagshipBrands: ['Taj', 'SeleQtions', 'Vivanta', 'Gateway', 'Ginger', 'am? Stays & Trails'],
-    launchDate: '1902 (incorporated) ? Dec 16, 1903 (The Taj Mahal Palace, Mumbai)',
+    flagshipBrands: ['Taj', 'SeleQtions', 'Vivanta', 'Gateway', 'Ginger', 'am - Stays & Trails'],
+    launchDate: '1902 (incorporated) - Dec 16, 1903 (The Taj Mahal Palace, Mumbai)',
     milestones: [
       '1903: Jamsetji Tata opened The Taj Mahal Palace in Mumbai as India?s first international-standard luxury hotel.',
       '1970s?1980s: Expanded across Rajasthan palaces (Lake Palace Udaipur, Rambagh Palace) and international gateways (London, New York).',
-      '2022: Integrated Taj InnerCircle into Tata NeuPass (1 NeuCoin = ?1).',
+      '2022: Integrated Taj InnerCircle into Tata NeuPass (1 NeuCoin =-1).',
     ],
     transferOptions: [
       { issuerAndCard: 'Tata Neu Infinity / Plus HDFC Credit Cards', ratio: 'Direct Earn (up to 10%)', note: 'NeuCoins redeem 1:1 across Taj, Vivanta, SeleQtions & Ginger' },
@@ -189,7 +189,7 @@ export default async function HotelChainsPage({
             href={`/${locale}/airlines-loyalty`}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
           >
-            <span>Airline Miles &amp; Programs ?</span>
+            <span>Airline Miles &amp; Programs-</span>
           </Link>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 border border-amber-200">
@@ -201,7 +201,7 @@ export default async function HotelChainsPage({
       <header className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
           <Building2 className="h-4 w-4 text-slate-700" />
-          <span>Transfer Partners ? Global &amp; Indian Hospitality Loyalty Guide</span>
+          <span>Transfer Partners - Global &amp; Indian Hospitality Loyalty Guide</span>
         </div>
         <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
           Major Hotel Chains, Historic Milestones &amp; Credit Card Transfer Ratios

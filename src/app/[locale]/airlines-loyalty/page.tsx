@@ -31,7 +31,7 @@ const AIRLINE_PROGRAMS: AirlineProgramEntry[] = [
     alliance: 'Star Alliance',
     businessDetails:
       "Flagship frequent flyer program of India's full-service legacy carrier, offering points earn and redemption across Air India, Air India Express, and Star Alliance partner airlines.",
-    launchDate: '1993 (Flying Returns launched) ? Late 2024 (Rebranded to Maharaja Club)',
+    launchDate: '1993 (Flying Returns launched) - Late 2024 (Rebranded to Maharaja Club)',
     milestones: [
       '1993: Launched Flying Returns as one of India?s earliest frequent flyer programs.',
       '2014: Joined Star Alliance, connecting members to 25+ global airline partners.',
@@ -64,11 +64,11 @@ const AIRLINE_PROGRAMS: AirlineProgramEntry[] = [
   {
     id: 'avios',
     programName: 'The British Airways Club / Finnair Plus / Qatar Privilege Club (Avios)',
-    airlineName: 'British Airways ? Qatar Airways ? Finnair ? Iberia',
+    airlineName: 'British Airways - Qatar Airways - Finnair - Iberia',
     alliance: 'oneworld',
     businessDetails:
       'Shared points currency across multiple major airlines (BA, Qatar Airways, Finnair, Iberia, Vueling), allowing free 1:1 transfers between linked accounts and distance-based / dynamic award pricing.',
-    launchDate: '1998 (BA Executive Club) ? Nov 2011 (Avios currency introduced)',
+    launchDate: '1998 (BA Executive Club) - Nov 2011 (Avios currency introduced)',
     milestones: [
       '2011: Replaced BA Miles and Iberia Plus points with the unified Avios currency.',
       '2022?2024: Qatar Airways Privilege Club and Finnair Plus adopted Avios with 1:1 account linking.',
@@ -137,7 +137,7 @@ export default async function AirlinesLoyaltyPage({
             href={`/${locale}/hotels`}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
           >
-            <span>Hotel Chains &amp; Ratios ?</span>
+            <span>Hotel Chains &amp; Ratios-</span>
           </Link>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800 border border-sky-200">
@@ -149,7 +149,7 @@ export default async function AirlinesLoyaltyPage({
       <header className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
           <Plane className="h-4 w-4 text-slate-700" />
-          <span>Transfer Partners ? Airline Miles &amp; Points Programs</span>
+          <span>Transfer Partners - Airline Miles &amp; Points Programs</span>
         </div>
         <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
           Airline Miles &amp; Frequent Flyer Programs
