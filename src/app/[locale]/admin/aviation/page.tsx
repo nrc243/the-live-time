@@ -659,176 +659,202 @@ export default function AviationAdminManagerPage() {
               </div>
             )}
 
-            {/* Existing Records List */}
-            <div className="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200">
-              {activeTab === 'articles' &&
-                articles.map((item) => (
-                  <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
-                    <div>
-                      <span className="rounded bg-indigo-50 px-2 py-0.5 font-bold text-indigo-700">{item.category}</span>
-                      <span className="ml-2 font-extrabold text-slate-900 text-sm">{item.title}</span>
-                      <div className="mt-1 text-slate-500">/{item.slug} &bull; {item.readTimeMinutes} min read</div>
-                    </div>
-                    <div className="flex gap-2">
-                      <button type="button" onClick={() => {
-                        setEditingId(item.id);
-                        setFormState({
-                          title: item.title,
-                          slug: item.slug,
-                          category: item.category,
-                          summary: item.summary || '',
-                          content: item.content,
-                          coverImageUrl: item.coverImageUrl || '',
-                          authorName: item.authorName,
-                          readTimeMinutes: item.readTimeMinutes,
-                          tags: item.tags.join(', '),
-                          isFeatured: item.isFeatured,
-                          isPublished: item.isPublished,
-                        });
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }} className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700">Edit</button>
-                      <button type="button" onClick={() => handleDelete(item.id, item.title)} className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700">Delete</button>
-                    </div>
-                  </div>
-                ))}
+            {/* Existing Records List (Tabular View) */}
+            <div className="mt-6 overflow-x-auto rounded-xl border border-[#E2E8F0] dark:border-white/10">
+              <table className="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-bold tracking-wider text-[#475569] uppercase dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
+                    <th className="px-4 py-3">Record</th>
+                    <th className="px-4 py-3">Category / Code</th>
+                    <th className="px-4 py-3">Details</th>
+                    <th className="px-4 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0] dark:divide-white/10">
+                  {activeTab === 'articles' &&
+                    articles.map((item) => (
+                      <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
+                        <td className="px-4 py-3">
+                          <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.title}</div>
+                          <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">/{item.slug}</div>
+                        </td>
+                        <td className="px-4 py-3">
+                          <span className="rounded-md bg-indigo-100 px-2 py-0.5 text-[11px] font-bold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">{item.category}</span>
+                        </td>
+                        <td className="px-4 py-3 text-[#475569] dark:text-slate-300">{item.readTimeMinutes} min read</td>
+                        <td className="px-4 py-3 text-right">
+                          <div className="inline-flex gap-2">
+                            <button type="button" onClick={() => {
+                              setEditingId(item.id);
+                              setFormState({
+                                title: item.title,
+                                slug: item.slug,
+                                category: item.category,
+                                summary: item.summary || '',
+                                content: item.content,
+                                coverImageUrl: item.coverImageUrl || '',
+                                authorName: item.authorName,
+                                readTimeMinutes: item.readTimeMinutes,
+                                tags: item.tags.join(', '),
+                                isFeatured: item.isFeatured,
+                                isPublished: item.isPublished,
+                              });
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }} className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] hover:bg-blue-50 dark:border-white/15 dark:bg-[#111827] dark:text-[#60A5FA]">Edit</button>
+                            <button type="button" onClick={() => handleDelete(item.id, item.title)} className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300">Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
 
-              {activeTab === 'aircrafts' &&
-                aircrafts.map((item) => (
-                  <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
-                    <div>
-                      <span className="rounded bg-slate-100 px-2 py-0.5 font-bold text-slate-700">{item.manufacturer} &bull; {item.bodyType}</span>
-                      <span className="ml-2 font-extrabold text-slate-900 text-sm">{item.modelName}</span>
-                      <div className="mt-1 text-slate-500">{item.typicalSeats || ''} {item.rangeKm ? `• ${item.rangeKm.toLocaleString()} km` : ''}</div>
-                    </div>
-                    <div className="flex gap-2">
-                      <button type="button" onClick={() => {
-                        setEditingId(item.id);
-                        setFormState({
-                          modelName: item.modelName,
-                          slug: item.slug,
-                          manufacturer: item.manufacturer,
-                          bodyType: item.bodyType,
-                          typicalSeats: item.typicalSeats || '',
-                          rangeKm: item.rangeKm ?? '',
-                          cruiseSpeed: item.cruiseSpeed || '',
-                          cabinHighlights: item.cabinHighlights || '',
-                          notableOperators: item.notableOperators.join(', '),
-                          operatingCountries: (item.operatingCountries || []).join(', '),
-                          imageUrl: item.imageUrl || '',
-                          imageCredit: item.imageCredit || '',
-                          sortOrder: item.sortOrder,
-                          isActive: item.isActive,
-                        });
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }} className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700">Edit</button>
-                      <button type="button" onClick={() => handleDelete(item.id, item.modelName)} className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700">Delete</button>
-                    </div>
-                  </div>
-                ))}
+                  {activeTab === 'aircrafts' &&
+                    aircrafts.map((item) => (
+                      <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
+                        <td className="px-4 py-3">
+                          <div className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.modelName}</div>
+                          <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">/{item.slug}</div>
+                        </td>
+                        <td className="px-4 py-3 text-[#475569] dark:text-slate-300">{item.manufacturer} &bull; {item.bodyType}</td>
+                        <td className="px-4 py-3 text-[#475569] dark:text-slate-300">{item.typicalSeats || ''} {item.rangeKm ? item.rangeKm.toLocaleString() + ' km' : ''}</td>
+                        <td className="px-4 py-3 text-right">
+                          <div className="inline-flex gap-2">
+                            <button type="button" onClick={() => {
+                              setEditingId(item.id);
+                              setFormState({
+                                modelName: item.modelName,
+                                slug: item.slug,
+                                manufacturer: item.manufacturer,
+                                bodyType: item.bodyType,
+                                typicalSeats: item.typicalSeats || '',
+                                rangeKm: item.rangeKm ?? '',
+                                cruiseSpeed: item.cruiseSpeed || '',
+                                cabinHighlights: item.cabinHighlights || '',
+                                notableOperators: item.notableOperators.join(', '),
+                                operatingCountries: (item.operatingCountries || []).join(', '),
+                                imageUrl: item.imageUrl || '',
+                                imageCredit: item.imageCredit || '',
+                                sortOrder: item.sortOrder,
+                                isActive: item.isActive,
+                              });
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }} className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] hover:bg-blue-50 dark:border-white/15 dark:bg-[#111827] dark:text-[#60A5FA]">Edit</button>
+                            <button type="button" onClick={() => handleDelete(item.id, item.modelName)} className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300">Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
 
-              {activeTab === 'lounges' &&
-                lounges.map((item) => (
-                  <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
-                    <div>
-                      <span className="rounded bg-amber-100 px-2 py-0.5 font-mono font-extrabold text-amber-900">{item.airportCode}</span>
-                      <span className="ml-2 font-extrabold text-slate-900 text-sm">{item.loungeName}</span>
-                      <div className="mt-1 text-slate-500">{item.city}, {item.country} {item.terminal ? `• ${item.terminal}` : ''}</div>
-                    </div>
-                    <div className="flex gap-2">
-                      <button type="button" onClick={() => {
-                        setEditingId(item.id);
-                        setFormState({
-                          loungeName: item.loungeName,
-                          airportCode: item.airportCode,
-                          airportName: item.airportName,
-                          city: item.city,
-                          country: item.country,
-                          terminal: item.terminal || '',
-                          accessNetworks: item.accessNetworks.join(', '),
-                          eligibleCardsNote: item.eligibleCardsNote || '',
-                          amenities: item.amenities.join(', '),
-                          operatingHours: item.operatingHours || '',
-                          rating: item.rating ?? '',
-                          sortOrder: item.sortOrder,
-                          isActive: item.isActive,
-                        });
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }} className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700">Edit</button>
-                      <button type="button" onClick={() => handleDelete(item.id, item.loungeName)} className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700">Delete</button>
-                    </div>
-                  </div>
-                ))}
+                  {activeTab === 'lounges' &&
+                    lounges.map((item) => (
+                      <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
+                        <td className="px-4 py-3 font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.loungeName}</td>
+                        <td className="px-4 py-3">
+                          <span className="rounded bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-extrabold text-amber-900 dark:bg-amber-950 dark:text-amber-300">{item.airportCode}</span>
+                        </td>
+                        <td className="px-4 py-3 text-[#475569] dark:text-slate-300">{item.city}, {item.country} {item.terminal ? '• ' + item.terminal : ''}</td>
+                        <td className="px-4 py-3 text-right">
+                          <div className="inline-flex gap-2">
+                            <button type="button" onClick={() => {
+                              setEditingId(item.id);
+                              setFormState({
+                                loungeName: item.loungeName,
+                                airportCode: item.airportCode,
+                                airportName: item.airportName,
+                                city: item.city,
+                                country: item.country,
+                                terminal: item.terminal || '',
+                                accessNetworks: item.accessNetworks.join(', '),
+                                eligibleCardsNote: item.eligibleCardsNote || '',
+                                amenities: item.amenities.join(', '),
+                                operatingHours: item.operatingHours || '',
+                                rating: item.rating ?? '',
+                                sortOrder: item.sortOrder,
+                                isActive: item.isActive,
+                              });
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }} className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] hover:bg-blue-50 dark:border-white/15 dark:bg-[#111827] dark:text-[#60A5FA]">Edit</button>
+                            <button type="button" onClick={() => handleDelete(item.id, item.loungeName)} className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300">Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
 
-              {activeTab === 'airlines' &&
-                airlines.map((item) => (
-                  <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
-                    <div>
-                      <span className="rounded bg-indigo-50 px-2 py-0.5 font-bold text-indigo-700">{item.country}</span>
-                      {item.iataCode && <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 font-mono font-bold text-slate-800">{item.iataCode}</span>}
-                      <span className="ml-2 font-extrabold text-slate-900 text-sm">{item.name}</span>
-                      <div className="mt-1 text-slate-500">{item.airlineType} {item.alliance ? `• ${item.alliance}` : ''}</div>
-                    </div>
-                    <div className="flex gap-2">
-                      <button type="button" onClick={() => {
-                        setEditingId(item.id);
-                        setFormState({
-                          name: item.name,
-                          iataCode: item.iataCode || '',
-                          icaoCode: item.icaoCode || '',
-                          country: item.country,
-                          region: item.region || '',
-                          airlineType: item.airlineType,
-                          alliance: item.alliance || '',
-                          hubAirports: item.hubAirports.join(', '),
-                          loyaltyProgram: item.loyaltyProgram || '',
-                          websiteUrl: item.websiteUrl || '',
-                          logoUrl: item.logoUrl || '',
-                          notes: item.notes || '',
-                          sortOrder: item.sortOrder,
-                          isActive: item.isActive,
-                        });
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }} className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700">Edit</button>
-                      <button type="button" onClick={() => handleDelete(item.id, item.name)} className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700">Delete</button>
-                    </div>
-                  </div>
-                ))}
+                  {activeTab === 'airlines' &&
+                    airlines.map((item) => (
+                      <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
+                        <td className="px-4 py-3 font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.name}</td>
+                        <td className="px-4 py-3">
+                          <span className="rounded-md bg-indigo-100 px-2 py-0.5 text-[11px] font-bold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">{item.country}</span>
+                          {item.iataCode ? <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-slate-800 dark:bg-slate-800 dark:text-slate-200">{item.iataCode}</span> : null}
+                        </td>
+                        <td className="px-4 py-3 text-[#475569] dark:text-slate-300">{item.airlineType} {item.alliance ? '• ' + item.alliance : ''}</td>
+                        <td className="px-4 py-3 text-right">
+                          <div className="inline-flex gap-2">
+                            <button type="button" onClick={() => {
+                              setEditingId(item.id);
+                              setFormState({
+                                name: item.name,
+                                iataCode: item.iataCode || '',
+                                icaoCode: item.icaoCode || '',
+                                country: item.country,
+                                region: item.region || '',
+                                airlineType: item.airlineType,
+                                alliance: item.alliance || '',
+                                hubAirports: item.hubAirports.join(', '),
+                                loyaltyProgram: item.loyaltyProgram || '',
+                                websiteUrl: item.websiteUrl || '',
+                                logoUrl: item.logoUrl || '',
+                                notes: item.notes || '',
+                                sortOrder: item.sortOrder,
+                                isActive: item.isActive,
+                              });
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }} className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] hover:bg-blue-50 dark:border-white/15 dark:bg-[#111827] dark:text-[#60A5FA]">Edit</button>
+                            <button type="button" onClick={() => handleDelete(item.id, item.name)} className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300">Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
 
-              {activeTab === 'credit_cards' &&
-                creditCards.map((item) => (
-                  <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
-                    <div>
-                      <span className="rounded bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700">{item.issuerBank}</span>
-                      <span className="ml-2 font-extrabold text-slate-900 text-sm">{item.cardName}</span>
-                      <div className="mt-1 text-slate-500">{item.annualFee || ''} {item.forexMarkup ? `• Forex: ${item.forexMarkup}` : ''}</div>
-                    </div>
-                    <div className="flex gap-2">
-                      <button type="button" onClick={() => {
-                        setEditingId(item.id);
-                        setFormState({
-                          cardName: item.cardName,
-                          issuerBank: item.issuerBank,
-                          country: item.country,
-                          cardNetwork: item.cardNetwork || '',
-                          airlinePartner: item.airlinePartner || '',
-                          annualFee: item.annualFee || '',
-                          rewardRate: item.rewardRate || '',
-                          loungeBenefit: item.loungeBenefit || '',
-                          forexMarkup: item.forexMarkup || '',
-                          welcomeBenefit: item.welcomeBenefit || '',
-                          highlights: item.highlights.join(', '),
-                          applyUrl: item.applyUrl || '',
-                          badgeText: item.badgeText || '',
-                          sortOrder: item.sortOrder,
-                          isFeatured: item.isFeatured,
-                          isActive: item.isActive,
-                        });
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }} className="rounded-lg bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700">Edit</button>
-                      <button type="button" onClick={() => handleDelete(item.id, item.cardName)} className="rounded-lg bg-rose-50 px-3 py-1.5 font-bold text-rose-700">Delete</button>
-                    </div>
-                  </div>
-                ))}
+                  {activeTab === 'credit_cards' &&
+                    creditCards.map((item) => (
+                      <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
+                        <td className="px-4 py-3 font-bold text-[#0F172A] dark:text-[#F8FAFC]">{item.cardName}</td>
+                        <td className="px-4 py-3">
+                          <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">{item.issuerBank}</span>
+                        </td>
+                        <td className="px-4 py-3 text-[#475569] dark:text-slate-300">{item.annualFee || ''} {item.forexMarkup ? '• Forex: ' + item.forexMarkup : ''}</td>
+                        <td className="px-4 py-3 text-right">
+                          <div className="inline-flex gap-2">
+                            <button type="button" onClick={() => {
+                              setEditingId(item.id);
+                              setFormState({
+                                cardName: item.cardName,
+                                issuerBank: item.issuerBank,
+                                country: item.country,
+                                cardNetwork: item.cardNetwork || '',
+                                airlinePartner: item.airlinePartner || '',
+                                annualFee: item.annualFee || '',
+                                rewardRate: item.rewardRate || '',
+                                loungeBenefit: item.loungeBenefit || '',
+                                forexMarkup: item.forexMarkup || '',
+                                welcomeBenefit: item.welcomeBenefit || '',
+                                highlights: item.highlights.join(', '),
+                                applyUrl: item.applyUrl || '',
+                                badgeText: item.badgeText || '',
+                                sortOrder: item.sortOrder,
+                                isFeatured: item.isFeatured,
+                                isActive: item.isActive,
+                              });
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }} className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] hover:bg-blue-50 dark:border-white/15 dark:bg-[#111827] dark:text-[#60A5FA]">Edit</button>
+                            <button type="button" onClick={() => handleDelete(item.id, item.cardName)} className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300">Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
             </div>
           </>
         )}
