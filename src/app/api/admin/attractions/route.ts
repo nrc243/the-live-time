@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { hasAdminSessionOrCron } from '@/lib/security';
 import { NextResponse } from 'next/server';
 
 function isAuthorized(request: Request): boolean {
