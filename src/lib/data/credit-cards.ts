@@ -83,6 +83,65 @@ function toTransferPartnersArray(val: unknown): Array<{ program: string; type: s
     .filter((x) => Boolean(x.program));
 }
 
+function decodeHtmlEntities(val: string): string {
+  return val
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&(apos|#039|#39);/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .trim();
+}
+
+function buildCardOneLiner(r: Record<string, unknown>, bestUsedFor: string, baseEarnLabel: string): string {
+  const explicit = decodeHtmlEntities(String(r.short_description || ''));
+  if (explicit) return explicit;
+
+  const slug = String(r.slug || '').toLowerCase();
+  if (slug.includes('rbl-indianoil-xtra') || slug.includes('indianoil-xtra')) {
+    return 'Up to 8.5% savings on IndianOil fuel + 1% surcharge waiver';
+  }
+  if (slug.includes('regalia-gold')) {
+    return '5X SmartBuy travel rewards + 12 airport lounges/yr';
+  }
+  if (slug.includes('infinia')) {
+    return '16.5%–33% SmartBuy travel return + unlimited lounges';
+  }
+  if (slug.includes('diners-black')) {
+    return '10%–33% SmartBuy rewards + unlimited global lounges';
+  }
+  if (slug.includes('hsbc-live')) {
+    return '10% cashback on dining, groceries & food delivery';
+  }
+  if (slug.includes('tiger')) {
+    return '1:1 Air India transfers + 8 domestic & 2 intl lounges';
+  }
+  if (slug.includes('myzone')) {
+    return 'Buy 1 Get 1 movie tickets + Swiggy & OTT perks';
+  }
+  if (slug.includes('scapia')) {
+    return 'Zero forex markup + unlimited domestic lounges';
+  }
+  if (slug.includes('atlas')) {
+    return '5 EDGE Miles/₹100 on travel + 1:2 airline/hotel transfers';
+  }
+  if (slug.includes('sbi-cashback')) {
+    return '5% direct cashback on online spends across merchants';
+  }
+  if (slug.includes('airtel')) {
+    return '25% off Airtel bills + 10% cashback on utilities & dining';
+  }
+  if (slug.includes('ixigo')) {
+    return 'Zero forex markup + 10% off flights, hotels & buses';
+  }
+
+  const raw = decodeHtmlEntities(bestUsedFor || baseEarnLabel || String(r.card_category || ''));
+  const firstClause = raw.split(/[.;|]/)[0]?.trim() || raw;
+  if (firstClause.length <= 64) return firstClause;
+  const commaPart = firstClause.split(',')[0]?.trim() || firstClause;
+  return commaPart.length <= 64 ? commaPart : commaPart.slice(0, 61).trimEnd() + '…';
+}
+
 export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
   return {
     id: String(r.id || ''),
@@ -91,7 +150,12 @@ export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
     issuerBank: String(r.issuer_bank || ''),
     cardNetwork: String(r.card_network || 'Visa'),
     cardCategory: String(r.card_category || 'Travel & Miles'),
-    bestUsedFor: String(r.best_used_for || ''),
+    bestUsedFor: decodeHtmlEntities(String(r.best_used_for || '')),
+    shortDescription: buildCardOneLiner(
+      r,
+      String(r.best_used_for || ''),
+      String(r.base_earn_label || '')
+    ),
     useCases: toStringArray(r.use_cases),
     complimentaryBenefits: toStringArray(r.complimentary_benefits),
     joiningFee: Number(r.joining_fee || 0),

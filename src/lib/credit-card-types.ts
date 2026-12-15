@@ -25,6 +25,7 @@ export interface CreditCardItem {
   cardNetwork: string;
   cardCategory: string;
   bestUsedFor: string;
+  shortDescription?: string;
   useCases: string[];
   complimentaryBenefits: string[];
   joiningFee: number;
