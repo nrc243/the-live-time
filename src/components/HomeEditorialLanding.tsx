@@ -798,7 +798,7 @@ export function HomeEditorialLanding({
             The Live Brief — Editorial &amp; Aviation Feature
           </h2>
           <Link
-            href={`/${locale}/aviation/articles`}
+            href={`/${locale}/articles`}
             className={`inline-flex items-center gap-1 text-xs font-bold ${
               isDark
                 ? 'text-[#60A5FA] hover:text-sky-300'
@@ -843,8 +843,8 @@ export function HomeEditorialLanding({
               <Link
                 href={
                   leadBrief.slug
-                    ? `/${locale}/aviation/articles/${leadBrief.slug}`
-                    : `/${locale}/aviation/articles`
+                    ? `/${locale}/articles/${leadBrief.slug}`
+                    : `/${locale}/articles`
                 }
                 className="text-base font-extrabold leading-snug hover:underline sm:text-lg"
               >
@@ -874,8 +874,8 @@ export function HomeEditorialLanding({
                 key={item.id}
                 href={
                   item.slug
-                    ? `/${locale}/aviation/articles/${item.slug}`
-                    : `/${locale}/aviation/articles`
+                    ? `/${locale}/articles/${item.slug}`
+                    : `/${locale}/articles`
                 }
                 className={`group flex items-start gap-4 py-3.5 first:pt-0 last:pb-0 transition ${
                   isDark ? 'hover:text-sky-300' : 'hover:text-blue-700'

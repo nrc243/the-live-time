@@ -159,7 +159,7 @@ export function buildCanonicalPath(
     case 'card':
       return `/${locale}/credit-cards/${cleanSlug}`;
     case 'article':
-      return `/${locale}/aviation/articles/${cleanSlug}`;
+      return `/${locale}/articles/${cleanSlug}`;
   }
 }
 

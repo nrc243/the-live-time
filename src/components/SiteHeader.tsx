@@ -168,7 +168,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
     if (item.href === '/aviation') {
       return (
         pathname.startsWith(localizedHref) &&
-        !pathname.startsWith(`/${currentLocale}/aviation/articles`)
+        !pathname.startsWith(`/${currentLocale}/articles`)
       );
     }
     return pathname.startsWith(localizedHref);

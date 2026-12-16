@@ -21,7 +21,7 @@ const INPUT_CLASS =
 
 
 const TABS: Array<{ key: AviationEntityKey; label: string; publicPath: string }> = [
-  { key: 'articles', label: 'Articles', publicPath: '/aviation/articles' },
+  { key: 'articles', label: 'Articles', publicPath: '/articles' },
   { key: 'aircrafts', label: 'Aircrafts', publicPath: '/aviation/aircrafts' },
   { key: 'lounges', label: 'Airport Lounges', publicPath: '/aviation/lounges' },
   { key: 'airlines', label: 'Country-wise Airlines', publicPath: '/aviation/airlines' },

@@ -38,7 +38,7 @@ export default async function AviationHubPage({
       desc: 'In-depth guides on flight routes, lounge rules, miles & points strategies, and aviation news.',
       count: data.articles.length,
       unit: 'articles',
-      href: `/${locale}/aviation/articles`,
+      href: `/${locale}/articles`,
     },
     {
       title: 'Aircraft Types',
@@ -124,7 +124,7 @@ export default async function AviationHubPage({
                 Latest Aviation Articles
               </h2>
               <Link
-                href={`/${locale}/aviation/articles`}
+                href={`/${locale}/articles`}
                 className="text-xs font-bold text-indigo-600 hover:underline"
               >
                 View All Articles &rarr;
@@ -134,7 +134,7 @@ export default async function AviationHubPage({
               {data.articles.slice(0, 3).map((art) => (
                 <Link
                   key={art.id}
-                  href={`/${locale}/aviation/articles/${art.slug}`}
+                  href={`/${locale}/articles/${art.slug}`}
                   className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-5 shadow-xs transition hover:border-indigo-300"
                 >
                   <div>

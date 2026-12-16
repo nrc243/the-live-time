@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/credit-cards',
     '/banking',
     '/aviation',
-    '/aviation/articles',
+    '/articles',
     '/aviation/aircrafts',
     '/aviation/lounges',
     '/aviation/airlines',
