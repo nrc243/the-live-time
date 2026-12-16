@@ -453,188 +453,166 @@ export function BankingExplorer({
         </section>
       )}
 
-      {/* Search, Bank Type Pills & Attribute Filters */}
-      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs sm:p-5">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search bank name, head office city, zero balance, or product..."
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2.5 pr-3.5 pl-9 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <div className="md:col-span-4">
-            <label htmlFor="bank-category-select" className="sr-only">
-              Bank Category
-            </label>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Left Sticky Filter Sidebar */}
+        <aside className="lg:col-span-3">
+          <div className="sticky top-20 space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-2xs dark:border-[#1E293B] dark:bg-[#111827]">
+            {/* Search Input */}
             <div className="relative">
-              <Landmark className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
-              <select
-                id="bank-category-select"
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
+              <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search bank, city, product..."
+                className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-2.5 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8]"
+              />
+            </div>
+
+            {/* Bank Category Filter */}
+            <div>
+              <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+                BANK CATEGORY
+              </div>
+              <div className="space-y-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('all')}
+                  className={`flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs font-bold transition ${
+                    selectedCategory === 'all'
+                      ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                      : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                  }`}
+                >
+                  <span className="truncate">All Banks</span>
+                  <span className="text-[10px] opacity-80">({initialBanks.length})</span>
+                </button>
+                {BANK_CATEGORIES.map((cat) => {
+                  const active = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ${
+                        active
+                          ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                          : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                      }`}
+                    >
+                      <span className="truncate">{cat}s</span>
+                      <span className="text-[10px] opacity-80">({categoryCounts.get(cat) || 0})</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Quick Attribute Filters */}
+            <div className="border-t border-[#E2E8F0] pt-3 dark:border-[#1E293B]">
+              <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+                QUICK FILTERS
+              </div>
+              <div className="space-y-1">
+                <button
+                  type="button"
+                  onClick={() => setOnlyScheduled((p) => !p)}
+                  className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ${
+                    onlyScheduled
+                      ? 'bg-emerald-600 text-white'
+                      : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                  }`}
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                  <span>Scheduled Banks Only</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setOnlyZeroBalance((p) => !p)}
+                  className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ${
+                    onlyZeroBalance
+                      ? 'bg-emerald-600 text-white'
+                      : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                  }`}
+                >
+                  <Wallet className="h-3.5 w-3.5 shrink-0" />
+                  <span>Zero Balance</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setOnlyDigital((p) => !p)}
+                  className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ${
+                    onlyDigital
+                      ? 'bg-emerald-600 text-white'
+                      : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                  }`}
+                >
+                  <Smartphone className="h-3.5 w-3.5 shrink-0" />
+                  <span>Digital-Only / Video KYC</span>
+                </button>
+              </div>
+            </div>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="w-full rounded-lg border border-[#E2E8F0] py-1.5 text-[11px] font-bold text-[#1D4ED8] hover:bg-[#F8FAFC] dark:border-[#1E293B] dark:text-[#60A5FA] dark:hover:bg-[#090D16]"
               >
-                <option value="all">
-                  All Bank Categories ({initialBanks.length})
-                </option>
-                {BANK_CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}s ({categoryCounts.get(cat) || 0})
-                  </option>
-                ))}
+                Reset Filters
+              </button>
+            )}
+          </div>
+        </aside>
+
+        {/* Right Results Column */}
+        <div className="space-y-4 lg:col-span-9">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs dark:border-[#1E293B] dark:bg-[#111827]">
+            <span className="font-semibold text-[#475569] dark:text-[#94A3B8]">
+              Showing{' '}
+              <strong className="font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                {filteredBanks.length}
+              </strong>{' '}
+              {filteredBanks.length === 1 ? 'bank' : 'banks'}
+            </span>
+
+            <div className="flex flex-wrap items-center gap-2">
+
+              <select
+                aria-label="Sort banks"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as 'featured' | 'interest' | 'minBalance' | 'branches' | 'rating')}
+                className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC]"
+              >
+                <option value="featured">Sort: Featured</option>
+                <option value="interest">Sort: Highest Interest</option>
+                <option value="minBalance">Sort: Lowest Min Balance</option>
+                <option value="branches">Sort: Most Branches</option>
+                <option value="rating">Sort: Highest Rating</option>
               </select>
             </div>
           </div>
 
-          <div className="md:col-span-3">
-            <label htmlFor="bank-sort-select" className="sr-only">
-              Sort Banks
-            </label>
-            <select
-              id="bank-sort-select"
-              value={sortBy}
-              onChange={(e) =>
-                setSortBy(
-                  e.target.value as
-                    | 'featured'
-                    | 'interest'
-                    | 'minBalance'
-                    | 'branches'
-                    | 'rating'
-                )
-              }
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
-            >
-              <option value="featured">Sort: Featured &amp; Popular</option>
-              <option value="interest">Sort: Highest Interest Rate</option>
-              <option value="minBalance">Sort: Lowest Min Balance</option>
-              <option value="branches">Sort: Most Branches</option>
-              <option value="rating">Sort: Highest Rating</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Category Pills */}
-        <div className="mt-3.5 flex items-center gap-1.5 overflow-x-auto border-t border-slate-100 pt-3 no-scrollbar">
-          <button
-            type="button"
-            onClick={() => setSelectedCategory('all')}
-            className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold transition ${
-              selectedCategory === 'all'
-                ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-            }`}
-          >
-            All ({initialBanks.length})
-          </button>
-          {BANK_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold transition ${
-                selectedCategory === cat
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-              }`}
-            >
-              {cat}s ({categoryCounts.get(cat) || 0})
-            </button>
-          ))}
-        </div>
-
-        {/* Attribute Filter Toggles */}
-        <div className="mt-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-slate-500 dark:text-slate-300">Quick Filters:</span>
-            <button
-              type="button"
-              onClick={() => setOnlyScheduled((p) => !p)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
-                onlyScheduled
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-              }`}
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Scheduled Banks Only</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setOnlyZeroBalance((p) => !p)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
-                onlyZeroBalance
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-              }`}
-            >
-              <Wallet className="h-3.5 w-3.5" />
-              <span>Zero Balance</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setOnlyDigital((p) => !p)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition ${
-                onlyDigital
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-              }`}
-            >
-              <Smartphone className="h-3.5 w-3.5" />
-              <span>Digital-Only / Video KYC</span>
-            </button>
-          </div>
-
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="font-bold text-orange-600 hover:underline"
-            >
-              Reset Filters
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Results Count */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
-        <p className="font-bold text-slate-800 dark:text-[#F8FAFC]">
-          Showing {filteredBanks.length}{' '}
-          {filteredBanks.length === 1 ? 'bank' : 'banks'}
-        </p>
-        <p className="text-xs text-slate-500 dark:text-slate-300">
-          Click any bank card to view full product suite, highlights &amp; bank
-          trivia
-        </p>
-      </div>
-
-      {/* Banks Grid */}
-      {filteredBanks.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] p-12 text-center">
-          <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
-            No banks match your selected filters
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
-            Try clearing your search or toggling off one of the quick filters.
-          </p>
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="mt-4 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700"
-          >
-            Reset All Filters
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {filteredBanks.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] p-12 text-center">
+              <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
+                No banks match your selected filters
+              </p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
+                Try clearing your search or toggling off one of the quick filters.
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-4 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+              >
+                Reset All Filters
+              </button>
+            </div>
+          ) : (
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredBanks.map((bank) => {
             const estYearlyEarnings =
               (calcBalance * bank.interestRateMax) / 100;
@@ -801,6 +779,7 @@ export function BankingExplorer({
           })}
         </div>
       )}
-    </div>
-  );
+        </div>
+      </div>
+    </div>  );
 }
