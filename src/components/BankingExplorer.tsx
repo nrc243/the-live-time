@@ -596,27 +596,27 @@ export function BankingExplorer({
             return (
               <article
                 key={bank.id}
-                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-xs transition hover:border-emerald-400 hover:shadow-md dark:bg-[#111827] dark:hover:border-emerald-500/50 ${bank.isFeatured ? 'border-emerald-300 ring-1 ring-emerald-100 dark:border-emerald-500/30 dark:ring-emerald-950/60' : 'border-slate-200 dark:border-white/10'}`}
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-xs transition hover:border-emerald-400 hover:shadow-md dark:bg-[#111827] dark:hover:border-emerald-500/50 ${bank.isFeatured ? 'border-emerald-300 ring-1 ring-emerald-100 dark:border-emerald-500/30 dark:ring-emerald-950/60' : 'border-slate-200 dark:border-white/10'}`}
               >
                 <div>
                   {/* Top Category & Scheduled Badges */}
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-md bg-slate-900 px-2 py-0.5 font-bold text-white">
+                  <div className="mb-2.5 flex flex-nowrap items-center justify-between gap-1 text-[10px] whitespace-nowrap">
+                    <div className="flex min-w-0 items-center gap-1">
+                      <span className="truncate rounded-md bg-slate-900 px-1.5 py-0.5 font-bold text-white">
                         {bank.bankCategory}
                       </span>
                       {bank.isScheduled && (
-                        <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
-                          <CheckCircle2 className="h-3 w-3" />
+                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-emerald-50 px-1.5 py-0.5 font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                          <CheckCircle2 className="h-2.5 w-2.5" />
                           <span>Scheduled</span>
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-[#60A5FA] dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300" title="Detail views"><span>{detailClicks[`bank:${bank.id}`] ?? 0}</span><Eye className="h-3 w-3" /></span>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                        <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                    <div className="flex shrink-0 items-center gap-1">
+                      <span className="inline-flex items-center gap-0.5 rounded-md border border-blue-200/80 bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 dark:border-sky-500/30 dark:bg-sky-950/70 dark:text-sky-300" title="Detail views"><span>{detailClicks[`bank:${bank.id}`] ?? 0}</span><Eye className="h-2.5 w-2.5" /></span>
+                      <span className="inline-flex items-center gap-0.5 rounded-md bg-amber-50 px-1.5 py-0.5 font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                        <Star className="h-2.5 w-2.5 fill-amber-500 text-amber-500" />
                         <span>{bank.rating.toFixed(1)}</span>
                       </span>
                     </div>
