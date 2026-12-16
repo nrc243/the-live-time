@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
+import { Eye,
   AlertTriangle,
   ArrowLeft,
   Bookmark,
@@ -22,7 +22,7 @@ import {
   Star,
   Ticket,
   Train,
-} from 'lucide-react';
+ } from 'lucide-react';
 import type {
   AttractionCardItem,
   BankOfferItem,

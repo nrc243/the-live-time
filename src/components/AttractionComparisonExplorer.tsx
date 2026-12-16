@@ -154,7 +154,8 @@ export function AttractionComparisonExplorer({
   const [selectedDestination, setSelectedDestination] = useState<string>('all');
   const [selectedBank, setSelectedBank] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [sortBy, setSortBy] = useState<'views' | 'bestPrice' | 'rating' | 'name'>('views');
+  const [sortBy, setSortBy] = useState<'views' | 'bestPrice' | 'rating' | 'name'>('views');
+  const [extraClicksBySlug, setExtraClicksBySlug] = useState<Record<string, number>>({});
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
 
@@ -625,10 +626,10 @@ const benchmarkPrice = benchmarkDeal
                                 </span>
                               )}
 
-                              {totalClicks > 0 && (
+                              {(totalClicks + (extraClicksBySlug[item.slug] || 0)) > 0 && (
                                 <span className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-bold text-[#475569] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
                                   <Eye className="h-3 w-3 text-[#1D4ED8] dark:text-[#60A5FA]" />
-                                  <span>{totalClicks.toLocaleString('en-IN')} clicks</span>
+                                  <span>{(totalClicks + (extraClicksBySlug[item.slug] || 0)).toLocaleString('en-IN')}</span>
                                 </span>
                               )}
                             </div>
