@@ -49,6 +49,19 @@ export async function generateMetadata({
   };
 }
 
+function sanitizeArticleHtml(raw: string): string {
+  return raw
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '')
+    .replace(/<(iframe|object|embed|form|input|button|meta|link)\b[^>]*>/gi, '')
+    .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/\s+(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '');
+}
+
+function isRichHtmlContent(raw: string): boolean {
+  return /<(p|h2|h3|ul|ol|li|blockquote|strong|em|b|i|br|div)\b/i.test(raw);
+}
+
 export default async function AviationArticleDetailPage({
   params,
 }: {
@@ -113,20 +126,29 @@ export default async function AviationArticleDetailPage({
             />
           )}
 
-          <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-base">
-            {blocks.map((block, idx) =>
-              block.startsWith('## ') ? (
-                <h2
-                  key={idx}
-                  className="pt-2 text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-xl"
-                >
-                  {block.replace(/^##\s+/, '')}
-                </h2>
-              ) : (
-                <p key={idx}>{block}</p>
-              )
-            )}
-          </div>
+          {isRichHtmlContent(article.content) ? (
+            <div
+              className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-base [&_a]:font-semibold [&_a]:text-indigo-600 [&_a]:underline dark:[&_a]:text-indigo-400 [&_blockquote]:border-l-4 [&_blockquote]:border-indigo-500 [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:pt-3 [&_h2]:text-lg [&_h2]:font-extrabold [&_h2]:text-slate-900 dark:[&_h2]:text-white sm:[&_h2]:text-xl [&_h3]:pt-2 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-slate-900 dark:[&_h3]:text-white sm:[&_h3]:text-lg [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6"
+              dangerouslySetInnerHTML={{
+                __html: sanitizeArticleHtml(article.content),
+              }}
+            />
+          ) : (
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-base">
+              {blocks.map((block, idx) =>
+                block.startsWith('## ') ? (
+                  <h2
+                    key={idx}
+                    className="pt-2 text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-xl"
+                  >
+                    {block.replace(/^##\s+/, '')}
+                  </h2>
+                ) : (
+                  <p key={idx}>{block}</p>
+                )
+              )}
+            </div>
+          )}
 
 {article.tags.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">

@@ -1,4 +1,5 @@
 'use client';
+import { RichTextEditor } from '@/components/RichTextEditor';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -450,8 +451,12 @@ export default function AviationAdminManagerPage() {
                     <input type="text" value={String(formState.summary || '')} onChange={(e) => setField('summary', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Article Content * (Use blank lines for paragraphs and ## for section headings)</label>
-                    <textarea rows={7} required value={String(formState.content || '')} onChange={(e) => setField('content', e.target.value)} className={INPUT_CLASS} />
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Article Content *</label>
+                    <RichTextEditor
+                      value={String(formState.content || '')}
+                      onChange={(html) => setField('content', html)}
+                      placeholder="Format headings, bullet points, links, and highlights..."
+                    />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Cover Image URL (HTTPS optional)</label>
