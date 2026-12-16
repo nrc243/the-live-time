@@ -128,7 +128,7 @@ export function CreditCardsCompareView({
                 type="button"
                 disabled={!pickerSlug}
                 onClick={() => handleAddCard(pickerSlug)}
-                className="inline-flex items-center gap-1 rounded-xl bg-[#1D4ED8] px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] disabled:opacity-50 dark:bg-[#3B82F6]"
+                className="inline-flex items-center gap-1 rounded-xl bg-[#1D4ED8] px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] disabled:opacity-50 dark:bg-[#2563EB]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add</span>
@@ -287,7 +287,7 @@ export function CreditCardsCompareView({
                       href={applyHref}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="inline-flex items-center justify-center gap-1 rounded-xl bg-[#1D4ED8] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#1E40AF] dark:bg-[#3B82F6]"
+                      className="inline-flex items-center justify-center gap-1 rounded-xl bg-[#1D4ED8] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB]"
                     >
                       <span>Apply Now</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

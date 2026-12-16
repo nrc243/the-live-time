@@ -44,44 +44,45 @@ export default async function AffiliatePicksPage({ params }: LocalePageProps) {
 
   return (
     <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC]">
-      <section className="mx-auto max-w-7xl px-4 pt-6 pb-2 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+      <section className="border-b border-[#E2E8F0] bg-white dark:border-white/10 dark:bg-[#111827]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
           <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-3xl">
+            <h1 className="text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-2xl">
               Affiliate Picks &amp; Travel Essentials
             </h1>
-            <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8] sm:text-sm">
+            <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8] sm:text-sm">
               Tested, vetted, and recommended gear, global eSIMs, and smart travel tools.
             </p>
           </div>
 
-          <div className="flex max-w-sm items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-[11px] leading-relaxed text-[#475569] shadow-2xs dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#94A3B8]">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1D4ED8] dark:text-[#60A5FA]" />
-            <div>
-              <span>
-                Tested by TheLiveTime. Links may earn a commission at no extra cost to you.{' '}
-              </span>
-              <Link
-                href={`/${locale}/affiliate-disclosure`}
-                className="inline-flex items-center gap-0.5 font-bold text-[#1D4ED8] hover:underline dark:text-[#60A5FA]"
-              >
-                <span>Disclosure</span>
-                <ArrowUpRight className="h-3 w-3" />
-              </Link>
-            </div>
+          <div className="flex items-center gap-2">
+            <span className="hidden items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-[11px] font-medium text-[#475569] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] md:inline-flex">
+              <Info className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8] dark:text-[#60A5FA]" />
+              <span>May earn commission at no extra cost.</span>
+            </span>
+            <Link
+              href={`/${locale}/affiliate-disclosure`}
+              className="inline-flex items-center gap-1 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] shadow-2xs transition hover:bg-slate-50 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700"
+            >
+              <span>Disclosure</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#475569] dark:text-[#94A3B8]" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            <div className="h-64 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-[#111827]" />
-          </div>
-        }
-      >
-        <LivePicksContent locale={locale} />
-      </Suspense>
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <Suspense
+          fallback={
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+              <div className="h-80 animate-pulse rounded-xl bg-slate-200/70 dark:bg-[#111827] lg:col-span-3" />
+              <div className="h-80 animate-pulse rounded-xl bg-slate-200/70 dark:bg-[#111827] lg:col-span-9" />
+            </div>
+          }
+        >
+          <LivePicksContent locale={locale} />
+        </Suspense>
+      </div>
     </main>
   );
 }

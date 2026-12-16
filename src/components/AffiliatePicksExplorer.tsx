@@ -365,166 +365,205 @@ export function AffiliatePicksExplorer({
     );
   };
 
+  const hasActiveFilters =
+    selectedCategory !== 'all' ||
+    searchQuery.trim() !== '' ||
+    bestDiscountsOnly ||
+    staffVettedOnly;
+
+  const resetFilters = () => {
+    setSelectedCategory('all');
+    setSearchQuery('');
+    setBestDiscountsOnly(false);
+    setStaffVettedOnly(false);
+  };
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-      {/* Compact Search, Toggles & Category Pills Box */}
-      <div className="mb-7 rounded-2xl border border-[#E2E8F0] bg-white p-3.5 shadow-xs dark:border-[#1E293B] dark:bg-[#111827]">
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      {/* Left Sticky Filter Sidebar (Matches Credit Cards, Airlines, Aircrafts & Lounges) */}
+      <aside className="lg:col-span-3">
+        <div className="sticky top-20 space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-2xs dark:border-[#1E293B] dark:bg-[#111827]">
           {/* Search Input */}
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]" />
+          <div className="relative">
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search gear, eSIMs, tech, brands..."
-              className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3.5 pl-9 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-sky-400"
+              placeholder="Search gear, eSIMs, tech..."
+              className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-2.5 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8]"
             />
           </div>
 
-          {/* Right Quick Toggle Pills + Sort Dropdown */}
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setBestDiscountsOnly((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
-                bestDiscountsOnly
-                  ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-sky-400/50 dark:bg-sky-950/60 dark:text-[#60A5FA]'
-                  : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
-              }`}
-            >
-              {bestDiscountsOnly ? (
-                <CheckSquare className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
-              ) : (
-                <Square className="h-3.5 w-3.5" />
-              )}
-              <span>Best Discounts</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setStaffVettedOnly((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
-                staffVettedOnly
-                  ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-sky-400/50 dark:bg-sky-950/60 dark:text-[#60A5FA]'
-                  : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
-              }`}
-            >
-              {staffVettedOnly ? (
-                <CheckSquare className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
-              ) : (
-                <Square className="h-3.5 w-3.5" />
-              )}
-              <span>Top Staff Vetted</span>
-            </button>
-
-            <select
-              aria-label="Sort affiliate picks"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-bold text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:focus:border-sky-400"
-            >
-              <option value="popular">Most Popular</option>
-              <option value="recommended">Recommended</option>
-              <option value="newest">Newest Added</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Category Filter Pills Row */}
-        <div className="mt-3 flex items-center gap-2 overflow-x-auto border-t border-[#E2E8F0] pt-3 no-scrollbar dark:border-[#1E293B]">
-          <button
-            type="button"
-            onClick={() => setSelectedCategory('all')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition ${
-              selectedCategory === 'all'
-                ? 'bg-[#1D4ED8] text-white shadow-2xs dark:bg-[#2563EB]'
-                : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
-            }`}
-          >
-            <Flame className="h-3.5 w-3.5" />
-            <span>All Deals ({initialPicks.length})</span>
-          </button>
-
-          {categoriesWithCounts.map((cat) => {
-            const active = selectedCategory === cat.slug;
-            return (
+          {/* Categories Filter Group */}
+          <div>
+            <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+              CATEGORIES
+            </div>
+            <div className="space-y-1">
               <button
-                key={cat.slug}
                 type="button"
-                onClick={() => setSelectedCategory(cat.slug)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
-                  active
-                    ? 'bg-[#1D4ED8] text-white shadow-2xs dark:bg-[#2563EB]'
-                    : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                onClick={() => setSelectedCategory('all')}
+                className={`flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs font-bold transition ${
+                  selectedCategory === 'all'
+                    ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                    : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
                 }`}
               >
-                <CategoryBadgeIcon slug={cat.slug} />
-                <span>
-                  {cat.label} ({cat.count})
+                <span className="flex items-center gap-1.5 truncate">
+                  <Flame className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">All Deals</span>
                 </span>
+                <span className="text-[10px] opacity-80">({initialPicks.length})</span>
               </button>
-            );
-          })}
-        </div>
-      </div>
 
-      {/* Category Sections & 3-Column Card Grid */}
-      {filteredPicks.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white p-12 text-center dark:border-[#1E293B] dark:bg-[#111827]">
-          <p className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            No active affiliate picks match your filters
-          </p>
-          <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
-            Try clearing your search or switching back to All Deals.
-          </p>
-          {(selectedCategory !== 'all' ||
-            searchQuery ||
-            bestDiscountsOnly ||
-            staffVettedOnly) && (
+              {categoriesWithCounts.map((cat) => {
+                const active = selectedCategory === cat.slug;
+                return (
+                  <button
+                    key={cat.slug}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.slug)}
+                    className={`flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ${
+                      active
+                        ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                        : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-1.5 truncate">
+                      <CategoryBadgeIcon slug={cat.slug} />
+                      <span className="truncate">{cat.label}</span>
+                    </span>
+                    <span className="text-[10px] opacity-80">({cat.count})</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Deal Highlights Filter Group */}
+          <div className="border-t border-[#E2E8F0] pt-3 dark:border-[#1E293B]">
+            <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+              DEAL FILTERS
+            </div>
+            <div className="space-y-1.5">
+              <button
+                type="button"
+                onClick={() => setBestDiscountsOnly((prev) => !prev)}
+                className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ${
+                  bestDiscountsOnly
+                    ? 'bg-blue-50 font-bold text-[#1D4ED8] dark:bg-sky-950/50 dark:text-[#60A5FA]'
+                    : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                }`}
+              >
+                {bestDiscountsOnly ? (
+                  <CheckSquare className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                ) : (
+                  <Square className="h-3.5 w-3.5 shrink-0" />
+                )}
+                <span>Best Discounts</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setStaffVettedOnly((prev) => !prev)}
+                className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ${
+                  staffVettedOnly
+                    ? 'bg-blue-50 font-bold text-[#1D4ED8] dark:bg-sky-950/50 dark:text-[#60A5FA]'
+                    : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                }`}
+              >
+                {staffVettedOnly ? (
+                  <CheckSquare className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                ) : (
+                  <Square className="h-3.5 w-3.5 shrink-0" />
+                )}
+                <span>Top Staff Vetted</span>
+              </button>
+            </div>
+          </div>
+
+          {hasActiveFilters && (
             <button
               type="button"
-              onClick={() => {
-                setSelectedCategory('all');
-                setSearchQuery('');
-                setBestDiscountsOnly(false);
-                setStaffVettedOnly(false);
-              }}
-              className="mt-4 inline-flex items-center rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB]"
+              onClick={resetFilters}
+              className="w-full rounded-lg border border-[#E2E8F0] py-1.5 text-[11px] font-bold text-[#1D4ED8] hover:bg-[#F8FAFC] dark:border-[#1E293B] dark:text-[#60A5FA] dark:hover:bg-[#090D16]"
             >
               Reset Filters
             </button>
           )}
         </div>
-      ) : (
-        <div className="space-y-9">
-          {groupedSections.map((section) => (
-            <section key={section.slug}>
-              <div className="mb-3.5">
-                <h2 className="text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-xl">
-                  {section.label}
-                </h2>
-                <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
-                  {section.description}
-                </p>
-              </div>
+      </aside>
 
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                {section.items.map(renderPickCard)}
-              </div>
-            </section>
-          ))}
+      {/* Right Results Column */}
+      <div className="space-y-4 lg:col-span-9">
+        {/* Compact Results & Sort Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs dark:border-[#1E293B] dark:bg-[#111827]">
+          <span className="font-semibold text-[#475569] dark:text-[#94A3B8]">
+            Showing{' '}
+            <strong className="font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+              {filteredPicks.length}
+            </strong>{' '}
+            picks across{' '}
+            <strong className="font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+              {groupedSections.length}
+            </strong>{' '}
+            categories
+          </span>
+
+          <select
+            aria-label="Sort affiliate picks"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortOption)}
+            className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC]"
+          >
+            <option value="popular">Sort: Most Popular</option>
+            <option value="recommended">Sort: Recommended</option>
+            <option value="newest">Sort: Newest Added</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
         </div>
-      )}
 
-      <div className="mt-10">
-        <AdBanner
-          slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || '5857297371'}
-          instanceId="picks-bottom"
-          format="auto"
-        />
+        {/* Category Sections & Uniform Card Grid */}
+        {filteredPicks.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white p-12 text-center dark:border-[#1E293B] dark:bg-[#111827]">
+            <p className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+              No active affiliate picks match your filters
+            </p>
+            <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
+              Try clearing your search or switching back to All Deals.
+            </p>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-4 inline-flex items-center rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB]"
+              >
+                Reset Filters
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-7">
+            {groupedSections.map((section) => (
+              <section key={section.slug}>
+                <div className="mb-3">
+                  <h2 className="text-base font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-lg">
+                    {section.label}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
+                    {section.description}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {section.items.map(renderPickCard)}
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

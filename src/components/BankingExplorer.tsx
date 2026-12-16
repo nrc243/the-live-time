@@ -341,7 +341,7 @@ export function BankingExplorer({
   return (
     <div className="space-y-6">
       {/* Interactive Yearly Savings Interest Calculator */}
-      <div className="rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] p-4 shadow-xs sm:p-5">
+      <div className="rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 dark:from-[#111827] dark:via-[#111827] dark:to-[#090D16] p-4 shadow-xs sm:p-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">

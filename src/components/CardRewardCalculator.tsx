@@ -60,7 +60,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
     'Accelerated partner earn rate per issuer terms';
 
   return (
-    <section className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] p-6 shadow-xs sm:p-8">
+    <section className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 dark:from-[#111827] dark:via-[#111827] dark:to-[#090D16] p-6 shadow-xs sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 dark:text-indigo-300 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
           <Calculator className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
       <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* 1. Regular Spend */}
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-2xs">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8] dark:text-slate-500 dark:text-slate-300">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-[#94A3B8] dark:text-slate-300">
             <Gauge className="h-4 w-4 text-slate-700 dark:text-slate-200" />
             <span>1. Regular Everyday Spend</span>
           </div>

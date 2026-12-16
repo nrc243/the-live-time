@@ -75,7 +75,7 @@ export function AdminSubHeader({
               href={item.href}
               className={
                 active
-                  ? 'inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-3 py-1.5 text-xs font-bold text-white dark:bg-[#3B82F6]'
+                  ? 'inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-3 py-1.5 text-xs font-bold text-white dark:bg-[#2563EB]'
                   : 'inline-flex items-center gap-1.5 rounded-xl border border-transparent px-2.5 py-1.5 text-xs font-semibold text-[#475569] transition hover:border-[#E2E8F0] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-slate-300 dark:hover:border-white/10 dark:hover:bg-[#1E293B] dark:hover:text-white'
               }
             >

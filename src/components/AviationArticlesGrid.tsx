@@ -56,7 +56,7 @@ export function AviationArticlesGrid({
           key={art.id}
           href={`/${locale}/aviation/articles/${art.slug}`}
           onClick={() => recordArticleClick(art.id)}
-          className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-5 shadow-xs transition hover:border-blue-300 hover:shadow-md dark:border-slate-800 dark:bg-[#0d1528]"
+          className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-5 shadow-xs transition hover:border-blue-300 hover:shadow-md dark:border-slate-800 dark:bg-[#111827]"
         >
           <div>
             {art.coverImageUrl && (

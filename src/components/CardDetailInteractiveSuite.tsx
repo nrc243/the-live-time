@@ -224,7 +224,7 @@ export function BreakEvenGaugePanel({ card }: { card: CreditCardItem }) {
             value={simulatedSpend}
             onChange={(e) => setSimulatedSpend(Number(e.target.value))}
             aria-label="Simulate annual card spend"
-            className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-[#1D4ED8] dark:bg-slate-700 dark:accent-[#3B82F6]"
+            className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-[#1D4ED8] dark:bg-slate-700 dark:accent-[#2563EB]"
           />
           <div className="mt-2 flex items-center justify-between text-[10px] font-semibold text-[#475569] dark:text-[#94A3B8]">
             <span>₹1L</span>
@@ -284,7 +284,7 @@ export function SpendAndRewardEstimator({ card }: { card: CreditCardItem }) {
               onClick={() => setTargetPoints(preset)}
               className={`rounded-xl px-3 py-2 text-xs font-extrabold transition ${
                 active
-                  ? 'bg-[#1D4ED8] text-white shadow-2xs dark:bg-[#3B82F6]'
+                  ? 'bg-[#1D4ED8] text-white shadow-2xs dark:bg-[#2563EB]'
                   : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
               }`}
             >
@@ -313,7 +313,7 @@ export function SpendAndRewardEstimator({ card }: { card: CreditCardItem }) {
           value={targetPoints}
           onChange={(e) => setTargetPoints(Number(e.target.value))}
           aria-label="Target reward points"
-          className="mt-3 h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-[#1D4ED8] dark:bg-slate-700 dark:accent-[#3B82F6]"
+          className="mt-3 h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-[#1D4ED8] dark:bg-slate-700 dark:accent-[#2563EB]"
         />
       </div>
 
@@ -388,7 +388,7 @@ export function MobileStickyApplyBar({ card }: { card: CreditCardItem }) {
           href={applyHref}
           target="_blank"
           rel="noopener noreferrer sponsored"
-          className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#1E40AF] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+          className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#2563EB]"
         >
           <span>Apply Now</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
