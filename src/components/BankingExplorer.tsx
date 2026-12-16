@@ -630,24 +630,17 @@ export function BankingExplorer({
                   >
                     <BankBrandBanner bank={bank} />
 
-                    <div className="mt-3.5 flex items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1">
-                        <h3 className="truncate text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] group-hover:text-emerald-700" title={bank.name}>
-                          {bank.name}
-                        </h3>
-                        <p className="mt-0.5 flex min-w-0 items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-300">
-                          <MapPin className="h-3 w-3 shrink-0 text-orange-500" />
-                          <span className="truncate whitespace-nowrap">
-                            HQ: {String(bank.headOffice || '').split(',')[0].trim()}
-                            {bank.foundedYear ? ` • Est. ${bank.foundedYear}` : ''}
-                          </span>
-                        </p>
-                      </div>
-                      {bank.badgeText && (
-                        <span className="shrink-0 whitespace-nowrap rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-extrabold text-orange-700 ring-1 ring-inset ring-orange-200">
-                          {bank.badgeText}
+                    <div className="mt-3.5">
+                      <h3 className="text-base leading-snug font-extrabold text-slate-900 dark:text-[#F8FAFC] group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+                        {bank.name}
+                      </h3>
+                      <p className="mt-0.5 flex items-start gap-1 text-xs font-medium text-slate-500 dark:text-slate-300">
+                        <MapPin className="mt-0.5 h-3 w-3 shrink-0 text-orange-500" />
+                        <span>
+                          HQ: {bank.headOffice}
+                          {bank.foundedYear ? ` • Est. ${bank.foundedYear}` : ''}
                         </span>
-                      )}
+                      </p>
                     </div>
                   </Link>
 
