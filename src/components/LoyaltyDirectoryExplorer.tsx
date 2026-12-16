@@ -67,6 +67,7 @@ export function LoyaltyDirectoryExplorer({
   const [selectedGroup, setSelectedGroup] = useState<string>('all');
   const [selectedBank, setSelectedBank] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'compact' | 'expanded'>('compact');
+  const [expandedTransferIds, setExpandedTransferIds] = useState<Record<string, boolean>>({});
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -375,42 +376,74 @@ export function LoyaltyDirectoryExplorer({
                           </div>
                         </div>
 
-                        <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/80 p-3 dark:border-[#1E293B] dark:bg-[#090D16]/80 lg:col-span-5">
-                          <h3 className="flex items-center gap-1.5 text-[10px] font-extrabold tracking-wider text-[#0F172A] uppercase dark:text-[#F8FAFC]">
-                            <CreditCard className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
-                            <span>CREDIT CARD TRANSFER OPTIONS</span>
-                          </h3>
+                        <div className="h-fit rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/80 p-3 dark:border-[#1E293B] dark:bg-[#090D16]/80 lg:col-span-5">
+                          {(() => {
+                            const isExpanded = Boolean(expandedTransferIds[item.id]);
+                            const maxCompact = 4;
+                            const hasOverflow =
+                              viewMode === 'compact' && item.transferOptions.length > maxCompact;
+                            const visibleTransfers =
+                              hasOverflow && !isExpanded
+                                ? item.transferOptions.slice(0, maxCompact)
+                                : item.transferOptions;
+                            const useTwoCols = visibleTransfers.length >= 4;
 
-                          <div className="mt-2.5 space-y-2">
-                            {item.transferOptions.map((opt) => (
-                              <div
-                                key={opt.issuerAndCard}
-                                className="rounded-lg border border-[#E2E8F0] bg-white p-2.5 dark:border-[#1E293B] dark:bg-[#111827]"
-                              >
-                                <div className="flex items-start justify-between gap-2">
-                                  <span className="text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                                    <LinkedCreditCardText
-                                      text={opt.issuerAndCard}
-                                      cards={cardSlugs}
-                                      locale={locale}
-                                    />
-                                  </span>
-                                  <span className="shrink-0 rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                                    {opt.ratio}
-                                  </span>
+                            return (
+                              <>
+                                <div className="flex items-center justify-between gap-2">
+                                  <h3 className="flex items-center gap-1.5 text-[10px] font-extrabold tracking-wider text-[#0F172A] uppercase dark:text-[#F8FAFC]">
+                                    <CreditCard className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                                    <span>CREDIT CARD TRANSFER OPTIONS ({item.transferOptions.length})</span>
+                                  </h3>
+                                  {hasOverflow && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setExpandedTransferIds((prev) => ({
+                                          ...prev,
+                                          [item.id]: !prev[item.id],
+                                        }))
+                                      }
+                                      className="text-[10px] font-bold text-[#1D4ED8] hover:underline dark:text-[#60A5FA]"
+                                    >
+                                      {isExpanded ? 'Show less' : `All ${item.transferOptions.length}`}
+                                    </button>
+                                  )}
                                 </div>
-                                {opt.note && (
-                                  <p className="mt-1 text-[11px] leading-snug text-[#475569] dark:text-[#94A3B8]">
-                                    <LinkedCreditCardText
-                                      text={opt.note}
-                                      cards={cardSlugs}
-                                      locale={locale}
-                                    />
-                                  </p>
-                                )}
-                              </div>
-                            ))}
-                          </div>
+
+                                <div className={`mt-2 grid gap-1.5 ${useTwoCols ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
+                                  {visibleTransfers.map((opt) => (
+                                    <div
+                                      key={opt.issuerAndCard}
+                                      className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-2 dark:border-[#1E293B] dark:bg-[#111827]"
+                                    >
+                                      <div className="flex items-start justify-between gap-1.5">
+                                        <span className="line-clamp-2 text-[11px] leading-snug font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                                          <LinkedCreditCardText
+                                            text={opt.issuerAndCard}
+                                            cards={cardSlugs}
+                                            locale={locale}
+                                          />
+                                        </span>
+                                        <span className="shrink-0 rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                                          {opt.ratio}
+                                        </span>
+                                      </div>
+                                      {opt.note && (
+                                        <p className="mt-1 line-clamp-2 text-[10px] leading-snug text-[#475569] dark:text-[#94A3B8]">
+                                          <LinkedCreditCardText
+                                            text={opt.note}
+                                            cards={cardSlugs}
+                                            locale={locale}
+                                          />
+                                        </p>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                              </>
+                            );
+                          })()}
                         </div>
                       </div>
                     </section>
