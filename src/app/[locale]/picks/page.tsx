@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { setRequestLocale } from 'next-intl/server';
+import { ArrowUpRight, Info } from 'lucide-react';
 import { getActiveAffiliatePicks } from '@/lib/data/affiliate-picks';
 import { AffiliatePicksExplorer } from '@/components/AffiliatePicksExplorer';
 
@@ -9,11 +11,13 @@ interface LocalePageProps {
 }
 
 export const metadata: Metadata = {
-  title: 'Affiliate Picks — Curated Travel Gear, eSIMs & Finance Tools | The Live Time',
-  description: 'Browse category-wise travel gear, cabin luggage, international eSIMs, and everyday essentials curated by The Live Time.',
+  title: 'Affiliate Picks & Travel Essentials | The Live Time',
+  description:
+    'Tested, vetted, and recommended gear, global eSIMs, and smart travel tools curated by The Live Time.',
   openGraph: {
-    title: 'Affiliate Picks — Curated Travel Gear, eSIMs & Finance Tools | The Live Time',
-    description: 'Browse category-wise travel gear, cabin luggage, international eSIMs, and everyday essentials curated by The Live Time.',
+    title: 'Affiliate Picks & Travel Essentials | The Live Time',
+    description:
+      'Tested, vetted, and recommended gear, global eSIMs, and smart travel tools curated by The Live Time.',
     url: 'https://thelivetime.com/en/picks',
     siteName: 'The Live Time',
     type: 'website',
@@ -22,8 +26,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     site: '@the_live_time',
-    title: 'Affiliate Picks — Curated Travel Gear, eSIMs & Finance Tools | The Live Time',
-    description: 'Browse category-wise travel gear, cabin luggage, international eSIMs, and everyday essentials curated by The Live Time.',
+    title: 'Affiliate Picks & Travel Essentials | The Live Time',
+    description:
+      'Tested, vetted, and recommended gear, global eSIMs, and smart travel tools curated by The Live Time.',
     images: ['/og-preview.png?v3'],
   },
 };
@@ -38,22 +43,40 @@ export default async function AffiliatePicksPage({ params }: LocalePageProps) {
   setRequestLocale(locale);
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
-      <section className="border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] dark:border-slate-800 dark:bg-[#0d1528]">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-2xl">
-            Affiliate Picks &amp; Travel Essentials
-          </h1>
-          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
-            Category-wise travel gear, eSIMs, financial tools, and verified partner offers tested and recommended for smarter trips.
-          </p>
+    <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC]">
+      <section className="mx-auto max-w-7xl px-4 pt-6 pb-2 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+          <div>
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-3xl">
+              Affiliate Picks &amp; Travel Essentials
+            </h1>
+            <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8] sm:text-sm">
+              Tested, vetted, and recommended gear, global eSIMs, and smart travel tools.
+            </p>
+          </div>
+
+          <div className="flex max-w-sm items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-[11px] leading-relaxed text-[#475569] shadow-2xs dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#94A3B8]">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1D4ED8] dark:text-[#60A5FA]" />
+            <div>
+              <span>
+                Tested by TheLiveTime. Links may earn a commission at no extra cost to you.{' '}
+              </span>
+              <Link
+                href={`/${locale}/affiliate-disclosure`}
+                className="inline-flex items-center gap-0.5 font-bold text-[#1D4ED8] hover:underline dark:text-[#60A5FA]"
+              >
+                <span>Disclosure</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
       <Suspense
         fallback={
-          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <div className="h-64 animate-pulse rounded-2xl bg-slate-200/70" />
+          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+            <div className="h-64 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-[#111827]" />
           </div>
         }
       >

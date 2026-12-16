@@ -55,6 +55,13 @@ export function getCategoryLabel(slug: string): string {
     .join(' ');
 }
 
+export function getCategoryDescription(slug: string): string {
+  const found = AFFILIATE_CATEGORIES.find(
+    (c) => c.slug.toLowerCase() === slug.toLowerCase()
+  );
+  return found?.description || 'Curated, staff-tested gear and verified partner offers';
+}
+
 export interface AffiliatePickItem {
   id: string;
   title: string;

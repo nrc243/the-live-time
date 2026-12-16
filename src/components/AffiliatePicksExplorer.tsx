@@ -1,44 +1,101 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
 import {
-  ArrowRight,
+  ArrowUpRight,
+  Backpack,
   Check,
+  CheckSquare,
+  Coffee,
   Copy,
-  ExternalLink,
+  CreditCard,
+  Flame,
+  Globe,
+  Plane,
   Search,
+  ShieldCheck,
   Sparkles,
-  Tag,
-  TrendingUp,
+  Square,
+  Star,
+  Store,
+  Zap,
 } from 'lucide-react';
 import {
   AFFILIATE_CATEGORIES,
+  getCategoryDescription,
   getCategoryLabel,
   type AffiliatePickItem,
 } from '@/lib/affiliate-categories';
 import { AdBanner } from '@/components/AdBanner';
 
 type SortOption =
+  | 'popular'
   | 'recommended'
   | 'newest'
   | 'price_asc'
-  | 'price_desc'
-  | 'popular';
+  | 'price_desc';
+
+function CategoryBadgeIcon({ slug }: { slug: string }) {
+  const s = slug.toLowerCase();
+  if (s.includes('travel-gear') || s.includes('luggage')) {
+    return <Backpack className="h-3.5 w-3.5" />;
+  }
+  if (s.includes('esim') || s.includes('connectivity')) {
+    return <Globe className="h-3.5 w-3.5" />;
+  }
+  if (s.includes('coffee') || s.includes('kitchen')) {
+    return <Coffee className="h-3.5 w-3.5" />;
+  }
+  if (s.includes('tech') || s.includes('power') || s.includes('audio')) {
+    return <Zap className="h-3.5 w-3.5" />;
+  }
+  if (s.includes('credit') || s.includes('finance')) {
+    return <CreditCard className="h-3.5 w-3.5" />;
+  }
+  if (s.includes('flight') || s.includes('hotel')) {
+    return <Plane className="h-3.5 w-3.5" />;
+  }
+  if (s.includes('insurance') || s.includes('forex')) {
+    return <ShieldCheck className="h-3.5 w-3.5" />;
+  }
+  return <Sparkles className="h-3.5 w-3.5" />;
+}
+
+function extractDiscountBadge(pick: AffiliatePickItem): string | null {
+  const candidates = [pick.badgeText || '', ...pick.tags];
+  for (const raw of candidates) {
+    const match = raw.match(/(\d+\s*%\s*OFF)/i);
+    if (match?.[1]) {
+      return match[1].toUpperCase().replace(/\s+/g, ' ');
+    }
+  }
+  return null;
+}
+
+function getCtaLabel(pick: AffiliatePickItem): string {
+  const cat = pick.category.toLowerCase();
+  const title = pick.title.toLowerCase();
+  if (cat.includes('esim') || title.includes('esim')) {
+    return 'Claim eSIM Deal';
+  }
+  const merchant = (pick.merchantName || '').trim();
+  if (merchant) {
+    return `Get Deal on ${merchant}`;
+  }
+  return 'Get Deal';
+}
 
 export function AffiliatePicksExplorer({
   initialPicks,
-  locale,
 }: {
   initialPicks: AffiliatePickItem[];
   locale: string;
 }) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [sortBy, setSortBy] = useState<SortOption>('recommended');
-  const [featuredOnly, setFeaturedOnly] = useState<boolean>(false);
-  const [couponOnly, setCouponOnly] = useState<boolean>(false);
-  const [viewMode, setViewMode] = useState<'grouped' | 'grid'>('grouped');
+  const [sortBy, setSortBy] = useState<SortOption>('popular');
+  const [bestDiscountsOnly, setBestDiscountsOnly] = useState<boolean>(false);
+  const [staffVettedOnly, setStaffVettedOnly] = useState<boolean>(false);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [localClicks, setLocalClicks] = useState<Record<string, number>>({});
 
@@ -74,8 +131,14 @@ export function AffiliatePicksExplorer({
       if (selectedCategory !== 'all' && pick.category !== selectedCategory) {
         return false;
       }
-      if (featuredOnly && !pick.isFeatured) return false;
-      if (couponOnly && !pick.couponCode) return false;
+      if (staffVettedOnly && !pick.isFeatured) return false;
+      if (bestDiscountsOnly) {
+        const hasDiscount =
+          Boolean(pick.couponCode) ||
+          Boolean(extractDiscountBadge(pick)) ||
+          Boolean(pick.badgeText && /off|deal|save|discount/i.test(pick.badgeText));
+        if (!hasDiscount) return false;
+      }
 
       if (q) {
         const haystack = [
@@ -96,6 +159,13 @@ export function AffiliatePicksExplorer({
     });
 
     return [...matches].sort((a, b) => {
+      if (sortBy === 'popular') {
+        const cA = a.clickCount + (localClicks[a.id] || 0);
+        const cB = b.clickCount + (localClicks[b.id] || 0);
+        if (cB !== cA) return cB - cA;
+        if (a.isFeatured !== b.isFeatured) return a.isFeatured ? -1 : 1;
+        return a.sortOrder - b.sortOrder;
+      }
       if (sortBy === 'newest') {
         return (
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
@@ -113,13 +183,7 @@ export function AffiliatePicksExplorer({
         if (pA === pB) return a.sortOrder - b.sortOrder;
         return pB - pA;
       }
-      if (sortBy === 'popular') {
-        const cA = a.clickCount + (localClicks[a.id] || 0);
-        const cB = b.clickCount + (localClicks[b.id] || 0);
-        return cB - cA;
-      }
 
-      // recommended: featured first, then custom sortOrder, then newest
       if (a.isFeatured !== b.isFeatured) {
         return a.isFeatured ? -1 : 1;
       }
@@ -133,8 +197,8 @@ export function AffiliatePicksExplorer({
     selectedCategory,
     searchQuery,
     sortBy,
-    featuredOnly,
-    couponOnly,
+    bestDiscountsOnly,
+    staffVettedOnly,
     localClicks,
   ]);
 
@@ -157,6 +221,7 @@ export function AffiliatePicksExplorer({
     return orderedSlugs.map((slug) => ({
       slug,
       label: getCategoryLabel(slug),
+      description: getCategoryDescription(slug),
       items: groups.get(slug) || [],
     }));
   }, [filteredPicks]);
@@ -172,338 +237,288 @@ export function AffiliatePicksExplorer({
   };
 
   const renderPickCard = (pick: AffiliatePickItem) => {
-    const clicks = pick.clickCount + (localClicks[pick.id] || 0);
+    const discountBadge = extractDiscountBadge(pick);
+    const secondaryBadge =
+      pick.badgeText && pick.badgeText.toUpperCase() !== discountBadge
+        ? pick.badgeText
+        : pick.isFeatured
+          ? 'Top Staff Vetted'
+          : null;
 
     return (
       <article
         key={pick.id}
-        className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-white dark:bg-[#111827] p-4 shadow-xs transition hover:shadow-md ${
-          pick.isFeatured
-            ? 'border-orange-300/90 ring-1 ring-orange-100'
-            : 'border-slate-200/90 hover:border-indigo-300'
-        }`}
+        className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs transition hover:border-[#1D4ED8]/40 hover:shadow-md dark:border-[#1E293B] dark:bg-[#111827] dark:hover:border-sky-400/40"
       >
         <div>
-          {/* Top badges */}
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-[#1E293B] px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">
-              {pick.merchantName}
+          {/* Top Bar: Merchant Pill + Right Badge */}
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#E2E8F0]">
+              <Store className="h-3 w-3 text-[#475569] dark:text-[#94A3B8]" />
+              <span>{pick.merchantName}</span>
             </span>
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              {pick.isFeatured && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                  <Sparkles className="h-2.5 w-2.5" />
-                  Featured
-                </span>
-              )}
-              {pick.badgeText && (
-                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
-                  {pick.badgeText}
-                </span>
-              )}
-            </div>
+            {secondaryBadge && (
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400">
+                <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                <span>{secondaryBadge}</span>
+              </span>
+            )}
           </div>
 
-          {/* Optional Product Image */}
-          {pick.imageUrl && (
-            <div className="mb-3 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#090D16]">
+          {/* Centered Product Image Box */}
+          <div className="mb-3.5 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#1E293B] dark:bg-white">
+            {pick.imageUrl ? (
               <img
                 src={pick.imageUrl}
                 alt={pick.title}
                 loading="lazy"
-                className="h-full w-full object-contain p-2"
+                className="h-full w-full object-contain"
               />
-            </div>
-          )}
-
-          {/* Category pill */}
-          <div className="mb-1 text-[11px] font-semibold text-indigo-600">
-            {getCategoryLabel(pick.category)}
+            ) : (
+              <div className="flex flex-col items-center gap-1.5 text-[#475569]">
+                <CategoryBadgeIcon slug={pick.category} />
+                <span className="text-[10px] font-bold uppercase tracking-wider">
+                  {getCategoryLabel(pick.category)}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Title & Description */}
-          <h3 className="text-base font-extrabold leading-snug text-slate-900 dark:text-[#F8FAFC]">
+          <h3 className="line-clamp-2 text-[15px] font-extrabold leading-snug text-[#0F172A] dark:text-[#F8FAFC]">
             {pick.title}
           </h3>
 
           {pick.description && (
-            <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">
               {pick.description}
             </p>
           )}
-
-          {/* Tags */}
-          {pick.tags.length > 0 && (
-            <div className="mt-2.5 flex flex-wrap gap-1">
-              {pick.tags.slice(0, 4).map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center gap-1 rounded bg-slate-50 dark:bg-[#090D16] px-2 py-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-300 ring-1 ring-inset ring-slate-200/70"
-                >
-                  <Tag className="h-2.5 w-2.5 text-slate-500 dark:text-slate-300" />
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
         </div>
 
-        {/* Bottom Price, Coupon & CTA */}
-        <div className="mt-4 border-t border-slate-100 pt-3">
+        {/* Bottom Price, Promo & CTA */}
+        <div className="mt-4">
           {pick.couponCode && (
-            <div className="mb-2.5 flex items-center justify-between rounded-lg border border-dashed border-orange-300 bg-orange-50/70 px-2.5 py-1.5 text-xs">
-              <span className="font-mono font-bold text-orange-800">
+            <div className="mb-2.5 flex items-center justify-between rounded-lg border border-dashed border-blue-300 bg-blue-50/70 px-2.5 py-1.5 text-xs dark:border-sky-400/30 dark:bg-sky-950/40">
+              <span className="font-mono font-extrabold text-[#1D4ED8] dark:text-[#60A5FA]">
                 {pick.couponCode}
               </span>
               <button
                 type="button"
                 onClick={() => handleCopy(pick.couponCode!)}
-                className="inline-flex items-center gap-1 rounded bg-white dark:bg-[#111827] px-2 py-0.5 text-[11px] font-bold text-orange-700 shadow-2xs ring-1 ring-orange-200 hover:bg-orange-100"
+                className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 text-[11px] font-bold text-[#1D4ED8] shadow-2xs ring-1 ring-blue-200 hover:bg-blue-50 dark:bg-[#090D16] dark:text-[#60A5FA] dark:ring-sky-400/30"
               >
                 {copiedCode === pick.couponCode ? (
                   <>
-                    <Check className="h-3 w-3 text-emerald-600" />
-                    Copied
+                    <Check className="h-3 w-3 text-emerald-500" />
+                    <span>Copied</span>
                   </>
                 ) : (
                   <>
                     <Copy className="h-3 w-3" />
-                    Copy
+                    <span>Copy</span>
                   </>
                 )}
               </button>
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              {pick.priceLabel ? (
-                <div className="text-base font-black tracking-tight text-slate-900 dark:text-[#F8FAFC]">
-                  {pick.priceLabel}
-                </div>
-              ) : pick.numericPrice !== null ? (
-                <div className="text-base font-black tracking-tight text-slate-900 dark:text-[#F8FAFC]">
-                  {pick.currency} {pick.numericPrice.toLocaleString('en-IN')}
-                </div>
-              ) : (
-                <div className="text-xs font-bold text-teal-700">
-                  Check Partner Offer
-                </div>
-              )}
-              <div className="flex items-center gap-1 text-[10px] font-medium text-slate-500 dark:text-slate-300">
-                <TrendingUp className="h-3 w-3 text-indigo-500" />
-                <span>
-                  {clicks.toLocaleString('en-IN')}{' '}
-                  {clicks === 1 ? 'click' : 'clicks'}
-                </span>
-              </div>
-            </div>
+          {/* Price + Discount Pill */}
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            {pick.priceLabel ? (
+              <span className="text-lg font-black tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                {pick.priceLabel}
+              </span>
+            ) : pick.numericPrice !== null ? (
+              <span className="text-lg font-black tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                {pick.currency === 'INR' ? '₹' : `${pick.currency} `}
+                {pick.numericPrice.toLocaleString('en-IN')}
+              </span>
+            ) : (
+              <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+                Verified Partner Offer
+              </span>
+            )}
 
-            <a
-              href={`/go/pick/${pick.id}`}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              onClick={() => handleTrackClick(pick.id)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
-            >
-              <span>Check Deal</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
+            {discountBadge && (
+              <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:ring-emerald-500/30">
+                {discountBadge}
+              </span>
+            )}
           </div>
+
+          {/* Full-width Primary CTA */}
+          <a
+            href={`/go/pick/${pick.id}`}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            onClick={() => handleTrackClick(pick.id)}
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+          >
+            <span>{getCtaLabel(pick)}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
         </div>
       </article>
     );
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      {/* Disclosure Strip */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-2.5 text-xs text-slate-600 dark:text-slate-300 shadow-2xs">
-        <span>
-          Curated products, travel gear &amp; financial tools vetted by{' '}
-          <strong className="text-slate-900">The Live Time</strong>. Outbound
-          links may earn an affiliate commission at zero extra cost to you.
-        </span>
-        <Link
-          href={`/${locale}/affiliate-disclosure`}
-          className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:underline"
-        >
-          <span>Disclosure</span>
-          <ExternalLink className="h-3 w-3" />
-        </Link>
-      </div>
-
-      {/* Search, Sort & Filter Controls */}
-      <div className="mb-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+    <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      {/* Compact Search, Toggles & Category Pills Box */}
+      <div className="mb-7 rounded-2xl border border-[#E2E8F0] bg-white p-3.5 shadow-xs dark:border-[#1E293B] dark:bg-[#111827]">
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
           {/* Search Input */}
-          <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search gear, eSIM, brand, tag, or promo code..."
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2 pr-3.5 pl-9 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:border-orange-500 focus:bg-white focus:outline-none"
+              placeholder="Search gear, eSIMs, tech, brands..."
+              className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3.5 pl-9 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-sky-400"
             />
           </div>
 
-          {/* Sort Dropdown */}
-          <div className="flex items-center gap-2 md:col-span-4">
-            <label
-              htmlFor="picks-sort"
-              className="shrink-0 text-xs font-semibold text-slate-500 dark:text-slate-300"
+          {/* Right Quick Toggle Pills + Sort Dropdown */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setBestDiscountsOnly((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                bestDiscountsOnly
+                  ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-sky-400/50 dark:bg-sky-950/60 dark:text-[#60A5FA]'
+                  : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+              }`}
             >
-              Sort:
-            </label>
+              {bestDiscountsOnly ? (
+                <CheckSquare className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+              ) : (
+                <Square className="h-3.5 w-3.5" />
+              )}
+              <span>Best Discounts</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setStaffVettedOnly((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                staffVettedOnly
+                  ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-sky-400/50 dark:bg-sky-950/60 dark:text-[#60A5FA]'
+                  : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+              }`}
+            >
+              {staffVettedOnly ? (
+                <CheckSquare className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+              ) : (
+                <Square className="h-3.5 w-3.5" />
+              )}
+              <span>Top Staff Vetted</span>
+            </button>
+
             <select
-              id="picks-sort"
+              aria-label="Sort affiliate picks"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-3 py-2 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-orange-500 focus:outline-none"
+              className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-bold text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:focus:border-sky-400"
             >
-              <option value="recommended">Recommended (Featured First)</option>
+              <option value="popular">Most Popular</option>
+              <option value="recommended">Recommended</option>
               <option value="newest">Newest Added</option>
               <option value="price_asc">Price: Low to High</option>
               <option value="price_desc">Price: High to Low</option>
-              <option value="popular">Most Popular (Clicks)</option>
             </select>
-          </div>
-
-          {/* View Mode Toggle */}
-          <div className="flex items-center justify-end gap-1.5 md:col-span-3">
-            <button
-              type="button"
-              onClick={() => setViewMode('grouped')}
-              className={`rounded-xl px-3 py-2 text-xs font-bold transition ${
-                viewMode === 'grouped'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-              }`}
-            >
-              By Category
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('grid')}
-              className={`rounded-xl px-3 py-2 text-xs font-bold transition ${
-                viewMode === 'grid'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-              }`}
-            >
-              All Grid ({filteredPicks.length})
-            </button>
           </div>
         </div>
 
-        {/* Category Pills */}
-        <div className="mt-3.5 flex items-center gap-2 overflow-x-auto border-t border-slate-100 pt-3 no-scrollbar">
+        {/* Category Filter Pills Row */}
+        <div className="mt-3 flex items-center gap-2 overflow-x-auto border-t border-[#E2E8F0] pt-3 no-scrollbar dark:border-[#1E293B]">
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition ${
               selectedCategory === 'all'
-                ? 'bg-orange-500 text-white shadow-2xs'
-                : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
+                ? 'bg-[#1D4ED8] text-white shadow-2xs dark:bg-[#2563EB]'
+                : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
             }`}
           >
-            All Categories ({initialPicks.length})
+            <Flame className="h-3.5 w-3.5" />
+            <span>All Deals ({initialPicks.length})</span>
           </button>
 
-          {categoriesWithCounts.map((cat) => (
-            <button
-              key={cat.slug}
-              type="button"
-              onClick={() => setSelectedCategory(cat.slug)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                selectedCategory === cat.slug
-                  ? 'bg-orange-500 text-white shadow-2xs'
-                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-              }`}
-            >
-              {cat.label} ({cat.count})
-            </button>
-          ))}
+          {categoriesWithCounts.map((cat) => {
+            const active = selectedCategory === cat.slug;
+            return (
+              <button
+                key={cat.slug}
+                type="button"
+                onClick={() => setSelectedCategory(cat.slug)}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                  active
+                    ? 'bg-[#1D4ED8] text-white shadow-2xs dark:bg-[#2563EB]'
+                    : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                }`}
+              >
+                <CategoryBadgeIcon slug={cat.slug} />
+                <span>
+                  {cat.label} ({cat.count})
+                </span>
+              </button>
+            );
+          })}
         </div>
+      </div>
 
-        {/* Quick Toggles */}
-        <div className="mt-3 flex flex-wrap lg:flex-nowrap items-center gap-4 text-xs text-slate-600 dark:text-slate-300">
-          <label className="flex cursor-pointer items-center gap-1.5 font-medium">
-            <input
-              type="checkbox"
-              checked={featuredOnly}
-              onChange={(e) => setFeaturedOnly(e.target.checked)}
-              className="rounded border-slate-300 dark:border-white/15 text-orange-500 focus:ring-orange-500"
-            />
-            <span>Featured Picks Only</span>
-          </label>
-          <label className="flex cursor-pointer items-center gap-1.5 font-medium">
-            <input
-              type="checkbox"
-              checked={couponOnly}
-              onChange={(e) => setCouponOnly(e.target.checked)}
-              className="rounded border-slate-300 dark:border-white/15 text-orange-500 focus:ring-orange-500"
-            />
-            <span>With Promo Code Only</span>
-          </label>
+      {/* Category Sections & 3-Column Card Grid */}
+      {filteredPicks.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white p-12 text-center dark:border-[#1E293B] dark:bg-[#111827]">
+          <p className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+            No active affiliate picks match your filters
+          </p>
+          <p className="mt-1 text-xs text-[#475569] dark:text-[#94A3B8]">
+            Try clearing your search or switching back to All Deals.
+          </p>
           {(selectedCategory !== 'all' ||
             searchQuery ||
-            featuredOnly ||
-            couponOnly) && (
+            bestDiscountsOnly ||
+            staffVettedOnly) && (
             <button
               type="button"
               onClick={() => {
                 setSelectedCategory('all');
                 setSearchQuery('');
-                setFeaturedOnly(false);
-                setCouponOnly(false);
+                setBestDiscountsOnly(false);
+                setStaffVettedOnly(false);
               }}
-              className="font-bold text-orange-600 hover:underline"
+              className="mt-4 inline-flex items-center rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB]"
             >
               Reset Filters
             </button>
           )}
         </div>
-      </div>
-
-      {/* Results Display */}
-      {filteredPicks.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] p-12 text-center">
-          <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
-            No active affiliate picks match your filters yet
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
-            Try clearing your search or switching back to All Categories.
-          </p>
-        </div>
-      ) : viewMode === 'grouped' && selectedCategory === 'all' ? (
-        <div className="space-y-10">
+      ) : (
+        <div className="space-y-9">
           {groupedSections.map((section) => (
             <section key={section.slug}>
-              <div className="mb-4 flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-2">
-                <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-xl">
+              <div className="mb-3.5">
+                <h2 className="text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-xl">
                   {section.label}
                 </h2>
-                <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:text-slate-200">
-                  {section.items.length}{' '}
-                  {section.items.length === 1 ? 'item' : 'items'}
-                </span>
+                <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
+                  {section.description}
+                </p>
               </div>
+
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {section.items.map(renderPickCard)}
               </div>
             </section>
           ))}
         </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredPicks.map(renderPickCard)}
-        </div>
       )}
 
-      <div className="mt-8">
+      <div className="mt-10">
         <AdBanner
           slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || '5857297371'}
           instanceId="picks-bottom"
