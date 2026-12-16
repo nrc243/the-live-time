@@ -20,6 +20,7 @@ import {
   Code,
   Table,
   Image as ImageIcon,
+  Upload,
   Minus,
   Link2,
   Unlink,
@@ -35,6 +36,7 @@ import {
 interface RichTextEditorProps {
   value: string;
   onChange: (html: string) => void;
+  onUploadFile?: (file: File) => Promise<string | null>;
   placeholder?: string;
 }
 
@@ -73,10 +75,13 @@ function normalizeInitialHtml(raw: string): string {
 export function RichTextEditor({
   value,
   onChange,
+  onUploadFile,
   placeholder = 'Write your article content here...',
 }: RichTextEditorProps) {
   const editorRef = useRef<HTMLDivElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [sourceMode, setSourceMode] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [textColor, setTextColor] = useState('#0f172a');
   const [highlightColor, setHighlightColor] = useState('#fef08a');
   const lastEmittedRef = useRef<string>('');
@@ -118,6 +123,24 @@ export function RichTextEditor({
     if (!/^https?:\/\//i.test(cleaned)) return;
     document.execCommand('createLink', false, cleaned);
     emitChange();
+  }
+
+  async function handleFileUploadChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const picked = e.target.files?.[0];
+    e.target.value = '';
+    if (!picked || !onUploadFile || sourceMode || !editorRef.current) return;
+    try {
+      setUploadingImage(true);
+      const uploadedUrl = await onUploadFile(picked);
+      if (!uploadedUrl) return;
+      const altText = window.prompt('Optional image alt / caption text:', picked.name.replace(/\.[^.]+$/, '')) || '';
+      editorRef.current.focus();
+      const imgHtml = `<p><img src="${uploadedUrl.replace(/"/g, '&quot;')}" alt="${escapeHtml(altText).replace(/"/g, '&quot;')}" /></p>`;
+      document.execCommand('insertHTML', false, imgHtml);
+      emitChange();
+    } finally {
+      setUploadingImage(false);
+    }
   }
 
   function handleInsertImage() {
@@ -293,6 +316,27 @@ export function RichTextEditor({
           <button type="button" title="Insert Table" disabled={sourceMode} onClick={handleInsertTable} className={btnClass}>
             <Table className="h-3.5 w-3.5" />
           </button>
+                    {onUploadFile && (
+            <>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                onChange={handleFileUploadChange}
+                className="hidden"
+              />
+              <button
+                type="button"
+                title="Upload Image to articles/"
+                disabled={sourceMode || uploadingImage}
+                onClick={() => fileInputRef.current?.click()}
+                className={btnClass}
+              >
+                <Upload className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                <span>{uploadingImage ? 'Uploading...' : 'Upload'}</span>
+              </button>
+            </>
+          )}
           <button type="button" title="Insert Image URL" disabled={sourceMode} onClick={handleInsertImage} className={btnClass}>
             <ImageIcon className="h-3.5 w-3.5" />
           </button>

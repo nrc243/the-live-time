@@ -28,6 +28,22 @@ const TABS: Array<{ key: AviationEntityKey; label: string; publicPath: string }>
   { key: 'credit_cards', label: 'Airline Credit Cards', publicPath: '/aviation/credit-cards' },
 ];
 
+async function uploadArticleImage(file: File, folder = 'articles'): Promise<string | null> {
+  const body = new FormData();
+  body.append('file', file);
+  body.append('folder', folder);
+  const res = await fetch('/api/admin/upload', {
+    method: 'POST',
+    body,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data?.url) {
+    window.alert(data?.error || 'Failed to upload image');
+    return null;
+  }
+  return String(data.url);
+}
+
 export default function AviationAdminManagerPage() {
   const params = useParams();
   const locale = typeof params?.locale === 'string' ? params.locale : 'en';
@@ -455,12 +471,30 @@ export default function AviationAdminManagerPage() {
                     <RichTextEditor
                       value={String(formState.content || '')}
                       onChange={(html) => setField('content', html)}
+                      onUploadFile={(file) => uploadArticleImage(file, 'articles')}
                       placeholder="Format headings, bullet points, links, and highlights..."
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Cover Image URL (HTTPS optional)</label>
-                    <input type="url" value={String(formState.coverImageUrl || '')} onChange={(e) => setField('coverImageUrl', e.target.value)} className={INPUT_CLASS} />
+                    <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Cover Image URL (HTTPS or Upload to articles/)</label>
+                    <div className="mt-1 flex items-center gap-2">
+                      <input type="url" value={String(formState.coverImageUrl || '')} onChange={(e) => setField('coverImageUrl', e.target.value)} className={INPUT_CLASS.replace('mt-1 ', '')} />
+                      <label className="cursor-pointer whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-950/50 dark:text-indigo-300">
+                        Upload Cover
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                          className="hidden"
+                          onChange={async (e) => {
+                            const f = e.target.files?.[0];
+                            e.target.value = '';
+                            if (!f) return;
+                            const uploaded = await uploadArticleImage(f, 'articles');
+                            if (uploaded) setField('coverImageUrl', uploaded);
+                          }}
+                        />
+                      </label>
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Tags (comma-separated)</label>
