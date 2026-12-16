@@ -181,10 +181,8 @@ export function RichTextEditor({
 
   return (
     <div className="mt-1 overflow-hidden rounded-xl border border-[#CBD5E1] bg-white dark:border-white/15 dark:bg-[#090D16]">
-      {/* Rich Formatting Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-1 border-b border-slate-200 bg-slate-50 px-2 py-1.5 dark:border-white/10 dark:bg-[#111827]">
         <div className="flex flex-wrap items-center gap-0.5">
-          {/* Undo / Redo */}
           <button type="button" title="Undo" disabled={sourceMode} onClick={() => exec('undo')} className={btnClass}>
             <Undo2 className="h-3.5 w-3.5" />
           </button>
@@ -194,7 +192,6 @@ export function RichTextEditor({
 
           <span className={sepClass} />
 
-          {/* Headings & Paragraph */}
           <button type="button" title="Heading 1" disabled={sourceMode} onClick={() => exec('formatBlock', '<h1>')} className={btnClass}>
             <Heading1 className="h-3.5 w-3.5" />
           </button>
@@ -210,7 +207,6 @@ export function RichTextEditor({
 
           <span className={sepClass} />
 
-          {/* Inline Text Styles */}
           <button type="button" title="Bold" disabled={sourceMode} onClick={() => exec('bold')} className={btnClass}>
             <Bold className="h-3.5 w-3.5" />
           </button>
@@ -229,7 +225,6 @@ export function RichTextEditor({
 
           <span className={sepClass} />
 
-          {/* Text Color & Highlight */}
           <label
             title="Text Color"
             className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200/80 dark:text-slate-200 dark:hover:bg-white/10"
@@ -265,7 +260,6 @@ export function RichTextEditor({
 
           <span className={sepClass} />
 
-          {/* Alignment */}
           <button type="button" title="Align Left" disabled={sourceMode} onClick={() => exec('justifyLeft')} className={btnClass}>
             <AlignLeft className="h-3.5 w-3.5" />
           </button>
@@ -278,7 +272,6 @@ export function RichTextEditor({
 
           <span className={sepClass} />
 
-          {/* Lists, Indent & Quote */}
           <button type="button" title="Bulleted List" disabled={sourceMode} onClick={() => exec('insertUnorderedList')} className={btnClass}>
             <List className="h-3.5 w-3.5" />
           </button>
@@ -297,7 +290,6 @@ export function RichTextEditor({
 
           <span className={sepClass} />
 
-          {/* Table, Image, Divider & Links */}
           <button type="button" title="Insert Table" disabled={sourceMode} onClick={handleInsertTable} className={btnClass}>
             <Table className="h-3.5 w-3.5" />
           </button>
