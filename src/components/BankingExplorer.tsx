@@ -396,69 +396,6 @@ export function BankingExplorer({
         </div>
       </div>
 
-      {/* Quick-Open Partner Savings Accounts Strip */}
-      {partnerSavingsBanks.length > 0 && (
-        <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs sm:p-5">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-extrabold text-orange-800">
-                <Sparkles className="h-3 w-3" />
-                <span>Top Partner Savings Accounts</span>
-              </span>
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-300">
-                Instant online Video KYC &bull; Direct referral offers
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {partnerSavingsBanks.map((pb) => (
-              <div
-                key={pb.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/80 p-3.5 transition hover:border-emerald-400 hover:bg-white dark:border-white/10 dark:bg-[#0D1422] dark:hover:border-emerald-500/50"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <Link
-                      href={`/${locale}/banking/${pb.slug}`}
-                      className="truncate text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] hover:text-emerald-700"
-                    >
-                      {pb.name}
-                    </Link>
-                    <span className="shrink-0 rounded bg-emerald-100/90 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800">
-                      {pb.minBalanceAmount === 0 ? '₹0 Bal' : `₹${pb.minBalanceAmount.toLocaleString('en-IN')}`}
-                    </span>
-                  </div>
-                  <p className="mt-1 line-clamp-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                    {pb.heroProductName}
-                  </p>
-                  <p className="mt-1 text-xs font-extrabold text-emerald-700">
-                    {pb.interestRateLabel}
-                  </p>
-                </div>
-
-                <div className="mt-3 flex items-center gap-2">
-                  <a
-                    href={`/go/bank/${pb.id}`}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
-                  >
-                    <span>Open Savings A/c</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                  <Link
-                    href={`/${locale}/banking/${pb.slug}`}
-                    className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-2.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100"
-                  >
-                    Details
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Left Sticky Filter Sidebar */}
@@ -570,6 +507,70 @@ export function BankingExplorer({
               >
                 Reset Filters
               </button>
+            )}
+          </div>
+          <div className="mt-4">
+            {partnerSavingsBanks.length > 0 && (
+              <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs sm:p-5">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-extrabold text-orange-800">
+                      <Sparkles className="h-3 w-3" />
+                      <span>Top Partner Savings Accounts</span>
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-300">
+                      Instant online Video KYC &bull; Direct referral offers
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-2.5">
+                  {partnerSavingsBanks.map((pb) => (
+                    <div
+                      key={pb.id}
+                      className="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/80 p-3.5 transition hover:border-emerald-400 hover:bg-white dark:border-white/10 dark:bg-[#0D1422] dark:hover:border-emerald-500/50"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <Link
+                            href={`/${locale}/banking/${pb.slug}`}
+                            className="truncate text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] hover:text-emerald-700"
+                          >
+                            {pb.name}
+                          </Link>
+                          <span className="shrink-0 rounded bg-emerald-100/90 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                            {pb.minBalanceAmount === 0 ? '₹0 Bal' : `₹${pb.minBalanceAmount.toLocaleString('en-IN')}`}
+                          </span>
+                        </div>
+                        <p className="mt-1 line-clamp-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                          {pb.heroProductName}
+                        </p>
+                        <p className="mt-1 text-xs font-extrabold text-emerald-700">
+                          {pb.interestRateLabel}
+                        </p>
+                      </div>
+
+                      <div className="mt-3 flex items-center gap-2">
+                        <a
+                          href={`/go/bank/${pb.id}`}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored"
+                          className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
+                        >
+                          <span>Open Savings A/c</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                        <Link
+                          href={`/${locale}/banking/${pb.slug}`}
+                          className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-2.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100"
+                        >
+                          Details
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
             )}
           </div>
         </aside>
