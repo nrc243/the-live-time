@@ -27,7 +27,9 @@
   },
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://thelivetime.com",
-    "NEXT_PUBLIC_APP_URL": "https://thelivetime.com"
+    "NEXT_PUBLIC_APP_URL": "https://thelivetime.com",
+    "NEXT_PUBLIC_R2_PUBLIC_URL": "https://pub-2cc7e62dac4e483f99ea3ee1009b49a7.r2.dev",
+    "R2_BUCKET": "tlt-media-public"
   },
   "observability": {
     "logs": {

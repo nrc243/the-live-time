@@ -43,3 +43,12 @@ next-env.d.ts
 .open-next/
 .wrangler/
 .dev.vars
+
+# Temporary attraction image audit / batch files
+missing-attractions.csv
+missing-on-r2.json
+r2-attraction-manifest.json
+batch-*.json
+batch-*.sql
+update-attraction-images*.sql
+update-ready-all.sql
