@@ -250,7 +250,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     fetchRest<AttractionRow>(
       url,
       key,
-      'attractions?is_active=eq.true&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements&order=rating.desc.nullslast,updated_at.desc'
+      'attractions?is_active=eq.true&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements,image_url&order=rating.desc.nullslast,updated_at.desc'
     ),
     fetchRest<PartnerDealRow>(
       url,
@@ -525,7 +525,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     const stateRows = await fetchRest<StateAttractionDbRow>(
       url,
       key,
-      'state_attractions?is_active=eq.true&select=id,slug,name,state_code,state_name,region_type,primary_category,tags,short_summary,is_unesco,latitude,longitude,wikipedia_url,official_url,affiliate_url,coupon_code,rating,updated_at&order=is_featured.desc,sort_order.asc,name.asc&limit=1000'
+      'state_attractions?is_active=eq.true&select=id,slug,name,state_code,state_name,region_type,primary_category,tags,short_summary,is_unesco,latitude,longitude,wikipedia_url,official_url,affiliate_url,coupon_code,rating,updated_at,image_url&order=is_featured.desc,sort_order.asc,name.asc&limit=1000'
     );
 
     for (const row of stateRows) {
@@ -584,6 +584,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
         ticketRequirements: Array.from(new Set(reqs)),
         partnerDeals,
         bankOffers: [],
+        imageUrl: normalizeAttractionImageUrl((row as { image_url?: string | null }).image_url),
       });
     }
   } catch {
@@ -597,6 +598,15 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
     activeOfferCount: activeOffers.length,
   };
 }
+function normalizeAttractionImageUrl(raw?: string | null): string | null {
+  const trimmed = typeof raw === 'string' ? raw.trim() : '';
+  if (!trimmed) return null;
+  if (trimmed.startsWith('https://') || trimmed.startsWith('http://') || trimmed.startsWith('/')) {
+    return trimmed;
+  }
+  return null;
+}
+
 export interface PublicTransportStop {
   mode: string;
   stationOrStop: string;

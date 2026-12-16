@@ -53,7 +53,8 @@ export interface BankOfferItem {
 export interface AttractionCardItem {
   id: string;
   name: string;
-  slug: string;
+  slug: string;
+  imageUrl?: string | null;
   attractionType: string;
   city: string;
   country: string;
@@ -596,17 +597,26 @@ const benchmarkPrice = benchmarkDeal
                         className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-2xs transition hover:border-[#1D4ED8]/40 dark:border-white/10 dark:bg-[#111827] dark:hover:border-sky-400/35 sm:p-5"
                       >
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-start">
-                          {/* Category Icon Visual Box (Fallback while image is unavailable) */}
-                          <div className="flex h-36 w-full items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#1D4ED8] dark:border-white/10 dark:bg-[#090D16] dark:text-[#60A5FA] md:col-span-3 md:h-36">
-                            <div className="flex flex-col items-center gap-1.5 text-center">
-                              <AttractionCategoryIcon
-                                attractionType={item.attractionType}
-                                className="h-8 w-8"
-                              />
-                              <span className="px-2 text-[10px] font-bold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
-                                {cleanCopy(item.attractionType) || 'Attraction'}
-                              </span>
-                            </div>
+                          {/* Attraction Visual Box (Image when available, Category Icon fallback) */}
+                          <div className="relative flex h-36 w-full items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#1D4ED8] dark:border-white/10 dark:bg-[#090D16] dark:text-[#60A5FA] md:col-span-3 md:h-36">
+                            {item.imageUrl ? (
+                              <img
+                                src={item.imageUrl}
+                                alt={item.name}
+                                loading="lazy"
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <div className="flex flex-col items-center gap-1.5 text-center">
+                                <AttractionCategoryIcon
+                                  attractionType={item.attractionType}
+                                  className="h-8 w-8"
+                                />
+                                <span className="px-2 text-[10px] font-bold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+                                  {cleanCopy(item.attractionType) || 'Attraction'}
+                                </span>
+                              </div>
+                            )}
                           </div>
 
                           {/* Center Info */}
