@@ -131,8 +131,9 @@ export default async function AttractionDetailPage({
 }) {
   const { locale, slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
-  const [attraction, shortInfo, dbImageUrl] = await Promise.all([
+  const [attraction, comparisonData, shortInfo, dbImageUrl] = await Promise.all([
     getAttractionBySlug(decodedSlug),
+    getLiveComparisonData(),
     getShortInfoBySlug('attraction', decodedSlug, locale),
     fetchStateAttractionImageUrl(decodedSlug),
   ]);
@@ -141,9 +142,19 @@ export default async function AttractionDetailPage({
     notFound();
   }
 
+    const listMatched = comparisonData.items.find((item) => item.slug === decodedSlug);
+  const canonicalDeals =
+    listMatched && listMatched.partnerDeals.length >= attraction.partnerDeals.length
+      ? listMatched.partnerDeals
+      : attraction.partnerDeals;
+  const initialCount = canonicalDeals.reduce(
+    (sum, d) => sum + (Number(d.clickCount) || 0),
+    0
+  );
   return (
     <AttractionDetailView
-      attraction={attraction}
+      attraction={{ ...attraction, partnerDeals: canonicalDeals }}
+      initialCount={initialCount}
       locale={locale}
       slug={decodedSlug}
       shortUrl={

@@ -59,6 +59,7 @@ export interface AttractionDetailData extends AttractionCardItem {
 
 export interface AttractionDetailViewProps {
   attraction: AttractionDetailData;
+  initialCount?: number;
   locale: string;
   slug: string;
   shortUrl: string;
@@ -119,6 +120,7 @@ function getBookingHref(deal: PartnerDealItem, attractionSlug: string): string {
 
 export function AttractionDetailView({
   attraction,
+  initialCount,
   locale,
   slug,
   shortUrl,
@@ -184,14 +186,32 @@ export function AttractionDetailView({
     attraction.platformRatings?.[0]?.source ||
     'Google';
 
-  const totalViews = useMemo(
-    () =>
-      (attraction.partnerDeals || []).reduce(
-        (sum: number, d: PartnerDealItem) => sum + (Number(d.clickCount) || 0),
-        0
-      ),
-    [attraction.partnerDeals]
-  );
+  const baseCount = useMemo(() => {
+    if (typeof initialCount === 'number' && initialCount >= 0) {
+      return initialCount;
+    }
+    return (attraction.partnerDeals || []).reduce(
+      (sum: number, d: PartnerDealItem) => sum + (Number(d.clickCount) || 0),
+      0
+    );
+  }, [initialCount, attraction.partnerDeals]);
+
+  const [displayCount, setDisplayCount] = useState<number>(baseCount);
+
+  useEffect(() => {
+    setDisplayCount(baseCount + 1);
+    fetch(`/api/attractions/${encodeURIComponent(slug)}/view`, {
+      method: 'POST',
+      keepalive: true,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { ok?: boolean; count?: number } | null) => {
+        if (data?.ok && typeof data.count === 'number') {
+          setDisplayCount((prev) => Math.max(prev, data.count!));
+        }
+      })
+      .catch(() => null);
+  }, [slug, baseCount]);
 
   const validDeals = useMemo(() => {
     const deals = [...(attraction.partnerDeals || [])];
@@ -330,9 +350,10 @@ export function AttractionDetailView({
                   <span>{formattedType}</span>
                 </span>
 
-                {totalViews > 0 && (
-                  <span className="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-bold text-[#475569] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8]">
-                    {totalViews.toLocaleString('en-IN')} views
+                {displayCount > 0 && (
+                  <span className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-bold text-[#475569] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8]">
+                    <Eye className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                    <span>{displayCount.toLocaleString('en-IN')}</span>
                   </span>
                 )}
               </div>
@@ -378,7 +399,7 @@ export function AttractionDetailView({
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
-                >
+                 onClick={() => setDisplayCount((prev) => prev + 1)}>
                   <span>
                     Compare &amp; Book{startingPriceLabel ? ` · ${startingPriceLabel}` : ''}
                   </span>
@@ -602,7 +623,7 @@ export function AttractionDetailView({
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                       className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
-                    >
+                     onClick={() => setDisplayCount((prev) => prev + 1)}>
                       <span>Book</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
