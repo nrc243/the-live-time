@@ -122,7 +122,7 @@ export default async function CreditCardDetailPage({
     card.keyFeatures.find((f) => f.toLowerCase().includes('lounge')) ||
     (card.complimentaryBenefits.some((b) => b.toLowerCase().includes('lounge'))
       ? 'Complimentary domestic and/or international airport lounge visits subject to issuer terms.'
-      : 'Check issuer terms for complimentary airport or railway lounge eligibility.');
+      : 'This card does not offer complimentary airport or railway lounge access.');
 
   const milestoneText =
     card.complimentaryDetails.find((d) =>
