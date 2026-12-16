@@ -30,11 +30,21 @@ function formatAttractionType(rawType: string): string {
 }
 
 async function fetchStateAttractionImageUrl(slug: string): Promise<string | null> {
-  const rawUrl =
+  const explicit =
     process.env.SUPABASE_URL ||
     process.env.NEXT_PUBLIC_SUPABASE_URL ||
     '';
-  const baseUrl = rawUrl.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+  let baseUrl = '';
+  if (explicit) {
+    baseUrl = explicit.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+  } else {
+    const dbUrl = process.env.DATABASE_URL || '';
+    const match = dbUrl.match(/postgres\.([a-z0-9]+)/i);
+    if (match?.[1]) {
+      baseUrl = `https://${match[1]}.supabase.co`;
+    }
+  }
+
   const supabaseKey =
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
     process.env.SUPABASE_SECRET_KEY ||
