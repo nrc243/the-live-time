@@ -1,3 +1,4 @@
+import sanitizeHtml from 'sanitize-html';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -50,16 +51,80 @@ export async function generateMetadata({
 }
 
 function sanitizeArticleHtml(raw: string): string {
-  return raw
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '')
-    .replace(/<(iframe|object|embed|form|input|button|meta|link)\b[^>]*>/gi, '')
-    .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/\s+(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '');
+  return sanitizeHtml(raw, {
+    allowedTags: [
+      'h1',
+      'h2',
+      'h3',
+      'h4',
+      'p',
+      'div',
+      'br',
+      'hr',
+      'strong',
+      'b',
+      'em',
+      'i',
+      'u',
+      's',
+      'strike',
+      'sub',
+      'sup',
+      'span',
+      'ul',
+      'ol',
+      'li',
+      'blockquote',
+      'pre',
+      'code',
+      'table',
+      'thead',
+      'tbody',
+      'tr',
+      'th',
+      'td',
+      'a',
+      'img',
+    ],
+    allowedAttributes: {
+      a: ['href', 'name', 'target', 'rel'],
+      img: ['src', 'alt', 'width', 'height'],
+      th: ['colspan', 'rowspan', 'align', 'style'],
+      td: ['colspan', 'rowspan', 'align', 'style'],
+      p: ['style', 'align'],
+      div: ['style', 'align'],
+      h1: ['style', 'align'],
+      h2: ['style', 'align'],
+      h3: ['style', 'align'],
+      h4: ['style', 'align'],
+      span: ['style'],
+      blockquote: ['style'],
+    },
+    allowedSchemes: ['https', 'mailto'],
+    allowedSchemesByTag: {
+      img: ['https'],
+    },
+    allowedStyles: {
+      '*': {
+        color: [/^#[0-9a-fA-F]{3,6}$/, /^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/],
+        'background-color': [
+          /^#[0-9a-fA-F]{3,6}$/,
+          /^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/,
+        ],
+        'text-align': [/^(left|right|center|justify)$/],
+      },
+    },
+    transformTags: {
+      a: sanitizeHtml.simpleTransform('a', {
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      }),
+    },
+  });
 }
 
 function isRichHtmlContent(raw: string): boolean {
-  return /<(p|h2|h3|ul|ol|li|blockquote|strong|em|b|i|br|div)\b/i.test(raw);
+  return /<(p|h1|h2|h3|h4|ul|ol|li|blockquote|table|pre|strong|em|b|i|u|s|br|div)\b/i.test(raw);
 }
 
 export default async function AviationArticleDetailPage({
@@ -128,7 +193,7 @@ export default async function AviationArticleDetailPage({
 
           {isRichHtmlContent(article.content) ? (
             <div
-              className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-base [&_a]:font-semibold [&_a]:text-indigo-600 [&_a]:underline dark:[&_a]:text-indigo-400 [&_blockquote]:border-l-4 [&_blockquote]:border-indigo-500 [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:pt-3 [&_h2]:text-lg [&_h2]:font-extrabold [&_h2]:text-slate-900 dark:[&_h2]:text-white sm:[&_h2]:text-xl [&_h3]:pt-2 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-slate-900 dark:[&_h3]:text-white sm:[&_h3]:text-lg [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6"
+              className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-base [&_a]:font-semibold [&_a]:text-indigo-600 [&_a]:underline dark:[&_a]:text-indigo-400 [&_blockquote]:my-4 [&_blockquote]:border-l-4 [&_blockquote]:border-indigo-500 [&_blockquote]:bg-indigo-50/50 [&_blockquote]:py-2 [&_blockquote]:pl-4 [&_blockquote]:italic dark:[&_blockquote]:bg-indigo-950/30 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs dark:[&_code]:bg-white/10 [&_h1]:pt-4 [&_h1]:text-xl [&_h1]:font-extrabold [&_h1]:text-slate-900 dark:[&_h1]:text-white sm:[&_h1]:text-2xl [&_h2]:pt-3 [&_h2]:text-lg [&_h2]:font-extrabold [&_h2]:text-slate-900 dark:[&_h2]:text-white sm:[&_h2]:text-xl [&_h3]:pt-2 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-slate-900 dark:[&_h3]:text-white sm:[&_h3]:text-lg [&_hr]:my-6 [&_hr]:border-slate-200 dark:[&_hr]:border-white/10 [&_img]:my-4 [&_img]:max-h-96 [&_img]:w-full [&_img]:rounded-xl [&_img]:object-cover [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-6 [&_table]:my-4 [&_table]:w-full [&_table]:border-collapse [&_table]:overflow-hidden [&_table]:rounded-lg [&_table]:text-xs sm:[&_table]:text-sm [&_td]:border [&_td]:border-slate-200 [&_td]:px-3 [&_td]:py-2 dark:[&_td]:border-white/15 [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-100 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-bold dark:[&_th]:border-white/15 dark:[&_th]:bg-white/10 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6"
               dangerouslySetInnerHTML={{
                 __html: sanitizeArticleHtml(article.content),
               }}

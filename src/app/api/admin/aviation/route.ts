@@ -58,7 +58,76 @@ function toSlug(raw: string): string {
 }
 
 function sanitizeArticleBody(raw: string): string {
-  return sanitizeHtml(raw, { allowedTags: [], allowedAttributes: {} }).trim();
+  return sanitizeHtml(raw, {
+    allowedTags: [
+      'h1',
+      'h2',
+      'h3',
+      'h4',
+      'p',
+      'div',
+      'br',
+      'hr',
+      'strong',
+      'b',
+      'em',
+      'i',
+      'u',
+      's',
+      'strike',
+      'sub',
+      'sup',
+      'span',
+      'ul',
+      'ol',
+      'li',
+      'blockquote',
+      'pre',
+      'code',
+      'table',
+      'thead',
+      'tbody',
+      'tr',
+      'th',
+      'td',
+      'a',
+      'img',
+    ],
+    allowedAttributes: {
+      a: ['href', 'name', 'target', 'rel'],
+      img: ['src', 'alt', 'width', 'height'],
+      th: ['colspan', 'rowspan', 'align', 'style'],
+      td: ['colspan', 'rowspan', 'align', 'style'],
+      p: ['style', 'align'],
+      div: ['style', 'align'],
+      h1: ['style', 'align'],
+      h2: ['style', 'align'],
+      h3: ['style', 'align'],
+      h4: ['style', 'align'],
+      span: ['style'],
+      blockquote: ['style'],
+    },
+    allowedSchemes: ['https', 'mailto'],
+    allowedSchemesByTag: {
+      img: ['https'],
+    },
+    allowedStyles: {
+      '*': {
+        color: [/^#[0-9a-fA-F]{3,6}$/, /^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/],
+        'background-color': [
+          /^#[0-9a-fA-F]{3,6}$/,
+          /^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/,
+        ],
+        'text-align': [/^(left|right|center|justify)$/],
+      },
+    },
+    transformTags: {
+      a: sanitizeHtml.simpleTransform('a', {
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      }),
+    },
+  }).trim();
 }
 
 function validateHttpsUrl(raw: unknown): string | null {
