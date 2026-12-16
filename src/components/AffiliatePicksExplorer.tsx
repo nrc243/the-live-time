@@ -324,41 +324,42 @@ export function AffiliatePicksExplorer({
             </div>
           )}
 
-          {/* Price + Discount Pill */}
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            {pick.priceLabel ? (
-              <span className="text-lg font-black tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-                {pick.priceLabel}
-              </span>
-            ) : pick.numericPrice !== null ? (
-              <span className="text-lg font-black tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-                {pick.currency === 'INR' ? '₹' : `${pick.currency} `}
-                {pick.numericPrice.toLocaleString('en-IN')}
-              </span>
-            ) : (
-              <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
-                Verified Partner Offer
-              </span>
-            )}
+          {/* Price + Buy Link on Same Line */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+              {pick.priceLabel ? (
+                <span className="truncate text-base font-black tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                  {pick.priceLabel}
+                </span>
+              ) : pick.numericPrice !== null ? (
+                <span className="truncate text-base font-black tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                  {pick.currency === 'INR' ? '₹' : `${pick.currency} `}
+                  {pick.numericPrice.toLocaleString('en-IN')}
+                </span>
+              ) : (
+                <span className="truncate text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+                  Partner Deal
+                </span>
+              )}
 
-            {discountBadge && (
-              <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:ring-emerald-500/30">
-                {discountBadge}
-              </span>
-            )}
+              {discountBadge && (
+                <span className="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:ring-emerald-500/30">
+                  {discountBadge}
+                </span>
+              )}
+            </div>
+
+            <a
+              href={`/go/pick/${pick.id}`}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              onClick={() => handleTrackClick(pick.id)}
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+            >
+              <span>Buy</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
-
-          {/* Full-width Primary CTA */}
-          <a
-            href={`/go/pick/${pick.id}`}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            onClick={() => handleTrackClick(pick.id)}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
-          >
-            <span>{getCtaLabel(pick)}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
         </div>
       </article>
     );
@@ -510,7 +511,7 @@ export function AffiliatePicksExplorer({
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                 {section.items.map(renderPickCard)}
               </div>
             </section>
