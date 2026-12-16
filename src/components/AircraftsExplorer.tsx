@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from 'react';
 import {
-  Factory,
+  Check,
   Gauge,
-  Globe,
+  LayoutGrid,
   Navigation,
   Plane,
   Search,
@@ -22,51 +22,6 @@ const BODY_TYPES = [
   'Regional Turboprop',
 ];
 
-function AircraftPhotoBanner({ aircraft }: { aircraft: AviationAircraftItem }) {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  if (!aircraft.imageUrl || imgFailed) {
-    return (
-      <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-br from-sky-50/80 via-white to-slate-50 dark:from-[#0d1528] dark:via-[#111c38] dark:to-[#0b1120] px-4 text-center">
-        <Plane className="h-9 w-9 text-indigo-400/80" />
-        <span className="mt-1.5 text-[11px] font-bold tracking-wide text-slate-500 dark:text-slate-300">
-          {aircraft.manufacturer} &bull; {aircraft.bodyType}
-        </span>
-      </div>
-    );
-  }
-
-  return (
-    <div className="group/photo relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100 dark:bg-[#1E293B]">
-      <img
-        src={aircraft.imageUrl}
-        alt={aircraft.modelName}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        onError={() => setImgFailed(true)}
-        className="h-full w-full object-cover transition duration-300 group-hover/photo:scale-[1.02]"
-      />
-      {aircraft.imageCredit && (
-        <div className="absolute right-1.5 bottom-1.5 max-w-[90%] truncate rounded bg-slate-950/70 px-2 py-0.5 text-[10px] font-medium text-white/90 backdrop-blur-2xs">
-          {aircraft.imageSourceUrl ? (
-            <a
-              href={aircraft.imageSourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline"
-              title={aircraft.imageCredit}
-            >
-              {aircraft.imageCredit}
-            </a>
-          ) : (
-            <span title={aircraft.imageCredit}>{aircraft.imageCredit}</span>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export function AircraftsExplorer({
   initialAircrafts,
   initialAirlines = [],
@@ -78,6 +33,7 @@ export function AircraftsExplorer({
   const [selectedManufacturer, setSelectedManufacturer] = useState('all');
   const [selectedCountry, setSelectedCountry] = useState('all');
   const [selectedBodyType, setSelectedBodyType] = useState('all');
+  const [sortBy, setSortBy] = useState<'popular' | 'range' | 'name'>('popular');
 
   const airlineLookup = useMemo(() => {
     const map = new Map<string, AviationAirlineItem>();
@@ -92,15 +48,11 @@ export function AircraftsExplorer({
       const countrySet = new Set<string>(ac.operatingCountries || []);
       for (const op of ac.notableOperators) {
         const matched = airlineLookup.get(op.trim().toLowerCase());
-        if (matched?.country) {
-          countrySet.add(matched.country);
-        }
+        if (matched?.country) countrySet.add(matched.country);
       }
       return {
         ...ac,
-        resolvedCountries: Array.from(countrySet).sort((a, b) =>
-          a.localeCompare(b)
-        ),
+        resolvedCountries: Array.from(countrySet).sort((a, b) => a.localeCompare(b)),
       };
     });
   }, [initialAircrafts, airlineLookup]);
@@ -120,36 +72,30 @@ export function AircraftsExplorer({
         counts.set(c, (counts.get(c) || 0) + 1);
       }
     }
-    return Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
   }, [enrichedAircrafts]);
 
   const filteredAircrafts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-
-    return enrichedAircrafts.filter((ac) => {
+    const list = enrichedAircrafts.filter((ac) => {
       if (
         selectedManufacturer !== 'all' &&
         ac.manufacturer.toLowerCase() !== selectedManufacturer.toLowerCase()
       ) {
         return false;
       }
-
       if (
         selectedCountry !== 'all' &&
-        !ac.resolvedCountries.some(
-          (c) => c.toLowerCase() === selectedCountry.toLowerCase()
-        )
+        !ac.resolvedCountries.some((c) => c.toLowerCase() === selectedCountry.toLowerCase())
       ) {
         return false;
       }
-
       if (
         selectedBodyType !== 'all' &&
         ac.bodyType.toLowerCase() !== selectedBodyType.toLowerCase()
       ) {
         return false;
       }
-
       if (q) {
         const haystack = [
           ac.modelName,
@@ -165,16 +111,15 @@ export function AircraftsExplorer({
           .toLowerCase();
         if (!haystack.includes(q)) return false;
       }
-
       return true;
     });
-  }, [
-    enrichedAircrafts,
-    searchQuery,
-    selectedManufacturer,
-    selectedCountry,
-    selectedBodyType,
-  ]);
+
+    return [...list].sort((a, b) => {
+      if (sortBy === 'range') return (b.rangeKm || 0) - (a.rangeKm || 0);
+      if (sortBy === 'name') return a.modelName.localeCompare(b.modelName);
+      return 0;
+    });
+  }, [enrichedAircrafts, searchQuery, selectedManufacturer, selectedCountry, selectedBodyType, sortBy]);
 
   const hasActiveFilters =
     searchQuery.trim() !== '' ||
@@ -190,269 +135,279 @@ export function AircraftsExplorer({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-xs sm:p-5">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <aside className="lg:col-span-3">
+        <div className="sticky top-20 space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-2xs dark:border-[#1E293B] dark:bg-[#111827]">
+          <div className="relative">
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search aircraft name (A350, 787, C919) or operating airline..."
-              className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2.5 pr-3.5 pl-9 text-sm text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+              placeholder="Search A350, 787, airline..."
+              className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-2.5 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8]"
             />
           </div>
 
-          <div className="md:col-span-3">
-            <label htmlFor="aircraft-manufacturer" className="sr-only">
-              Filter by Manufacturer
-            </label>
-            <div className="relative">
-              <Factory className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
-              <select
-                id="aircraft-manufacturer"
-                value={selectedManufacturer}
-                onChange={(e) => setSelectedManufacturer(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-indigo-500 focus:bg-white focus:outline-none sm:text-sm"
-              >
-                <option value="all">
-                  All Manufacturers ({manufacturers.length})
-                </option>
-                {manufacturers.map(([mfr, count]) => (
-                  <option key={mfr} value={mfr}>
-                    {mfr} ({count})
-                  </option>
-                ))}
-              </select>
+          <div>
+            <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+              MANUFACTURER
             </div>
-          </div>
-
-          <div className="md:col-span-4">
-            <label htmlFor="aircraft-country" className="sr-only">
-              Filter by Operating Country
-            </label>
-            <div className="relative">
-              <Globe className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-300" />
-              <select
-                id="aircraft-country"
-                value={selectedCountry}
-                onChange={(e) => setSelectedCountry(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] py-2.5 pr-3 pl-9 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] focus:border-indigo-500 focus:bg-white focus:outline-none sm:text-sm"
-              >
-                <option value="all">
-                  All Operating Countries ({countries.length})
-                </option>
-                {countries.map(([country, count]) => (
-                  <option key={country} value={country}>
-                    {country} ({count})
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3 text-xs">
-          <span className="mr-1 font-semibold text-slate-500 dark:text-slate-300">
-            Manufacturer:
-          </span>
-          <button
-            type="button"
-            onClick={() => setSelectedManufacturer('all')}
-            className={`rounded-full px-3 py-1 font-bold transition ${
-              selectedManufacturer === 'all'
-                ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-            }`}
-          >
-            All ({enrichedAircrafts.length})
-          </button>
-          {manufacturers.map(([mfr, count]) => (
-            <button
-              key={mfr}
-              type="button"
-              onClick={() => setSelectedManufacturer(mfr)}
-              className={`rounded-full px-3 py-1 font-semibold transition ${
-                selectedManufacturer === mfr
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-              }`}
-            >
-              {mfr} ({count})
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 font-semibold text-slate-500 dark:text-slate-300">Category:</span>
-            <button
-              type="button"
-              onClick={() => setSelectedBodyType('all')}
-              className={`rounded-lg px-2.5 py-1 font-semibold transition ${
-                selectedBodyType === 'all'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-              }`}
-            >
-              Any
-            </button>
-            {BODY_TYPES.map((bt) => (
+            <div className="space-y-1">
               <button
-                key={bt}
                 type="button"
-                onClick={() => setSelectedBodyType(bt)}
-                className={`rounded-lg px-2.5 py-1 font-semibold transition ${
-                  selectedBodyType === bt
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
-                }`}
+                onClick={() => setSelectedManufacturer('all')}
+                className={
+                  'flex w-full items-center justify-between rounded-lg px-2 py-1 text-left text-xs font-bold transition ' +
+                  (selectedManufacturer === 'all'
+                    ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                    : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]')
+                }
               >
-                {bt}
+                <span className="flex items-center gap-2">
+                  <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-current">
+                    {selectedManufacturer === 'all' && <Check className="h-2.5 w-2.5" />}
+                  </span>
+                  <span>All</span>
+                </span>
+                <span className="text-[10px]">({enrichedAircrafts.length})</span>
               </button>
-            ))}
+              {manufacturers.map(([mfr, count]) => {
+                const active = selectedManufacturer.toLowerCase() === mfr.toLowerCase();
+                return (
+                  <button
+                    key={mfr}
+                    type="button"
+                    onClick={() => setSelectedManufacturer(mfr)}
+                    className={
+                      'flex w-full items-center justify-between rounded-lg px-2 py-1 text-left text-xs font-semibold transition ' +
+                      (active
+                        ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                        : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]')
+                    }
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-current">
+                        {active && <Check className="h-2.5 w-2.5" />}
+                      </span>
+                      <span className="truncate">{mfr}</span>
+                    </span>
+                    <span className="text-[10px]">({count})</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="border-t border-[#E2E8F0] pt-3 dark:border-[#1E293B]">
+            <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+              BODY TYPE
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSelectedBodyType('all')}
+                className={
+                  'rounded-md px-2 py-1 text-[11px] font-bold transition ' +
+                  (selectedBodyType === 'all'
+                    ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                    : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8]')
+                }
+              >
+                Any
+              </button>
+              {BODY_TYPES.map((bt) => (
+                <button
+                  key={bt}
+                  type="button"
+                  onClick={() => setSelectedBodyType(bt)}
+                  className={
+                    'rounded-md px-2 py-1 text-[11px] font-semibold transition ' +
+                    (selectedBodyType === bt
+                      ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                      : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8]')
+                  }
+                >
+                  {bt}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-[#E2E8F0] pt-3 dark:border-[#1E293B]">
+            <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+              OPERATING COUNTRIES
+            </div>
+            <div className="max-h-52 space-y-0.5 overflow-y-auto pr-1">
+              <button
+                type="button"
+                onClick={() => setSelectedCountry('all')}
+                className={
+                  'flex w-full items-center justify-between rounded-md px-2 py-1 text-left text-[11px] ' +
+                  (selectedCountry === 'all'
+                    ? 'bg-blue-50 font-bold text-[#1D4ED8] dark:bg-sky-950/50 dark:text-[#60A5FA]'
+                    : 'text-[#475569] hover:bg-[#F8FAFC] dark:text-[#94A3B8] dark:hover:bg-[#090D16]')
+                }
+              >
+                <span>All Countries</span>
+                <span className="text-[10px]">({countries.length})</span>
+              </button>
+              {countries.slice(0, 12).map(([country, count]) => (
+                <button
+                  key={country}
+                  type="button"
+                  onClick={() => setSelectedCountry(country)}
+                  className={
+                    'flex w-full items-center justify-between rounded-md px-2 py-1 text-left text-[11px] ' +
+                    (selectedCountry === country
+                      ? 'bg-blue-50 font-bold text-[#1D4ED8] dark:bg-sky-950/50 dark:text-[#60A5FA]'
+                      : 'text-[#475569] hover:bg-[#F8FAFC] dark:text-[#94A3B8] dark:hover:bg-[#090D16]')
+                  }
+                >
+                  <span className="truncate">{country}</span>
+                  <span className="text-[10px]">({count})</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetFilters}
-              className="font-bold text-orange-600 hover:underline"
+              className="w-full rounded-lg border border-[#E2E8F0] py-1.5 text-[11px] font-bold text-[#1D4ED8] hover:bg-[#F8FAFC] dark:border-[#1E293B] dark:text-[#60A5FA]"
             >
               Reset Filters
             </button>
           )}
         </div>
-      </div>
+      </aside>
 
-      <div className="text-xs font-bold text-slate-800 dark:text-[#F8FAFC] sm:text-sm">
-        Showing {filteredAircrafts.length}{' '}
-        {filteredAircrafts.length === 1 ? 'aircraft type' : 'aircraft types'}
-      </div>
+      <div className="space-y-4 lg:col-span-9">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs dark:border-[#1E293B] dark:bg-[#111827]">
+          <span className="font-semibold text-[#475569] dark:text-[#94A3B8]">
+            Showing{' '}
+            <strong className="font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+              {filteredAircrafts.length}
+            </strong>{' '}
+            commercial aircraft types
+          </span>
 
-      {filteredAircrafts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] p-12 text-center">
-          <p className="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
-            No aircraft types match your filter criteria
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
-            Try clearing your search or switching back to All Manufacturers /
-            All Countries.
-          </p>
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
-          >
-            Reset All Filters
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredAircrafts.map((ac) => (
-            <article
-              key={ac.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-md"
+          <div className="flex items-center gap-2">
+            <select
+              aria-label="Sort aircraft"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as 'popular' | 'range' | 'name')}
+              className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC]"
             >
-              <div>
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="rounded-md bg-slate-900 px-2.5 py-0.5 font-extrabold text-white">
-                    {ac.manufacturer}
-                  </span>
-                  <span className="rounded-full bg-sky-50 px-2.5 py-0.5 font-bold text-sky-700 ring-1 ring-inset ring-sky-200/80">
-                    {ac.bodyType}
-                  </span>
-                </div>
+              <option value="popular">Sort: Popularity</option>
+              <option value="range">Sort: Longest Range</option>
+              <option value="name">Sort: A–Z</option>
+            </select>
+            <span className="inline-flex items-center gap-1 rounded-lg bg-[#1D4ED8] px-2.5 py-1 text-[11px] font-bold text-white dark:bg-[#2563EB]">
+              <LayoutGrid className="h-3 w-3" />
+              <span>Grid View</span>
+            </span>
+          </div>
+        </div>
 
-                <AircraftPhotoBanner aircraft={ac} />
-
-                <h2 className="mt-3.5 text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC]">
-                  {ac.modelName}
-                </h2>
-
-                <dl className="mt-3 grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 dark:bg-[#090D16] p-3 text-xs">
-                  <div>
-                    <dt className="flex items-center gap-1 text-slate-500 dark:text-slate-300">
-                      <Users className="h-3 w-3" />
-                      <span>Capacity</span>
-                    </dt>
-                    <dd className="mt-0.5 font-bold text-slate-800 dark:text-[#F8FAFC]">
-                      {ac.typicalSeats || 'Varies'}
-                    </dd>
+        {filteredAircrafts.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center dark:border-[#1E293B] dark:bg-[#111827]">
+            <p className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+              No aircraft types match your filter criteria
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-3 rounded-lg bg-[#1D4ED8] px-4 py-1.5 text-xs font-bold text-white dark:bg-[#2563EB]"
+            >
+              Reset All Filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {filteredAircrafts.map((ac) => (
+              <article
+                key={ac.id}
+                className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-2xs transition hover:border-[#1D4ED8]/50 dark:border-[#1E293B] dark:bg-[#111827] dark:hover:border-sky-400/50"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-[10px]">
+                    <span className="font-bold text-[#1D4ED8] dark:text-[#60A5FA]">
+                      {ac.manufacturer}
+                    </span>
+                    <span className="rounded bg-[#F8FAFC] px-1.5 py-0.5 font-bold text-[#475569] dark:bg-[#090D16] dark:text-[#94A3B8]">
+                      {ac.bodyType}
+                    </span>
                   </div>
-                  <div>
-                    <dt className="flex items-center gap-1 text-slate-500 dark:text-slate-300">
-                      <Navigation className="h-3 w-3" />
-                      <span>Max Range</span>
-                    </dt>
-                    <dd className="mt-0.5 font-bold text-slate-800 dark:text-[#F8FAFC]">
-                      {ac.rangeKm ? `${ac.rangeKm.toLocaleString()} km` : '—'}
-                    </dd>
-                  </div>
-                  <div className="col-span-2">
-                    <dt className="flex items-center gap-1 text-slate-500 dark:text-slate-300">
-                      <Gauge className="h-3 w-3" />
-                      <span>Cruise Speed</span>
-                    </dt>
-                    <dd className="mt-0.5 font-bold text-slate-800 dark:text-[#F8FAFC]">
-                      {ac.cruiseSpeed || '—'}
-                    </dd>
-                  </div>
-                </dl>
 
-                {ac.cabinHighlights && (
-                  <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    {ac.cabinHighlights}
-                  </p>
-                )}
-              </div>
+                  {ac.imageUrl && (
+                    <div className="mt-2 aspect-[16/9] w-full overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] dark:border-[#1E293B] dark:bg-[#090D16]">
+                      <img
+                        src={ac.imageUrl}
+                        alt={ac.modelName}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
 
-              <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-3">
-                {ac.notableOperators.length > 0 && (
-                  <div>
-                    <div className="flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-slate-200">
-                      <Plane className="h-3 w-3 text-orange-500" />
-                      <span>
-                        Operating Airlines ({ac.notableOperators.length})
+                  <h3 className="mt-2 text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                    {ac.modelName}
+                  </h3>
+
+                  <div className="mt-2 grid grid-cols-2 gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[10.5px] dark:border-[#1E293B] dark:bg-[#090D16]">
+                    <div className="flex items-center gap-1 text-[#475569] dark:text-[#94A3B8]">
+                      <Users className="h-3 w-3 shrink-0" />
+                      <span className="truncate font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                        {ac.typicalSeats || 'Varies'}
                       </span>
                     </div>
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {ac.notableOperators.map((op) => {
-                        const matched = airlineLookup.get(
-                          op.trim().toLowerCase()
-                        );
-                        return (
-                          <span
-                            key={op}
-                            className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-800"
-                          >
-                            {matched?.iataCode && (
-                              <span className="font-mono text-[10px] font-black text-indigo-950">
-                                {matched.iataCode}
-                              </span>
-                            )}
-                            <span>{op}</span>
-                          </span>
-                        );
-                      })}
+                    <div className="flex items-center gap-1 text-[#475569] dark:text-[#94A3B8]">
+                      <Navigation className="h-3 w-3 shrink-0" />
+                      <span className="truncate font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                        {ac.rangeKm ? ac.rangeKm.toLocaleString() + ' km' : '—'}
+                      </span>
                     </div>
+                    {ac.cruiseSpeed && (
+                      <div className="col-span-2 flex items-center gap-1 text-[#475569] dark:text-[#94A3B8]">
+                        <Gauge className="h-3 w-3 shrink-0" />
+                        <span className="truncate font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                          Cruise: {ac.cruiseSpeed}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                )}
 
-                {ac.resolvedCountries.length > 0 && (
-                  <div className="text-[11px] text-slate-500 dark:text-slate-300">
-                    <strong className="font-semibold text-slate-700 dark:text-slate-200">
-                      Key Countries:
-                    </strong>{' '}
-                    {ac.resolvedCountries.join(', ')}
+                  {ac.cabinHighlights && (
+                    <p className="mt-2 line-clamp-2 text-[11px] leading-snug text-[#475569] dark:text-[#94A3B8]">
+                      {ac.cabinHighlights}
+                    </p>
+                  )}
+                </div>
+
+                {ac.notableOperators.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-1 border-t border-[#E2E8F0] pt-2 dark:border-[#1E293B]">
+                    {ac.notableOperators.slice(0, 4).map((op) => {
+                      const matched = airlineLookup.get(op.trim().toLowerCase());
+                      return (
+                        <span
+                          key={op}
+                          className="inline-flex items-center gap-1 rounded bg-[#F8FAFC] px-1.5 py-0.5 text-[10px] font-semibold text-[#475569] dark:bg-[#090D16] dark:text-[#94A3B8]"
+                        >
+                          <Plane className="h-2.5 w-2.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                          <span>{matched?.iataCode ? matched.iataCode + ' ' + op : op}</span>
+                        </span>
+                      );
+                    })}
                   </div>
                 )}
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
