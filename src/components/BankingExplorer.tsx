@@ -510,30 +510,30 @@ export function BankingExplorer({
             )}
             {partnerSavingsBanks.length > 0 && (
               <div className="border-t border-[#E2E8F0] pt-3 dark:border-[#1E293B]">
-                <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
-                  PARTNER ACCOUNTS
+                <div className="mb-1.5 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+                  TOP PARTNER SAVINGS
                 </div>
-                <div className="space-y-1.5">
-                  {partnerSavingsBanks.map((pb) => (
+                <div className="divide-y divide-[#E2E8F0]/70 dark:divide-[#1E293B]">
+                  {partnerSavingsBanks.slice(0, 4).map((pb) => (
                     <Link
                       key={pb.id}
                       href={`/${locale}/banking/${pb.slug}`}
                       onClick={() => recordDetailClick(`bank:${pb.id}`)}
-                      className="group flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left transition hover:bg-[#F8FAFC] dark:hover:bg-[#090D16]"
+                      className="group flex items-center justify-between gap-2 py-1.5 text-left transition hover:text-emerald-600"
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-xs font-bold text-[#0F172A] group-hover:text-emerald-600 dark:text-[#F8FAFC] dark:group-hover:text-emerald-400">
+                        <div className="truncate text-[11px] font-bold text-[#0F172A] group-hover:text-emerald-600 dark:text-[#F8FAFC] dark:group-hover:text-emerald-400">
                           {pb.name}
                         </div>
-                        <div className="truncate text-[10px] font-medium text-[#475569] dark:text-[#94A3B8]">
+                        <div className="truncate text-[10px] text-[#475569] dark:text-[#94A3B8]">
                           {pb.heroProductName}
                         </div>
                       </div>
-                      <div className="flex shrink-0 items-center gap-1.5">
+                      <div className="flex shrink-0 items-center gap-1">
                         <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
-                          {pb.minBalanceAmount === 0 ? '₹0 Min' : `₹${pb.minBalanceAmount.toLocaleString('en-IN')} Min`}
+                          {pb.minBalanceAmount === 0 ? '₹0 Min' : `₹${pb.minBalanceAmount.toLocaleString('en-IN')}`}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#475569] transition group-hover:text-emerald-500 dark:text-[#94A3B8]" />
+                        <ArrowUpRight className="h-3 w-3 text-[#475569] transition group-hover:text-emerald-500 dark:text-[#94A3B8]" />
                       </div>
                     </Link>
                   ))}
