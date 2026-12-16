@@ -631,20 +631,20 @@ export function BankingExplorer({
                     <BankBrandBanner bank={bank} />
 
                     <div className="mt-3.5 flex items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] group-hover:text-emerald-700">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="truncate text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] group-hover:text-emerald-700" title={bank.name}>
                           {bank.name}
                         </h3>
-                        <p className="mt-0.5 flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-300">
+                        <p className="mt-0.5 flex min-w-0 items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-300">
                           <MapPin className="h-3 w-3 shrink-0 text-orange-500" />
-                          <span>
-                            HQ: {bank.headOffice}
+                          <span className="truncate whitespace-nowrap">
+                            HQ: {String(bank.headOffice || '').split(',')[0].trim()}
                             {bank.foundedYear ? ` • Est. ${bank.foundedYear}` : ''}
                           </span>
                         </p>
                       </div>
                       {bank.badgeText && (
-                        <span className="shrink-0 rounded-full bg-orange-50 px-2.5 py-0.5 text-[10px] font-extrabold text-orange-700 ring-1 ring-inset ring-orange-200">
+                        <span className="shrink-0 whitespace-nowrap rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-extrabold text-orange-700 ring-1 ring-inset ring-orange-200">
                           {bank.badgeText}
                         </span>
                       )}
@@ -740,10 +740,10 @@ export function BankingExplorer({
                     href={`/go/bank/${bank.id}`}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white shadow-2xs transition hover:bg-emerald-700"
+                    className="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-emerald-600 px-2.5 py-2.5 text-xs font-bold text-white shadow-2xs transition hover:bg-emerald-700"
                   >
                     <span>Open Account</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                   </a>
                 </div>
               </article>
