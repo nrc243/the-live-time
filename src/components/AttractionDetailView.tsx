@@ -508,137 +508,6 @@ export function AttractionDetailView({
         </div>
       </section>
 
-      {/* Active Promo Codes (When Available) */}
-      {promoCodes.length > 0 && (
-        <section className="mt-4 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs dark:border-[#1E293B] dark:bg-[#111827] sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
-              <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                Available Promo &amp; Offer Codes
-              </h2>
-            </div>
-            <span className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
-              Click any code to copy
-            </span>
-          </div>
-
-          <div className="mt-3 flex flex-wrap gap-2">
-            {promoCodes.map((item) => {
-              const isCopied = copiedCode === item.code;
-              return (
-                <button
-                  key={`${item.label}-${item.code}`}
-                  type="button"
-                  onClick={() => handleCopyCode(item.code)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/80 px-3 py-1.5 text-xs font-bold text-[#1D4ED8] transition hover:bg-blue-100 dark:border-sky-400/30 dark:bg-sky-950/60 dark:text-[#60A5FA]"
-                >
-                  <span className="text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8]">
-                    {item.label}:
-                  </span>
-                  <span className="font-mono font-extrabold">{item.code}</span>
-                  {isCopied ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-500" />
-                  ) : (
-                    <Copy className="h-3.5 w-3.5" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* Compare & Book Across OTAs */}
-      <section
-        id="ota-comparison"
-        className="mt-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs dark:border-[#1E293B] dark:bg-[#111827] sm:p-6"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-              Compare &amp; Book Across OTAs
-            </h2>
-            <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
-              Live partner rates and direct booking links
-            </p>
-          </div>
-          {validDeals.length > 0 && (
-            <span className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-extrabold text-[#1D4ED8] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#60A5FA]">
-              {validDeals.length} {validDeals.length === 1 ? 'Partner' : 'Partners'}
-            </span>
-          )}
-        </div>
-
-        {validDeals.length > 0 ? (
-          <div className="mt-4 divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] dark:divide-[#1E293B] dark:border-[#1E293B]">
-            {validDeals.map((deal) => {
-              const priceText = formatDealAmount(deal);
-              const href = getBookingHref(deal, attraction.slug);
-              return (
-                <div
-                  key={deal.id}
-                  className="flex flex-col justify-between gap-3 bg-white p-4 dark:bg-[#111827] sm:flex-row sm:items-center"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                        {deal.partnerName}
-                      </span>
-                      {deal.isViatorBenchmark && (
-                        <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-[#475569] dark:bg-[#090D16] dark:text-[#94A3B8]">
-                          Benchmark
-                        </span>
-                      )}
-                      {deal.couponCode && (
-                        <button
-                          type="button"
-                          onClick={() => handleCopyCode(deal.couponCode!)}
-                          className="inline-flex items-center gap-1 rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[11px] font-extrabold text-[#1D4ED8] dark:border-sky-400/30 dark:bg-sky-950/70 dark:text-[#60A5FA]"
-                        >
-                          <span>{deal.couponCode}</span>
-                          {copiedCode === deal.couponCode ? (
-                            <Check className="h-3 w-3 text-emerald-500" />
-                          ) : (
-                            <Copy className="h-3 w-3" />
-                          )}
-                        </button>
-                      )}
-                    </div>
-                    <p className="mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
-                      {deal.ticketTierName || deal.dealSummary || 'Standard Admission'}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4 sm:justify-end">
-                    {priceText && (
-                      <div className="text-right">
-                        <div className="text-base font-black text-[#1D4ED8] dark:text-[#60A5FA]">
-                          {priceText}
-                        </div>
-                      </div>
-                    )}
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
-                     onClick={() => setDisplayCount((prev) => prev + 1)}>
-                      <span>Book</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs text-[#475569] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8]">
-            No active partner ticket deals are currently listed for {attraction.name}.
-          </p>
-        )}
-      </section>
-
       {/* Experience Overview, What to Expect & Tips */}
       {(attraction.description ||
         aboutDetails.whatToExpect ||
@@ -762,6 +631,139 @@ export function AttractionDetailView({
           </ul>
         </section>
       )}
+
+      {/* Compact Promo Codes & OTA Booking Sections at Bottom */}
+      <div className="mt-4 flex flex-col items-start gap-3">
+        {/* Active Promo Codes (When Available) */}
+        {promoCodes.length > 0 && (
+          <section className="w-fit max-w-full rounded-xl border border-[#E2E8F0] bg-white p-3 shadow-xs dark:border-[#1E293B] dark:bg-[#111827]">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                <h2 className="text-xs font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                  Available Promo &amp; Offer Codes
+                </h2>
+              </div>
+              <span className="text-[10px] text-[#475569] dark:text-[#94A3B8]">
+                (Click to copy)
+              </span>
+            </div>
+
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {promoCodes.map((item) => {
+                const isCopied = copiedCode === item.code;
+                return (
+                  <button
+                    key={`${item.label}-${item.code}`}
+                    type="button"
+                    onClick={() => handleCopyCode(item.code)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/80 px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8] transition hover:bg-blue-100 dark:border-sky-400/30 dark:bg-sky-950/60 dark:text-[#60A5FA]"
+                  >
+                    <span className="text-[10px] font-semibold text-[#475569] dark:text-[#94A3B8]">
+                      {item.label}:
+                    </span>
+                    <span className="font-mono font-extrabold">{item.code}</span>
+                    {isCopied ? (
+                      <Check className="h-3 w-3 text-emerald-500" />
+                    ) : (
+                      <Copy className="h-3 w-3" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Compare & Book Across OTAs */}
+        <section
+          id="ota-comparison"
+          className="w-full max-w-xl rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-xs dark:border-[#1E293B] dark:bg-[#111827]"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                Compare &amp; Book Across OTAs
+              </h2>
+              <p className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
+                Live partner rates and direct booking links
+              </p>
+            </div>
+            {validDeals.length > 0 && (
+              <span className="shrink-0 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-extrabold text-[#1D4ED8] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#60A5FA]">
+                {validDeals.length} {validDeals.length === 1 ? 'Partner' : 'Partners'}
+              </span>
+            )}
+          </div>
+
+          {validDeals.length > 0 ? (
+            <div className="mt-2.5 divide-y divide-[#E2E8F0] rounded-lg border border-[#E2E8F0] dark:divide-[#1E293B] dark:border-[#1E293B]">
+              {validDeals.map((deal) => {
+                const priceText = formatDealAmount(deal);
+                const href = getBookingHref(deal, attraction.slug);
+                return (
+                  <div
+                    key={deal.id}
+                    className="flex items-center justify-between gap-3 bg-white px-3 py-2 dark:bg-[#111827]"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                          {deal.partnerName}
+                        </span>
+                        {deal.isViatorBenchmark && (
+                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-[#475569] dark:bg-[#090D16] dark:text-[#94A3B8]">
+                            Benchmark
+                          </span>
+                        )}
+                        {deal.couponCode && (
+                          <button
+                            type="button"
+                            onClick={() => handleCopyCode(deal.couponCode!)}
+                            className="inline-flex items-center gap-1 rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-[#1D4ED8] dark:border-sky-400/30 dark:bg-sky-950/70 dark:text-[#60A5FA]"
+                          >
+                            <span>{deal.couponCode}</span>
+                            {copiedCode === deal.couponCode ? (
+                              <Check className="h-2.5 w-2.5 text-emerald-500" />
+                            ) : (
+                              <Copy className="h-2.5 w-2.5" />
+                            )}
+                          </button>
+                        )}
+                      </div>
+                      <p className="truncate text-[11px] text-[#475569] dark:text-[#94A3B8]">
+                        {deal.ticketTierName || deal.dealSummary || 'Standard Admission'}
+                      </p>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-2.5">
+                      {priceText && (
+                        <div className="text-sm font-black text-[#1D4ED8] dark:text-[#60A5FA]">
+                          {priceText}
+                        </div>
+                      )}
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        onClick={() => setDisplayCount((prev) => prev + 1)}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-[11px] font-extrabold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+                      >
+                        <span>Book</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="mt-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-[11px] text-[#475569] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8]">
+              No active partner ticket deals are currently listed for {attraction.name}.
+            </p>
+          )}
+        </section>
+      </div>
     </main>
   );
 }
