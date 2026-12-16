@@ -29,45 +29,48 @@ function formatAttractionType(rawType: string): string {
     .join(' ');
 }
 
-async function fetchStateAttractionImageUrl(slug: string): Promise<string | null> {
-  const supabaseUrl =
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    process.env.SUPABASE_URL ||
-    '';
-  const supabaseKey =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    process.env.SUPABASE_ANON_KEY ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    '';
-
-  if (!supabaseUrl || !supabaseKey || !slug) {
-    return null;
-  }
-
-  try {
-    const endpoint =
-      `${supabaseUrl.replace(/\/+$/, '')}/rest/v1/state_attractions` +
-      `?slug=eq.${encodeURIComponent(slug)}&is_active=eq.true&select=image_url&limit=1`;
-    const res = await fetch(endpoint, {
-      headers: {
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-      },
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) return null;
-    const rows = (await res.json()) as Array<{ image_url?: string | null }>;
-    const raw = rows[0]?.image_url?.trim() || '';
-    if (!raw) return null;
-    if (raw.startsWith('https://') || raw.startsWith('http://') || raw.startsWith('/')) {
-      return raw;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
+async function fetchStateAttractionImageUrl(slug: string): Promise<string | null> {
+  const rawUrl =
+    process.env.SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    '';
+  const baseUrl = rawUrl.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+  const supabaseKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    '';
+
+  if (!baseUrl || !supabaseKey || !slug) {
+    return null;
+  }
+
+  const headers = {
+    apikey: supabaseKey,
+    Authorization: `Bearer ${supabaseKey}`,
+  };
+
+  for (const table of ['state_attractions', 'attractions']) {
+    try {
+      const endpoint =
+        `${baseUrl}/rest/v1/${table}` +
+        `?slug=eq.${encodeURIComponent(slug)}&is_active=eq.true&select=image_url&limit=1`;
+      const res = await fetch(endpoint, { headers, cache: 'no-store' });
+      if (!res.ok) continue;
+      const rows = (await res.json()) as Array<{ image_url?: string | null }>;
+      const raw = rows[0]?.image_url?.trim() || '';
+      if (raw && (raw.startsWith('https://') || raw.startsWith('http://') || raw.startsWith('/'))) {
+        return raw;
+      }
+    } catch {
+      // try next table
+    }
+  }
+
+  return null;
+}
+
 export async function generateMetadata({
   params,
 }: {
