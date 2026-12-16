@@ -23,16 +23,16 @@ export async function generateMetadata({
 function EditorialHomeSkeleton() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="h-80 animate-pulse rounded-3xl bg-slate-200/70" />
+      <div className="h-80 animate-pulse rounded-3xl bg-slate-200/70 dark:bg-[#1E293B]/70" />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-24 animate-pulse rounded-2xl bg-slate-200/70"
+            className="h-24 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-[#1E293B]/70"
           />
         ))}
       </div>
-      <div className="h-72 animate-pulse rounded-2xl bg-slate-200/70" />
+      <div className="h-72 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-[#1E293B]/70" />
     </div>
   );
 }

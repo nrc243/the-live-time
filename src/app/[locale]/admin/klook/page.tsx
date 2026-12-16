@@ -191,7 +191,7 @@ const [secret, setSecret] = useState('');
                 <button
                   type="button"
                   onClick={() => void loadCampaigns('')}
-                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                 >
                   Retry Session Check
                 </button>

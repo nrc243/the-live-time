@@ -20,7 +20,7 @@ export default async function AirlineCreditCardsPage({
   const { creditCards } = await getPublicAviationBundle();
 
   return (
-    <main className="min-h-screen bg-[#f8fafc] text-slate-900 dark:text-[#F8FAFC] dark:bg-[#0b1120] dark:text-slate-100">
+    <main className="min-h-screen bg-[#f8fafc] text-slate-900 dark:text-[#F8FAFC]">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-3xl">
           Airline &amp; Frequent Flyer Credit Cards
@@ -46,7 +46,7 @@ export default async function AirlineCreditCardsPage({
             </Link>
             <Link
               href="/en/airlines-loyalty"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-[#F8FAFC] transition hover:bg-slate-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-[#111827] px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-[#F8FAFC] transition hover:bg-slate-100 dark:hover:bg-[#1E293B]"
             >
               <span>Airline Miles &amp; Programs ?</span>
             </Link>

@@ -205,7 +205,7 @@ export default async function CreditCardDetailPage({
 
                   <Link
                     href={`/${locale}/credit-cards/compare?cards=${encodeURIComponent(card.slug)}`}
-                    className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-extrabold text-[#0F172A] transition hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700"
+                    className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-extrabold text-[#0F172A] transition hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Compare Card</span>

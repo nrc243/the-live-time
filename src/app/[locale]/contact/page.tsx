@@ -16,8 +16,8 @@ export default async function ContactPage({
   setRequestLocale(locale);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 dark:bg-[#0b1120] dark:text-slate-100">
-      <div className="rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-6 shadow-xs sm:p-10">
+    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-xs sm:p-10">
         <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 ring-1 ring-inset ring-indigo-200">
           Contact &amp; Support
         </span>
@@ -31,7 +31,7 @@ export default async function ContactPage({
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120]/70 p-5">
+          <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] p-5">
             <h2 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">Email Support</h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
               General inquiries, deal corrections &amp; partnerships
@@ -44,7 +44,7 @@ export default async function ContactPage({
             </a>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120]/70 p-5">
+          <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] p-5">
             <h2 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
               Official Social Channels
             </h2>
@@ -56,7 +56,7 @@ export default async function ContactPage({
                 href="https://x.com/the_live_time"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-white dark:bg-[#111827] dark:bg-[#0d1528] px-2.5 py-1.5 text-slate-800 dark:text-[#F8FAFC] ring-1 ring-slate-200 hover:bg-slate-100"
+                className="rounded-lg bg-white dark:bg-[#111827] px-2.5 py-1.5 text-slate-800 dark:text-[#F8FAFC] ring-1 ring-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E293B]"
               >
                 X (@the_live_time)
               </a>
@@ -64,7 +64,7 @@ export default async function ContactPage({
                 href="https://instagram.com/the_live_time"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-white dark:bg-[#111827] dark:bg-[#0d1528] px-2.5 py-1.5 text-slate-800 dark:text-[#F8FAFC] ring-1 ring-slate-200 hover:bg-slate-100"
+                className="rounded-lg bg-white dark:bg-[#111827] px-2.5 py-1.5 text-slate-800 dark:text-[#F8FAFC] ring-1 ring-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E293B]"
               >
                 Instagram
               </a>
@@ -72,7 +72,7 @@ export default async function ContactPage({
                 href="https://www.facebook.com/thelivetimenews/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-white dark:bg-[#111827] dark:bg-[#0d1528] px-2.5 py-1.5 text-slate-800 dark:text-[#F8FAFC] ring-1 ring-slate-200 hover:bg-slate-100"
+                className="rounded-lg bg-white dark:bg-[#111827] px-2.5 py-1.5 text-slate-800 dark:text-[#F8FAFC] ring-1 ring-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E293B]"
               >
                 Facebook
               </a>
@@ -80,7 +80,7 @@ export default async function ContactPage({
                 href="https://www.youtube.com/@the_live_time1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-white dark:bg-[#111827] dark:bg-[#0d1528] px-2.5 py-1.5 text-slate-800 dark:text-[#F8FAFC] ring-1 ring-slate-200 hover:bg-slate-100"
+                className="rounded-lg bg-white dark:bg-[#111827] px-2.5 py-1.5 text-slate-800 dark:text-[#F8FAFC] ring-1 ring-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E293B]"
               >
                 YouTube
               </a>

@@ -52,11 +52,6 @@ export function TheLiveTimeLogo({
         <span className="text-[22px] font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white">
           The<span className="text-[#1D4ED8] dark:text-blue-400">Live</span>Time
         </span>
-        {showTagline && (
-          <span className="mt-1 text-[9.5px] font-bold tracking-[0.14em] text-slate-500 dark:text-slate-300 uppercase dark:text-slate-500 dark:text-slate-300">
-            CARDS - POINTS - TRAVEL
-          </span>
-        )}
       </div>
     </Link>
   );
@@ -179,7 +174,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] dark:border-slate-800 dark:bg-[#0d1528]">
+    <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <TheLiveTimeLogo href={`/${currentLocale}`} />
 
@@ -332,7 +327,7 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-3 shadow-lg md:hidden dark:border-slate-800 dark:bg-[#0d1528]"
+          className="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-3 shadow-lg md:hidden"
         >
           <div className="flex flex-col space-y-1">
             {NAV_ITEMS.filter((item) => item.enabled).map((item) => {

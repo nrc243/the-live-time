@@ -16,8 +16,8 @@ export default async function AffiliateDisclosurePage({
   setRequestLocale(locale);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 dark:bg-[#0b1120] dark:text-slate-100">
-      <article className="space-y-6 rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300 shadow-xs sm:p-10">
+    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <article className="space-y-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300 shadow-xs sm:p-10">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
             Transparency Statement

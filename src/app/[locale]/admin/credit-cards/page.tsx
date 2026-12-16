@@ -206,7 +206,7 @@ export default function CreditCardsAdminPage() {
           <Link
             href={`/${locale}/credit-cards`}
             target="_blank"
-            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]"
+            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]"
           >
             View Live Credit Cards Page &rarr;
           </Link>
@@ -228,7 +228,7 @@ export default function CreditCardsAdminPage() {
                 <button
                   type="button"
                   onClick={() => void loadCards('')}
-                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                 >
                   Retry Session Check
                 </button>
@@ -746,8 +746,8 @@ export default function CreditCardsAdminPage() {
         )}
       </div>
     <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
-          <div className="text-xs font-semibold text-slate-700">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] dark:bg-[#090D16] px-4 py-2.5">
+          <div className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             Transfer Partners: explore loyalty programs, milestones &amp; transfer ratios
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -759,7 +759,7 @@ export default function CreditCardsAdminPage() {
             </Link>
             <Link
               href="/en/airlines-loyalty"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 transition hover:bg-slate-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white dark:bg-[#111827] px-3 py-1.5 text-xs font-bold text-slate-900 transition hover:bg-slate-100 dark:hover:bg-[#1E293B]"
             >
               <span>Airline Miles &amp; Programs ?</span>
             </Link>

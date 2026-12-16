@@ -328,14 +328,14 @@ export default function AdminXPostsPage() {
                 <button
                   type="button"
                   onClick={() => handleEdit(item)}
-                  className="rounded-lg border border-[#E2E8F0] px-3 py-1.5 text-xs font-bold hover:bg-slate-100 dark:border-white/15 dark:hover:bg-slate-800"
+                  className="rounded-lg border border-[#E2E8F0] px-3 py-1.5 text-xs font-bold hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:hover:bg-slate-800"
                 >
                   Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleToggleActive(item)}
-                  className="rounded-lg border border-[#E2E8F0] px-3 py-1.5 text-xs font-bold hover:bg-slate-100 dark:border-white/15 dark:hover:bg-slate-800"
+                  className="rounded-lg border border-[#E2E8F0] px-3 py-1.5 text-xs font-bold hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:hover:bg-slate-800"
                 >
                   {item.is_active ? 'Hide' : 'Show'}
                 </button>

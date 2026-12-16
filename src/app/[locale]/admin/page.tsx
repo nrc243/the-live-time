@@ -385,7 +385,7 @@ export default function AdminDashboardHubPage() {
                   type='button'
                   onClick={() => fetchSummary()}
                   disabled={loading}
-                  className='inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 disabled:opacity-60 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700'
+                  className='inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:hover:bg-[#1E293B] disabled:opacity-60 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700'
                 >
                   <RefreshCw className={loading ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />
                   <span>Refresh</span>
@@ -393,7 +393,7 @@ export default function AdminDashboardHubPage() {
                 <button
                   type='button'
                   onClick={() => setShowAccountSettings((v) => !v)}
-                  className='inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700'
+                  className='inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700'
                 >
                   <span>{showAccountSettings ? 'Close Account' : 'Username & Password'}</span>
                 </button>
@@ -589,7 +589,7 @@ export default function AdminDashboardHubPage() {
                       href='/sitemap.xml'
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]'
+                      className='inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]'
                     >
                       <span>Sitemap.xml</span>
                       <ExternalLink className='h-3 w-3' />

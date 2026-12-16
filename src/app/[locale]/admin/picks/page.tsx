@@ -285,7 +285,7 @@ export default function AffiliatePicksAdminPage() {
             <Link
               href={`/${locale}/picks`}
               target="_blank"
-              className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]"
+              className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:hover:bg-[#1E293B]"
             >
               View Live Page &rarr;
             </Link>
@@ -319,7 +319,7 @@ export default function AffiliatePicksAdminPage() {
                 <button
                   type="button"
                   onClick={() => void fetchPicks('')}
-                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                 >
                   Retry Session Check
                 </button>
@@ -613,12 +613,12 @@ export default function AffiliatePicksAdminPage() {
                     placeholder="Filter list..."
                     value={adminSearch}
                     onChange={(e) => { setAdminSearch(e.target.value); setPicksPage(1); }}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-slate-800"
+                    className="rounded-lg border border-slate-200 bg-[#F8FAFC] dark:bg-[#090D16] px-2.5 py-1.5 text-slate-800"
                   />
                   <select
                     value={filterCategory}
                     onChange={(e) => { setFilterCategory(e.target.value); setPicksPage(1); }}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-800"
+                    className="rounded-lg border border-slate-200 bg-[#F8FAFC] dark:bg-[#090D16] px-2.5 py-1.5 font-semibold text-slate-800"
                   >
                     <option value="all">All Categories</option>
                     {AFFILIATE_CATEGORIES.map((c) => (
@@ -699,14 +699,14 @@ export default function AffiliatePicksAdminPage() {
                               <button
                                 type="button"
                                 onClick={() => handleQuickPatch(item.id, { isActive: !item.isActive })}
-                                className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                                className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                               >
                                 {item.isActive ? 'Hide' : 'Activate'}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleQuickPatch(item.id, { isFeatured: !item.isFeatured })}
-                                className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                                className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                               >
                                 {item.isFeatured ? 'Unpin' : 'Feature'}
                               </button>

@@ -17,8 +17,8 @@ export default async function AboutPage({
   setRequestLocale(locale);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 dark:bg-[#0b1120] dark:text-slate-100">
-      <div className="rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-6 shadow-xs sm:p-10">
+    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-xs sm:p-10">
         <span className="inline-flex rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700 ring-1 ring-inset ring-orange-200">
           About The Live Time
         </span>
@@ -34,7 +34,7 @@ export default async function AboutPage({
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120]/70 p-4">
+          <div className="rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#090D16] p-4">
             <h2 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
               1. Side-by-Side Rates
             </h2>
@@ -44,7 +44,7 @@ export default async function AboutPage({
               in one clean view.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120]/70 p-4">
+          <div className="rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#090D16] p-4">
             <h2 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
               2. Bank &amp; Card Savings
             </h2>
@@ -54,7 +54,7 @@ export default async function AboutPage({
               discounts.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120]/70 p-4">
+          <div className="rounded-xl border border-slate-100 bg-slate-50 dark:bg-[#090D16] p-4">
             <h2 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
               3. Direct Redirection
             </h2>
@@ -84,7 +84,7 @@ export default async function AboutPage({
           </Link>
           <Link
             href={`/${locale}/contact`}
-            className="rounded-xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-slate-50 dark:bg-[#0b1120]"
+            className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 transition hover:bg-[#F8FAFC] dark:bg-[#090D16]"
           >
             Get in Touch
           </Link>

@@ -71,9 +71,9 @@ export default async function AviationHubPage({
   ];
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
+    <main className="min-h-screen bg-slate-50 dark:bg-[#090D16]">
 
-      <section className="border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] dark:border-slate-800 dark:bg-[#0d1528]">
+      <section className="border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827]">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
           <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-2xl">
             Aviation Guides, Fleet Specs, Lounges &amp; Airline Cards
@@ -91,7 +91,7 @@ export default async function AviationHubPage({
             <Link
               key={sec.href}
               href={sec.href}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-md"
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-5 shadow-xs transition hover:border-indigo-300 hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -135,7 +135,7 @@ export default async function AviationHubPage({
                 <Link
                   key={art.id}
                   href={`/${locale}/aviation/articles/${art.slug}`}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-5 shadow-xs transition hover:border-indigo-300"
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-5 shadow-xs transition hover:border-indigo-300"
                 >
                   <div>
                     <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700">

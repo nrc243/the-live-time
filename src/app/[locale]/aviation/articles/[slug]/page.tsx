@@ -65,7 +65,7 @@ export default async function AviationArticleDetailPage({
   const blocks = article.content.split(/\n{2,}/).filter(Boolean);
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
+    <main className="min-h-screen bg-slate-50 dark:bg-[#090D16]">
       <AviationSubNav locale={locale} />
       <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -85,12 +85,12 @@ export default async function AviationArticleDetailPage({
           />
         </div>
 
-        <div className="mt-4 rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-6 shadow-xs sm:p-10">
+        <div className="mt-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-xs sm:p-10">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded-full bg-indigo-50 px-3 py-1 font-bold text-indigo-700">
               {article.category}
             </span>
-            <span className="text-slate-500">
+            <span className="text-[#475569] dark:text-[#94A3B8]">
               By {article.authorName} &bull; {article.readTimeMinutes} min read
             </span>
           </div>

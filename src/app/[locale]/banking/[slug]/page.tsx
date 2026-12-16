@@ -60,7 +60,7 @@ export default async function BankDetailPage({
   const sampleInterestOn1L = Math.round((100000 * bank.interestRateMax) / 100);
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] dark:bg-[#0b1120] dark:text-slate-100">
+    <main className="min-h-screen bg-slate-50 dark:bg-[#090D16]">
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
         {/* Breadcrumb & Share Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -82,7 +82,7 @@ export default async function BankDetailPage({
         </div>
 
 {/* Institutional Header Card */}
-        <section className="rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-6 shadow-xs sm:p-8">
+        <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-xs sm:p-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <BankBrandBanner bank={bank} compact />
@@ -147,7 +147,7 @@ export default async function BankDetailPage({
 
           {/* 4 Institutional & Account Stats */}
           <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-6 sm:grid-cols-4">
-            <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] p-3.5">
               <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-300">
                 <Percent className="h-3.5 w-3.5 text-emerald-600" />
                 <span>Savings Interest</span>
@@ -157,7 +157,7 @@ export default async function BankDetailPage({
               </dd>
             </div>
 
-            <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] p-3.5">
               <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-300">
                 <Wallet className="h-3.5 w-3.5 text-indigo-600" />
                 <span>Minimum Balance</span>
@@ -167,7 +167,7 @@ export default async function BankDetailPage({
               </dd>
             </div>
 
-            <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] p-3.5">
               <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-300">
                 <Users className="h-3.5 w-3.5 text-sky-600" />
                 <span>Approx. Customers</span>
@@ -177,7 +177,7 @@ export default async function BankDetailPage({
               </dd>
             </div>
 
-            <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120] p-3.5">
+            <div className="rounded-xl bg-slate-50 dark:bg-[#090D16] p-3.5">
               <dt className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-300">
                 <Building2 className="h-3.5 w-3.5 text-orange-500" />
                 <span>Branches / Network</span>
@@ -199,7 +199,7 @@ export default async function BankDetailPage({
               <Sparkles className="h-3.5 w-3.5" />
               <span>Hero Product Spotlight</span>
             </span>
-            <span className="rounded-lg bg-white dark:bg-[#111827] dark:bg-[#0d1528] px-3 py-1 text-xs font-bold text-emerald-800 ring-1 ring-inset ring-emerald-200">
+            <span className="rounded-lg bg-white dark:bg-[#111827] px-3 py-1 text-xs font-bold text-emerald-800 ring-1 ring-inset ring-emerald-200">
               Est. ₹{sampleInterestOn1L.toLocaleString('en-IN')}/yr on ₹1,00,000
               balance
             </span>
@@ -220,7 +220,7 @@ export default async function BankDetailPage({
               {bank.heroProductPerks.map((perk) => (
                 <li
                   key={perk}
-                  className="flex items-start gap-2 rounded-xl border border-emerald-200/80 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-3 text-xs font-semibold text-slate-800 dark:text-[#F8FAFC]"
+                  className="flex items-start gap-2 rounded-xl border border-emerald-200/80 bg-white dark:bg-[#111827] p-3 text-xs font-semibold text-slate-800 dark:text-[#F8FAFC]"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <span>{perk}</span>
@@ -244,7 +244,7 @@ export default async function BankDetailPage({
 
         {/* Detailed List of Products Offered */}
         {bank.productsOffered.length > 0 && (
-          <section className="rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-6 shadow-xs sm:p-8">
+          <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-xs sm:p-8">
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-xl">
               Products Offered by {bank.name}
             </h2>
@@ -257,7 +257,7 @@ export default async function BankDetailPage({
               {bank.productsOffered.map((prod, idx) => (
                 <div
                   key={`${prod.name}-${idx}`}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 dark:border-white/10 dark:border-slate-800/90 bg-slate-50 dark:bg-[#090D16] dark:bg-[#0b1120]/70 p-4"
+                  className="flex flex-col justify-between rounded-xl border border-slate-200 dark:border-white/10/90 bg-slate-50 dark:bg-[#090D16] p-4"
                 >
                   <div>
                     <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700">
@@ -293,7 +293,7 @@ export default async function BankDetailPage({
         {/* Key Highlights & Bank Trivia */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
           {bank.keyHighlights.length > 0 && (
-            <section className="rounded-2xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-6 shadow-xs md:col-span-7">
+            <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-xs md:col-span-7">
               <h2 className="text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white">
                 Key Highlights
               </h2>
@@ -329,7 +329,7 @@ export default async function BankDetailPage({
 
         {/* Related Banks in Same Category */}
         {relatedBanks.length > 0 && (
-          <section className="border-t border-slate-200 dark:border-white/10 dark:border-slate-800 pt-6">
+          <section className="border-t border-slate-200 dark:border-white/10 pt-6">
             <h2 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] dark:text-white sm:text-lg">
               Other {bank.bankCategory}s to Compare
             </h2>
@@ -338,7 +338,7 @@ export default async function BankDetailPage({
                 <Link
                   key={rel.id}
                   href={`/${locale}/banking/${rel.slug}`}
-                  className="rounded-xl border border-slate-200 dark:border-white/10 dark:border-slate-800 bg-white dark:bg-[#111827] dark:bg-[#0d1528] p-4 shadow-2xs transition hover:border-emerald-400"
+                  className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-4 shadow-2xs transition hover:border-emerald-400"
                 >
                   <div className="text-xs font-bold text-emerald-700">
                     {rel.interestRateLabel}
