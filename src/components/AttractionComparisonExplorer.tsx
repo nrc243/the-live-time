@@ -156,7 +156,8 @@ export function AttractionComparisonExplorer({
   const [selectedBank, setSelectedBank] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'views' | 'bestPrice' | 'rating' | 'name'>('views');
-  const [extraClicksBySlug, setExtraClicksBySlug] = useState<Record<string, number>>({});
+  const [extraClicksBySlug, setExtraClicksBySlug] = useState<Record<string, number>>({});
+  const [brokenImageKeys, setBrokenImageKeys] = useState<Record<string, boolean>>({});
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
 
@@ -599,24 +600,33 @@ const benchmarkPrice = benchmarkDeal
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-start">
                           {/* Attraction Visual Box (Image when available, Category Icon fallback) */}
                           <div className="relative flex h-36 w-full items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#1D4ED8] dark:border-white/10 dark:bg-[#090D16] dark:text-[#60A5FA] md:col-span-3 md:h-36">
-                            {item.imageUrl ? (
-                              <img
-                                src={item.imageUrl}
-                                alt={item.name}
-                                loading="lazy"
-                                className="h-full w-full object-cover"
-                              />
-                            ) : (
-                              <div className="flex flex-col items-center gap-1.5 text-center">
-                                <AttractionCategoryIcon
-                                  attractionType={item.attractionType}
-                                  className="h-8 w-8"
+                            {(() => {
+                              const imgKey = `${item.slug}::${item.imageUrl || ''}`;
+                              const hasBrokenImage = Boolean(brokenImageKeys[imgKey]);
+                              return item.imageUrl && !hasBrokenImage ? (
+                                <img
+                                  src={item.imageUrl}
+                                  alt={item.name}
+                                  loading="lazy"
+                                  onError={() =>
+                                    setBrokenImageKeys((prev) =>
+                                      prev[imgKey] ? prev : { ...prev, [imgKey]: true }
+                                    )
+                                  }
+                                  className="h-full w-full object-cover"
                                 />
-                                <span className="px-2 text-[10px] font-bold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
-                                  {cleanCopy(item.attractionType) || 'Attraction'}
-                                </span>
-                              </div>
-                            )}
+                              ) : (
+                                <div className="flex flex-col items-center gap-1.5 text-center">
+                                  <AttractionCategoryIcon
+                                    attractionType={item.attractionType}
+                                    className="h-8 w-8"
+                                  />
+                                  <span className="px-2 text-[10px] font-bold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+                                    {cleanCopy(item.attractionType) || 'Attraction'}
+                                  </span>
+                                </div>
+                              );
+                            })()}
                           </div>
 
                           {/* Center Info */}
