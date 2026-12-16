@@ -490,6 +490,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
           ? String(attr.rating)
           : null,
       ticketRequirements: parseStringArray(attr.ticket_requirements),
+      imageUrl: normalizeAttractionImageUrl((attr as { image_url?: string | null }).image_url),
       partnerDeals: mergedDeals,
       bankOffers: matchingBankOffers,
     });
