@@ -343,10 +343,17 @@ export function BankingExplorer({
       {/* Interactive Yearly Savings Interest Calculator */}
       <div className="rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 dark:from-[#111827] dark:via-[#111827] dark:to-[#090D16] p-4 shadow-xs sm:p-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
-              <Calculator className="h-3.5 w-3.5" />
-              <span>Live Yearly Interest Estimator</span>
+          <div className="flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-500/30">
+                <Calculator className="h-3.5 w-3.5" />
+                <span>Live Yearly Interest Estimator</span>
+              </div>
+              <span className="inline-flex items-center rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-extrabold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/70 dark:text-emerald-300">
+                Est. Return: Up to +{formatInr(
+                  Math.max(...initialBanks.map((b) => (calcBalance * (b.interestRateMax || 0)) / 100), 0)
+                )}/yr
+              </span>
             </div>
             <h2 className="mt-1.5 text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] sm:text-lg">
               Compare Estimated Annual Interest on{' '}
@@ -408,7 +415,7 @@ export function BankingExplorer({
             {partnerSavingsBanks.map((pb) => (
               <div
                 key={pb.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-3.5 transition hover:border-emerald-400 hover:bg-white"
+                className="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/80 p-3.5 transition hover:border-emerald-400 hover:bg-white dark:border-white/10 dark:bg-[#0D1422] dark:hover:border-emerald-500/50"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -620,11 +627,7 @@ export function BankingExplorer({
             return (
               <article
                 key={bank.id}
-                className={`flex flex-col justify-between rounded-2xl border bg-white dark:bg-[#111827] p-5 shadow-xs transition hover:border-emerald-400 hover:shadow-md ${
-                  bank.isFeatured
-                    ? 'border-emerald-300 ring-1 ring-emerald-100'
-                    : 'border-slate-200'
-                }`}
+                className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-xs transition hover:border-emerald-400 hover:shadow-md dark:bg-[#111827] dark:hover:border-emerald-500/50 ${bank.isFeatured ? 'border-emerald-300 ring-1 ring-emerald-100 dark:border-emerald-500/30 dark:ring-emerald-950/60' : 'border-slate-200 dark:border-white/10'}`}
               >
                 <div>
                   {/* Top Category & Scheduled Badges */}

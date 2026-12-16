@@ -63,6 +63,13 @@ export default async function CreditCardsHubPage({
               <span>Airline Miles</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#475569] dark:text-[#94A3B8]" />
             </Link>
+            <Link
+              href={`/${locale}/banking`}
+              className="inline-flex items-center gap-1 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] shadow-2xs transition hover:bg-slate-50 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700"
+            >
+              <span>Banking</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#475569] dark:text-[#94A3B8]" />
+            </Link>
           </div>
         </div>
       </section>
