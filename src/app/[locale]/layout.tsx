@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { BackToTopButton } from '@/components/BackToTopButton';
 import { CurrencyProvider } from '@/lib/currency';
 import Script from 'next/script';
+import { AdSlot } from '@/components/AdSlot';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -35,17 +36,9 @@ export default async function LocaleLayout({
         <CurrencyProvider>
           <SiteHeader currentLocale={locale} />
           <div className="flex-1">{children}</div>
+          <AdSlot slotId="8561246090" format="horizontal" minHeight={90} />
           <SiteFooter currentLocale={locale} />
           <BackToTopButton />
-          {process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
-            <Script
-              id="adsense-script"
-              async
-              strategy="afterInteractive"
-              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
-              crossOrigin="anonymous"
-            />
-          )}
         </CurrencyProvider>
       </NextIntlClientProvider>
     </div>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import Script from 'next/script';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -19,11 +20,11 @@ const ASSET_VER = 'v3';
 
 export const metadata: Metadata = {
   title: {
-    default: 'The Live Time — Deals, Coupons & Global Attractions',
+    default: 'Cards, Aviation & Banking | The Live Time',
     template: '%s | The Live Time',
   },
   description:
-    'Compare attraction tickets, direct vs. affiliate partner deals, and stackable credit/debit card offers on The Live Time.',
+    'Explore attractions, cards, aviation and banking offers on The Live Time.',
   metadataBase: new URL(SITE_URL),
   icons: {
     icon: [
@@ -74,6 +75,12 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         {children}
+        <Script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
         <GoogleAnalytics
           gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-QBQ2PYT743'}
         />
