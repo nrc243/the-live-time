@@ -1,4 +1,4 @@
-export type ShortEntityType = 'attraction' | 'bank' | 'card' | 'article';
+﻿export type ShortEntityType = 'attraction' | 'bank' | 'card' | 'article';
 
 export interface ShortEntityInfo {
   type: ShortEntityType;
@@ -194,7 +194,7 @@ const ENTITY_CONFIG: Record<
   article: {
     prefix: 'r',
     table: 'articles',
-    select: 'id,slug,title,summary,cover_image_url',
+    select: 'id,slug,title,cover_image_url',
   },
 };
 

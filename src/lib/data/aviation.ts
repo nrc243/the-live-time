@@ -1,4 +1,4 @@
-import { connection } from 'next/server';
+﻿import { connection } from 'next/server';
 import type {
   AviationAircraftItem,
   AviationAirlineItem,
@@ -162,7 +162,7 @@ async function fetchTable(
       Authorization: `Bearer ${key}`,
       Range: '0-999',
     },
-    cache: 'no-store',
+    next: { revalidate: 3600 },
   });
   if (!res.ok) return [];
   const data = await res.json();

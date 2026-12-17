@@ -1,5 +1,4 @@
-import { connection } from 'next/server';
-import type {
+﻿import type {
   CardComplimentaryDetail,
   CreditCardItem,
 } from '@/lib/credit-card-types';
@@ -203,7 +202,6 @@ export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
 }
 
 export async function getPublicCreditCards(): Promise<CreditCardItem[]> {
-  await connection();
   const { url, key } = resolveCardsSupabaseConfig();
   const res = await fetch(
     `${url}/rest/v1/credit_cards?is_active=eq.true&select=*&order=is_featured.desc,sort_order.asc,name.asc`,
@@ -213,7 +211,7 @@ export async function getPublicCreditCards(): Promise<CreditCardItem[]> {
         Authorization: `Bearer ${key}`,
         Range: '0-499',
       },
-      cache: 'no-store',
+      next: { revalidate: 3600 },
     }
   );
   if (!res.ok) return [];
@@ -226,7 +224,6 @@ export async function getPublicCreditCards(): Promise<CreditCardItem[]> {
 export async function getPublicCreditCardBySlug(
   slug: string
 ): Promise<CreditCardItem | null> {
-  await connection();
   const { url, key } = resolveCardsSupabaseConfig();
   const res = await fetch(
     `${url}/rest/v1/credit_cards?slug=eq.${encodeURIComponent(slug)}&is_active=eq.true&select=*&limit=1`,
@@ -235,7 +232,7 @@ export async function getPublicCreditCardBySlug(
         apikey: key,
         Authorization: `Bearer ${key}`,
       },
-      cache: 'no-store',
+      next: { revalidate: 3600 },
     }
   );
   if (!res.ok) return null;

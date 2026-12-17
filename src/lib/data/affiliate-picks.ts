@@ -1,4 +1,4 @@
-import { connection } from 'next/server';
+﻿import { connection } from 'next/server';
 import type { AffiliatePickItem } from '@/lib/affiliate-categories';
 
 interface AffiliatePickRow {
@@ -97,7 +97,7 @@ export async function getActiveAffiliatePicks(): Promise<AffiliatePickItem[]> {
         Authorization: `Bearer ${key}`,
         Range: '0-999',
       },
-      cache: 'no-store',
+      next: { revalidate: 3600 },
     }
   );
 

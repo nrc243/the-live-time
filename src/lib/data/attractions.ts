@@ -1,4 +1,4 @@
-import { buildStateAttractionEnrichment } from '@/lib/state-attraction-enricher';
+﻿import { buildStateAttractionEnrichment } from '@/lib/state-attraction-enricher';
 import { connection } from 'next/server';
 import type {
   AttractionCardItem,
@@ -187,7 +187,7 @@ async function fetchRest<T>(
       Authorization: `Bearer ${key}`,
       Range: '0-999',
     },
-    cache: 'no-store',
+    next: { revalidate: 3600 },
   });
 
   if (!res.ok) {
@@ -216,6 +216,12 @@ function toIsoOrNull(value: unknown): string | null {
   if (!value) return null;
   const parsed = new Date(String(value));
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+}
+
+function stripBrandId<T extends { brandId?: unknown }>(item: T): Omit<T, 'brandId'> {
+  const copy = { ...item };
+  delete copy.brandId;
+  return copy as Omit<T, 'brandId'>;
 }
 
 export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
@@ -475,7 +481,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
           )
       )
       .slice(0, 4)
-      .map(({ brandId: _brandId, ...rest }) => rest);
+      .map((entry) => stripBrandId(entry));
 
     items.push({
       id: attr.id,
@@ -498,7 +504,7 @@ export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
 
   const featuredBankOffers = allBankOffers
     .slice(0, 12)
-    .map(({ brandId: _brandId, ...rest }) => rest);
+    .map((entry) => stripBrandId(entry));
 
   interface StateAttractionDbRow {
     id: string;
@@ -726,7 +732,6 @@ function parseRatingsList(
   }
   return [];
 }
-
 export async function getAttractionBySlug(
   slug: string
 ): Promise<AttractionDetailItem | null> {

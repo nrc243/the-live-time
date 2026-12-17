@@ -1,4 +1,4 @@
-import { connection } from 'next/server';
+﻿import { connection } from 'next/server';
 import type {
   BankProductItem,
   BankingInstitutionItem,
@@ -109,7 +109,7 @@ export async function getPublicBanks(): Promise<BankingInstitutionItem[]> {
         Authorization: `Bearer ${key}`,
         Range: '0-499',
       },
-      cache: 'no-store',
+      next: { revalidate: 3600 },
     }
   );
   if (!res.ok) return [];
@@ -131,7 +131,7 @@ export async function getPublicBankBySlug(
         apikey: key,
         Authorization: `Bearer ${key}`,
       },
-      cache: 'no-store',
+      next: { revalidate: 3600 },
     }
   );
   if (!res.ok) return null;
