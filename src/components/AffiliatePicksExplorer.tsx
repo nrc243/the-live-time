@@ -26,7 +26,7 @@ import {
   getCategoryLabel,
   type AffiliatePickItem,
 } from '@/lib/affiliate-categories';
-import { AdBanner } from '@/components/AdBanner';
+import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 
 type SortOption =
   | 'popular'
@@ -70,19 +70,6 @@ function extractDiscountBadge(pick: AffiliatePickItem): string | null {
     }
   }
   return null;
-}
-
-function getCtaLabel(pick: AffiliatePickItem): string {
-  const cat = pick.category.toLowerCase();
-  const title = pick.title.toLowerCase();
-  if (cat.includes('esim') || title.includes('esim')) {
-    return 'Claim eSIM Deal';
-  }
-  const merchant = (pick.merchantName || '').trim();
-  if (merchant) {
-    return `Get Deal on ${merchant}`;
-  }
-  return 'Get Deal';
 }
 
 export function AffiliatePicksExplorer({
@@ -248,18 +235,18 @@ export function AffiliatePicksExplorer({
     return (
       <article
         key={pick.id}
-        className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs transition hover:border-[#1D4ED8]/40 hover:shadow-md dark:border-[#1E293B] dark:bg-[#111827] dark:hover:border-sky-400/40"
+        className="tlt-card flex h-full flex-col justify-between p-4"
       >
         <div>
           {/* Top Bar: Merchant Pill + Right Badge */}
           <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#E2E8F0]">
-              <Store className="h-3 w-3 text-[#475569] dark:text-[#94A3B8]" />
-              <span>{pick.merchantName}</span>
+            <span className="tlt-pill inline-flex items-center gap-1.5">
+              <Store className="h-3 w-3 shrink-0" />
+              <span className="truncate">{pick.merchantName}</span>
             </span>
 
             {secondaryBadge && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10.5px] font-extrabold text-amber-700 dark:text-amber-300">
                 <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
                 <span>{secondaryBadge}</span>
               </span>
@@ -267,7 +254,7 @@ export function AffiliatePicksExplorer({
           </div>
 
           {/* Centered Product Image Box */}
-          <div className="mb-3.5 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#1E293B] dark:bg-white">
+          <div className="mb-3.5 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-white/10 dark:bg-white">
             {pick.imageUrl ? (
               <img
                 src={pick.imageUrl}
@@ -298,16 +285,16 @@ export function AffiliatePicksExplorer({
         </div>
 
         {/* Bottom Price, Promo & CTA */}
-        <div className="mt-4">
+        <div className="mt-4 border-t border-[#E2E8F0] pt-3 dark:border-[#1E293B]">
           {pick.couponCode && (
-            <div className="mb-2.5 flex items-center justify-between rounded-lg border border-dashed border-blue-300 bg-blue-50/70 px-2.5 py-1.5 text-xs dark:border-sky-400/30 dark:bg-sky-950/40">
-              <span className="font-mono font-extrabold text-[#1D4ED8] dark:text-[#60A5FA]">
+            <div className="mb-2.5 flex items-center justify-between rounded-lg border border-dashed border-indigo-300 bg-indigo-50/70 px-2.5 py-1.5 text-xs dark:border-indigo-400/30 dark:bg-indigo-950/40">
+              <span className="tlt-text-indigo font-mono font-extrabold">
                 {pick.couponCode}
               </span>
               <button
                 type="button"
                 onClick={() => handleCopy(pick.couponCode!)}
-                className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 text-[11px] font-bold text-[#1D4ED8] shadow-2xs ring-1 ring-blue-200 hover:bg-blue-50 dark:bg-[#090D16] dark:text-[#60A5FA] dark:ring-sky-400/30"
+                className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 text-[11px] font-bold text-[#4F46E5] shadow-2xs ring-1 ring-indigo-200 hover:bg-indigo-50 dark:bg-[#090D16] dark:text-[#818CF8] dark:ring-indigo-400/30"
               >
                 {copiedCode === pick.couponCode ? (
                   <>
@@ -343,22 +330,25 @@ export function AffiliatePicksExplorer({
               )}
 
               {discountBadge && (
-                <span className="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:ring-emerald-500/30">
+                <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
                   {discountBadge}
                 </span>
               )}
             </div>
 
+              <div className="flex items-center gap-2">
+                <DetailVoteButtons entityType='affiliate-pick' slug={pick.id} compact />
             <a
               href={`/go/pick/${pick.id}`}
               target="_blank"
               rel="noopener noreferrer sponsored"
               onClick={() => handleTrackClick(pick.id)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+              className="tlt-cta-btn inline-flex shrink-0 items-center gap-1 px-3 py-1.5 text-xs"
             >
               <span>Buy</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
+              </div>
           </div>
         </div>
       </article>
@@ -380,9 +370,9 @@ export function AffiliatePicksExplorer({
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-      {/* Left Sticky Filter Sidebar (Matches Credit Cards, Airlines, Aircrafts & Lounges) */}
+      {/* Left Sticky Filter Sidebar */}
       <aside className="lg:col-span-3">
-        <div className="sticky top-20 space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-2xs dark:border-[#1E293B] dark:bg-[#111827]">
+        <div className="tlt-card sticky top-20 space-y-4 p-3.5">
           {/* Search Input */}
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]" />
@@ -391,7 +381,7 @@ export function AffiliatePicksExplorer({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search gear, eSIMs, tech..."
-              className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-2.5 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8]"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-2.5 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#4F46E5] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-indigo-400"
             />
           </div>
 
@@ -404,11 +394,11 @@ export function AffiliatePicksExplorer({
               <button
                 type="button"
                 onClick={() => setSelectedCategory('all')}
-                className={`flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs font-bold transition ${
+                className={
                   selectedCategory === 'all'
-                    ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
-                    : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
-                }`}
+                    ? 'tlt-cta-btn flex w-full items-center justify-between px-2.5 py-1.5 text-left text-xs'
+                    : 'flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                }
               >
                 <span className="flex items-center gap-1.5 truncate">
                   <Flame className="h-3.5 w-3.5 shrink-0" />
@@ -424,11 +414,11 @@ export function AffiliatePicksExplorer({
                     key={cat.slug}
                     type="button"
                     onClick={() => setSelectedCategory(cat.slug)}
-                    className={`flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ${
+                    className={
                       active
-                        ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
-                        : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
-                    }`}
+                        ? 'tlt-cta-btn flex w-full items-center justify-between px-2.5 py-1.5 text-left text-xs'
+                        : 'flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                    }
                   >
                     <span className="flex items-center gap-1.5 truncate">
                       <CategoryBadgeIcon slug={cat.slug} />
@@ -450,14 +440,14 @@ export function AffiliatePicksExplorer({
               <button
                 type="button"
                 onClick={() => setBestDiscountsOnly((prev) => !prev)}
-                className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ${
+                className={
                   bestDiscountsOnly
-                    ? 'bg-blue-50 font-bold text-[#1D4ED8] dark:bg-sky-950/50 dark:text-[#60A5FA]'
-                    : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
-                }`}
+                    ? 'tlt-cta-btn flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs'
+                    : 'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                }
               >
                 {bestDiscountsOnly ? (
-                  <CheckSquare className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                  <CheckSquare className="h-3.5 w-3.5 shrink-0" />
                 ) : (
                   <Square className="h-3.5 w-3.5 shrink-0" />
                 )}
@@ -467,14 +457,14 @@ export function AffiliatePicksExplorer({
               <button
                 type="button"
                 onClick={() => setStaffVettedOnly((prev) => !prev)}
-                className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ${
+                className={
                   staffVettedOnly
-                    ? 'bg-blue-50 font-bold text-[#1D4ED8] dark:bg-sky-950/50 dark:text-[#60A5FA]'
-                    : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
-                }`}
+                    ? 'tlt-cta-btn flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs'
+                    : 'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
+                }
               >
                 {staffVettedOnly ? (
-                  <CheckSquare className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                  <CheckSquare className="h-3.5 w-3.5 shrink-0" />
                 ) : (
                   <Square className="h-3.5 w-3.5 shrink-0" />
                 )}
@@ -487,7 +477,7 @@ export function AffiliatePicksExplorer({
             <button
               type="button"
               onClick={resetFilters}
-              className="w-full rounded-lg border border-[#E2E8F0] py-1.5 text-[11px] font-bold text-[#1D4ED8] hover:bg-[#F8FAFC] dark:border-[#1E293B] dark:text-[#60A5FA] dark:hover:bg-[#090D16]"
+              className="w-full rounded-lg border border-[#E2E8F0] py-1.5 text-[11px] font-bold text-[#4F46E5] hover:bg-[#F8FAFC] dark:border-[#1E293B] dark:text-[#818CF8] dark:hover:bg-[#090D16]"
             >
               Reset Filters
             </button>
@@ -498,7 +488,7 @@ export function AffiliatePicksExplorer({
       {/* Right Results Column */}
       <div className="space-y-4 lg:col-span-9">
         {/* Compact Results & Sort Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs dark:border-[#1E293B] dark:bg-[#111827]">
+        <div className="tlt-card flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-xs">
           <span className="font-semibold text-[#475569] dark:text-[#94A3B8]">
             Showing{' '}
             <strong className="font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
@@ -515,7 +505,7 @@ export function AffiliatePicksExplorer({
             aria-label="Sort affiliate picks"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC]"
+            className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#0F172A] focus:border-[#4F46E5] focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC]"
           >
             <option value="popular">Sort: Most Popular</option>
             <option value="recommended">Sort: Recommended</option>
@@ -527,7 +517,7 @@ export function AffiliatePicksExplorer({
 
         {/* Category Sections & Uniform Card Grid */}
         {filteredPicks.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white p-12 text-center dark:border-[#1E293B] dark:bg-[#111827]">
+          <div className="tlt-card border-dashed p-12 text-center">
             <p className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               No active affiliate picks match your filters
             </p>
@@ -538,7 +528,7 @@ export function AffiliatePicksExplorer({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-4 inline-flex items-center rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB]"
+                className="tlt-cta-btn mt-4 inline-flex items-center px-4 py-2 text-xs"
               >
                 Reset Filters
               </button>
@@ -557,7 +547,7 @@ export function AffiliatePicksExplorer({
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {section.items.map(renderPickCard)}
                 </div>
               </section>
@@ -568,3 +558,4 @@ export function AffiliatePicksExplorer({
     </div>
   );
 }
+

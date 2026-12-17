@@ -18,7 +18,8 @@ import {
 import { getPublicBankBySlug, getPublicBanks } from '@/lib/data/banking';
 import { BankBrandBanner } from '@/components/BankingExplorer';
 import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
-import { formatShortUrl, getShortInfoBySlug } from '@/lib/short-urls';
+import { DetailVoteButtons } from '@/components/DetailVoteButtons';
+import { getShortInfoBySlug } from '@/lib/short-urls';
 
 export async function generateMetadata({
   params,
@@ -72,13 +73,16 @@ export default async function BankDetailPage({
             <span>Back to All Banks &amp; Savings Comparison</span>
           </Link>
 
-          <ShareShortUrlBar
-            title={bank.name}
-            shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/banking/${encodeURIComponent(slug)}`}
-            entityType="bank"
-          slug={slug}
-          canonicalPath={`/${locale}/banking/${encodeURIComponent(slug)}`}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <DetailVoteButtons entityType="banking" slug={slug} compact />
+            <ShareShortUrlBar
+              title={bank.name}
+              shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/banking/${encodeURIComponent(slug)}`}
+              entityType="bank"
+              slug={slug}
+              canonicalPath={`/${locale}/banking/${encodeURIComponent(slug)}`}
+            />
+          </div>
         </div>
 
 {/* Institutional Header Card */}

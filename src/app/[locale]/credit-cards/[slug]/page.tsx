@@ -22,6 +22,7 @@ import {
 } from '@/lib/data/credit-cards';
 import { CreditCardVisual } from '@/components/CreditCardVisual';
 import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
+import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 import { getShortInfoBySlug } from '@/lib/short-urls';
 import { ApplyCardButton } from '@/components/ApplyCardButton';
 import {
@@ -146,6 +147,8 @@ export default async function CreditCardDetailPage({
             <span>Back to Credit Cards</span>
           </Link>
 
+          <div className="flex flex-wrap items-center gap-2">
+            <DetailVoteButtons entityType="credit-card" slug={slug} compact />
           <ShareShortUrlBar
             title={card.name}
             shortUrl={
@@ -156,6 +159,7 @@ export default async function CreditCardDetailPage({
             slug={slug}
             canonicalPath={`/${locale}/credit-cards/${encodeURIComponent(slug)}`}
           />
+          </div>
         </div>
 
         {/* Hero Card + Fee-Recovery & Break-Even Gauge */}

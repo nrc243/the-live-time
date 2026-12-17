@@ -29,6 +29,7 @@ import type {
   PartnerDealItem,
 } from '@/components/AttractionComparisonExplorer';
 import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
+import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 import { useCurrency } from '@/lib/currency';
 
 export interface AttractionDetailData extends AttractionCardItem {
@@ -131,16 +132,18 @@ export function AttractionDetailView({
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem('tlt_shortlisted_attractions');
-      if (!raw) return;
-      const list = JSON.parse(raw) as string[];
-      if (Array.isArray(list) && list.includes(attraction.slug)) {
-        setSaved(true);
-      }
-    } catch {
-      // Ignore storage errors
-    }
+        window.setTimeout(() => {
+      try {
+            const raw = window.localStorage.getItem('tlt_shortlisted_attractions');
+            if (!raw) return;
+            const list = JSON.parse(raw) as string[];
+            if (Array.isArray(list) && list.includes(attraction.slug)) {
+              setSaved(true);
+            }
+          } catch {
+            // Ignore storage errors
+          }
+    }, 0);
   }, [attraction.slug]);
 
   const toggleShortlist = () => {
@@ -199,18 +202,20 @@ export function AttractionDetailView({
   const [displayCount, setDisplayCount] = useState<number>(baseCount);
 
   useEffect(() => {
-    setDisplayCount(baseCount + 1);
-    fetch(`/api/attractions/${encodeURIComponent(slug)}/view`, {
-      method: 'POST',
-      keepalive: true,
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { ok?: boolean; count?: number } | null) => {
-        if (data?.ok && typeof data.count === 'number') {
-          setDisplayCount((prev) => Math.max(prev, data.count!));
-        }
-      })
-      .catch(() => null);
+        window.setTimeout(() => {
+      setDisplayCount(baseCount + 1);
+          fetch(`/api/attractions/${encodeURIComponent(slug)}/view`, {
+            method: 'POST',
+            keepalive: true,
+          })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data: { ok?: boolean; count?: number } | null) => {
+              if (data?.ok && typeof data.count === 'number') {
+                setDisplayCount((prev) => Math.max(prev, data.count!));
+              }
+            })
+            .catch(() => null);
+    }, 0);
   }, [slug, baseCount]);
 
   const validDeals = useMemo(() => {
@@ -309,6 +314,7 @@ export function AttractionDetailView({
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">
+          <DetailVoteButtons entityType="attraction" slug={slug} compact />
           <ShareShortUrlBar
             title={attraction.name}
             shortUrl={shortUrl}
@@ -401,7 +407,7 @@ export function AttractionDetailView({
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
                  onClick={() => setDisplayCount((prev) => prev + 1)}>
                   <span>
-                    Compare &amp; Book{startingPriceLabel ? ` · ${startingPriceLabel}` : ''}
+                    Compare &amp; Book{startingPriceLabel ? ` Â· ${startingPriceLabel}` : ''}
                   </span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
@@ -765,3 +771,4 @@ export function AttractionDetailView({
     </main>
   );
 }
+

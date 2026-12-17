@@ -13,6 +13,7 @@ import {
   Search,
 } from 'lucide-react';
 import LinkedCreditCardText, { type MinimalCardSlug } from '@/components/LinkedCreditCardText';
+import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 
 export interface LoyaltyTransferOption {
   issuerAndCard: string;
@@ -115,9 +116,9 @@ export function LoyaltyDirectoryExplorer({
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-2.5">
             {mode === 'airline' ? (
-              <Plane className="h-4 w-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
+              <Plane className="tlt-text-indigo h-4 w-4" />
             ) : (
-              <Building2 className="h-4 w-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
+              <Building2 className="tlt-text-indigo h-4 w-4" />
             )}
             <h1 className="text-base font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-lg">
               {pageTitle}
@@ -129,7 +130,7 @@ export function LoyaltyDirectoryExplorer({
 
           <Link
             href={switchHref}
-            className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#0F172A] transition hover:border-[#1D4ED8]/50 dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:hover:border-sky-400/50"
+            className="tlt-card inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]"
           >
             <span>{switchLabel}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -140,7 +141,7 @@ export function LoyaltyDirectoryExplorer({
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <aside className="space-y-4 lg:col-span-3">
-            <div className="sticky top-20 space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-2xs dark:border-[#1E293B] dark:bg-[#111827]">
+            <div className="tlt-card sticky top-20 space-y-4 p-3.5">
               <div className="relative">
                 <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]" />
                 <input
@@ -148,7 +149,7 @@ export function LoyaltyDirectoryExplorer({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-2.5 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-sky-400"
+                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-2.5 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#4F46E5] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-indigo-400"
                 />
               </div>
 
@@ -161,10 +162,9 @@ export function LoyaltyDirectoryExplorer({
                     type="button"
                     onClick={() => setSelectedGroup('all')}
                     className={
-                      'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-bold transition ' +
-                      (selectedGroup === 'all'
-                        ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
-                        : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]')
+                      selectedGroup === 'all'
+                        ? 'tlt-cta-btn flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs'
+                        : 'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
                     }
                   >
                     <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-current">
@@ -181,10 +181,9 @@ export function LoyaltyDirectoryExplorer({
                         type="button"
                         onClick={() => setSelectedGroup(grp)}
                         className={
-                          'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ' +
-                          (active
-                            ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
-                            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]')
+                          active
+                            ? 'tlt-cta-btn flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs'
+                            : 'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
                         }
                       >
                         <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-current">
@@ -206,10 +205,9 @@ export function LoyaltyDirectoryExplorer({
                     type="button"
                     onClick={() => setSelectedBank('all')}
                     className={
-                      'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-bold transition ' +
-                      (selectedBank === 'all'
-                        ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
-                        : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]')
+                      selectedBank === 'all'
+                        ? 'tlt-cta-btn flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs'
+                        : 'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
                     }
                   >
                     <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-current">
@@ -226,10 +224,9 @@ export function LoyaltyDirectoryExplorer({
                         type="button"
                         onClick={() => setSelectedBank(bank)}
                         className={
-                          'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold transition ' +
-                          (active
-                            ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
-                            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]')
+                          active
+                            ? 'tlt-cta-btn flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs'
+                            : 'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]'
                         }
                       >
                         <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border border-current">
@@ -251,9 +248,9 @@ export function LoyaltyDirectoryExplorer({
                     <a
                       key={item.id}
                       href={'#' + item.id}
-                      className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-medium text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#1D4ED8] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#60A5FA]"
+                      className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-medium text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#4F46E5] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#818CF8]"
                     >
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8] dark:bg-[#60A5FA]" />
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4F46E5] dark:bg-[#818CF8]" />
                       <span className="truncate">{item.title.split(' (')[0]}</span>
                     </a>
                   ))}
@@ -278,7 +275,7 @@ export function LoyaltyDirectoryExplorer({
                   aria-label="Density view mode"
                   value={viewMode}
                   onChange={(e) => setViewMode(e.target.value as 'compact' | 'expanded')}
-                  className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#F8FAFC]"
+                  className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#0F172A] focus:border-[#4F46E5] focus:outline-none dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#F8FAFC]"
                 >
                   <option value="compact">Compact Dense</option>
                   <option value="expanded">Full Detail</option>
@@ -287,7 +284,7 @@ export function LoyaltyDirectoryExplorer({
             </div>
 
             {filteredItems.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center dark:border-[#1E293B] dark:bg-[#111827]">
+              <div className="tlt-card border-dashed p-10 text-center">
                 <p className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   No loyalty programs match your current filters
                 </p>
@@ -298,7 +295,7 @@ export function LoyaltyDirectoryExplorer({
                     setSelectedGroup('all');
                     setSelectedBank('all');
                   }}
-                  className="mt-3 rounded-lg bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-bold text-white dark:bg-[#2563EB]"
+                  className="tlt-cta-btn mt-3 px-3.5 py-1.5 text-xs"
                 >
                   Reset Filters
                 </button>
@@ -313,7 +310,7 @@ export function LoyaltyDirectoryExplorer({
                     <section
                       key={item.id}
                       id={item.id}
-                      className="scroll-mt-20 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-2xs dark:border-[#1E293B] dark:bg-[#111827] sm:p-5"
+                      className="tlt-card scroll-mt-20 p-4 sm:p-5"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E8F0] pb-3 dark:border-[#1E293B]">
                         <div>
@@ -321,18 +318,23 @@ export function LoyaltyDirectoryExplorer({
                             <h2 className="text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
                               {item.title}
                             </h2>
-                            <span className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-bold text-[#1D4ED8] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#60A5FA]">
-                              {item.badge}
-                            </span>
+                            <span className="tlt-pill">{item.badge}</span>
                           </div>
                           <p className="mt-0.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
                             {item.subtitle}
                           </p>
                         </div>
 
-                        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-[#475569] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8]">
-                          <Calendar className="h-3 w-3 shrink-0" />
-                          <span>{item.launchDate}</span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <DetailVoteButtons
+                            entityType={item.id.toLowerCase().includes('hotel') ? 'hotel-loyalty' : 'airline-loyalty'}
+                            slug={item.id}
+                            compact
+                          />
+                          <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-[#475569] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8]">
+                            <Calendar className="h-3 w-3 shrink-0" />
+                            <span>{item.launchDate}</span>
+                          </div>
                         </div>
                       </div>
 
@@ -350,10 +352,7 @@ export function LoyaltyDirectoryExplorer({
                           {item.tags && item.tags.length > 0 && (
                             <div className="flex flex-wrap gap-1">
                               {item.tags.slice(0, viewMode === 'compact' ? 6 : 12).map((tag) => (
-                                <span
-                                  key={tag}
-                                  className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-semibold text-[#475569] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8]"
-                                >
+                                <span key={tag} className="tlt-pill">
                                   {tag}
                                 </span>
                               ))}
@@ -368,7 +367,7 @@ export function LoyaltyDirectoryExplorer({
                             <ul className="mt-1.5 space-y-1 text-xs text-[#334155] dark:text-[#CBD5E1]">
                               {visibleMilestones.map((m) => (
                                 <li key={m} className="flex items-start gap-2 leading-relaxed">
-                                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8] dark:bg-[#60A5FA]" />
+                                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4F46E5] dark:bg-[#818CF8]" />
                                   <span>{m}</span>
                                 </li>
                               ))}
@@ -392,7 +391,7 @@ export function LoyaltyDirectoryExplorer({
                               <>
                                 <div className="flex items-center justify-between gap-2">
                                   <h3 className="flex items-center gap-1.5 text-[10px] font-extrabold tracking-wider text-[#0F172A] uppercase dark:text-[#F8FAFC]">
-                                    <CreditCard className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                                    <CreditCard className="tlt-text-indigo h-3.5 w-3.5" />
                                     <span>CREDIT CARD TRANSFER OPTIONS ({item.transferOptions.length})</span>
                                   </h3>
                                   {hasOverflow && (
@@ -404,7 +403,7 @@ export function LoyaltyDirectoryExplorer({
                                           [item.id]: !prev[item.id],
                                         }))
                                       }
-                                      className="text-[10px] font-bold text-[#1D4ED8] hover:underline dark:text-[#60A5FA]"
+                                      className="tlt-text-indigo text-[10px] font-bold hover:underline"
                                     >
                                       {isExpanded ? 'Show less' : `All ${item.transferOptions.length}`}
                                     </button>
@@ -418,7 +417,7 @@ export function LoyaltyDirectoryExplorer({
                                     return (
                                       <div
                                         key={opt.issuerAndCard}
-                                        className={`rounded-lg border border-[#E2E8F0] bg-white p-2.5 dark:border-[#1E293B] dark:bg-[#111827] ${useTwoCols && isLongText ? 'sm:col-span-2' : ''}`}
+                                        className={`tlt-card p-2.5 ${useTwoCols && isLongText ? 'sm:col-span-2' : ''}`}
                                       >
                                         <div className="flex items-start justify-between gap-2">
                                           <span className="text-[11px] leading-snug font-bold text-[#0F172A] dark:text-[#F8FAFC]">

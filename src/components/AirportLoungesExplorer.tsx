@@ -7,9 +7,7 @@ import {
   Check,
   Clock,
   Coffee,
-  CreditCard,
   LayoutGrid,
-  MapPin,
   Monitor,
   Plane,
   Search,
@@ -19,6 +17,7 @@ import {
   Wifi,
 } from 'lucide-react';
 import type { AviationLoungeItem } from '@/lib/aviation-types';
+import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 
 const NETWORK_FILTERS = [
   'Priority Pass',
@@ -217,69 +216,70 @@ export function AirportLoungesExplorer({
   const renderLoungeCard = (lng: AviationLoungeItem) => (
     <article
       key={lng.id}
-      className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-2xs transition hover:border-[#1D4ED8]/50 dark:border-[#1E293B] dark:bg-[#111827] dark:hover:border-sky-400/50"
+      className="tlt-card flex h-full flex-col justify-between p-3.5"
     >
-      <div>
+      <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2 text-[10px]">
           <span className="truncate font-semibold text-[#475569] dark:text-[#94A3B8]">
             {lng.airportCode}
-            {lng.terminal ? ' • ' + lng.terminal : ''}
+            {lng.terminal ? ` • ${lng.terminal}` : ''}
           </span>
-          {lng.rating && (
-            <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-amber-500/15 px-1.5 py-0.5 font-extrabold text-amber-700 dark:text-amber-300">
-              <Star className="h-2.5 w-2.5 fill-amber-500 text-amber-500" />
-              <span>{lng.rating}</span>
-            </span>
-          )}
+          <span className="inline-flex h-5 shrink-0 items-center gap-0.5 rounded bg-amber-500/15 px-1.5 text-[10px] font-extrabold text-amber-700 dark:text-amber-300">
+            <Star className="h-2.5 w-2.5 fill-amber-500 text-amber-500" />
+            <span>{lng.rating || '—'}</span>
+          </span>
         </div>
 
-        <h3 className="mt-1.5 line-clamp-1 text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+        <h3 className="tlt-lounge-title text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
           {lng.loungeName}
         </h3>
 
-        {lng.accessNetworks.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
-            {lng.accessNetworks.map((net) => (
+        <div className="flex min-h-[22px] flex-wrap gap-1">
+          {lng.accessNetworks.length > 0 ? (
+            lng.accessNetworks.slice(0, 4).map((net) => (
               <span
                 key={net}
                 className={'rounded border px-1.5 py-0.5 text-[9.5px] font-bold ' + networkPillStyle(net)}
               >
                 {net}
               </span>
-            ))}
-          </div>
-        )}
+            ))
+          ) : (
+            <span className="tlt-pill">Access Varies</span>
+          )}
+        </div>
 
-        {lng.eligibleCardsNote && (
-          <p className="mt-2 line-clamp-2 text-[11px] leading-snug text-[#475569] dark:text-[#94A3B8]">
-            {lng.eligibleCardsNote}
-          </p>
-        )}
+        <p className="line-clamp-2 min-h-[30px] text-[11px] leading-snug text-[#475569] dark:text-[#94A3B8]">
+          {lng.eligibleCardsNote || 'Check card eligibility and terminal pass rules before arrival.'}
+        </p>
 
-        {lng.amenities.length > 0 && (
-          <div className="mt-2.5 flex flex-wrap gap-x-2.5 gap-y-1">
-            {lng.amenities.slice(0, 4).map((am) => (
+        <div className="tlt-metric-strip flex flex-wrap gap-x-2.5 gap-y-1 px-2 py-1.5">
+          {lng.amenities.length > 0 ? (
+            lng.amenities.slice(0, 3).map((am) => (
               <AmenityMini key={am} label={am} />
-            ))}
-          </div>
-        )}
+            ))
+          ) : (
+            <span className="text-[10px] font-medium text-[#475569] dark:text-[#94A3B8]">
+              Standard lounge amenities
+            </span>
+          )}
+        </div>
 
-        {lng.operatingHours && (
-          <div className="mt-1.5 flex items-center gap-1 text-[10px] text-[#475569] dark:text-[#94A3B8]">
-            <Clock className="h-2.5 w-2.5 shrink-0" />
-            <span className="truncate">{lng.operatingHours}</span>
-          </div>
-        )}
+        <div className="flex items-center gap-1 text-[10px] text-[#475569] dark:text-[#94A3B8]">
+          <Clock className="h-2.5 w-2.5 shrink-0" />
+          <span className="truncate">{lng.operatingHours || 'Hours vary by terminal'}</span>
+        </div>
       </div>
 
-      <div className="mt-3 border-t border-[#E2E8F0] pt-2 dark:border-[#1E293B]">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-2 dark:border-[#1E293B]">
         <Link
           href={'/en/aviation/credit-cards?lounge=' + encodeURIComponent(lng.airportCode)}
-          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1D4ED8] hover:underline dark:text-[#60A5FA]"
+          className="tlt-text-indigo inline-flex items-center gap-1 text-[11px] font-bold hover:underline"
         >
           <span>Check Card Eligibility</span>
           <ArrowRight className="h-3 w-3" />
         </Link>
+        <DetailVoteButtons entityType='lounge' slug={lng.id} compact />
       </div>
     </article>
   );
@@ -288,7 +288,7 @@ export function AirportLoungesExplorer({
     <div className="space-y-4">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <aside className="lg:col-span-3">
-          <div className="sticky top-20 space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-2xs dark:border-[#1E293B] dark:bg-[#111827]">
+          <div className="tlt-card sticky top-20 space-y-4 p-3.5">
             <div className="relative">
               <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#475569] dark:text-[#94A3B8]" />
               <input
@@ -296,7 +296,7 @@ export function AirportLoungesExplorer({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search airport code, city, lounge..."
-                className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-2.5 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-sky-400"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-2.5 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#4F46E5] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-indigo-400"
               />
             </div>
 
@@ -311,7 +311,7 @@ export function AirportLoungesExplorer({
                   className={
                     'rounded-md px-2 py-1 text-[11px] font-bold transition ' +
                     (selectedCountry === 'all'
-                      ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                      ? 'tlt-cta-btn'
                       : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]')
                   }
                 >
@@ -325,7 +325,7 @@ export function AirportLoungesExplorer({
                     className={
                       'rounded-md px-2 py-1 text-[11px] font-semibold transition ' +
                       (selectedCountry === country
-                        ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                        ? 'tlt-cta-btn'
                         : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]')
                     }
                   >
@@ -346,7 +346,7 @@ export function AirportLoungesExplorer({
                   className={
                     'flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-xs font-bold transition ' +
                     (selectedNetwork === 'all'
-                      ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                      ? 'tlt-cta-btn'
                       : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]')
                   }
                 >
@@ -365,7 +365,7 @@ export function AirportLoungesExplorer({
                       className={
                         'flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-xs font-semibold transition ' +
                         (active
-                          ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                          ? 'tlt-cta-btn'
                           : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]')
                       }
                     >
@@ -391,7 +391,7 @@ export function AirportLoungesExplorer({
                   id="lounge-city-sidebar"
                   value={selectedCity}
                   onChange={(e) => setSelectedCity(e.target.value)}
-                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC]"
+                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] focus:border-[#4F46E5] focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC]"
                 >
                   <option value="all">All Cities ({cities.length})</option>
                   {cities.map(([city, count]) => (
@@ -418,12 +418,12 @@ export function AirportLoungesExplorer({
                       className={
                         'flex items-center justify-between rounded-md px-2 py-1 text-[11px] transition ' +
                         (isActive
-                          ? 'bg-blue-50 font-bold text-[#1D4ED8] dark:bg-sky-950/50 dark:text-[#60A5FA]'
+                          ? 'bg-indigo-50 font-bold text-[#4F46E5] dark:bg-indigo-950/50 dark:text-[#818CF8]'
                           : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:bg-[#090D16] dark:hover:text-[#F8FAFC]')
                       }
                     >
                       <span className="flex items-center gap-1.5 truncate">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8] dark:bg-[#60A5FA]" />
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4F46E5] dark:bg-[#818CF8]" />
                         <span className="truncate">
                           {ap.code} • {ap.city}
                         </span>
@@ -439,7 +439,7 @@ export function AirportLoungesExplorer({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="w-full rounded-lg border border-[#E2E8F0] py-1.5 text-[11px] font-bold text-[#1D4ED8] hover:bg-[#F8FAFC] dark:border-[#1E293B] dark:text-[#60A5FA] dark:hover:bg-[#090D16]"
+                className="w-full rounded-lg border border-[#E2E8F0] py-1.5 text-[11px] font-bold text-[#4F46E5] hover:bg-[#F8FAFC] dark:border-[#1E293B] dark:text-[#818CF8] dark:hover:bg-[#090D16]"
               >
                 Reset Filters
               </button>
@@ -448,7 +448,7 @@ export function AirportLoungesExplorer({
         </aside>
 
         <div className="space-y-4 lg:col-span-9">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs dark:border-[#1E293B] dark:bg-[#111827]">
+          <div className="tlt-card flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 text-xs">
             <span className="font-semibold text-[#475569] dark:text-[#94A3B8]">
               Showing{' '}
               <strong className="font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
@@ -481,7 +481,7 @@ export function AirportLoungesExplorer({
                 <option value="name">Sort: A–Z</option>
               </select>
 
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[#1D4ED8] px-2.5 py-1 text-[11px] font-bold text-white dark:bg-[#2563EB]">
+              <span className="tlt-cta-btn inline-flex items-center gap-1 px-2.5 py-1 text-[11px]">
                 <LayoutGrid className="h-3 w-3" />
                 <span>Grid View</span>
               </span>
@@ -489,14 +489,14 @@ export function AirportLoungesExplorer({
           </div>
 
           {filteredLounges.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center dark:border-[#1E293B] dark:bg-[#111827]">
+            <div className="tlt-card border-dashed p-10 text-center">
               <p className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                 No airport lounges matched your filter criteria
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-3 rounded-lg bg-[#1D4ED8] px-4 py-1.5 text-xs font-bold text-white dark:bg-[#2563EB]"
+                className="tlt-cta-btn mt-3 px-4 py-1.5 text-xs"
               >
                 Reset All Filters
               </button>
@@ -511,7 +511,7 @@ export function AirportLoungesExplorer({
                 >
                   <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2 dark:border-[#1E293B]">
                     <div className="flex min-w-0 items-center gap-2">
-                      <Plane className="h-3.5 w-3.5 shrink-0 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                      <Plane className="tlt-text-indigo h-3.5 w-3.5 shrink-0" />
                       <h2 className="truncate text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC] sm:text-base">
                         {group.airportCode} • {group.airportName} ({group.city}, {group.country})
                       </h2>
@@ -537,3 +537,5 @@ export function AirportLoungesExplorer({
     </div>
   );
 }
+
+

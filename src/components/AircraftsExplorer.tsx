@@ -14,6 +14,7 @@ import type {
   AviationAircraftItem,
   AviationAirlineItem,
 } from '@/lib/aviation-types';
+import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 
 const BODY_TYPES = [
   'Wide-body',
@@ -403,6 +404,9 @@ export function AircraftsExplorer({
                     })}
                   </div>
                 )}
+                <div className="mt-3 flex items-center justify-end border-t border-[#E2E8F0] pt-2 dark:border-[#1E293B]">
+                  <DetailVoteButtons entityType='aircraft' slug={ac.id} compact />
+                </div>
               </article>
             ))}
           </div>

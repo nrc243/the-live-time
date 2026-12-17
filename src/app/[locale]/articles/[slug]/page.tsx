@@ -6,7 +6,8 @@ import { setRequestLocale } from 'next-intl/server';
 import { getPublicArticleBySlug } from '@/lib/data/aviation';
 import { AviationSubNav } from '@/components/AviationSubNav';
 import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
-import { formatShortUrl, getShortInfoBySlug } from '@/lib/short-urls';
+import { DetailVoteButtons } from '@/components/DetailVoteButtons';
+import { getShortInfoBySlug } from '@/lib/short-urls';
 
 export async function generateMetadata({
   params,
@@ -154,13 +155,16 @@ export default async function AviationArticleDetailPage({
             &larr; Back to All Articles
           </Link>
 
-          <ShareShortUrlBar
-            title={article.title}
-            shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/articles/${encodeURIComponent(slug)}`}
-            entityType="article"
-          slug={slug}
-          canonicalPath={`/${locale}/articles/${encodeURIComponent(slug)}`}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <DetailVoteButtons entityType="article" slug={slug} compact />
+            <ShareShortUrlBar
+              title={article.title}
+              shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/articles/${encodeURIComponent(slug)}`}
+              entityType="article"
+              slug={slug}
+              canonicalPath={`/${locale}/articles/${encodeURIComponent(slug)}`}
+            />
+          </div>
         </div>
 
         <div className="mt-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-xs sm:p-10">

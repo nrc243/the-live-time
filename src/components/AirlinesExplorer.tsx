@@ -1,19 +1,16 @@
 'use client';
-
 import { useMemo, useState } from 'react';
 import {
   Check,
   ExternalLink,
   Globe,
   LayoutGrid,
-  Plane,
   Search,
 } from 'lucide-react';
 import type { AviationAirlineItem } from '@/lib/aviation-types';
-
+import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 const ALLIANCE_GROUPS = ['Star Alliance', 'oneworld', 'SkyTeam', 'Independent'];
 const CARRIER_TYPES = ['Full-Service', 'Low-Cost', 'Hybrid', 'Regional'];
-
 export function AirlinesExplorer({
   initialAirlines,
 }: {
@@ -25,7 +22,6 @@ export function AirlinesExplorer({
   const [selectedType, setSelectedType] = useState('all');
   const [groupByCountry, setGroupByCountry] = useState(true);
   const [sortBy, setSortBy] = useState<'popular' | 'name'>('popular');
-
   const countries = useMemo(() => {
     const counts = new Map<string, number>();
     for (const al of initialAirlines) {
@@ -33,7 +29,6 @@ export function AirlinesExplorer({
     }
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
   }, [initialAirlines]);
-
   const filteredAirlines = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = initialAirlines.filter((al) => {
@@ -60,13 +55,11 @@ export function AirlinesExplorer({
       }
       return true;
     });
-
     if (sortBy === 'name') {
       return [...list].sort((a, b) => a.name.localeCompare(b.name));
     }
     return list;
   }, [initialAirlines, searchQuery, selectedCountry, selectedAlliance, selectedType, sortBy]);
-
   const groupedByCountry = useMemo(() => {
     const map = new Map<string, AviationAirlineItem[]>();
     for (const al of filteredAirlines) {
@@ -76,20 +69,17 @@ export function AirlinesExplorer({
     }
     return Array.from(map.entries());
   }, [filteredAirlines]);
-
   const hasActiveFilters =
     searchQuery.trim() !== '' ||
     selectedCountry !== 'all' ||
     selectedAlliance !== 'all' ||
     selectedType !== 'all';
-
   const resetFilters = () => {
     setSearchQuery('');
     setSelectedCountry('all');
     setSelectedAlliance('all');
     setSelectedType('all');
   };
-
   const renderAirlineCard = (al: AviationAirlineItem) => (
     <article
       key={al.id}
@@ -105,11 +95,9 @@ export function AirlinesExplorer({
             {al.airlineType}
           </span>
         </div>
-
         <h3 className="mt-1.5 text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
           {al.name}
         </h3>
-
         <div className="mt-2 flex flex-wrap gap-1">
           {al.alliance && (
             <span className="rounded border border-sky-500/30 bg-sky-500/10 px-1.5 py-0.5 text-[9.5px] font-bold text-sky-700 dark:text-sky-300">
@@ -122,7 +110,6 @@ export function AirlinesExplorer({
             </span>
           )}
         </div>
-
         {al.hubAirports.length > 0 && (
           <p className="mt-2 line-clamp-2 text-[11px] leading-snug text-[#475569] dark:text-[#94A3B8]">
             <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Hubs:</strong>{' '}
@@ -130,9 +117,9 @@ export function AirlinesExplorer({
           </p>
         )}
       </div>
-
-      <div className="mt-3 flex items-center justify-between border-t border-[#E2E8F0] pt-2 text-[11px] dark:border-[#1E293B]">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-2 text-[11px] dark:border-[#1E293B]">
         <span className="truncate text-[#475569] dark:text-[#94A3B8]">{al.country}</span>
+        <DetailVoteButtons entityType="airline" slug={al.id} compact />
         {al.websiteUrl && (
           <a
             href={al.websiteUrl}
@@ -147,7 +134,6 @@ export function AirlinesExplorer({
       </div>
     </article>
   );
-
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       <aside className="lg:col-span-3">
@@ -162,7 +148,6 @@ export function AirlinesExplorer({
               className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-2.5 pl-8 text-xs font-medium text-[#0F172A] placeholder:text-[#475569] focus:border-[#1D4ED8] focus:bg-white focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8]"
             />
           </div>
-
           <div>
             <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
               ALLIANCES
@@ -206,7 +191,6 @@ export function AirlinesExplorer({
               })}
             </div>
           </div>
-
           <div className="border-t border-[#E2E8F0] pt-3 dark:border-[#1E293B]">
             <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
               CARRIER TYPE
@@ -241,7 +225,6 @@ export function AirlinesExplorer({
               ))}
             </div>
           </div>
-
           <div className="border-t border-[#E2E8F0] pt-3 dark:border-[#1E293B]">
             <div className="mb-2 text-[10px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
               COUNTRIES JUMP LIST
@@ -278,7 +261,6 @@ export function AirlinesExplorer({
               ))}
             </div>
           </div>
-
           {hasActiveFilters && (
             <button
               type="button"
@@ -290,7 +272,6 @@ export function AirlinesExplorer({
           )}
         </div>
       </aside>
-
       <div className="space-y-4 lg:col-span-9">
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs dark:border-[#1E293B] dark:bg-[#111827]">
           <span className="font-semibold text-[#475569] dark:text-[#94A3B8]">
@@ -304,7 +285,6 @@ export function AirlinesExplorer({
             </strong>{' '}
             countries
           </span>
-
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -328,7 +308,6 @@ export function AirlinesExplorer({
             </span>
           </div>
         </div>
-
         {filteredAirlines.length === 0 ? (
           <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white p-10 text-center dark:border-[#1E293B] dark:bg-[#111827]">
             <p className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
@@ -357,7 +336,6 @@ export function AirlinesExplorer({
                     {list.length} {list.length === 1 ? 'airline' : 'airlines'}
                   </span>
                 </div>
-
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                   {list.map(renderAirlineCard)}
                 </div>
