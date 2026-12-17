@@ -23,23 +23,24 @@ export function AdSlot({
     className = '',
 }: AdSlotProps) {
     const insRef = useRef<HTMLModElement | null>(null);
+    const pushedRef = useRef(false);
     const pathname = usePathname();
     const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
 
     useEffect(() => {
-        if (!clientId || !slotId) return;
+        if (!clientId || !slotId || pushedRef.current) return;
         const ins = insRef.current;
         if (!ins || ins.getAttribute('data-adsbygoogle-status')) return;
 
+        pushedRef.current = true;
         try {
             window.adsbygoogle = window.adsbygoogle || [];
             window.adsbygoogle.push({});
         } catch {
-            // Ignore duplicate push or ad-blocker errors
+            // Ignore ad-blocker or Strict Mode errors
         }
-    }, [clientId, slotId, pathname]);
+    }, [clientId, slotId]);
 
-    // Never show ads on admin pages or when client ID isn't configured
     if (!clientId || !slotId || pathname?.includes('/admin')) {
         return null;
     }

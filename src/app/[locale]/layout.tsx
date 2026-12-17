@@ -6,7 +6,6 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { BackToTopButton } from '@/components/BackToTopButton';
 import { CurrencyProvider } from '@/lib/currency';
-import Script from 'next/script';
 import { AdSlot } from '@/components/AdSlot';
 
 export function generateStaticParams() {
