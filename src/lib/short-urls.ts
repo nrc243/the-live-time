@@ -73,8 +73,12 @@ async function fetchOrderedRows(
   };
 
   const candidates = [
-    `${table}?is_active=eq.true&select=${selectCols}&order=created_at.asc,id.asc`,
-    `${table}?is_active=eq.true&select=${selectCols}&order=id.asc`,
+    ...(table !== 'articles'
+      ? [
+        `${table}?is_active=eq.true&select=${selectCols}&order=created_at.asc,id.asc`,
+        `${table}?is_active=eq.true&select=${selectCols}&order=id.asc`,
+      ]
+      : []),
     `${table}?select=${selectCols}&order=id.asc`,
   ];
 
