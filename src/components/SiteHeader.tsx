@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
@@ -7,11 +7,9 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 export function TheLiveTimeLogo({
-  showTagline = true,
   className = '',
   href = '/',
 }: {
-  showTagline?: boolean;
   className?: string;
   href?: string;
 }) {
@@ -101,15 +99,15 @@ const NAV_ITEMS: NavItem[] = [
 
 const LOCALES = [
   { code: 'en', label: 'EN' },
-  { code: 'hi', label: 'हिन्दी' },
-  { code: 'zh', label: '中文' },
+  { code: 'hi', label: 'à¤¹à¤¿à¤¨à¥à¤¦à¥€' },
+  { code: 'zh', label: 'ä¸­æ–‡' },
   { code: 'es', label: 'ES' },
   { code: 'ar', label: 'AR' },
   { code: 'ru', label: 'RU' },
   { code: 'vi', label: 'VI' },
   { code: 'ja', label: 'JA' },
-  { code: 'ta', label: 'தமிழ்' },
-  { code: 'mr', label: 'मराठी' },
+  { code: 'ta', label: 'à®¤à®®à®¿à®´à¯' },
+  { code: 'mr', label: 'à¤®à¤°à¤¾à¤ à¥€' },
 ];
 
 export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string }) {
@@ -122,19 +120,23 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
   const [isDark, setIsDark] = useState<boolean>(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('tlt_home_theme');
-      const dark = saved === 'dark';
-      setIsDark(dark);
-      document.documentElement.classList.toggle('dark', dark);
-    } catch {
-      // ignore storage issues
-    }
+    window.setTimeout(() => {
+      try {
+        const saved = localStorage.getItem('tlt_home_theme');
+        const dark = saved === 'dark';
+        setIsDark(dark);
+        document.documentElement.classList.toggle('dark', dark);
+      } catch {
+        // ignore storage issues
+      }
+    }, 0);
   }, []);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-    setOpenMenu(null);
+    window.setTimeout(() => {
+      setMobileMenuOpen(false);
+      setOpenMenu(null);
+    }, 0);
   }, [pathname]);
 
   const setThemeMode = (next: 'light' | 'dark') => {
@@ -413,3 +415,4 @@ export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string })
     </header>
   );
 }
+

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import sanitizeHtml from 'sanitize-html';
 import {
-  hasAdminSessionOrCron, isValidCronSecret,
+  hasAdminSessionOrCron,
   isValidUuid,
   sanitizePlainText,
 } from '@/lib/security';

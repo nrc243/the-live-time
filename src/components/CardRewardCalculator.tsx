@@ -27,7 +27,9 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
   const [targetRewards, setTargetRewards] = useState<number>(defaultTarget);
 
   useEffect(() => {
-    setTargetRewards(defaultTarget);
+        window.setTimeout(() => {
+      setTargetRewards(defaultTarget);
+    }, 0);
   }, [card.slug, defaultTarget]);
 
   const calculation = useMemo(() => {
@@ -72,7 +74,7 @@ export function CardRewardCalculator({ card }: { card: CreditCardItem }) {
           <strong className="text-emerald-700">
             {formatInr(calculation.estimatedValueInr)}
           </strong>{' '}
-          (1 {card.rewardUnitName.replace(/s$/, '')} ≈ ₹
+          (1 {card.rewardUnitName.replace(/s$/, '')} â‰ˆ ₹
           {card.pointValueInr.toFixed(2)})
         </span>
       </div>

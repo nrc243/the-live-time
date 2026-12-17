@@ -2,8 +2,6 @@ import {
   boolean,
   index,
   integer,
-  jsonb,
-  numeric,
   pgTable,
   text,
   timestamp,
@@ -11,9 +9,7 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
-
 // --- 1. BETTER AUTH + 2FA + ADMIN RBAC (Rule 4) ---
-
 export const user = pgTable('user', {
     id: text('id').primaryKey(),
     name: text('name').notNull(),
@@ -25,7 +21,6 @@ export const user = pgTable('user', {
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });
-
 export const session = pgTable('session', {
     id: text('id').primaryKey(),
     expiresAt: timestamp('expires_at').notNull(),
@@ -38,7 +33,6 @@ export const session = pgTable('session', {
         .notNull()
         .references(() => user.id, { onDelete: 'cascade' }),
 });
-
 export const account = pgTable('account', {
     id: text('id').primaryKey(),
     accountId: text('account_id').notNull(),
@@ -56,7 +50,6 @@ export const account = pgTable('account', {
     createdAt: timestamp('created_at').notNull().defaultNow(),
     updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });
-
 export const verification = pgTable('verification', {
     id: text('id').primaryKey(),
     identifier: text('identifier').notNull(),
@@ -65,7 +58,6 @@ export const verification = pgTable('verification', {
     createdAt: timestamp('created_at').defaultNow(),
     updatedAt: timestamp('updated_at').defaultNow(),
 });
-
 export const twoFactor = pgTable('two_factor', {
     id: text('id').primaryKey(),
     secret: text('secret').notNull(),
@@ -74,9 +66,7 @@ export const twoFactor = pgTable('two_factor', {
         .notNull()
         .references(() => user.id, { onDelete: 'cascade' }),
 });
-
 // --- 2. ALLOWED OUTBOUND DOMAINS (Rule 1 Open-Redirect Prevention) ---
-
 export const allowedDomains = pgTable(
     'allowed_domains',
     {
@@ -88,9 +78,7 @@ export const allowedDomains = pgTable(
     },
     (table) => [uniqueIndex('allowed_domains_domain_idx').on(table.domain)]
 );
-
 // --- 3. PLATFORM VERTICALS & BRANDS (Banks, Airlines, Merchants) ---
-
 export const categories = pgTable(
     'categories',
     {
@@ -105,7 +93,6 @@ export const categories = pgTable(
     },
     (table) => [uniqueIndex('categories_slug_idx').on(table.slug)]
 );
-
 export const brands = pgTable(
     'brands',
     {
@@ -123,9 +110,7 @@ export const brands = pgTable(
     },
     (table) => [uniqueIndex('brands_slug_idx').on(table.slug)]
 );
-
 // --- 4. OFFERS, DEALS, COUPONS & AFFILIATE PRODUCTS ---
-
 export const offers = pgTable(
     'offers',
     {
@@ -162,9 +147,7 @@ export const offers = pgTable(
         index('offers_active_idx').on(table.isActive),
     ]
 );
-
 // --- 5. EDITORIAL GUIDES & REVIEWS (Credit Cards, Aviation, Banking) ---
-
 export const articles = pgTable(
     'articles',
     {
@@ -194,9 +177,7 @@ export const articles = pgTable(
         index('articles_published_idx').on(table.isPublished),
     ]
 );
-
 // --- 6. OUTBOUND CLICK AUDIT LOG ---
-
 export const outboundClicks = pgTable(
     'outbound_clicks',
     {
@@ -211,19 +192,15 @@ export const outboundClicks = pgTable(
     },
     (table) => [index('outbound_clicks_offer_idx').on(table.offerId)]
 );
-
 // --- DRIZZLE RELATIONS ---
-
 export const categoriesRelations = relations(categories, ({ many }) => ({
     offers: many(offers),
     articles: many(articles),
 }));
-
 export const brandsRelations = relations(brands, ({ many }) => ({
     offers: many(offers),
     articles: many(articles),
 }));
-
 export const offersRelations = relations(offers, ({ one, many }) => ({
     brand: one(brands, {
         fields: [offers.brandId],
@@ -235,7 +212,6 @@ export const offersRelations = relations(offers, ({ one, many }) => ({
     }),
     clicks: many(outboundClicks),
 }));
-
 export const articlesRelations = relations(articles, ({ one }) => ({
     category: one(categories, {
         fields: [articles.categoryId],
@@ -250,7 +226,6 @@ export const articlesRelations = relations(articles, ({ one }) => ({
         references: [user.id],
     }),
 }));
-
 export const outboundClicksRelations = relations(outboundClicks, ({ one }) => ({
     offer: one(offers, {
         fields: [outboundClicks.offerId],
@@ -258,7 +233,6 @@ export const outboundClicksRelations = relations(outboundClicks, ({ one }) => ({
     }),
 }));
 // --- 7. GLOBAL ATTRACTIONS, MULTI-PARTNER DEALS & STACKABLE CARD OFFERS ---
-
 export const attractions = pgTable(
     'attractions',
     {
@@ -288,7 +262,6 @@ export const attractions = pgTable(
         index('attractions_type_idx').on(table.attractionType),
     ]
 );
-
 export const attractionPartnerDeals = pgTable(
     'attraction_partner_deals',
     {
@@ -321,7 +294,6 @@ export const attractionPartnerDeals = pgTable(
         index('partner_deals_brand_idx').on(table.brandId),
     ]
 );
-
 export const cardBankOffers = pgTable(
     'card_bank_offers',
     {

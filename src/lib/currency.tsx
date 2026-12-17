@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import {
   createContext,
@@ -26,14 +26,14 @@ export interface CountryOption {
 }
 
 export const SUPPORTED_COUNTRIES: CountryOption[] = [
-  { code: 'IN', name: 'India', currency: 'INR', flag: '🇮🇳' },
-  { code: 'US', name: 'United States', currency: 'USD', flag: '🇺🇸' },
-  { code: 'AE', name: 'United Arab Emirates', currency: 'AED', flag: '🇦🇪' },
-  { code: 'SG', name: 'Singapore', currency: 'SGD', flag: '🇸🇬' },
-  { code: 'GB', name: 'United Kingdom', currency: 'GBP', flag: '🇬🇧' },
-  { code: 'EU', name: 'Europe', currency: 'EUR', flag: '🇪🇺' },
-  { code: 'JP', name: 'Japan', currency: 'JPY', flag: '🇯🇵' },
-  { code: 'VN', name: 'Vietnam', currency: 'VND', flag: '🇻🇳' },
+  { code: 'IN', name: 'India', currency: 'INR', flag: 'ðŸ‡®ðŸ‡³' },
+  { code: 'US', name: 'United States', currency: 'USD', flag: 'ðŸ‡ºðŸ‡¸' },
+  { code: 'AE', name: 'United Arab Emirates', currency: 'AED', flag: 'ðŸ‡¦ðŸ‡ª' },
+  { code: 'SG', name: 'Singapore', currency: 'SGD', flag: 'ðŸ‡¸ðŸ‡¬' },
+  { code: 'GB', name: 'United Kingdom', currency: 'GBP', flag: 'ðŸ‡¬ðŸ‡§' },
+  { code: 'EU', name: 'Europe', currency: 'EUR', flag: 'ðŸ‡ªðŸ‡º' },
+  { code: 'JP', name: 'Japan', currency: 'JPY', flag: 'ðŸ‡¯ðŸ‡µ' },
+  { code: 'VN', name: 'Vietnam', currency: 'VND', flag: 'ðŸ‡»ðŸ‡³' },
 ];
 
 export const CURRENCY_OPTIONS: Array<{
@@ -41,14 +41,14 @@ export const CURRENCY_OPTIONS: Array<{
   label: string;
   symbol: string;
 }> = [
-  { code: 'INR', label: 'INR (₹)', symbol: '₹' },
+  { code: 'INR', label: 'INR (â‚¹)', symbol: 'â‚¹' },
   { code: 'USD', label: 'USD ($)', symbol: '$' },
-  { code: 'EUR', label: 'EUR (€)', symbol: '€' },
-  { code: 'GBP', label: 'GBP (£)', symbol: '£' },
+  { code: 'EUR', label: 'EUR (â‚¬)', symbol: 'â‚¬' },
+  { code: 'GBP', label: 'GBP (Â£)', symbol: 'Â£' },
   { code: 'SGD', label: 'SGD (S$)', symbol: 'S$' },
   { code: 'AED', label: 'AED', symbol: 'AED ' },
-  { code: 'JPY', label: 'JPY (¥)', symbol: '¥' },
-  { code: 'VND', label: 'VND (₫)', symbol: '₫' },
+  { code: 'JPY', label: 'JPY (Â¥)', symbol: 'Â¥' },
+  { code: 'VND', label: 'VND (â‚«)', symbol: 'â‚«' },
 ];
 
 const USD_RATES: Record<string, number> = {
@@ -134,17 +134,29 @@ export function CurrencyProvider({
   const [rates, setRates] = useState<Record<string, number>>(USD_RATES);
 
   useEffect(() => {
-    const savedCurrency = window.localStorage.getItem(
-      'tlt_currency'
-    ) as SupportedCurrency | null;
-    if (savedCurrency && CURRENCY_OPTIONS.some((c) => c.code === savedCurrency)) {
-      setCurrencyState(savedCurrency);
-    }
-
-    const savedCountry = window.localStorage.getItem('tlt_country');
-    if (savedCountry && SUPPORTED_COUNTRIES.some((c) => c.code === savedCountry)) {
-      setCountryCodeState(savedCountry);
-    }
+    window.setTimeout(() => {
+      try {
+        const savedCurrency = window.localStorage.getItem(
+          'tlt_currency'
+        ) as SupportedCurrency | null;
+        if (
+          savedCurrency &&
+          CURRENCY_OPTIONS.some((c) => c.code === savedCurrency)
+        ) {
+          setCurrencyState(savedCurrency);
+        }
+    
+        const savedCountry = window.localStorage.getItem('tlt_country');
+        if (
+          savedCountry &&
+          SUPPORTED_COUNTRIES.some((c) => c.code === savedCountry)
+        ) {
+          setCountryCodeState(savedCountry);
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }, 0);
 
     fetch('/api/fx-rates')
       .then((r) => (r.ok ? r.json() : null))
@@ -225,3 +237,4 @@ export function useCurrency(): CurrencyContextValue {
   }
   return ctx;
 }
+

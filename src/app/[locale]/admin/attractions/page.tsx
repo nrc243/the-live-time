@@ -1,13 +1,9 @@
 'use client';
-
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { AdminNavBar } from '@/components/AdminNavBar';
 import { CURRENCY_OPTIONS } from '@/lib/currency';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 import { AdminSubHeader } from '@/components/AdminSubHeader';
-
-
 interface AdminDealRow {
   id: string;
   offer_id: string;
@@ -22,7 +18,6 @@ interface AdminDealRow {
   click_count: number;
   destination_url: string | null;
 }
-
 interface AdminAttractionRow {
   id: string;
   name: string;
@@ -37,41 +32,29 @@ interface AdminAttractionRow {
   totalClicks: number;
   deals: AdminDealRow[];
 }
-
 export default function AdminAttractionsPage() {
   const params = useParams();
   const locale = typeof params?.locale === 'string' ? params.locale : 'en';
-
   const [unlocked, setUnlocked] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [items, setItems] = useState<AdminAttractionRow[]>([]);
-  const [search, setSearch] = useState('');
+  const [search] = useState('');
   const [attrPage, setAttrPage] = useState(1);
   const [attrPageSize, setAttrPageSize] = useState(10);
-  const [statusMsg, setStatusMsg] = useState<string | null>(null);
-  const [isError, setIsError] = useState(false);
-
   const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({});
   const [currencyDrafts, setCurrencyDrafts] = useState<Record<string, string>>({});
   const [urlDrafts, setUrlDrafts] = useState<Record<string, string>>({});
-
-  const loadAttractions = async (authSecret: string) => {
-    setLoading(true);
-    setStatusMsg(null);
-    setIsError(false);
+  const loadAttractions = async () => {
     try {
       const res = await fetch('/api/admin/attractions', {
         credentials: 'same-origin', cache: 'no-store',
       });
-      const data = await res.json();
+      await res.json();
       if (!res.ok) {
-        setIsError(true);
-        setStatusMsg(data.error || 'Admin session expired. Please sign in on the main Admin page.');
         setUnlocked(false);
         return;
       }
-
+      const data = await res.json();
       const loaded: AdminAttractionRow[] = data.items || [];
       setItems(loaded);
       setUnlocked(true);
@@ -79,7 +62,6 @@ export default function AdminAttractionsPage() {
       const nextPrices: Record<string, string> = {};
       const nextCurrencies: Record<string, string> = {};
       const nextUrls: Record<string, string> = {};
-
       for (const a of loaded) {
         for (const d of a.deals) {
           nextPrices[d.id] = d.deal_price !== null ? String(d.deal_price) : '';
@@ -91,20 +73,15 @@ export default function AdminAttractionsPage() {
       setCurrencyDrafts(nextCurrencies);
       setUrlDrafts(nextUrls);
     } catch {
-      setIsError(true);
-      setStatusMsg('Network error loading master attractions.');
     } finally {
-      setLoading(false);
     }
   };
-
   useEffect(() => {
     void fetch('/api/admin/auth/session', { credentials: 'same-origin', cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : null))
-          .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadAttractions(''); } })
+          .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadAttractions(); } })
           .catch(() => {});
   }, []);
-
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return items;
@@ -116,11 +93,8 @@ export default function AdminAttractionsPage() {
         a.slug.toLowerCase().includes(q)
     );
   }, [items, search]);
-
   const handleToggleActive = async (attr: AdminAttractionRow) => {
     setSavingId(attr.id);
-    setStatusMsg(null);
-    setIsError(false);
     try {
       const res = await fetch('/api/admin/attractions', {
         method: 'PATCH',
@@ -133,9 +107,7 @@ export default function AdminAttractionsPage() {
         }),
       });
       if (!res.ok) {
-        const d = await res.json();
-        setIsError(true);
-        setStatusMsg(d.error || 'Failed to toggle status.');
+        await res.json();
         return;
       }
       setItems((prev) =>
@@ -143,21 +115,15 @@ export default function AdminAttractionsPage() {
           row.id === attr.id ? { ...row, isActive: !attr.isActive } : row
         )
       );
-      setStatusMsg(
-        `${attr.name} is now ${!attr.isActive ? 'ACTIVE' : 'HIDDEN'}.`
-      );
     } finally {
       setSavingId(null);
     }
   };
-
   const handleSaveDealOverride = async (
     attrId: string,
     deal: AdminDealRow
   ) => {
     setSavingId(deal.id);
-    setStatusMsg(null);
-    setIsError(false);
     try {
       const rawPrice = priceDrafts[deal.id];
       const parsedPrice =
@@ -166,7 +132,6 @@ export default function AdminAttractionsPage() {
           : null;
       const chosenCurrency = currencyDrafts[deal.id] || deal.currency || 'USD';
       const chosenUrl = urlDrafts[deal.id] || deal.destination_url || '';
-
       const res = await fetch('/api/admin/attractions', {
         method: 'PATCH',
         headers: {
@@ -181,13 +146,10 @@ export default function AdminAttractionsPage() {
           destinationUrl: chosenUrl,
         }),
       });
-      const data = await res.json();
+      await res.json();
       if (!res.ok) {
-        setIsError(true);
-        setStatusMsg(data.error || 'Failed to save override.');
         return;
       }
-
       setItems((prev) =>
         prev.map((row) => {
           if (row.id !== attrId) return row;
@@ -208,22 +170,16 @@ export default function AdminAttractionsPage() {
           };
         })
       );
-      setStatusMsg(
-        `Saved ${deal.partner_name} deal for attraction (manual override hides Viator benchmark label).`
-      );
     } finally {
       setSavingId(null);
     }
   };
-
   const attrTotalPages = Math.max(1, Math.ceil(filtered.length / attrPageSize));
   const safeAttrPage = Math.min(attrPage, attrTotalPages);
   const pagedAttractions = filtered.slice((safeAttrPage - 1) * attrPageSize, safeAttrPage * attrPageSize);
-
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <AdminSubHeader locale={locale} currentSection="attractions" publicHref={'/' + locale + '/attractions'} />
-
       <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-[#0F172A] shadow-xs sm:p-7 dark:border-white/10 dark:bg-[#111827] dark:text-[#F8FAFC]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -238,18 +194,16 @@ export default function AdminAttractionsPage() {
               (hiding the Viator benchmark caption), and verify deep links.
             </p>
           </div>
-
           {unlocked && (
             <button
               type="button"
-              onClick={() => loadAttractions('')}
+              onClick={() => loadAttractions()}
               className="rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-bold text-[#334155] hover:bg-slate-200 dark:bg-[#1E293B] dark:text-slate-200 dark:hover:bg-slate-700"
             >
               Refresh List
             </button>
           )}
         </div>
-
         {!unlocked ? (
             <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center dark:border-white/10 dark:bg-[#090D16]">
               <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Attractions Admin Requires Admin Session</h2>
@@ -265,7 +219,7 @@ export default function AdminAttractionsPage() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => void loadAttractions('')}
+                  onClick={() => void loadAttractions()}
                   className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                 >
                   Retry Session Check
@@ -393,7 +347,6 @@ export default function AdminAttractionsPage() {
                   </tbody>
                 </table>
               </div>
-
               <AdminPaginationBar
                 totalItems={filtered.length}
                 page={safeAttrPage}

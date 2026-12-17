@@ -1,17 +1,12 @@
 'use client';
-
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { AdminNavBar } from '@/components/AdminNavBar';
 import type { BankingInstitutionItem } from '@/lib/banking-types';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 import { AdminSubHeader } from '@/components/AdminSubHeader';
-
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] placeholder:text-slate-400 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20';
-
-
 const BANK_CATEGORIES = [
   'Public Sector Bank',
   'Private Bank',
@@ -21,16 +16,13 @@ const BANK_CATEGORIES = [
   'Co-operative Bank',
   'Foreign Bank',
 ];
-
 export default function BankingAdminManagerPage() {
   const params = useParams();
   const locale = typeof params?.locale === 'string' ? params.locale : 'en';
-
   const [unlocked, setUnlocked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
-
   const [banks, setBanks] = useState<BankingInstitutionItem[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [bankSearch, setBankSearch] = useState('');
@@ -38,11 +30,9 @@ export default function BankingAdminManagerPage() {
   const [bankPage, setBankPage] = useState(1);
   const [bankPageSize, setBankPageSize] = useState(10);
   const [formState, setFormState] = useState<Record<string, unknown>>({});
-
   const setField = (key: string, value: unknown) => {
     setFormState((prev) => ({ ...prev, [key]: value }));
   };
-
   const resetForm = () => {
     setEditingId(null);
     setFormState({
@@ -77,8 +67,7 @@ export default function BankingAdminManagerPage() {
       isActive: true,
     });
   };
-
-  const loadBanks = async (authSecret: string) => {
+  const loadBanks = async () => {
     setLoading(true);
     setStatusMsg(null);
     setIsError(false);
@@ -103,21 +92,18 @@ export default function BankingAdminManagerPage() {
       setLoading(false);
     }
   };
-
   useEffect(() => {
     void fetch('/api/admin/auth/session', { credentials: 'same-origin', cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : null))
-          .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadBanks(''); } })
+          .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadBanks(); } })
           .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setStatusMsg(null);
     setIsError(false);
-
     try {
       const res = await fetch('/api/admin/banking', {
         method: editingId ? 'PATCH' : 'POST',
@@ -145,7 +131,6 @@ export default function BankingAdminManagerPage() {
       setLoading(false);
     }
   };
-
   const handleDelete = async (id: string, name: string) => {
     if (!window.confirm(`Delete "${name}" permanently?`)) return;
     setLoading(true);
@@ -168,7 +153,6 @@ export default function BankingAdminManagerPage() {
       setLoading(false);
     }
   };
-
   const filteredBanks = banks.filter((b) => {
     if (bankCatFilter !== 'all' && b.bankCategory !== bankCatFilter) return false;
     const q = bankSearch.trim().toLowerCase();
@@ -182,11 +166,9 @@ export default function BankingAdminManagerPage() {
   const bankTotalPages = Math.max(1, Math.ceil(filteredBanks.length / bankPageSize));
   const safeBankPage = Math.min(bankPage, bankTotalPages);
   const pagedBanks = filteredBanks.slice((safeBankPage - 1) * bankPageSize, safeBankPage * bankPageSize);
-
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <AdminSubHeader locale={locale} currentSection="banking" publicHref={'/' + locale + '/banking'} />
-
       <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A] shadow-xs dark:border-white/10 dark:bg-[#111827] dark:text-[#F8FAFC]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -206,7 +188,6 @@ export default function BankingAdminManagerPage() {
             View Live Banking Page &rarr;
           </Link>
         </div>
-
         {!unlocked ? (
             <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center dark:border-white/10 dark:bg-[#090D16]">
               <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Banking CMS Requires Admin Session</h2>
@@ -222,7 +203,7 @@ export default function BankingAdminManagerPage() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => void loadBanks('')}
+                  onClick={() => void loadBanks()}
                   className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                 >
                   Retry Session Check
@@ -249,7 +230,6 @@ export default function BankingAdminManagerPage() {
                   </button>
                 )}
               </div>
-
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
@@ -263,7 +243,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Bank Category *
@@ -280,7 +259,6 @@ export default function BankingAdminManagerPage() {
                     ))}
                   </select>
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Head Office *
@@ -294,7 +272,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Approx. Customers
@@ -307,7 +284,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Branches Display Label
@@ -320,7 +296,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
@@ -349,7 +324,6 @@ export default function BankingAdminManagerPage() {
                     />
                   </div>
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Max Interest Rate % (for Calculator) *
@@ -364,7 +338,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Interest Rate Display Label *
@@ -380,7 +353,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
@@ -410,7 +382,6 @@ export default function BankingAdminManagerPage() {
                     />
                   </div>
                 </div>
-
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Affiliate Destination URL (HTTPS — Primary CTA)
@@ -423,7 +394,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Official Website Fallback (HTTPS)
@@ -436,7 +406,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Hero / Featured Product Name *
@@ -450,7 +419,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Brand Logo URL (HTTPS)
@@ -462,7 +430,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="sm:col-span-3">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Hero Product Summary
@@ -476,7 +443,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="sm:col-span-3">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Products Offered (One per line: Category | Product Name | Highlight | Optional Affiliate URL)
@@ -489,7 +455,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="sm:col-span-3">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Key Highlights (one per line)
@@ -501,7 +466,6 @@ export default function BankingAdminManagerPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="sm:col-span-3">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Bank Trivia / Unique Story
@@ -514,7 +478,6 @@ export default function BankingAdminManagerPage() {
                   />
                 </div>
               </div>
-
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#334155] dark:text-slate-300">
                   <label className="flex cursor-pointer items-center gap-1.5">
@@ -569,7 +532,6 @@ export default function BankingAdminManagerPage() {
                     <span>Active</span>
                   </label>
                 </div>
-
                 <button
                   type="submit"
                   disabled={loading}
@@ -583,7 +545,6 @@ export default function BankingAdminManagerPage() {
                 </button>
               </div>
             </form>
-
             {statusMsg && (
               <div
                 className={`mt-4 rounded-xl border px-4 py-3 text-xs font-semibold ${
@@ -595,7 +556,6 @@ export default function BankingAdminManagerPage() {
                 {statusMsg}
               </div>
             )}
-
             {/* Existing Banks List (Tabular View) */}
             <div className="mt-6 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-2xs dark:border-white/10 dark:bg-[#111827]">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -625,7 +585,6 @@ export default function BankingAdminManagerPage() {
                   ))}
                 </select>
               </div>
-
               <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] dark:border-white/10">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
@@ -735,7 +694,6 @@ export default function BankingAdminManagerPage() {
                   </tbody>
                 </table>
               </div>
-
               <AdminPaginationBar
                 totalItems={filteredBanks.length}
                 page={safeBankPage}

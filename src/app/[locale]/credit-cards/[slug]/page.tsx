@@ -53,7 +53,7 @@ export async function generateMetadata({
   ]);
   if (!card) return { title: 'Credit Card Not Found | The Live Time' };
 
-  const title = `${card.name} Review (2026) — Fee-Offset Spend, Reward Calculator & Perks | The Live Time`;
+  const title = `${card.name} Review | The Live Time`;
   const feeSummary =
     card.isLifetimeFree || card.annualFee === 0
       ? 'Lifetime Free'
@@ -219,7 +219,7 @@ export default async function CreditCardDetailPage({
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[11px] font-medium text-[#475569] dark:text-[#94A3B8]">
                   <span className="inline-flex items-center gap-1">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                    <span>Verified 2026 fee &amp; waiver math</span>
+                    <span>Verified fee &amp; waiver math</span>
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />

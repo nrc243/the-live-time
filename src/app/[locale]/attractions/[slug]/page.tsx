@@ -1,34 +1,10 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { AttractionBookingSection } from '@/components/AttractionBookingSection';
-import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
-import { formatShortUrl, getShortInfoBySlug } from '@/lib/short-urls';
-import { AttractionPriceBadge } from '@/components/AttractionPriceBadge';
-import { getAttractionBySlug, getLiveComparisonData } from '@/lib/data/attractions';
-
-const ATTRACTION_TYPE_LABELS: Record<string, string> = {
-  theme_park: 'Theme Park',
-  landmark: 'Landmark',
-  museum: 'Museum & Culture',
-  nature_mountain: 'Nature & Outdoors',
-  pass_transport: 'Pass & Transport',
-  tour: 'Guided Tour',
-  show: 'Show & Entertainment',
-};
-
-function formatAttractionType(rawType: string): string {
-  const normalized = rawType.trim().toLowerCase();
-  if (ATTRACTION_TYPE_LABELS[normalized]) {
-    return ATTRACTION_TYPE_LABELS[normalized];
-  }
-  return normalized
-    .split(/[_-]+/)
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
-
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getShortInfoBySlug } from '@/lib/short-urls';
+import { getAttractionBySlug, getLiveComparisonData } from '@/lib/data/attractions';
+
+
+
 async function fetchStateAttractionImageUrl(slug: string): Promise<string | null> {
   const explicit =
     process.env.SUPABASE_URL ||
@@ -81,60 +57,60 @@ async function fetchStateAttractionImageUrl(slug: string): Promise<string | null
   return null;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}): Promise<Metadata> {
-  const { locale, slug } = await params;
-  const decodedSlug = decodeURIComponent(slug);
-  const [comparison, dbImageUrl] = await Promise.all([
-    getLiveComparisonData(),
-    fetchStateAttractionImageUrl(decodedSlug),
-  ]);
-  const matched = comparison.items.find((item) => item.slug === decodedSlug);
-
-  if (matched) {
-    const cleanName = matched.name.trim();
-    const locationLabel = [matched.city, matched.country].filter(Boolean).join(', ');
-    const shortDesc = (matched.description || '')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 160);
-    const previewDesc =
-      shortDesc ||
-      `Explore ${cleanName}${locationLabel ? ` in ${locationLabel}` : ''} - attraction details, location guide, and travel info.`;
-    const previewTitle = `${cleanName}${matched.city ? ` - ${matched.city}` : ''} | The Live Time`;
-    const canonicalUrl = `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(matched.slug)}`;
-    const previewImageUrl = dbImageUrl || '/og-preview.png?v3';
-
-    return {
-      title: previewTitle,
-      description: previewDesc,
-      openGraph: {
-        title: previewTitle,
-        description: previewDesc,
-        url: canonicalUrl,
-        siteName: 'The Live Time',
-        type: 'website',
-        images: [{ url: previewImageUrl, width: 1200, height: 630, alt: cleanName }],
-      },
-      twitter: {
-        card: 'summary_large_image',
-        site: '@the_live_time',
-        title: previewTitle,
-        description: previewDesc,
-        images: [previewImageUrl],
-      },
-    };
-  }
-
-  return {
-    title: 'Attraction Details | The Live Time',
-    description: 'Explore attraction details, location info, and travel comparisons on The Live Time.',
-  };
-}
-
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const decodedSlug = decodeURIComponent(slug);
+  const [comparison, dbImageUrl] = await Promise.all([
+    getLiveComparisonData(),
+    fetchStateAttractionImageUrl(decodedSlug),
+  ]);
+  const matched = comparison.items.find((item) => item.slug === decodedSlug);
+
+  if (matched) {
+    const cleanName = matched.name.trim();
+    const locationLabel = [matched.city, matched.country].filter(Boolean).join(', ');
+    const shortDesc = (matched.description || '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 160);
+    const previewDesc =
+      shortDesc ||
+      `Explore ${cleanName}${locationLabel ? ` in ${locationLabel}` : ''} - attraction details, location guide, and travel info.`;
+    const previewTitle = `${cleanName}${matched.city ? ` - ${matched.city}` : ''} | The Live Time`;
+    const canonicalUrl = `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(matched.slug)}`;
+    const previewImageUrl = dbImageUrl || '/og-preview.png?v3';
+
+    return {
+      title: previewTitle,
+      description: previewDesc,
+      openGraph: {
+        title: previewTitle,
+        description: previewDesc,
+        url: canonicalUrl,
+        siteName: 'The Live Time',
+        type: 'website',
+        images: [{ url: previewImageUrl, width: 1200, height: 630, alt: cleanName }],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        site: '@the_live_time',
+        title: previewTitle,
+        description: previewDesc,
+        images: [previewImageUrl],
+      },
+    };
+  }
+
+  return {
+    title: 'Attraction Details | The Live Time',
+    description: 'Explore attraction details, location info, and travel comparisons on The Live Time.',
+  };
+}
+
 import { AttractionDetailView } from '@/components/AttractionDetailView';
 
 export default async function AttractionDetailPage({

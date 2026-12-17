@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
@@ -50,7 +50,9 @@ export default function AdminXPostsPage() {
   };
 
   useEffect(() => {
-    void loadPosts();
+        window.setTimeout(() => {
+      void loadPosts();
+    }, 0);
   }, []);
 
   const resetForm = () => {
@@ -355,3 +357,4 @@ export default function AdminXPostsPage() {
     </main>
   );
 }
+

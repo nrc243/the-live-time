@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import {
-  hasAdminSessionOrCron, isValidCronSecret,
+  hasAdminSessionOrCron,
   isValidUuid,
   sanitizePlainText,
 } from '@/lib/security';

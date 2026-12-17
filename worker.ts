@@ -1,4 +1,4 @@
-// @ts-ignore Generated during opennextjs-cloudflare build
+﻿// @ts-expect-error Generated during opennextjs-cloudflare build
 import openNextWorker from './.open-next/worker.js';
 
 interface Env {

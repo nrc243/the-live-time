@@ -1,10 +1,8 @@
 'use client';
 import { RichTextEditor } from '@/components/RichTextEditor';
-
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { AdminNavBar } from '@/components/AdminNavBar';
 import type {
   AviationAircraftItem,
   AviationAirlineItem,
@@ -15,11 +13,8 @@ import type {
 } from '@/lib/aviation-types';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 import { AdminSubHeader } from '@/components/AdminSubHeader';
-
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] placeholder:text-slate-400 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20';
-
-
 const TABS: Array<{ key: AviationEntityKey; label: string; publicPath: string }> = [
   { key: 'articles', label: 'Articles', publicPath: '/articles' },
   { key: 'aircrafts', label: 'Aircrafts', publicPath: '/aviation/aircrafts' },
@@ -27,7 +22,6 @@ const TABS: Array<{ key: AviationEntityKey; label: string; publicPath: string }>
   { key: 'airlines', label: 'Country-wise Airlines', publicPath: '/aviation/airlines' },
   { key: 'credit_cards', label: 'Airline Credit Cards', publicPath: '/aviation/credit-cards' },
 ];
-
 async function uploadArticleImage(file: File, folder = 'articles'): Promise<string | null> {
   const body = new FormData();
   body.append('file', file);
@@ -43,34 +37,27 @@ async function uploadArticleImage(file: File, folder = 'articles'): Promise<stri
   }
   return String(data.url);
 }
-
 export default function AviationAdminManagerPage() {
   const params = useParams();
   const locale = typeof params?.locale === 'string' ? params.locale : 'en';
-
   const [activeTab, setActiveTab] = useState<AviationEntityKey>('articles');
-
   const [unlocked, setUnlocked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
-
   const [articles, setArticles] = useState<AviationArticleItem[]>([]);
   const [aircrafts, setAircrafts] = useState<AviationAircraftItem[]>([]);
   const [lounges, setLounges] = useState<AviationLoungeItem[]>([]);
   const [airlines, setAirlines] = useState<AviationAirlineItem[]>([]);
   const [creditCards, setCreditCards] = useState<AviationCreditCardItem[]>([]);
-
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formState, setFormState] = useState<Record<string, unknown>>({});
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-
   const setField = (key: string, value: unknown) => {
     setFormState((prev) => ({ ...prev, [key]: value }));
   };
-
   const resetFormForTab = (tab: AviationEntityKey) => {
     setEditingId(null);
     if (tab === 'articles') {
@@ -158,7 +145,6 @@ export default function AviationAdminManagerPage() {
       });
     }
   };
-
   const syncAllFromResponse = (data: Record<string, unknown>) => {
     if (Array.isArray(data.articles)) setArticles(data.articles as AviationArticleItem[]);
     if (Array.isArray(data.aircrafts)) setAircrafts(data.aircrafts as AviationAircraftItem[]);
@@ -166,61 +152,58 @@ export default function AviationAdminManagerPage() {
     if (Array.isArray(data.airlines)) setAirlines(data.airlines as AviationAirlineItem[]);
     if (Array.isArray(data.creditCards)) setCreditCards(data.creditCards as AviationCreditCardItem[]);
   };
-
-  const loadAll = async (authSecret: string, tabOverride?: AviationEntityKey) => {
-    setLoading(true);
-    setStatusMsg(null);
-    setIsError(false);
-    try {
-      const res = await fetch('/api/admin/aviation', {
-        credentials: 'same-origin', cache: 'no-store',
-      });
-      const data = await res.json();
-      if (!res.ok) {
+  const loadAll = useCallback(async (tabOverride?: AviationEntityKey) => {
+      setLoading(true);
+      setStatusMsg(null);
+      setIsError(false);
+      try {
+        const res = await fetch('/api/admin/aviation', {
+          credentials: 'same-origin', cache: 'no-store',
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setIsError(true);
+          setStatusMsg(data.error || 'Admin session expired. Please sign in on the main Admin page.');
+          setUnlocked(false);
+          return;
+        }
+        syncAllFromResponse(data);
+        setUnlocked(true);
+              resetFormForTab(tabOverride ?? activeTab);
+      } catch {
         setIsError(true);
-        setStatusMsg(data.error || 'Admin session expired. Please sign in on the main Admin page.');
-        setUnlocked(false);
-        return;
+        setStatusMsg('Failed to connect to Aviation Admin API.');
+      } finally {
+        setLoading(false);
       }
-      syncAllFromResponse(data);
-      setUnlocked(true);
-            resetFormForTab(tabOverride ?? activeTab);
-    } catch {
-      setIsError(true);
-      setStatusMsg('Failed to connect to Aviation Admin API.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  }, [activeTab]);
   useEffect(() => {
-    void fetch('/api/admin/auth/session', { credentials: 'same-origin', cache: 'no-store' })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadAll(''); } })
-          .catch(() => {});
-    const urlTab =
-      typeof window !== 'undefined'
-        ? (new URLSearchParams(window.location.search).get('tab') as AviationEntityKey | null)
-        : null;
-    const resolvedTab: AviationEntityKey =
-      urlTab && TABS.some((t) => t.key === urlTab) ? urlTab : 'articles';
-    setActiveTab(resolvedTab);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
+        window.setTimeout(() => {
+      void fetch('/api/admin/auth/session', { credentials: 'same-origin', cache: 'no-store' })
+                .then((r) => (r.ok ? r.json() : null))
+                .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadAll(); } })
+                .catch(() => {});
+          const urlTab =
+            typeof window !== 'undefined'
+              ? (new URLSearchParams(window.location.search).get('tab') as AviationEntityKey | null)
+              : null;
+          const resolvedTab: AviationEntityKey =
+            urlTab && TABS.some((t) => t.key === urlTab) ? urlTab : 'articles';
+          setActiveTab(resolvedTab);
+           
+    }, 0);
+  }, [loadAll]);
   const switchTab = (tab: AviationEntityKey) => {
     setActiveTab(tab);
     setStatusMsg(null);
     setIsError(false);
     resetFormForTab(tab);
   };
-
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setStatusMsg(null);
     setIsError(false);
-
     try {
       const res = await fetch('/api/admin/aviation', {
         method: editingId ? 'PATCH' : 'POST',
@@ -249,7 +232,6 @@ export default function AviationAdminManagerPage() {
       setLoading(false);
     }
   };
-
   const handleDelete = async (id: string, label: string) => {
     if (!window.confirm(`Delete "${label}" permanently?`)) return;
     setLoading(true);
@@ -272,9 +254,7 @@ export default function AviationAdminManagerPage() {
       setLoading(false);
     }
   };
-
   const normalizedQuery = searchQuery.trim().toLowerCase();
-
   const filteredArticles = normalizedQuery
     ? articles.filter((item) =>
         [item.title, item.slug, item.category, item.authorName, ...(item.tags || [])]
@@ -282,7 +262,6 @@ export default function AviationAdminManagerPage() {
           .some((v) => String(v).toLowerCase().includes(normalizedQuery))
       )
     : articles;
-
   const filteredAircrafts = normalizedQuery
     ? aircrafts.filter((item) =>
         [item.modelName, item.slug, item.manufacturer, item.bodyType, ...(item.notableOperators || [])]
@@ -290,7 +269,6 @@ export default function AviationAdminManagerPage() {
           .some((v) => String(v).toLowerCase().includes(normalizedQuery))
       )
     : aircrafts;
-
   const filteredLounges = normalizedQuery
     ? lounges.filter((item) =>
         [item.loungeName, item.airportCode, item.airportName, item.city, item.country, item.terminal]
@@ -298,7 +276,6 @@ export default function AviationAdminManagerPage() {
           .some((v) => String(v).toLowerCase().includes(normalizedQuery))
       )
     : lounges;
-
   const filteredAirlines = normalizedQuery
     ? airlines.filter((item) =>
         [item.name, item.iataCode, item.icaoCode, item.country, item.alliance, item.loyaltyProgram]
@@ -306,7 +283,6 @@ export default function AviationAdminManagerPage() {
           .some((v) => String(v).toLowerCase().includes(normalizedQuery))
       )
     : airlines;
-
   const filteredCreditCards = normalizedQuery
     ? creditCards.filter((item) =>
         [item.cardName, item.issuerBank, item.country, item.airlinePartner, item.cardNetwork]
@@ -314,35 +290,30 @@ export default function AviationAdminManagerPage() {
           .some((v) => String(v).toLowerCase().includes(normalizedQuery))
       )
     : creditCards;
-
   const activeFilteredCount =
     activeTab === 'articles' ? filteredArticles.length :
     activeTab === 'aircrafts' ? filteredAircrafts.length :
     activeTab === 'lounges' ? filteredLounges.length :
     activeTab === 'airlines' ? filteredAirlines.length :
     filteredCreditCards.length;
-
   const totalPages = Math.max(1, Math.ceil(activeFilteredCount / pageSize));
   const safePage = Math.min(Math.max(1, currentPage), totalPages);
   const pageStart = (safePage - 1) * pageSize;
   const pageEnd = pageStart + pageSize;
-
   const pagedArticles = filteredArticles.slice(pageStart, pageEnd);
   const pagedAircrafts = filteredAircrafts.slice(pageStart, pageEnd);
   const pagedLounges = filteredLounges.slice(pageStart, pageEnd);
   const pagedAirlines = filteredAirlines.slice(pageStart, pageEnd);
   const pagedCreditCards = filteredCreditCards.slice(pageStart, pageEnd);
-
   useEffect(() => {
-    setCurrentPage(1);
+        window.setTimeout(() => {
+      setCurrentPage(1);
+    }, 0);
   }, [activeTab, searchQuery, pageSize]);
-
   const currentTabMeta = TABS.find((t) => t.key === activeTab) || TABS[0];
-
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <AdminSubHeader locale={locale} currentSection="aviation" publicHref={'/' + locale + '/aviation'} />
-
       <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A] shadow-xs dark:border-white/10 dark:bg-[#111827] dark:text-[#F8FAFC]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -362,7 +333,6 @@ export default function AviationAdminManagerPage() {
             View Live {currentTabMeta.label} &rarr;
           </Link>
         </div>
-
         {!unlocked ? (
             <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center dark:border-white/10 dark:bg-[#090D16]">
               <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Aviation CMS Requires Admin Session</h2>
@@ -378,7 +348,7 @@ export default function AviationAdminManagerPage() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => void loadAll('')}
+                  onClick={() => void loadAll()}
                   className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                 >
                   Retry Session Check
@@ -400,7 +370,6 @@ export default function AviationAdminManagerPage() {
                         : tab.key === 'airlines'
                           ? airlines.length
                           : creditCards.length;
-
                 return (
                   <button
                     key={tab.key}
@@ -417,7 +386,6 @@ export default function AviationAdminManagerPage() {
                 );
               })}
             </div>
-
             {/* Dynamic Form */}
             <form
               onSubmit={handleSave}
@@ -437,7 +405,6 @@ export default function AviationAdminManagerPage() {
                   </button>
                 )}
               </div>
-
               {activeTab === 'articles' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
@@ -502,7 +469,6 @@ export default function AviationAdminManagerPage() {
                   </div>
                 </div>
               )}
-
               {activeTab === 'aircrafts' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
@@ -524,7 +490,7 @@ export default function AviationAdminManagerPage() {
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Typical Seat Capacity</label>
-                    <input type="text" placeholder="e.g. 300 – 350 seats" value={String(formState.typicalSeats || '')} onChange={(e) => setField('typicalSeats', e.target.value)} className={INPUT_CLASS} />
+                    <input type="text" placeholder="e.g. 300 â€“ 350 seats" value={String(formState.typicalSeats || '')} onChange={(e) => setField('typicalSeats', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Max Range (km)</label>
@@ -556,7 +522,6 @@ export default function AviationAdminManagerPage() {
                   </div>
                 </div>
               )}
-
               {activeTab === 'lounges' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
@@ -603,7 +568,6 @@ export default function AviationAdminManagerPage() {
                   </div>
                 </div>
               )}
-
               {activeTab === 'airlines' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
@@ -668,7 +632,6 @@ export default function AviationAdminManagerPage() {
                   </div>
                 </div>
               )}
-
               {activeTab === 'credit_cards' && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
@@ -721,7 +684,6 @@ export default function AviationAdminManagerPage() {
                   </div>
                 </div>
               )}
-
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#334155] dark:text-slate-300">
                   {activeTab === 'articles' ? (
@@ -742,7 +704,6 @@ export default function AviationAdminManagerPage() {
                     </label>
                   )}
                 </div>
-
                 <button
                   type="submit"
                   disabled={loading}
@@ -752,7 +713,6 @@ export default function AviationAdminManagerPage() {
                 </button>
               </div>
             </form>
-
             {statusMsg && (
               <div
                 className={`mt-4 rounded-xl border px-4 py-3 text-xs font-semibold ${
@@ -764,7 +724,6 @@ export default function AviationAdminManagerPage() {
                 {statusMsg}
               </div>
             )}
-
             {/* Search & Tabular View with Pagination */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
               <input
@@ -778,7 +737,6 @@ export default function AviationAdminManagerPage() {
                 {activeFilteredCount} matching record{activeFilteredCount === 1 ? '' : 's'}
               </span>
             </div>
-
 {/* Existing Records List (Tabular View) */}
             <div className="mt-6 overflow-x-auto rounded-xl border border-[#E2E8F0] dark:border-white/10">
               <table className="w-full border-collapse text-left text-xs">
@@ -826,7 +784,6 @@ export default function AviationAdminManagerPage() {
                         </td>
                       </tr>
                     ))}
-
                   {activeTab === 'aircrafts' &&
                     pagedAircrafts.map((item) => (
                       <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
@@ -863,7 +820,6 @@ export default function AviationAdminManagerPage() {
                         </td>
                       </tr>
                     ))}
-
                   {activeTab === 'lounges' &&
                     pagedLounges.map((item) => (
                       <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
@@ -898,7 +854,6 @@ export default function AviationAdminManagerPage() {
                         </td>
                       </tr>
                     ))}
-
                   {activeTab === 'airlines' &&
                     pagedAirlines.map((item) => (
                       <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
@@ -935,7 +890,6 @@ export default function AviationAdminManagerPage() {
                         </td>
                       </tr>
                     ))}
-
                   {activeTab === 'credit_cards' &&
                     pagedCreditCards.map((item) => (
                       <tr key={item.id} className="hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/50">
@@ -976,7 +930,6 @@ export default function AviationAdminManagerPage() {
                 </tbody>
               </table>
             </div>
-
             <AdminPaginationBar
               totalItems={activeFilteredCount}
               page={safePage}

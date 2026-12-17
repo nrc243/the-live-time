@@ -19,12 +19,10 @@ const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] placeholder:text-slate-400 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20';
 
 // locale helper
-const _placeholder = '';
 export default function KlookCampaignAdminPage() {
   
   const routeParams = useParams();
   const locale = typeof routeParams?.locale === 'string' ? routeParams.locale : 'en';
-const [secret, setSecret] = useState('');
   const [unlocked, setUnlocked] = useState(false);
   const [campaigns, setCampaigns] = useState<ActiveCampaign[]>([]);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -45,7 +43,7 @@ const [secret, setSecret] = useState('');
   const [klookPage, setKlookPage] = useState(1);
   const [klookPageSize, setKlookPageSize] = useState(10);
 
-  const loadCampaigns = async (authSecret: string) => {
+  const loadCampaigns = async () => {
     setLoading(true);
     setStatusMsg(null);
     setIsError(false);
@@ -190,7 +188,7 @@ const [secret, setSecret] = useState('');
                 </a>
                 <button
                   type="button"
-                  onClick={() => void loadCampaigns('')}
+                  onClick={() => void loadCampaigns()}
                   className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                 >
                   Retry Session Check

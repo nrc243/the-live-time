@@ -1,3 +1,4 @@
-export function AviationSubNav(_props: { locale?: string }) {
+export function AviationSubNav({ locale }: { locale?: string }) {
+  void locale;
   return null;
 }

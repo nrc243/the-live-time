@@ -27,12 +27,6 @@ export default function AdminDashboardHubPage() {
   const [unlocked, setUnlocked] = useState(false);
   const [summary, setSummary] = useState<AdminSummary | null>(null);
   const [loading, setLoading] = useState(false);
-  const [showForgotReset, setShowForgotReset] = useState(false);
-  const [resetIdentifier, setResetIdentifier] = useState('');
-  const [resetTokenInput, setResetTokenInput] = useState('');
-  const [resetNewPassword, setResetNewPassword] = useState('');
-  const [resetFeedback, setResetFeedback] = useState<string | null>(null);
-  const [resetSubmitting, setResetSubmitting] = useState(false);
 
   const [showAccountSettings, setShowAccountSettings] = useState(false);
   const [accountUsername, setAccountUsername] = useState('');
@@ -111,59 +105,13 @@ export default function AdminDashboardHubPage() {
   };
 
   useEffect(() => {
-    if (unlocked) {
-      void loadAccountProfile();
-    }
+        window.setTimeout(() => {
+      if (unlocked) {
+            void loadAccountProfile();
+          }
+    }, 0);
   }, [unlocked]);
-
-  const handleRequestResetToken = async () => {
-    setResetSubmitting(true);
-    setResetFeedback(null);
-    try {
-      const res = await fetch('/api/admin/auth/forgot-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ identifier: resetIdentifier.trim() || username.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setResetFeedback(data?.error || 'Could not generate reset token.');
-      } else {
-        if (typeof data?.resetToken === 'string') setResetTokenInput(data.resetToken);
-        setResetFeedback(data?.message || 'Reset token ready.');
-      }
-    } catch {
-      setResetFeedback('Unable to send reset request right now.');
-    } finally {
-      setResetSubmitting(false);
-    }
-  };
-
-  const handleResetPasswordSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setResetSubmitting(true);
-    setResetFeedback(null);
-    try {
-      const res = await fetch('/api/admin/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token: resetTokenInput.trim(), newPassword: resetNewPassword }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setResetFeedback(data?.error || 'Password reset failed.');
-      } else {
-        setResetNewPassword('');
-        setResetFeedback(data?.message || 'Password updated. Sign in with your new password.');
-      }
-    } catch {
-      setResetFeedback('Unable to reset password right now.');
-    } finally {
-      setResetSubmitting(false);
-    }
-  };
-
-  const handleUpdateAccount = async (e: FormEvent) => {
+const handleUpdateAccount = async (e: FormEvent) => {
     e.preventDefault();
     setAccountSaving(true);
     setAccountFeedback(null);

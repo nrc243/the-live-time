@@ -1,26 +1,19 @@
 'use client';
-
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { AdminNavBar } from '@/components/AdminNavBar';
 import type { CreditCardItem } from '@/lib/credit-card-types';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 import { AdminSubHeader } from '@/components/AdminSubHeader';
-
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] placeholder:text-slate-400 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20';
-
-
 export default function CreditCardsAdminPage() {
   const params = useParams();
   const locale = typeof params?.locale === 'string' ? params.locale : 'en';
-
   const [unlocked, setUnlocked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
-
   const [cards, setCards] = useState<CreditCardItem[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [ccSearch, setCcSearch] = useState('');
@@ -28,11 +21,9 @@ export default function CreditCardsAdminPage() {
   const [ccPage, setCcPage] = useState(1);
   const [ccPageSize, setCcPageSize] = useState(10);
   const [formState, setFormState] = useState<Record<string, unknown>>({});
-
   const setField = (key: string, value: unknown) => {
     setFormState((prev) => ({ ...prev, [key]: value }));
   };
-
   const resetForm = () => {
     setEditingId(null);
     setFormState({
@@ -76,8 +67,7 @@ export default function CreditCardsAdminPage() {
       isActive: true,
     });
   };
-
-  const loadCards = async (authSecret: string) => {
+  const loadCards = async () => {
     setLoading(true);
     setStatusMsg(null);
     setIsError(false);
@@ -102,21 +92,18 @@ export default function CreditCardsAdminPage() {
       setLoading(false);
     }
   };
-
   useEffect(() => {
     void fetch('/api/admin/auth/session', { credentials: 'same-origin', cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : null))
-          .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadCards(''); } })
+          .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadCards(); } })
           .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setStatusMsg(null);
     setIsError(false);
-
     try {
       const res = await fetch('/api/admin/credit-cards', {
         method: editingId ? 'PATCH' : 'POST',
@@ -148,7 +135,6 @@ export default function CreditCardsAdminPage() {
       setLoading(false);
     }
   };
-
   const handleDelete = async (id: string, name: string) => {
     if (!window.confirm(`Delete "${name}" permanently?`)) return;
     setLoading(true);
@@ -171,7 +157,6 @@ export default function CreditCardsAdminPage() {
       setLoading(false);
     }
   };
-
   const filteredCc = cards.filter((c) => {
     if (ccStatusFilter === 'active' && !c.isActive) return false;
     if (ccStatusFilter === 'inactive' && c.isActive) return false;
@@ -187,11 +172,9 @@ export default function CreditCardsAdminPage() {
   const ccTotalPages = Math.max(1, Math.ceil(filteredCc.length / ccPageSize));
   const safeCcPage = Math.min(ccPage, ccTotalPages);
   const pagedCc = filteredCc.slice((safeCcPage - 1) * ccPageSize, safeCcPage * ccPageSize);
-
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <AdminSubHeader locale={locale} currentSection="credit-cards" publicHref={'/' + locale + '/credit-cards'} />
-
       <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 text-[#0F172A] shadow-xs dark:border-white/10 dark:bg-[#111827] dark:text-[#F8FAFC]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -211,7 +194,6 @@ export default function CreditCardsAdminPage() {
             View Live Credit Cards Page &rarr;
           </Link>
         </div>
-
         {!unlocked ? (
             <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center dark:border-white/10 dark:bg-[#090D16]">
               <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Credit Cards CMS Requires Admin Session</h2>
@@ -227,7 +209,7 @@ export default function CreditCardsAdminPage() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => void loadCards('')}
+                  onClick={() => void loadCards()}
                   className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                 >
                   Retry Session Check
@@ -256,7 +238,6 @@ export default function CreditCardsAdminPage() {
                   </button>
                 )}
               </div>
-
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
@@ -270,7 +251,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Issuing Bank *
@@ -283,7 +263,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
@@ -309,7 +288,6 @@ export default function CreditCardsAdminPage() {
                     />
                   </div>
                 </div>
-
                 <div className="sm:col-span-3">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Best Used For Caption *
@@ -322,7 +300,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Affiliate Destination URL (HTTPS — Primary CTA)
@@ -335,7 +312,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Official Bank URL Fallback (HTTPS)
@@ -347,7 +323,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Official Card Photo URL (HTTPS)
@@ -359,7 +334,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Forex Markup
@@ -371,7 +345,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="grid grid-cols-3 gap-2">
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
@@ -414,7 +387,6 @@ export default function CreditCardsAdminPage() {
                     />
                   </div>
                 </div>
-
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     USP Fee-Offset Explanation
@@ -428,7 +400,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Use Cases (comma-separated)
@@ -440,7 +411,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Complimentary Benefits Tags (comma-separated)
@@ -454,7 +424,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="grid grid-cols-3 gap-2">
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
@@ -499,7 +468,6 @@ export default function CreditCardsAdminPage() {
                     />
                   </div>
                 </div>
-
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Base &amp; Accelerated Labels
@@ -525,7 +493,6 @@ export default function CreditCardsAdminPage() {
                     />
                   </div>
                 </div>
-
                 <div className="sm:col-span-3">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Fast-Track Ways (one per line)
@@ -537,7 +504,6 @@ export default function CreditCardsAdminPage() {
                     className={INPUT_CLASS}
                   />
                 </div>
-
                 <div className="sm:col-span-3">
                   <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">
                     Key Features (one per line)
@@ -550,7 +516,6 @@ export default function CreditCardsAdminPage() {
                   />
                 </div>
               </div>
-
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-[#334155] dark:text-slate-300">
                   <label className="flex cursor-pointer items-center gap-1.5">
@@ -603,7 +568,6 @@ export default function CreditCardsAdminPage() {
                     <span>Active</span>
                   </label>
                 </div>
-
                 <button
                   type="submit"
                   disabled={loading}
@@ -617,7 +581,6 @@ export default function CreditCardsAdminPage() {
                 </button>
               </div>
             </form>
-
             {statusMsg && (
               <div
                 className={`mt-4 rounded-xl border px-4 py-3 text-xs font-semibold ${
@@ -629,7 +592,6 @@ export default function CreditCardsAdminPage() {
                 {statusMsg}
               </div>
             )}
-
             {/* Existing Credit Cards List */}
             <div className="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -663,7 +625,6 @@ export default function CreditCardsAdminPage() {
                   ))}
                 </div>
               </div>
-
               <div className="overflow-x-auto rounded-2xl border border-[#E2E8F0] dark:border-white/10">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
@@ -732,7 +693,6 @@ export default function CreditCardsAdminPage() {
                   </tbody>
                 </table>
               </div>
-
               <AdminPaginationBar
                 totalItems={filteredCc.length}
                 page={safeCcPage}

@@ -73,7 +73,7 @@ export default function AffiliatePicksAdminPage() {
     setIsActive(true);
   };
 
-  const fetchPicks = async (authSecret: string) => {
+  const fetchPicks = async () => {
     setLoading(true);
     setStatusMsg(null);
     setIsError(false);
@@ -101,7 +101,7 @@ export default function AffiliatePicksAdminPage() {
   useEffect(() => {
     void fetch('/api/admin/auth/session', { credentials: 'same-origin', cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : null))
-          .then((d) => { if (d?.authenticated) { setUnlocked(true); void fetchPicks(''); } })
+          .then((d) => { if (d?.authenticated) { setUnlocked(true); void fetchPicks(); } })
           .catch(() => {});
   }, []);
 
@@ -318,7 +318,7 @@ export default function AffiliatePicksAdminPage() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => void fetchPicks('')}
+                  onClick={() => void fetchPicks()}
                   className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                 >
                   Retry Session Check

@@ -1,4 +1,4 @@
-export interface StateAttractionRowInput {
+﻿export interface StateAttractionRowInput {
   id?: string;
   slug: string;
   name: string;
@@ -120,7 +120,7 @@ export function buildStateAttractionEnrichment(
   ];
   let history = `${row.name} is a prominent ${row.primary_category || 'heritage and cultural'} destination in ${stateName}, showcasing the historical legacy and local identity of the region.`;
   let closures: string[] = [];
-  let publicTransport = [
+  const publicTransport = [
     {
       mode: 'Local Taxi / Auto-Rickshaw',
       stationOrStop: `Accessible via local cabs, auto-rickshaws, and state transport buses in ${stateName}`,
@@ -209,3 +209,4 @@ export function buildStateAttractionEnrichment(
     publicTransport,
   };
 }
+

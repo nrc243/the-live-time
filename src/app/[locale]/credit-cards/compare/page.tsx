@@ -4,8 +4,8 @@ import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import { CreditCardsCompareView } from '@/components/CreditCardsCompareView';
 
 export const metadata: Metadata = {
-  title: 'Compare Credit Cards Side-by-Side (2026) | The Live Time',
-  description: 'Compare Indian credit cards side-by-side by annual fee, break-even spend, forex markup, rewards, and lounge perks.',
+  title: 'Credit Cards Comparison & Reviews | The Live Time',
+  description: 'Compare Indian credit cards, lounge access, reward rates, annual fees, and transfer ratios.'
 };
 
 export default async function CompareCreditCardsPage({

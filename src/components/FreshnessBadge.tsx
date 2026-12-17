@@ -15,7 +15,9 @@ export function FreshnessBadge({
   const [nowMs, setNowMs] = useState<number | null>(null);
 
   useEffect(() => {
-    setNowMs(Date.now());
+        window.setTimeout(() => {
+      setNowMs(Date.now());
+    }, 0);
   }, []);
 
   const formatRelative = (isoDate: string, currentMs: number): string => {

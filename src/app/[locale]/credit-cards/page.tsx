@@ -6,12 +6,15 @@ import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import { CreditCardsExplorer } from '@/components/CreditCardsExplorer';
 
 export const metadata: Metadata = {
-  title: 'Credit Cards & Fee-Recovery Finder (2026) | The Live Time',
-  description: 'Compare 250+ Indian credit cards by spend requirement and calculate the exact minimum spend to offset annual fees without milestones.',
+  title: 'Credit Cards Comparison & Reviews | The Live Time',
+  description: 'Compare Indian credit cards, lounge access, reward rates, annual fees, and transfer ratios.',
+  alternates: {
+    canonical: '/en/credit-cards',
+  },
   openGraph: {
-    title: 'Credit Cards & Fee-Recovery Finder (2026) | The Live Time',
-    description: 'Compare 250+ Indian credit cards by spend requirement and calculate the exact minimum spend to offset annual fees without milestones.',
-    url: 'https://thelivetime.com/en/credit-cards',
+    title: 'Credit Cards Comparison & Reviews | The Live Time',
+    description: 'Compare Indian credit cards, lounge access, reward rates, annual fees, and transfer ratios.',
+    url: '/en/credit-cards',
     siteName: 'The Live Time',
     type: 'website',
     images: [{ url: '/og-preview.png?v3', width: 1200, height: 630, alt: 'The Live Time' }],
@@ -19,8 +22,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     site: '@the_live_time',
-    title: 'Credit Cards & Fee-Recovery Finder (2026) | The Live Time',
-    description: 'Compare 250+ Indian credit cards by spend requirement and calculate the exact minimum spend to offset annual fees without milestones.',
+    title: 'Credit Cards Comparison & Reviews | The Live Time',
+    description: 'Compare Indian credit cards, lounge access, reward rates, annual fees, and transfer ratios.',
     images: ['/og-preview.png?v3'],
   },
 };
