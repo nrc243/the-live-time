@@ -91,7 +91,6 @@ export default function RootLayout({
           slotId={horizontalSlotId}
           format="horizontal"
           layoutKey="-ef+6k-30-ac+ty"
-          fullWidth
         />
       </body>
     </html>
