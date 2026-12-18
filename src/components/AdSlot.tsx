@@ -11,7 +11,7 @@ declare global {
 
 interface AdSlotProps {
     slotId: string;
-    format?: 'auto' | 'horizontal' | 'rectangle' | 'fluid';
+    format?: 'auto' | 'horizontal' | 'vertical' | 'rectangle' | 'fluid';
     minHeight?: number;
     className?: string;
 }
