@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { useCurrency } from '@/lib/currency';
 import { AdChunkedGrid } from '@/components/AdChunkedGrid';
 import {
   ArrowUpRight,
@@ -148,7 +147,18 @@ function getBookingHref(deal: PartnerDealItem, attractionSlug?: string): string 
   }
   return attractionSlug ? '/en/attractions' : '/attractions';
 }
-
+function formatPrice(amount: number, currency = 'INR'): string {
+  const code = (currency || 'INR').toUpperCase();
+  try {
+    return new Intl.NumberFormat(code === 'INR' ? 'en-IN' : 'en-US', {
+      style: 'currency',
+      currency: code,
+      maximumFractionDigits: code === 'JPY' || code === 'VND' ? 0 : 2,
+    }).format(amount);
+  } catch {
+    return `${code} ${amount.toLocaleString('en-IN')}`;
+  }
+}
 export function AttractionComparisonExplorer({
   items,
   featuredBankOffers = [],
@@ -164,7 +174,6 @@ export function AttractionComparisonExplorer({
   };
 
   const locale = useLocale();
-  const { formatPrice } = useCurrency();
   const formatDealPrice = (amount: number, currency = 'USD'): string =>
     formatPrice(amount, (currency || 'USD').toUpperCase());
 

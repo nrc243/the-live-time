@@ -380,7 +380,7 @@ function RealisticMonumentArt({
         />
         <path d="M156 94c-2 8-1 18 2 26M146 96c0 9 2 16 5 24" stroke="#44403C" strokeWidth="1.2" />
 
-        {/* Curved Golden Walkway (Cáº§u VÃ ng) */}
+        {/* Curved Golden Walkway (Cầu Vàng) */}
         <path
           d="M24 94c54-22 118-22 172 0v9c-54-21-118-21-172 0v-9z"
           fill={`url(#${idPrefix}-goldbridge)`}
@@ -873,7 +873,7 @@ export function HeroSavingsInfographic({
               aria-label={isPlaying ? 'Pause animation' : 'Play animation'}
               className="rounded-full bg-slate-950/60 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs hover:bg-slate-950/80"
             >
-              {isPlaying ? 'âšâš' : 'â–¶'}
+              {isPlaying ? '\u275a\u275a' : '\u25b6'}
             </button>
           </div>
 
@@ -893,7 +893,7 @@ export function HeroSavingsInfographic({
             style={{ animation: 'tltPlaneGlide 4s ease-in-out infinite' }}
           >
             <div className="flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-slate-900 dark:text-[#F8FAFC] shadow-sm">
-              <span>âœˆï¸</span>
+              <span>{'\u2708'}</span>
               <span>{currentStop.city}</span>
             </div>
           </div>

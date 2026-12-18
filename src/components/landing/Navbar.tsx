@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { SUPPORTED_LANGUAGES, type AppLocale } from '@/i18n/routing';
-import { SUPPORTED_COUNTRIES, useCurrency } from '@/lib/currency';
 
 export const SUBCATEGORY_ITEMS = [
   { key: 'theme_park', icon: Ticket },
@@ -45,7 +44,6 @@ export function Navbar({
   const locale = useLocale() as AppLocale;
   const router = useRouter();
   const pathname = usePathname();
-  const { country, setCountryCode } = useCurrency();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -94,9 +92,8 @@ export function Navbar({
               <Tag className="h-4 w-4 text-indigo-600" />
               {tNav('dealsMenu')}
               <ChevronDown
-                className={`h-4 w-4 transition-transform ${
-                  dropdownOpen ? 'rotate-180' : ''
-                }`}
+                className={`h-4 w-4 transition-transform ${dropdownOpen ? 'rotate-180' : ''
+                  }`}
               />
             </button>
 
@@ -106,11 +103,10 @@ export function Navbar({
                   <a
                     href="#deals"
                     onClick={() => handlePickSubcategory('all', false)}
-                    className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-bold transition ${
-                      selectedCategory === 'all'
+                    className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-bold transition ${selectedCategory === 'all'
                         ? 'bg-indigo-50 text-indigo-700'
                         : 'text-slate-800 hover:bg-slate-50'
-                    }`}
+                      }`}
                   >
                     <span>{tNav('allDeals')}</span>
                   </a>
@@ -127,11 +123,10 @@ export function Navbar({
                           key={key}
                           href="#deals"
                           onClick={() => handlePickSubcategory(key, false)}
-                          className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition ${
-                            active
+                          className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition ${active
                               ? 'bg-indigo-50 font-semibold text-indigo-700'
                               : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                          }`}
+                            }`}
                         >
                           <Icon className="h-4 w-4 shrink-0 text-indigo-600" />
                           <span>{tFilters(key)}</span>
@@ -156,21 +151,6 @@ export function Navbar({
 
         {/* Country/Currency & Language Switchers */}
         <div className="hidden items-center gap-2 md:flex">
-          <div className="relative flex items-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-indigo-300">
-            <Coins className="mr-1.5 h-3.5 w-3.5 shrink-0 text-indigo-600" />
-            <select
-              aria-label={tNav('countryCurrency')}
-              value={country.code}
-              onChange={(e) => setCountryCode(e.target.value)}
-              className="cursor-pointer bg-transparent pr-1 font-semibold text-slate-800 dark:text-[#F8FAFC] focus:outline-none"
-            >
-              {SUPPORTED_COUNTRIES.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.name} ({c.currency})
-                </option>
-              ))}
-            </select>
-          </div>
 
           <div className="relative flex items-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-indigo-300">
             <Globe className="mr-1.5 h-3.5 w-3.5 shrink-0 text-indigo-600" />
@@ -209,17 +189,6 @@ export function Navbar({
                 <Coins className="h-3.5 w-3.5 text-indigo-600" />
                 {tNav('countryCurrency')}
               </span>
-              <select
-                value={country.code}
-                onChange={(e) => setCountryCode(e.target.value)}
-                className="bg-transparent text-xs font-bold text-slate-900 dark:text-[#F8FAFC] focus:outline-none"
-              >
-                {SUPPORTED_COUNTRIES.map((c) => (
-                  <option key={c.code} value={c.code}>
-                    {c.name} ({c.currency})
-                  </option>
-                ))}
-              </select>
             </label>
 
             <label className="flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090D16] p-2.5 text-[11px] font-semibold text-slate-500 dark:text-slate-300">

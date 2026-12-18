@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { ArrowRight, Calendar, Check, Copy } from 'lucide-react';
 import { PartnerLogo } from '@/components/PartnerLogo';
-import { useCurrency } from '@/lib/currency';
 import type { BankOfferItem, PartnerDealItem } from '@/components/AttractionComparisonExplorer';
 
 interface AttractionBookingSectionProps {
@@ -72,18 +71,28 @@ function resolveDirectBookingHref(offerId: string | null | undefined): string | 
     return null;
   }
 }
-
+function formatPrice(amount: number, currency = 'INR'): string {
+  const code = (currency || 'INR').toUpperCase();
+  try {
+    return new Intl.NumberFormat(code === 'INR' ? 'en-IN' : 'en-US', {
+      style: 'currency',
+      currency: code,
+      maximumFractionDigits: code === 'JPY' || code === 'VND' ? 0 : 2,
+    }).format(amount);
+  } catch {
+    return `${code} ${amount.toLocaleString('en-IN')}`;
+  }
+}
 export function AttractionBookingSection({
   attractionName,
   partnerDeals,
   bankOffers = [],
 }: AttractionBookingSectionProps) {
-  const { formatPrice } = useCurrency();
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const handleCopy = (code: string) => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(code).catch(() => {});
+      navigator.clipboard.writeText(code).catch(() => { });
     }
     setCopiedCode(code);
     setTimeout(() => setCopiedCode(null), 2000);
@@ -171,10 +180,10 @@ export function AttractionBookingSection({
 
     const expiresLabel = deal.expiresAt
       ? new Date(deal.expiresAt).toLocaleDateString('en-US', {
-          month: 'short',
-          day: '2-digit',
-          year: 'numeric',
-        })
+        month: 'short',
+        day: '2-digit',
+        year: 'numeric',
+      })
       : null;
 
     couponTickets.push({
@@ -287,7 +296,7 @@ export function AttractionBookingSection({
                 <div className="flex items-center justify-between gap-2 border-t border-dashed border-slate-200 dark:border-white/10 pt-2 text-[11px]">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
                     {typeof ticket.estimatedAfterCode === 'number' &&
-                    ticket.estimatedAfterCode > 0 ? (
+                      ticket.estimatedAfterCode > 0 ? (
                       <span className="font-bold text-slate-800 dark:text-[#F8FAFC] tabular-nums">
                         Est. after code:{' '}
                         <span className="text-emerald-700">
@@ -361,7 +370,7 @@ export function AttractionBookingSection({
                       {typeof deal.dealPrice === 'number' && deal.dealPrice > 0
                         ? formatPrice(deal.dealPrice, deal.currency)
                         : decodeText(deal.dealSummary) ||
-                          'Compare packages & live rates'}
+                        'Compare packages & live rates'}
                     </div>
                   </div>
                 </div>

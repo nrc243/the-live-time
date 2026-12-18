@@ -21,7 +21,6 @@ import {
   Ticket,
 } from 'lucide-react';
 import { Navbar, SUBCATEGORY_ITEMS } from './Navbar';
-import { useCurrency } from '@/lib/currency';
 export interface PartnerDealOption {
   id: string;
   offerId: string;
@@ -49,7 +48,20 @@ export interface StackableCardOffer {
   minSpendAmount: number | null;
   minSpendCurrency: string;
 }
-
+function formatPrice(amount: number | string, currency = 'INR'): string {
+  const numeric = typeof amount === 'number' ? amount : Number(amount);
+  if (!Number.isFinite(numeric)) return String(amount);
+  const code = (currency || 'INR').toUpperCase();
+  try {
+    return new Intl.NumberFormat(code === 'INR' ? 'en-IN' : 'en-US', {
+      style: 'currency',
+      currency: code,
+      maximumFractionDigits: code === 'JPY' || code === 'VND' ? 0 : 2,
+    }).format(numeric);
+  } catch {
+    return `${code} ${numeric.toLocaleString('en-IN')}`;
+  }
+}
 export interface AttractionComparisonItem {
   id: string;
   name: string;
@@ -73,7 +85,6 @@ export function LandingClient({
   const tFilters = useTranslations('Filters');
   const tAttr = useTranslations('Attraction');
   const tFooter = useTranslations('Footer');
-  const { formatConvertedPrice } = useCurrency();
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedCountry, setSelectedCountry] = useState<string>('all');
@@ -239,12 +250,9 @@ export function LandingClient({
         {/* Multi-Partner Comparison Rows */}
         <div className="divide-y divide-slate-100 px-6 sm:px-8">
           {visibleDeals.map((deal) => {
-            const convertedDeal = formatConvertedPrice(
-              deal.dealPrice,
-              deal.currency
-            );
+            const convertedDeal = formatPrice(Number(deal.dealPrice), deal.currency);
             const convertedOriginal = deal.originalPrice
-              ? formatConvertedPrice(deal.originalPrice, deal.currency)
+              ? formatPrice(Number(deal.originalPrice), deal.currency)
               : null;
 
             return (
@@ -308,13 +316,13 @@ export function LandingClient({
                   <div className="text-right">
                     {convertedOriginal && (
                       <span className="block font-mono text-xs text-slate-500 dark:text-slate-300 line-through">
-                        {convertedOriginal.formatted}
+                        {convertedOriginal}
                       </span>
                     )}
                     <span className="font-mono text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC]">
-                      {convertedDeal.formatted}
+                      {Number(convertedDeal)}
                     </span>
-                    {convertedDeal.isConverted && (
+                    {convertedDeal && (
                       <span className="block text-[10px] font-medium text-slate-500 dark:text-slate-300">
                         {tAttr('billedIn', {
                           currency: deal.currency,
@@ -355,10 +363,10 @@ export function LandingClient({
             <div className="mt-2.5 grid grid-cols-1 gap-2.5 md:grid-cols-2">
               {matchingCardOffers.map((cardOffer) => {
                 const convertedMinSpend = cardOffer.minSpendAmount
-                  ? formatConvertedPrice(
+                  ? formatPrice(
                     cardOffer.minSpendAmount,
                     cardOffer.minSpendCurrency
-                  ).formatted
+                  )
                   : null;
 
                 return (

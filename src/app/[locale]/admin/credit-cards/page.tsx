@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import type { CreditCardItem } from '@/lib/credit-card-types';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 import { AdminSubHeader } from '@/components/AdminSubHeader';
+
 const INPUT_CLASS =
   'mt-1 w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm font-medium text-[#0F172A] placeholder:text-slate-400 dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC] dark:placeholder:text-slate-500 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20';
 export default function CreditCardsAdminPage() {

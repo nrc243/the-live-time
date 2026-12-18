@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { CURRENCY_OPTIONS } from '@/lib/currency';
 import { AdminPaginationBar } from '@/components/AdminPaginationBar';
 import { AdminSubHeader } from '@/components/AdminSubHeader';
 interface AdminDealRow {
@@ -58,7 +57,7 @@ export default function AdminAttractionsPage() {
       const loaded: AdminAttractionRow[] = data.items || [];
       setItems(loaded);
       setUnlocked(true);
-      
+
       const nextPrices: Record<string, string> = {};
       const nextCurrencies: Record<string, string> = {};
       const nextUrls: Record<string, string> = {};
@@ -78,9 +77,9 @@ export default function AdminAttractionsPage() {
   };
   useEffect(() => {
     void fetch('/api/admin/auth/session', { credentials: 'same-origin', cache: 'no-store' })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadAttractions(); } })
-          .catch(() => {});
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d?.authenticated) { setUnlocked(true); void loadAttractions(); } })
+      .catch(() => { });
   }, []);
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -100,7 +99,7 @@ export default function AdminAttractionsPage() {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-                  },
+        },
         body: JSON.stringify({
           attractionId: attr.id,
           isActive: !attr.isActive,
@@ -136,7 +135,7 @@ export default function AdminAttractionsPage() {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-                  },
+        },
         body: JSON.stringify({
           attractionId: attrId,
           dealId: deal.id,
@@ -158,13 +157,13 @@ export default function AdminAttractionsPage() {
             deals: row.deals.map((d) =>
               d.id === deal.id
                 ? {
-                    ...d,
-                    deal_price: parsedPrice,
-                    currency: chosenCurrency,
-                    partner_type:
-                      parsedPrice !== null ? 'manual' : d.partner_type,
-                    destination_url: chosenUrl || d.destination_url,
-                  }
+                  ...d,
+                  deal_price: parsedPrice,
+                  currency: chosenCurrency,
+                  partner_type:
+                    parsedPrice !== null ? 'manual' : d.partner_type,
+                  destination_url: chosenUrl || d.destination_url,
+                }
                 : d
             ),
           };
@@ -205,28 +204,28 @@ export default function AdminAttractionsPage() {
           )}
         </div>
         {!unlocked ? (
-            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center dark:border-white/10 dark:bg-[#090D16]">
-              <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Attractions Admin Requires Admin Session</h2>
-              <p className="mt-1.5 text-xs text-[#475569] dark:text-[#94A3B8]">
-                Sign in with your admin credentials on the main Admin portal to access this section.
-              </p>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href="../admin"
-                  className="rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
-                >
-                  Go to Admin Sign-In
-                </a>
-                <button
-                  type="button"
-                  onClick={() => void loadAttractions()}
-                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
-                >
-                  Retry Session Check
-                </button>
-              </div>
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center dark:border-white/10 dark:bg-[#090D16]">
+            <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Attractions Admin Requires Admin Session</h2>
+            <p className="mt-1.5 text-xs text-[#475569] dark:text-[#94A3B8]">
+              Sign in with your admin credentials on the main Admin portal to access this section.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="../admin"
+                className="rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+              >
+                Go to Admin Sign-In
+              </a>
+              <button
+                type="button"
+                onClick={() => void loadAttractions()}
+                className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+              >
+                Retry Session Check
+              </button>
             </div>
-          ) : (
+          </div>
+        ) : (
           <>
             <div className="mt-6 space-y-4">
               <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] dark:border-white/10">
@@ -301,20 +300,6 @@ export default function AdminAttractionsPage() {
                                         onChange={(e) => setPriceDrafts((prev) => ({ ...prev, [deal.id]: e.target.value }))}
                                         className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 font-mono text-xs text-[#0F172A] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                                       />
-                                    </div>
-                                    <div className="sm:col-span-2">
-                                      <label className="block text-[10px] font-bold uppercase text-[#475569] dark:text-[#94A3B8]">Currency</label>
-                                      <select
-                                        value={currencyDrafts[deal.id] ?? deal.currency}
-                                        onChange={(e) => setCurrencyDrafts((prev) => ({ ...prev, [deal.id]: e.target.value }))}
-                                        className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-xs font-semibold text-[#0F172A] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
-                                      >
-                                        {CURRENCY_OPTIONS.map((c) => (
-                                          <option key={c.code} value={c.code}>
-                                            {c.code}
-                                          </option>
-                                        ))}
-                                      </select>
                                     </div>
                                     <div className="sm:col-span-3">
                                       <label className="block text-[10px] font-bold uppercase text-[#475569] dark:text-[#94A3B8]">URL (https)</label>

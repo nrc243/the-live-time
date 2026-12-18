@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Eye,
+import {
+  Eye,
   AlertTriangle,
   ArrowLeft,
   Bookmark,
@@ -22,7 +23,7 @@ import { Eye,
   Star,
   Ticket,
   Train,
- } from 'lucide-react';
+} from 'lucide-react';
 import type {
   AttractionCardItem,
   BankOfferItem,
@@ -30,7 +31,6 @@ import type {
 } from '@/components/AttractionComparisonExplorer';
 import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
 import { DetailVoteButtons } from '@/components/DetailVoteButtons';
-import { useCurrency } from '@/lib/currency';
 
 export interface AttractionDetailData extends AttractionCardItem {
   address?: string | null;
@@ -57,7 +57,20 @@ export interface AttractionDetailData extends AttractionCardItem {
     ratingSource?: string;
   };
 }
-
+function formatPrice(amount: number | string, currency = 'INR'): string {
+  const numeric = typeof amount === 'number' ? amount : Number(amount);
+  if (!Number.isFinite(numeric)) return String(amount);
+  const code = (currency || 'INR').toUpperCase();
+  try {
+    return new Intl.NumberFormat(code === 'INR' ? 'en-IN' : 'en-US', {
+      style: 'currency',
+      currency: code,
+      maximumFractionDigits: code === 'JPY' || code === 'VND' ? 0 : 2,
+    }).format(numeric);
+  } catch {
+    return `${code} ${numeric.toLocaleString('en-IN')}`;
+  }
+}
 export interface AttractionDetailViewProps {
   attraction: AttractionDetailData;
   initialCount?: number;
@@ -127,22 +140,21 @@ export function AttractionDetailView({
   shortUrl,
   imageUrl,
 }: AttractionDetailViewProps) {
-  const { formatPrice } = useCurrency();
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-        window.setTimeout(() => {
+    window.setTimeout(() => {
       try {
-            const raw = window.localStorage.getItem('tlt_shortlisted_attractions');
-            if (!raw) return;
-            const list = JSON.parse(raw) as string[];
-            if (Array.isArray(list) && list.includes(attraction.slug)) {
-              setSaved(true);
-            }
-          } catch {
-            // Ignore storage errors
-          }
+        const raw = window.localStorage.getItem('tlt_shortlisted_attractions');
+        if (!raw) return;
+        const list = JSON.parse(raw) as string[];
+        if (Array.isArray(list) && list.includes(attraction.slug)) {
+          setSaved(true);
+        }
+      } catch {
+        // Ignore storage errors
+      }
     }, 0);
   }, [attraction.slug]);
 
@@ -202,19 +214,19 @@ export function AttractionDetailView({
   const [displayCount, setDisplayCount] = useState<number>(baseCount);
 
   useEffect(() => {
-        window.setTimeout(() => {
+    window.setTimeout(() => {
       setDisplayCount(baseCount + 1);
-          fetch(`/api/attractions/${encodeURIComponent(slug)}/view`, {
-            method: 'POST',
-            keepalive: true,
-          })
-            .then((res) => (res.ok ? res.json() : null))
-            .then((data: { ok?: boolean; count?: number } | null) => {
-              if (data?.ok && typeof data.count === 'number') {
-                setDisplayCount((prev) => Math.max(prev, data.count!));
-              }
-            })
-            .catch(() => null);
+      fetch(`/api/attractions/${encodeURIComponent(slug)}/view`, {
+        method: 'POST',
+        keepalive: true,
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data: { ok?: boolean; count?: number } | null) => {
+          if (data?.ok && typeof data.count === 'number') {
+            setDisplayCount((prev) => Math.max(prev, data.count!));
+          }
+        })
+        .catch(() => null);
     }, 0);
   }, [slug, baseCount]);
 
@@ -325,11 +337,10 @@ export function AttractionDetailView({
           <button
             type="button"
             onClick={toggleShortlist}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
-              saved
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${saved
                 ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-950/60 dark:text-emerald-300'
                 : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#1D4ED8]/50 dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#F8FAFC] dark:hover:border-sky-400/50'
-            }`}
+              }`}
           >
             <Bookmark className="h-3.5 w-3.5" />
             <span>{saved ? 'Saved in Shortlist' : 'Save to Shortlist'}</span>
@@ -405,9 +416,9 @@ export function AttractionDetailView({
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
-                 onClick={() => setDisplayCount((prev) => prev + 1)}>
+                  onClick={() => setDisplayCount((prev) => prev + 1)}>
                   <span>
-                    Compare &amp; Book{startingPriceLabel ? ` Â· ${startingPriceLabel}` : ''}
+                    Compare &amp; Book{startingPriceLabel ? ` · ${startingPriceLabel}` : ''}
                   </span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
@@ -518,92 +529,92 @@ export function AttractionDetailView({
       {(attraction.description ||
         aboutDetails.whatToExpect ||
         (aboutDetails.tips && aboutDetails.tips.length > 0)) && (
-        <section className="mt-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs dark:border-[#1E293B] dark:bg-[#111827] sm:p-6">
-          <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            Experience Overview
-          </h2>
+          <section className="mt-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs dark:border-[#1E293B] dark:bg-[#111827] sm:p-6">
+            <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+              Experience Overview
+            </h2>
 
-          {attraction.description && (
-            <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-              {attraction.description}
-            </p>
-          )}
-
-          {aboutDetails.whatToExpect && (
-            <div className="mt-4">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F172A] dark:text-[#F8FAFC]">
-                What to Expect
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                {aboutDetails.whatToExpect}
+            {attraction.description && (
+              <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                {attraction.description}
               </p>
-            </div>
-          )}
+            )}
 
-          {aboutDetails.tips && aboutDetails.tips.length > 0 && (
-            <div className="mt-4">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F172A] dark:text-[#F8FAFC]">
-                Visitor Tips
-              </h3>
-              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[#475569] dark:text-[#94A3B8]">
-                {aboutDetails.tips.map((tip, idx) => (
-                  <li key={idx}>{tip}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
-      )}
+            {aboutDetails.whatToExpect && (
+              <div className="mt-4">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F172A] dark:text-[#F8FAFC]">
+                  What to Expect
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                  {aboutDetails.whatToExpect}
+                </p>
+              </div>
+            )}
+
+            {aboutDetails.tips && aboutDetails.tips.length > 0 && (
+              <div className="mt-4">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F172A] dark:text-[#F8FAFC]">
+                  Visitor Tips
+                </h3>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[#475569] dark:text-[#94A3B8]">
+                  {aboutDetails.tips.map((tip, idx) => (
+                    <li key={idx}>{tip}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        )}
 
       {/* History, Good to Know & Closure Alerts */}
       {(aboutDetails.history ||
         (aboutDetails.trivia && aboutDetails.trivia.length > 0) ||
         (attraction.closures && attraction.closures.length > 0)) && (
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {(aboutDetails.history || (aboutDetails.trivia && aboutDetails.trivia.length > 0)) && (
-            <section className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs dark:border-[#1E293B] dark:bg-[#111827] sm:p-6">
-              {aboutDetails.history && (
-                <div>
-                  <h2 className="flex items-center gap-2 text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                    <History className="h-4 w-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
-                    <span>History &amp; Background</span>
-                  </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8] sm:text-sm">
-                    {aboutDetails.history}
-                  </p>
-                </div>
-              )}
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {(aboutDetails.history || (aboutDetails.trivia && aboutDetails.trivia.length > 0)) && (
+              <section className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs dark:border-[#1E293B] dark:bg-[#111827] sm:p-6">
+                {aboutDetails.history && (
+                  <div>
+                    <h2 className="flex items-center gap-2 text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                      <History className="h-4 w-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                      <span>History &amp; Background</span>
+                    </h2>
+                    <p className="mt-2 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8] sm:text-sm">
+                      {aboutDetails.history}
+                    </p>
+                  </div>
+                )}
 
-              {aboutDetails.trivia && aboutDetails.trivia.length > 0 && (
-                <div className={aboutDetails.history ? 'mt-4' : ''}>
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F172A] dark:text-[#F8FAFC]">
-                    Good to Know
-                  </h3>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#475569] dark:text-[#94A3B8] sm:text-sm">
-                    {aboutDetails.trivia.map((fact, idx) => (
-                      <li key={idx}>{fact}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </section>
-          )}
+                {aboutDetails.trivia && aboutDetails.trivia.length > 0 && (
+                  <div className={aboutDetails.history ? 'mt-4' : ''}>
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F172A] dark:text-[#F8FAFC]">
+                      Good to Know
+                    </h3>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#475569] dark:text-[#94A3B8] sm:text-sm">
+                      {aboutDetails.trivia.map((fact, idx) => (
+                        <li key={idx}>{fact}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </section>
+            )}
 
-          {attraction.closures && attraction.closures.length > 0 && (
-            <section className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 shadow-xs dark:border-amber-500/30 dark:bg-amber-950/30 sm:p-6">
-              <h2 className="flex items-center gap-2 text-sm font-extrabold text-amber-900 dark:text-amber-200">
-                <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-                <span>Closure Days &amp; Alerts</span>
-              </h2>
-              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-xs text-amber-900/90 dark:text-amber-200/90 sm:text-sm">
-                {attraction.closures.map((closure, idx) => (
-                  <li key={idx}>{closure}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </div>
-      )}
+            {attraction.closures && attraction.closures.length > 0 && (
+              <section className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 shadow-xs dark:border-amber-500/30 dark:bg-amber-950/30 sm:p-6">
+                <h2 className="flex items-center gap-2 text-sm font-extrabold text-amber-900 dark:text-amber-200">
+                  <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                  <span>Closure Days &amp; Alerts</span>
+                </h2>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-xs text-amber-900/90 dark:text-amber-200/90 sm:text-sm">
+                  {attraction.closures.map((closure, idx) => (
+                    <li key={idx}>{closure}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+        )}
 
       {/* Nearby Public Transport */}
       {attraction.publicTransport && attraction.publicTransport.length > 0 && (

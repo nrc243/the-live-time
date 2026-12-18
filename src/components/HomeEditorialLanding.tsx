@@ -19,6 +19,7 @@ import type {
   AviationArticleItem,
   AviationLoungeItem,
 } from '@/lib/aviation-types';
+import { Star } from 'lucide-react';
 import type { AttractionCardItem } from '@/components/AttractionComparisonExplorer';
 import { AdSlot } from '@/components/AdSlot';
 
@@ -65,7 +66,7 @@ const FALLBACK_BRIEFS: Array<{
     {
       id: 'brief-3',
       category: 'LOUNGES',
-      title: 'Inside Delhi T3 Encalm PrivÃ©: Access Criteria & Experience',
+      title: 'Inside Delhi T3 Encalm Privé: Access Criteria & Experience',
       summary:
         'Eligible super-premium cards, dining upgrades, spa access, and peak-hour crowd benchmarks.',
       slug: '',
@@ -421,7 +422,7 @@ export function HomeEditorialLanding({
                       : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
                       }`}
                   >
-                    <span>â˜…</span>
+                    <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                     <span>{heroCard?.heroBadge || "EDITOR'S PICK"}</span>
                   </span>
                   <span

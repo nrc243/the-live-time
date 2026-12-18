@@ -5,7 +5,6 @@ import { routing } from '@/i18n/routing';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { BackToTopButton } from '@/components/BackToTopButton';
-import { CurrencyProvider } from '@/lib/currency';
 import { AdSlot } from '@/components/AdSlot';
 
 export function generateStaticParams() {
@@ -34,13 +33,11 @@ export default async function LocaleLayout({
   return (
     <div lang={locale} dir={dir} className="flex min-h-screen flex-col">
       <NextIntlClientProvider messages={messages}>
-        <CurrencyProvider>
-          <SiteHeader currentLocale={locale} />
-          <div className="flex-1">{children}</div>
-          <AdSlot slotId={footerSlotId} format="horizontal" minHeight={90}/>
-          <SiteFooter currentLocale={locale} />
-          <BackToTopButton />
-        </CurrencyProvider>
+        <SiteHeader currentLocale={locale} />
+        <div className="flex-1">{children}</div>
+        <AdSlot slotId={footerSlotId} format="horizontal" minHeight={90} />
+        <SiteFooter currentLocale={locale} />
+        <BackToTopButton />
       </NextIntlClientProvider>
     </div>
   );

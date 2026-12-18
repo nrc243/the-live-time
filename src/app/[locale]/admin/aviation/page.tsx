@@ -490,7 +490,7 @@ export default function AviationAdminManagerPage() {
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Typical Seat Capacity</label>
-                    <input type="text" placeholder="e.g. 300 â€“ 350 seats" value={String(formState.typicalSeats || '')} onChange={(e) => setField('typicalSeats', e.target.value)} className={INPUT_CLASS} />
+                    <input type="text" placeholder="e.g. 300 – 350 seats" value={String(formState.typicalSeats || '')} onChange={(e) => setField('typicalSeats', e.target.value)} className={INPUT_CLASS} />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-[#334155] dark:text-slate-300">Max Range (km)</label>

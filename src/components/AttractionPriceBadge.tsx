@@ -1,7 +1,5 @@
 'use client';
 
-import { useCurrency } from '@/lib/currency';
-
 const USD_DIVISORS: Record<string, number> = {
   USD: 1,
   INR: 84,
@@ -20,14 +18,24 @@ interface AttractionPriceBadgeProps {
   showViatorCaption?: boolean;
   updatedAtLabel?: string | null;
 }
-
+function formatPrice(amount: number, currency = 'INR'): string {
+  const code = (currency || 'INR').toUpperCase();
+  try {
+    return new Intl.NumberFormat(code === 'INR' ? 'en-IN' : 'en-US', {
+      style: 'currency',
+      currency: code,
+      maximumFractionDigits: code === 'JPY' || code === 'VND' ? 0 : 2,
+    }).format(amount);
+  } catch {
+    return `${code} ${amount.toLocaleString('en-IN')}`;
+  }
+}
 export function AttractionPriceBadge({
   price,
   currency,
   showViatorCaption = false,
   updatedAtLabel = null,
 }: AttractionPriceBadgeProps) {
-  const { currency: selectedCurrency, formatPrice } = useCurrency();
 
   if (typeof price !== 'number' || Number.isNaN(price) || price <= 0) {
     return null;
@@ -45,7 +53,7 @@ export function AttractionPriceBadge({
         <div className="text-base font-black text-slate-900 dark:text-[#F8FAFC] tabular-nums sm:text-lg">
           {formatPrice(price, normalizedCurrency)}
         </div>
-        {selectedCurrency !== 'USD' && Number.isFinite(rawUsd) && rawUsd > 0 && (
+        {Number.isFinite(rawUsd) && rawUsd > 0 && (
           <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-300 tabular-nums">
             ${rawUsd.toFixed(2)} USD
           </div>

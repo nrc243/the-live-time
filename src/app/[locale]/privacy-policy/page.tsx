@@ -39,8 +39,7 @@ export default async function PrivacyPolicyPage({
           <p>
             You can browse attraction comparisons on The Live Time without
             creating an account or submitting personal identification details. We
-            store basic functional preferences in your browser (such as your
-            selected display currency and language) and record aggregate,
+            store basic functional preferences in your browser and record aggregate,
             non-personal outbound redirect counts when visitors click{' '}
             <strong>Compare &amp; Go</strong> links.
           </p>
