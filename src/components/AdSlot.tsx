@@ -14,6 +14,7 @@ interface AdSlotProps {
     format?: 'auto' | 'horizontal' | 'vertical' | 'rectangle' | 'fluid';
     minHeight?: number;
     className?: string;
+    fullWidth?: boolean;
 }
 
 export function AdSlot({
@@ -21,11 +22,15 @@ export function AdSlot({
     format = 'auto',
     minHeight = 90,
     className = '',
+    fullWidth = false,
 }: AdSlotProps) {
     const insRef = useRef<HTMLModElement | null>(null);
     const pushedRef = useRef(false);
     const pathname = usePathname();
     const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+    const containerWidthClass = fullWidth
+        ? 'w-full max-w-none px-0'
+        : 'mx-auto w-full max-w-6xl px-4';
 
     useEffect(() => {
         if (!clientId || !slotId || pushedRef.current) return;
@@ -47,7 +52,7 @@ export function AdSlot({
 
     return (
         <div
-            className={`mx-auto my-6 w-full max-w-6xl px-4 ${className}`}
+            className={`my-6 ${containerWidthClass} ${className}`}
             style={{ minHeight }}
             aria-label="Advertisement"
         >

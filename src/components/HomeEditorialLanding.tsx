@@ -33,6 +33,7 @@ export interface HomeEditorialLandingProps {
   activeOfferCount: number;
 }
 const horizontalSlotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HZ_ID ?? '';
+
 const FALLBACK_BRIEFS: Array<{
   id: string;
   category: string;
@@ -312,8 +313,8 @@ export function HomeEditorialLanding({
 
       <section
         className={`relative overflow-hidden border-b ${isDark
-            ? 'border-white/10 bg-[#090D16]'
-            : 'border-[#E2E8F0] bg-[#F8FAFC]'
+          ? 'border-white/10 bg-[#090D16]'
+          : 'border-[#E2E8F0] bg-[#F8FAFC]'
           }`}
       >
         <div
@@ -331,8 +332,8 @@ export function HomeEditorialLanding({
           <div className="lg:col-span-7">
             <span
               className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wider uppercase ${isDark
-                  ? 'border-sky-400/25 bg-[#111827] text-[#60A5FA]'
-                  : 'border-blue-200 bg-white text-[#1D4ED8]'
+                ? 'border-sky-400/25 bg-[#111827] text-[#60A5FA]'
+                : 'border-blue-200 bg-white text-[#1D4ED8]'
                 }`}
             >
               INDIA&apos;S CREDIT CARD, LOUNGE &amp; AVIATION INTELLIGENCE
@@ -361,8 +362,8 @@ export function HomeEditorialLanding({
               <Link
                 href={`/${locale}/credit-cards`}
                 className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold text-white shadow-sm transition sm:text-sm ${isDark
-                    ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
-                    : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                  ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
+                  : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
                   }`}
               >
                 <span>Explore 250+ Credit Cards</span>
@@ -372,8 +373,8 @@ export function HomeEditorialLanding({
               <Link
                 href={`/${locale}/aviation/lounges`}
                 className={`inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-bold transition sm:text-sm ${isDark
-                    ? 'border-white/15 bg-[#111827] text-[#F8FAFC] hover:border-white/25'
-                    : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-slate-50'
+                  ? 'border-white/15 bg-[#111827] text-[#F8FAFC] hover:border-white/25'
+                  : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-slate-50'
                   }`}
               >
                 <span>Check Lounge Access</span>
@@ -456,24 +457,24 @@ export function HomeEditorialLanding({
 
               <div
                 className={`group relative overflow-hidden rounded-3xl border p-5 transition duration-300 sm:p-6 ${isDark
-                    ? 'border-sky-400/30 bg-[#111827] shadow-2xl shadow-sky-950/60'
-                    : 'border-blue-200/90 bg-white shadow-xl shadow-blue-500/10'
+                  ? 'border-sky-400/30 bg-[#111827] shadow-2xl shadow-sky-950/60'
+                  : 'border-blue-200/90 bg-white shadow-xl shadow-blue-500/10'
                   }`}
               >
                 {/* Continuous moving wave sheen across the spotlight card */}
                 <div
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 tlt-wave-sweep ${isDark
-                      ? 'bg-gradient-to-r from-transparent via-sky-400/12 to-transparent'
-                      : 'bg-gradient-to-r from-transparent via-blue-400/15 to-transparent'
+                    ? 'bg-gradient-to-r from-transparent via-sky-400/12 to-transparent'
+                    : 'bg-gradient-to-r from-transparent via-blue-400/15 to-transparent'
                     }`}
                 />
 
                 <div className="relative flex items-center justify-between gap-2">
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-extrabold tracking-wider uppercase ${isDark
-                        ? 'bg-amber-400/15 text-amber-300 ring-1 ring-amber-300/25'
-                        : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
+                      ? 'bg-amber-400/15 text-amber-300 ring-1 ring-amber-300/25'
+                      : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
                       }`}
                   >
                     <span>â˜…</span>
@@ -491,8 +492,8 @@ export function HomeEditorialLanding({
                 {/* Card Artwork Pedestal */}
                 <div
                   className={`relative mt-4 overflow-hidden rounded-2xl p-3.5 transition duration-300 group-hover:-translate-y-0.5 ${isDark
-                      ? 'bg-[#090D16]/85 ring-1 ring-sky-400/20'
-                      : 'bg-[#F1F5F9] ring-1 ring-blue-200/80'
+                    ? 'bg-[#090D16]/85 ring-1 ring-sky-400/20'
+                    : 'bg-[#F1F5F9] ring-1 ring-blue-200/80'
                     }`}
                 >
                   <SpotlightCardArtwork
@@ -532,8 +533,8 @@ export function HomeEditorialLanding({
                     <div
                       key={i}
                       className={`rounded-xl border px-2 py-2 text-[11px] font-bold leading-tight ${isDark
-                          ? 'border-white/10 bg-[#090D16]/70 text-[#F8FAFC]'
-                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]'
+                        ? 'border-white/10 bg-[#090D16]/70 text-[#F8FAFC]'
+                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]'
                         }`}
                     >
                       <span className="line-clamp-2">{pillar}</span>
@@ -549,8 +550,8 @@ export function HomeEditorialLanding({
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                       className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm transition ${isDark
-                          ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
-                          : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                        ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
+                        : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
                         }`}
                     >
                       <span>Apply Now</span>
@@ -560,8 +561,8 @@ export function HomeEditorialLanding({
                     <Link
                       href={heroCard ? `/${locale}/credit-cards/${heroCard.slug}` : `/${locale}/credit-cards`}
                       className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm transition ${isDark
-                          ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
-                          : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                        ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
+                        : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
                         }`}
                     >
                       <span>Apply Now</span>
@@ -588,8 +589,8 @@ export function HomeEditorialLanding({
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div
           className={`grid grid-cols-1 gap-3 rounded-2xl border p-3 sm:grid-cols-2 lg:grid-cols-4 ${isDark
-              ? 'border-white/10 bg-[#111827]'
-              : 'border-[#E2E8F0] bg-white shadow-xs'
+            ? 'border-white/10 bg-[#111827]'
+            : 'border-[#E2E8F0] bg-white shadow-xs'
             }`}
         >
           <Link
@@ -681,8 +682,8 @@ export function HomeEditorialLanding({
           <Link
             href={`/${locale}/articles`}
             className={`inline-flex items-center gap-1 text-xs font-bold ${isDark
-                ? 'text-[#60A5FA] hover:text-sky-300'
-                : 'text-[#1D4ED8] hover:text-blue-700'
+              ? 'text-[#60A5FA] hover:text-sky-300'
+              : 'text-[#1D4ED8] hover:text-blue-700'
               }`}
           >
             <span>All Briefs</span>
@@ -693,8 +694,8 @@ export function HomeEditorialLanding({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div
             className={`overflow-hidden rounded-2xl border lg:col-span-6 ${isDark
-                ? 'border-white/10 bg-[#111827]'
-                : 'border-[#E2E8F0] bg-white shadow-xs'
+              ? 'border-white/10 bg-[#111827]'
+              : 'border-[#E2E8F0] bg-white shadow-xs'
               }`}
           >
             <div className="relative flex h-56 items-center justify-center overflow-hidden bg-gradient-to-br from-sky-700 via-blue-800 to-indigo-950 p-6 text-white">
@@ -790,6 +791,7 @@ export function HomeEditorialLanding({
         slotId={horizontalSlotId}
         format="horizontal"
         minHeight={90}
+        fullWidth
       />
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -808,8 +810,8 @@ export function HomeEditorialLanding({
           <Link
             href={`/${locale}/credit-cards`}
             className={`inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${isDark
-                ? 'border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-600'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              ? 'border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-600'
+              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
               }`}
           >
             <span>Compare Cards Side-by-Side</span>
@@ -822,8 +824,8 @@ export function HomeEditorialLanding({
             <div
               key={card.id}
               className={`flex flex-col justify-between rounded-2xl border p-4 transition ${isDark
-                  ? 'border-white/10 bg-[#111827] hover:border-slate-700'
-                  : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-md'
+                ? 'border-white/10 bg-[#111827] hover:border-slate-700'
+                : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-md'
                 }`}
             >
               <div>
@@ -849,8 +851,8 @@ export function HomeEditorialLanding({
                 <Link
                   href={`/${locale}/credit-cards/${card.slug}`}
                   className={`inline-flex items-center gap-1 text-xs font-bold ${isDark
-                      ? 'text-[#60A5FA] hover:text-sky-300'
-                      : 'text-[#1D4ED8] hover:text-blue-700'
+                    ? 'text-[#60A5FA] hover:text-sky-300'
+                    : 'text-[#1D4ED8] hover:text-blue-700'
                     }`}
                 >
                   <span>Apply / Details</span>
@@ -859,8 +861,8 @@ export function HomeEditorialLanding({
                 {card.isLifetimeFree || Number(card.annualFee || 0) === 0 ? (
                   <span
                     className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${isDark
-                        ? 'bg-emerald-500/15 text-emerald-300'
-                        : 'bg-emerald-50 text-emerald-700'
+                      ? 'bg-emerald-500/15 text-emerald-300'
+                      : 'bg-emerald-50 text-emerald-700'
                       }`}
                   >
                     Lifetime Free
@@ -887,8 +889,8 @@ export function HomeEditorialLanding({
           <Link
             href={`/${locale}/aviation/aircrafts`}
             className={`inline-flex items-center gap-1 text-xs font-bold ${isDark
-                ? 'text-[#60A5FA] hover:text-sky-300'
-                : 'text-[#1D4ED8] hover:text-blue-700'
+              ? 'text-[#60A5FA] hover:text-sky-300'
+              : 'text-[#1D4ED8] hover:text-blue-700'
               }`}
           >
             <span>Explore Fleet</span>
@@ -900,8 +902,8 @@ export function HomeEditorialLanding({
           <Link
             href={`/${locale}/aviation/aircrafts`}
             className={`group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-2xl border p-5 lg:col-span-6 ${isDark
-                ? 'border-white/10 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950'
-                : 'border-[#E2E8F0] bg-gradient-to-br from-sky-100 via-white to-blue-50 shadow-xs'
+              ? 'border-white/10 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950'
+              : 'border-[#E2E8F0] bg-gradient-to-br from-sky-100 via-white to-blue-50 shadow-xs'
               }`}
           >
             <div className="flex items-center justify-between">
@@ -932,8 +934,8 @@ export function HomeEditorialLanding({
             <Link
               href={`/${locale}/aviation/aircrafts`}
               className={`flex items-center justify-between rounded-2xl border p-4 transition ${isDark
-                  ? 'border-white/10 bg-[#111827] hover:border-slate-700'
-                  : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-sm'
+                ? 'border-white/10 bg-[#111827] hover:border-slate-700'
+                : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-sm'
                 }`}
             >
               <div>
@@ -956,8 +958,8 @@ export function HomeEditorialLanding({
             <Link
               href={`/${locale}/aviation/lounges`}
               className={`flex items-center justify-between rounded-2xl border p-4 transition ${isDark
-                  ? 'border-white/10 bg-[#111827] hover:border-slate-700'
-                  : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-sm'
+                ? 'border-white/10 bg-[#111827] hover:border-slate-700'
+                : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-sm'
                 }`}
             >
               <div>
@@ -994,8 +996,8 @@ export function HomeEditorialLanding({
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-1 text-xs font-bold ${isDark
-                ? 'text-[#60A5FA] hover:text-sky-300'
-                : 'text-[#1D4ED8] hover:text-blue-700'
+              ? 'text-[#60A5FA] hover:text-sky-300'
+              : 'text-[#1D4ED8] hover:text-blue-700'
               }`}
           >
             <span>Join the Conversation on X</span>
@@ -1011,8 +1013,8 @@ export function HomeEditorialLanding({
               target="_blank"
               rel="noopener noreferrer"
               className={`flex flex-col justify-between rounded-2xl border p-4 transition ${isDark
-                  ? 'border-white/10 bg-[#111827] hover:border-slate-700'
-                  : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-md'
+                ? 'border-white/10 bg-[#111827] hover:border-slate-700'
+                : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-md'
                 }`}
             >
               <div>
