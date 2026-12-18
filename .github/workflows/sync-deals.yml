@@ -1,9 +1,6 @@
 name: Periodic Affiliate & Deals Sync
 
 on:
-  schedule:
-    # Runs every 2 hours (12 runs/day -> ~2-3 runs/provider/day across 5 round-robin slices)
-    - cron: '0 */2 * * *'
   workflow_dispatch:
     inputs:
       provider:

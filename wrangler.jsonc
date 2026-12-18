@@ -21,9 +21,7 @@
     }
   ],
   "triggers": {
-    "crons": [
-      "0 */6 * * *"
-    ]
+    "crons": []
   },
   "vars": {
     "NEXT_PUBLIC_ADSENSE_SLOT_FOOTER": "8561246090",

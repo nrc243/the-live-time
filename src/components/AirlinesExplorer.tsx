@@ -361,7 +361,7 @@ export function AirlinesExplorer({
               <AdChunkedGrid
                 items={filteredAirlines}
                 cardsPerAd={9}
-                maxAds={4}
+                maxAds={6}
                 slotId={HORIZONTAL_SLOT_ID}
                 format="fluid"
                 layoutKey={FLUID_LAYOUT_KEY}
