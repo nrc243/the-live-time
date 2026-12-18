@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import { AdSlot } from '@/components/AdSlot';
-const horizontalSlotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HZ_ID ?? '';
+
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
@@ -86,12 +85,6 @@ export default function RootLayout({
         {children}
         <GoogleAnalytics
           gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-QBQ2PYT743'}
-        />
-        <AdSlot
-          slotId={horizontalSlotId}
-          format="fluid"
-          layoutKey="-ef+6k-30-ac+ty"
-          fullWidth
         />
       </body>
     </html>

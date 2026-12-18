@@ -22,7 +22,8 @@ import {
 } from 'lucide-react';
 import { Navbar, SUBCATEGORY_ITEMS } from './Navbar';
 import { useCurrency } from '@/lib/currency';
-
+import { AdSlot } from '@/components/AdSlot';
+const horizontalSlotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HZ_ID ?? '';
 export interface PartnerDealOption {
   id: string;
   offerId: string;
@@ -169,10 +170,10 @@ export function LandingClient({
     const matchingCardOffers =
       generalPartnerSlugs.length > 0
         ? stackableCardOffers.filter(
-            (c) =>
-              c.partnerSlug === null ||
-              generalPartnerSlugs.includes(c.partnerSlug)
-          )
+          (c) =>
+            c.partnerSlug === null ||
+            generalPartnerSlugs.includes(c.partnerSlug)
+        )
         : [];
 
     const visibleDeals = promoOnly
@@ -357,9 +358,9 @@ export function LandingClient({
               {matchingCardOffers.map((cardOffer) => {
                 const convertedMinSpend = cardOffer.minSpendAmount
                   ? formatConvertedPrice(
-                      cardOffer.minSpendAmount,
-                      cardOffer.minSpendCurrency
-                    ).formatted
+                    cardOffer.minSpendAmount,
+                    cardOffer.minSpendCurrency
+                  ).formatted
                   : null;
 
                 return (
@@ -471,11 +472,10 @@ export function LandingClient({
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
-              className={`rounded-full px-4 py-2 text-xs font-semibold leading-relaxed transition ${
-                selectedCategory === 'all'
+              className={`rounded-full px-4 py-2 text-xs font-semibold leading-relaxed transition ${selectedCategory === 'all'
                   ? 'bg-slate-900 text-white'
                   : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:border-slate-300'
-              }`}
+                }`}
             >
               {tFilters('all')}
             </button>
@@ -487,11 +487,10 @@ export function LandingClient({
                   key={key}
                   type="button"
                   onClick={() => setSelectedCategory(key)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold leading-relaxed transition ${
-                    active
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold leading-relaxed transition ${active
                       ? 'bg-blue-600 text-white shadow-xs'
                       : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:border-indigo-300 hover:text-indigo-700'
-                  }`}
+                    }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
                   {tFilters(key)}
@@ -510,11 +509,10 @@ export function LandingClient({
               <button
                 type="button"
                 onClick={() => setSelectedCountry('all')}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  selectedCountry === 'all'
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${selectedCountry === 'all'
                     ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
                     : 'bg-white dark:bg-[#1E293B] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
-                }`}
+                  }`}
               >
                 {tFilters('allCountries')} ({attractions.length})
               </button>
@@ -526,11 +524,10 @@ export function LandingClient({
                     key={country}
                     type="button"
                     onClick={() => setSelectedCountry(country)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                      active
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${active
                         ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
                         : 'bg-white dark:bg-[#1E293B] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
-                    }`}
+                      }`}
                   >
                     {country} ({count})
                   </button>
@@ -543,11 +540,10 @@ export function LandingClient({
               <button
                 type="button"
                 onClick={() => setPromoOnly((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                  promoOnly
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${promoOnly
                     ? 'bg-emerald-600 text-white'
                     : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-50'
-                }`}
+                  }`}
               >
                 <Ticket className="h-3.5 w-3.5" />
                 {tFilters('promoOnly')}
@@ -557,11 +553,10 @@ export function LandingClient({
                 <button
                   type="button"
                   onClick={() => setGroupByCountry((prev) => !prev)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                    groupByCountry
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${groupByCountry
                       ? 'bg-slate-900 text-white'
                       : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-50'
-                  }`}
+                    }`}
                 >
                   <Layers className="h-3.5 w-3.5" />
                   {tFilters('groupByCountry')}
@@ -650,6 +645,7 @@ export function LandingClient({
             <span>© 2026 thelivetime.com</span>
           </div>
         </div>
+        <AdSlot slotId={horizontalSlotId} format="fluid" layoutKey="-ef+6k-30-ac+ty" />
       </footer>
     </div>
   );
