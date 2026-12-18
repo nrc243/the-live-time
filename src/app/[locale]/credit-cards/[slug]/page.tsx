@@ -47,10 +47,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const [card, shortInfo] = await Promise.all([
-    getPublicCreditCardBySlug(slug),
+  const [allCards, shortInfo] = await Promise.all([
+    getPublicCreditCards(),
     getShortInfoBySlug('card', slug, locale),
   ]);
+  const card = allCards.find((c) => c.slug === slug);
   if (!card) return { title: 'Credit Card Not Found | The Live Time' };
 
   const title = `${card.name} Review | The Live Time`;
@@ -95,12 +96,12 @@ export default async function CreditCardDetailPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const [card, allCards, shortInfo] = await Promise.all([
-    getPublicCreditCardBySlug(slug),
+  const [allCards, shortInfo] = await Promise.all([
     getPublicCreditCards(),
     getShortInfoBySlug('card', slug, locale),
   ]);
 
+  const card = allCards.find((c) => c.slug === slug);
   if (!card) notFound();
 
   const relatedCards: CreditCardItem[] = allCards
@@ -149,16 +150,16 @@ export default async function CreditCardDetailPage({
 
           <div className="flex flex-wrap items-center gap-2">
             <DetailVoteButtons entityType="credit-card" slug={slug} compact />
-          <ShareShortUrlBar
-            title={card.name}
-            shortUrl={
-              shortInfo?.shortUrl ||
-              `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`
-            }
-            entityType="card"
-            slug={slug}
-            canonicalPath={`/${locale}/credit-cards/${encodeURIComponent(slug)}`}
-          />
+            <ShareShortUrlBar
+              title={card.name}
+              shortUrl={
+                shortInfo?.shortUrl ||
+                `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`
+              }
+              entityType="card"
+              slug={slug}
+              canonicalPath={`/${locale}/credit-cards/${encodeURIComponent(slug)}`}
+            />
           </div>
         </div>
 
@@ -382,7 +383,7 @@ export default async function CreditCardDetailPage({
                     locale={locale}
                     text={cleanText(
                       card.exclusionsNotes ||
-                        'Standard bank exclusions apply on fuel, rent, wallet loads, government spends, and cash advances.'
+                      'Standard bank exclusions apply on fuel, rent, wallet loads, government spends, and cash advances.'
                     )}
                   />
                 </span>
