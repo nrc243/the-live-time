@@ -656,7 +656,7 @@ export function CreditCardsExplorer({
           <AdChunkedGrid
             items={filteredCards}
             cardsPerAd={9}
-            maxAds={4}
+            maxAds={6}
             slotId={horizontalSlotId}
             format="fluid"
             layoutKey="-ef+6k-30-ac+ty"

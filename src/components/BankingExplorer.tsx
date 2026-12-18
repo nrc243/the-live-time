@@ -14,7 +14,8 @@ import {
   Wallet,
 } from 'lucide-react';
 import type { BankingInstitutionItem } from '@/lib/banking-types';
-
+import { AdChunkedGrid } from '@/components/AdChunkedGrid';
+const horizontalSlotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HZ_ID ?? '';
 const BANK_CATEGORIES = [
   'Public Sector Bank',
   'Private Bank',
@@ -503,11 +504,11 @@ export function BankingExplorer({
               onChange={(e) =>
                 setSortBy(
                   e.target.value as
-                    | 'featured'
-                    | 'interest'
-                    | 'minBalance'
-                    | 'branches'
-                    | 'rating'
+                  | 'featured'
+                  | 'interest'
+                  | 'minBalance'
+                  | 'branches'
+                  | 'rating'
                 )
               }
               className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#0F172A] focus:border-[#4F46E5] focus:outline-none dark:border-[#1E293B] dark:bg-[#090D16] dark:text-[#F8FAFC]"
@@ -537,15 +538,21 @@ export function BankingExplorer({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {filteredBanks.map((bank) => {
+            <AdChunkedGrid
+              items={filteredBanks}
+              cardsPerAd={9}
+              maxAds={4}
+              slotId={horizontalSlotId}
+              format="fluid"
+              layoutKey="-ef+6k-30-ac+ty"
+              gridClassName="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+              containerClassName="w-full"
+              getKey={(bank) => bank.id}
+              renderItem={(bank) => {
                 const estYearlyEarnings = (calcBalance * bank.interestRateMax) / 100;
 
                 return (
-                  <article
-                    key={bank.id}
-                    className="tlt-card flex h-full flex-col justify-between p-4"
-                  >
+                  <article className="tlt-card flex h-full flex-col justify-between p-4">
                     <div className="flex flex-col gap-3">
                       {/* Top Row: Category & Rating */}
                       <div className="flex items-center justify-between gap-2 text-[10px]">
@@ -652,8 +659,8 @@ export function BankingExplorer({
                     </div>
                   </article>
                 );
-              })}
-            </div>
+              }}
+            />
           )}
         </div>
       </div>
