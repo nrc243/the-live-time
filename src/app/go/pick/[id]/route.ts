@@ -3,6 +3,16 @@ import { NextResponse } from 'next/server';
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const BOT_UA_RE =
+  /bot|crawler|spider|slurp|curl|wget|python-requests|axios|go-http-client|headlesschrome|phantomjs|facebookexternalhit|facebot|twitterbot|whatsapp|telegrambot|linkedinbot|slackbot|discordbot|pinterest|googlebot|bingbot|applebot|ahrefsbot|semrushbot|mj12bot|dotbot|bytespider|petalbot|claudebot|gptbot/i;
+
+const NOINDEX_HEADERS = {
+  'X-Robots-Tag': 'noindex, nofollow, noarchive',
+  'Cache-Control': 'no-store, private',
+};
+
+const PICK_CACHE_TTL_MS = 15 * 60 * 1000;
+
 interface PickRouteContext {
   params: Promise<{ id: string }>;
 }
@@ -12,7 +22,12 @@ interface PickRedirectRow {
   destination_url: string | null;
 }
 
-function resolveSupabaseConfig(): { url: string; key: string } {
+const pickRowCache = new Map<
+  string,
+  { expiresAt: number; destinationUrl: string | null }
+>();
+
+function resolveSupabaseConfig(): { url: string; key: string } | null {
   const explicit =
     process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   let url = '';
@@ -33,75 +48,129 @@ function resolveSupabaseConfig(): { url: string; key: string } {
     '';
 
   if (!url || !key) {
-    throw new Error('Supabase URL or API key is missing in environment');
+    return null;
   }
 
   return { url, key };
 }
 
-export async function GET(request: Request, context: PickRouteContext) {
-  const { id } = await context.params;
+function safeHttpsDestination(raw: unknown): string | null {
+  if (!raw || typeof raw !== 'string') return null;
+  try {
+    const parsed = new URL(raw.trim());
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+      return null;
+    }
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
 
+function isPrefetchOrBot(request: Request): {
+  isPrefetch: boolean;
+  isBot: boolean;
+} {
+  const purpose = (request.headers.get('purpose') || '').toLowerCase();
+  const secPurpose = (request.headers.get('sec-purpose') || '').toLowerCase();
   const isPrefetch =
     request.headers.get('next-router-prefetch') === '1' ||
-    request.headers.get('purpose') === 'prefetch';
+    request.headers.get('x-middleware-prefetch') === '1' ||
+    request.headers.get('next-router-prefetch') === 'true' ||
+    purpose.includes('prefetch') ||
+    secPurpose.includes('prefetch');
+
+  const ua = request.headers.get('user-agent') || '';
+  const isBot = !ua || BOT_UA_RE.test(ua);
+
+  return { isPrefetch, isBot };
+}
+
+function redirectWithGuards(url: URL | string, status = 302): NextResponse {
+  const res = NextResponse.redirect(url, status);
+  for (const [k, v] of Object.entries(NOINDEX_HEADERS)) {
+    res.headers.set(k, v);
+  }
+  return res;
+}
+
+async function getPickDestinationCached(
+  id: string,
+  url: string,
+  headers: Record<string, string>
+): Promise<string | null> {
+  const now = Date.now();
+  const cached = pickRowCache.get(id);
+  if (cached && cached.expiresAt > now) {
+    return cached.destinationUrl;
+  }
+
+  const res = await fetch(
+    `${url}/rest/v1/affiliate_picks?id=eq.${encodeURIComponent(id)}&is_active=eq.true&select=id,destination_url&limit=1`,
+    { headers, cache: 'no-store', signal: AbortSignal.timeout(3000) }
+  );
+
+  if (!res.ok) {
+    return cached?.destinationUrl ?? null;
+  }
+
+  const rows = (await res.json()) as PickRedirectRow[];
+  const destinationUrl = safeHttpsDestination(rows[0]?.destination_url);
+  pickRowCache.set(id, { expiresAt: now + PICK_CACHE_TTL_MS, destinationUrl });
+  return destinationUrl;
+}
+
+export async function GET(request: Request, context: PickRouteContext) {
+  const { id } = await context.params;
+  const fallbackUrl = new URL('/', request.url);
+  const { isPrefetch, isBot } = isPrefetchOrBot(request);
 
   if (isPrefetch) {
-    return new NextResponse(null, { status: 204 });
+    return new NextResponse(null, { status: 204, headers: NOINDEX_HEADERS });
   }
 
   if (!UUID_RE.test(id)) {
-    return NextResponse.redirect(new URL('/', request.url), 302);
+    return redirectWithGuards(fallbackUrl, 302);
   }
 
-  const { url, key } = resolveSupabaseConfig();
+  const config = resolveSupabaseConfig();
+  if (!config) {
+    return redirectWithGuards(fallbackUrl, 302);
+  }
+
+  const { url, key } = config;
   const headers = {
     apikey: key,
     Authorization: `Bearer ${key}`,
   };
 
-  const res = await fetch(
-    `${url}/rest/v1/affiliate_picks?id=eq.${id}&is_active=eq.true&select=id,destination_url&limit=1`,
-    { headers, cache: 'no-store' }
-  );
-
-  if (!res.ok) {
-    return NextResponse.redirect(new URL('/', request.url), 302);
-  }
-
-  const rows = (await res.json()) as PickRedirectRow[];
-  const pick = rows[0];
-  if (!pick?.destination_url) {
-    return NextResponse.redirect(new URL('/', request.url), 302);
-  }
-
-  let parsedUrl: URL;
   try {
-    parsedUrl = new URL(pick.destination_url);
+    const destination = await getPickDestinationCached(id, url, headers);
+    if (!destination) {
+      return redirectWithGuards(fallbackUrl, 302);
+    }
+
+    if (!isBot) {
+      try {
+        await fetch(
+          `${url}/rest/v1/rpc/increment_affiliate_pick_click_count`,
+          {
+            method: 'POST',
+            headers: {
+              ...headers,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ p_pick_id: id }),
+            signal: AbortSignal.timeout(2500),
+          }
+        );
+      } catch {
+        // Do not block outbound partner redirect if click counter update fails
+      }
+    }
+
+    return redirectWithGuards(destination, 302);
   } catch {
-    return NextResponse.redirect(new URL('/', request.url), 302);
+    return redirectWithGuards(fallbackUrl, 302);
   }
-
-  if (
-    parsedUrl.protocol !== 'https:' ||
-    parsedUrl.username ||
-    parsedUrl.password
-  ) {
-    return NextResponse.redirect(new URL('/', request.url), 302);
-  }
-
-  try {
-    await fetch(`${url}/rest/v1/rpc/increment_affiliate_pick_click_count`, {
-      method: 'POST',
-      headers: {
-        ...headers,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ p_pick_id: id }),
-    });
-  } catch {
-    // Do not block outbound partner redirect if click counter update fails
-  }
-
-  return NextResponse.redirect(parsedUrl.toString(), 302);
 }

@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { resolveShortCode } from '@/lib/short-urls';
 
-const BOT_UA_REGEX =
+const SHORT_CODE_REGEX = /^[A-Za-z0-9_-]{1,64}$/;
+
+const SOCIAL_BOT_UA_REGEX =
   /facebookexternalhit|facebot|twitterbot|whatsapp|telegrambot|linkedinbot|slackbot|discordbot|pinterest|googlebot|bingbot|applebot/i;
 
 function escapeHtml(str: string): string {
@@ -13,21 +15,51 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
-export async function GET(
+function isPrefetchRequest(request: NextRequest): boolean {
+  const purpose = (request.headers.get('purpose') || '').toLowerCase();
+  const secPurpose = (request.headers.get('sec-purpose') || '').toLowerCase();
+  return (
+    purpose.includes('prefetch') ||
+    secPurpose.includes('prefetch') ||
+    request.headers.get('x-middleware-prefetch') === '1' ||
+    request.headers.get('next-router-prefetch') === '1'
+  );
+}
+
+async function handleRequest(
   request: NextRequest,
-  context: { params: Promise<{ shortCode: string }> }
+  context: { params: Promise<{ shortCode: string }> },
+  isHead: boolean
 ) {
   const { shortCode } = await context.params;
-  const info = await resolveShortCode(shortCode, 'en');
+  const cleanCode = (shortCode || '').trim();
+
+  if (!SHORT_CODE_REGEX.test(cleanCode)) {
+    return NextResponse.redirect(new URL('/en', request.url), {
+      status: 307,
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow, noarchive',
+        'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+      },
+    });
+  }
+
+  const info = await resolveShortCode(cleanCode, 'en');
 
   if (!info) {
-    return NextResponse.redirect(new URL('/en', request.url), { status: 307 });
+    return NextResponse.redirect(new URL('/en', request.url), {
+      status: 307,
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow, noarchive',
+        'Cache-Control': 'public, max-age=300, s-maxage=600',
+      },
+    });
   }
 
   const targetUrl = new URL(info.canonicalPath, request.url).toString();
   const ua = request.headers.get('user-agent') || '';
 
-  if (BOT_UA_REGEX.test(ua)) {
+  if (SOCIAL_BOT_UA_REGEX.test(ua)) {
     const title = escapeHtml(info.title);
     const description = escapeHtml(info.description.slice(0, 220));
     const shortHref = escapeHtml(`https://${info.shortUrl}`);
@@ -60,14 +92,39 @@ export async function GET(
 </body>
 </html>`;
 
-    return new NextResponse(html, {
+    return new NextResponse(isHead ? null : html, {
       status: 200,
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+        'X-Robots-Tag': 'noindex, nofollow, noarchive',
+        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
       },
     });
   }
 
-  return NextResponse.redirect(targetUrl, { status: 307 });
+  const headers: Record<string, string> = {
+    'X-Robots-Tag': 'noindex, nofollow, noarchive',
+    'Cache-Control': isPrefetchRequest(request)
+      ? 'private, no-store'
+      : 'public, s-maxage=3600, stale-while-revalidate=86400',
+  };
+
+  return NextResponse.redirect(targetUrl, {
+    status: 307,
+    headers,
+  });
+}
+
+export async function GET(
+  request: NextRequest,
+  context: { params: Promise<{ shortCode: string }> }
+) {
+  return handleRequest(request, context, false);
+}
+
+export async function HEAD(
+  request: NextRequest,
+  context: { params: Promise<{ shortCode: string }> }
+) {
+  return handleRequest(request, context, true);
 }
