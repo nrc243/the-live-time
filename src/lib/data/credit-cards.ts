@@ -1,7 +1,57 @@
-﻿import type {
+﻿import { unstable_cache } from 'next/cache';
+import type {
   CardComplimentaryDetail,
   CreditCardItem,
 } from '@/lib/credit-card-types';
+
+const CREDIT_CARD_COLUMNS = [
+  'id',
+  'name',
+  'slug',
+  'issuer_bank',
+  'card_network',
+  'card_category',
+  'best_used_for',
+  'short_description',
+  'use_cases',
+  'complimentary_benefits',
+  'joining_fee',
+  'annual_fee',
+  'annual_fee_with_gst',
+  'fee_waiver_spend',
+  'fee_waiver_label',
+  'is_lifetime_free',
+  'forex_markup',
+  'fee_offset_spend',
+  'fee_offset_explanation',
+  'reward_unit_name',
+  'point_value_inr',
+  'base_spend_unit',
+  'base_points_per_unit',
+  'base_earn_label',
+  'accelerated_spend_unit',
+  'accelerated_points_per_unit',
+  'accelerated_earn_label',
+  'fast_track_ways',
+  'key_features',
+  'complimentary_details',
+  'redemption_options',
+  'transfer_partners',
+  'exclusions_notes',
+  'rating',
+  'image_url',
+  'official_url',
+  'affiliate_url',
+  'click_count',
+  'is_featured',
+  'is_hero_featured',
+  'hero_badge',
+  'is_active',
+  'sort_order',
+  'last_verified_at',
+  'created_at',
+  'updated_at',
+].join(',');
 
 export function resolveCardsSupabaseConfig(): { url: string; key: string } {
   const explicit =
@@ -51,7 +101,9 @@ function toComplimentaryArray(val: unknown): CardComplimentaryDetail[] {
   return list;
 }
 
-function toRedemptionArray(val: unknown): Array<{ channel: string; valueLabel: string; notes: string }> {
+function toRedemptionArray(
+  val: unknown
+): Array<{ channel: string; valueLabel: string; notes: string }> {
   if (!Array.isArray(val)) return [];
   return val
     .filter((item) => item && typeof item === 'object')
@@ -66,7 +118,9 @@ function toRedemptionArray(val: unknown): Array<{ channel: string; valueLabel: s
     .filter((x) => Boolean(x.channel));
 }
 
-function toTransferPartnersArray(val: unknown): Array<{ program: string; type: string; ratio: string; notes: string }> {
+function toTransferPartnersArray(
+  val: unknown
+): Array<{ program: string; type: string; ratio: string; notes: string }> {
   if (!Array.isArray(val)) return [];
   return val
     .filter((item) => item && typeof item === 'object')
@@ -92,7 +146,11 @@ function decodeHtmlEntities(val: string): string {
     .trim();
 }
 
-function buildCardOneLiner(r: Record<string, unknown>, bestUsedFor: string, baseEarnLabel: string): string {
+function buildCardOneLiner(
+  r: Record<string, unknown>,
+  bestUsedFor: string,
+  baseEarnLabel: string
+): string {
   const explicit = decodeHtmlEntities(String(r.short_description || ''));
   if (explicit) return explicit;
 
@@ -134,11 +192,15 @@ function buildCardOneLiner(r: Record<string, unknown>, bestUsedFor: string, base
     return 'Zero forex markup + 10% off flights, hotels & buses';
   }
 
-  const raw = decodeHtmlEntities(bestUsedFor || baseEarnLabel || String(r.card_category || ''));
+  const raw = decodeHtmlEntities(
+    bestUsedFor || baseEarnLabel || String(r.card_category || '')
+  );
   const firstClause = raw.split(/[.;|]/)[0]?.trim() || raw;
   if (firstClause.length <= 64) return firstClause;
   const commaPart = firstClause.split(',')[0]?.trim() || firstClause;
-  return commaPart.length <= 64 ? commaPart : commaPart.slice(0, 61).trimEnd() + '…';
+  return commaPart.length <= 64
+    ? commaPart
+    : commaPart.slice(0, 61).trimEnd() + '…';
 }
 
 export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
@@ -201,41 +263,61 @@ export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
   };
 }
 
+const getPublicCreditCardsCached = unstable_cache(
+  async (): Promise<CreditCardItem[]> => {
+    const { url, key } = resolveCardsSupabaseConfig();
+    const res = await fetch(
+      `${url}/rest/v1/credit_cards?is_active=eq.true&select=${CREDIT_CARD_COLUMNS}&order=is_featured.desc,sort_order.asc,name.asc`,
+      {
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          Range: '0-499',
+        },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data)
+      ? (data as Array<Record<string, unknown>>).map(mapCreditCardRow)
+      : [];
+  },
+  ['credit-cards-public-list-v1'],
+  { revalidate: 3600, tags: ['credit-cards'] }
+);
+
 export async function getPublicCreditCards(): Promise<CreditCardItem[]> {
-  const { url, key } = resolveCardsSupabaseConfig();
-  const res = await fetch(
-    `${url}/rest/v1/credit_cards?is_active=eq.true&select=*&order=is_featured.desc,sort_order.asc,name.asc`,
-    {
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        Range: '0-499',
-      },
-      next: { revalidate: 3600 },
-    }
-  );
-  if (!res.ok) return [];
-  const data = await res.json();
-  return Array.isArray(data)
-    ? (data as Array<Record<string, unknown>>).map(mapCreditCardRow)
-    : [];
+  return getPublicCreditCardsCached();
 }
+
+const getPublicCreditCardBySlugCached = unstable_cache(
+  async (cleanSlug: string): Promise<CreditCardItem | null> => {
+    const { url, key } = resolveCardsSupabaseConfig();
+    const res = await fetch(
+      `${url}/rest/v1/credit_cards?slug=eq.${encodeURIComponent(cleanSlug)}&is_active=eq.true&select=${CREDIT_CARD_COLUMNS}&limit=1`,
+      {
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+        },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+    if (!res.ok) return null;
+    const rows = (await res.json()) as Array<Record<string, unknown>>;
+    return rows[0] ? mapCreditCardRow(rows[0]) : null;
+  },
+  ['credit-cards-by-slug-v1'],
+  { revalidate: 3600, tags: ['credit-cards'] }
+);
 
 export async function getPublicCreditCardBySlug(
   slug: string
 ): Promise<CreditCardItem | null> {
-  const { url, key } = resolveCardsSupabaseConfig();
-  const res = await fetch(
-    `${url}/rest/v1/credit_cards?slug=eq.${encodeURIComponent(slug)}&is_active=eq.true&select=*&limit=1`,
-    {
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-      },
-      next: { revalidate: 3600 },
-    }
-  );
-  if (!res.ok) return null;
-  const rows = (await res.json()) as Array<Record<string, unknown>>;
-  return rows[0] ? mapCreditCardRow(rows[0]) : null;
+  const cleanSlug = slug.trim();
+  if (!cleanSlug) return null;
+  return getPublicCreditCardBySlugCached(cleanSlug);
 }

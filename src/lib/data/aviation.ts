@@ -1,4 +1,4 @@
-﻿import { connection } from 'next/server';
+﻿import { unstable_cache } from 'next/cache';
 import type {
   AviationAircraftItem,
   AviationAirlineItem,
@@ -7,6 +7,102 @@ import type {
   AviationCreditCardItem,
   AviationLoungeItem,
 } from '@/lib/aviation-types';
+
+const ARTICLE_COLUMNS = [
+  'id',
+  'title',
+  'slug',
+  'category',
+  'summary',
+  'content',
+  'cover_image_url',
+  'author_name',
+  'read_time_minutes',
+  'tags',
+  'is_featured',
+  'is_published',
+  'published_at',
+  'created_at',
+  'updated_at',
+].join(',');
+
+const AIRCRAFT_COLUMNS = [
+  'id',
+  'model_name',
+  'slug',
+  'manufacturer',
+  'body_type',
+  'typical_seats',
+  'range_km',
+  'cruise_speed',
+  'cabin_highlights',
+  'notable_operators',
+  'operating_countries',
+  'image_url',
+  'image_credit',
+  'image_source_url',
+  'is_active',
+  'sort_order',
+  'created_at',
+].join(',');
+
+const LOUNGE_COLUMNS = [
+  'id',
+  'lounge_name',
+  'airport_code',
+  'airport_name',
+  'city',
+  'country',
+  'terminal',
+  'access_networks',
+  'eligible_cards_note',
+  'amenities',
+  'operating_hours',
+  'rating',
+  'is_active',
+  'sort_order',
+  'created_at',
+].join(',');
+
+const AIRLINE_COLUMNS = [
+  'id',
+  'name',
+  'iata_code',
+  'icao_code',
+  'country',
+  'region',
+  'airline_type',
+  'alliance',
+  'hub_airports',
+  'loyalty_program',
+  'website_url',
+  'logo_url',
+  'notes',
+  'is_active',
+  'sort_order',
+  'created_at',
+].join(',');
+
+const CARD_COLUMNS = [
+  'id',
+  'card_name',
+  'issuer_bank',
+  'country',
+  'card_network',
+  'airline_partner',
+  'annual_fee',
+  'reward_rate',
+  'lounge_benefit',
+  'forex_markup',
+  'welcome_benefit',
+  'highlights',
+  'apply_url',
+  'badge_text',
+  'is_featured',
+  'is_active',
+  'sort_order',
+  'created_at',
+].join(',');
 
 function resolveSupabaseConfig(): { url: string; key: string } {
   const explicit =
@@ -162,69 +258,86 @@ async function fetchTable(
       Authorization: `Bearer ${key}`,
       Range: '0-999',
     },
-    next: { revalidate: 3600 },
+    cache: 'no-store',
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) return [];
   const data = await res.json();
   return Array.isArray(data) ? (data as Array<Record<string, unknown>>) : [];
 }
 
+const getPublicAviationBundleCached = unstable_cache(
+  async (): Promise<AviationBundle> => {
+    const { url, key } = resolveSupabaseConfig();
+
+    const [
+      articleRows,
+      aircraftRows,
+      loungeRows,
+      airlineRows,
+      cardRows,
+    ] = await Promise.all([
+      fetchTable(
+        url,
+        key,
+        `aviation_articles?is_published=eq.true&select=${ARTICLE_COLUMNS}&order=is_featured.desc,published_at.desc`
+      ),
+      fetchTable(
+        url,
+        key,
+        `aviation_aircrafts?is_active=eq.true&select=${AIRCRAFT_COLUMNS}&order=sort_order.asc,model_name.asc`
+      ),
+      fetchTable(
+        url,
+        key,
+        `aviation_lounges?is_active=eq.true&select=${LOUNGE_COLUMNS}&order=sort_order.asc,airport_code.asc,lounge_name.asc`
+      ),
+      fetchTable(
+        url,
+        key,
+        `aviation_airlines?is_active=eq.true&select=${AIRLINE_COLUMNS}&order=country.asc,sort_order.asc,name.asc`
+      ),
+      fetchTable(
+        url,
+        key,
+        `aviation_credit_cards?is_active=eq.true&select=${CARD_COLUMNS}&order=is_featured.desc,sort_order.asc,card_name.asc`
+      ),
+    ]);
+
+    return {
+      articles: articleRows.map(mapArticleRow),
+      aircrafts: aircraftRows.map(mapAircraftRow),
+      lounges: loungeRows.map(mapLoungeRow),
+      airlines: airlineRows.map(mapAirlineRow),
+      creditCards: cardRows.map(mapCardRow),
+    };
+  },
+  ['aviation-public-bundle-v1'],
+  { revalidate: 3600, tags: ['aviation-bundle'] }
+);
+
 export async function getPublicAviationBundle(): Promise<AviationBundle> {
-  await connection();
-  const { url, key } = resolveSupabaseConfig();
-
-  const [
-    articleRows,
-    aircraftRows,
-    loungeRows,
-    airlineRows,
-    cardRows,
-  ] = await Promise.all([
-    fetchTable(
-      url,
-      key,
-      'aviation_articles?is_published=eq.true&select=*&order=is_featured.desc,published_at.desc'
-    ),
-    fetchTable(
-      url,
-      key,
-      'aviation_aircrafts?is_active=eq.true&select=*&order=sort_order.asc,model_name.asc'
-    ),
-    fetchTable(
-      url,
-      key,
-      'aviation_lounges?is_active=eq.true&select=*&order=sort_order.asc,airport_code.asc,lounge_name.asc'
-    ),
-    fetchTable(
-      url,
-      key,
-      'aviation_airlines?is_active=eq.true&select=*&order=country.asc,sort_order.asc,name.asc'
-    ),
-    fetchTable(
-      url,
-      key,
-      'aviation_credit_cards?is_active=eq.true&select=*&order=is_featured.desc,sort_order.asc,card_name.asc'
-    ),
-  ]);
-
-  return {
-    articles: articleRows.map(mapArticleRow),
-    aircrafts: aircraftRows.map(mapAircraftRow),
-    lounges: loungeRows.map(mapLoungeRow),
-    airlines: airlineRows.map(mapAirlineRow),
-    creditCards: cardRows.map(mapCardRow),
-  };
+  return getPublicAviationBundleCached();
 }
+
+const getPublicArticleBySlugCached = unstable_cache(
+  async (cleanSlug: string): Promise<AviationArticleItem | null> => {
+    const { url, key } = resolveSupabaseConfig();
+    const rows = await fetchTable(
+      url,
+      key,
+      `aviation_articles?slug=eq.${encodeURIComponent(cleanSlug)}&is_published=eq.true&select=${ARTICLE_COLUMNS}&limit=1`
+    );
+    return rows[0] ? mapArticleRow(rows[0]) : null;
+  },
+  ['aviation-article-by-slug-v1'],
+  { revalidate: 3600, tags: ['aviation-articles'] }
+);
 
 export async function getPublicArticleBySlug(
   slug: string
 ): Promise<AviationArticleItem | null> {
-  await connection();
-  const { url, key } = resolveSupabaseConfig();
-  const rows = await fetchTable(
-    url,
-    key,
-    `aviation_articles?slug=eq.${encodeURIComponent(slug)}&is_published=eq.true&select=*&limit=1`
-  );
-  return rows[0] ? mapArticleRow(rows[0]) : null;
+  const cleanSlug = slug.trim();
+  if (!cleanSlug) return null;
+  return getPublicArticleBySlugCached(cleanSlug);
 }

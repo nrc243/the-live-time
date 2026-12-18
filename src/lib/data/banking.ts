@@ -1,8 +1,44 @@
-﻿import { connection } from 'next/server';
+﻿import { unstable_cache } from 'next/cache';
 import type {
   BankProductItem,
   BankingInstitutionItem,
 } from '@/lib/banking-types';
+
+const BANKING_COLUMNS = [
+  'id',
+  'name',
+  'slug',
+  'bank_category',
+  'is_scheduled',
+  'is_digital_only',
+  'is_zero_balance',
+  'head_office',
+  'approx_customers',
+  'branches_count',
+  'branches_display',
+  'founded_year',
+  'rating',
+  'interest_rate_max',
+  'interest_rate_label',
+  'min_balance_amount',
+  'min_balance_label',
+  'hero_product_name',
+  'hero_product_summary',
+  'hero_product_perks',
+  'products_offered',
+  'key_highlights',
+  'bank_trivia',
+  'logo_url',
+  'website_url',
+  'affiliate_url',
+  'badge_text',
+  'click_count',
+  'is_featured',
+  'is_active',
+  'sort_order',
+  'created_at',
+  'updated_at',
+].join(',');
 
 export function resolveBankingSupabaseConfig(): { url: string; key: string } {
   const explicit =
@@ -98,43 +134,61 @@ export function mapBankingRow(
   };
 }
 
+const getPublicBanksCached = unstable_cache(
+  async (): Promise<BankingInstitutionItem[]> => {
+    const { url, key } = resolveBankingSupabaseConfig();
+    const res = await fetch(
+      `${url}/rest/v1/banking_institutions?is_active=eq.true&select=${BANKING_COLUMNS}&order=is_featured.desc,sort_order.asc,name.asc`,
+      {
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          Range: '0-499',
+        },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data)
+      ? (data as Array<Record<string, unknown>>).map(mapBankingRow)
+      : [];
+  },
+  ['banking-public-list-v1'],
+  { revalidate: 3600, tags: ['banking-institutions'] }
+);
+
 export async function getPublicBanks(): Promise<BankingInstitutionItem[]> {
-  await connection();
-  const { url, key } = resolveBankingSupabaseConfig();
-  const res = await fetch(
-    `${url}/rest/v1/banking_institutions?is_active=eq.true&select=*&order=is_featured.desc,sort_order.asc,name.asc`,
-    {
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        Range: '0-499',
-      },
-      next: { revalidate: 3600 },
-    }
-  );
-  if (!res.ok) return [];
-  const data = await res.json();
-  return Array.isArray(data)
-    ? (data as Array<Record<string, unknown>>).map(mapBankingRow)
-    : [];
+  return getPublicBanksCached();
 }
+
+const getPublicBankBySlugCached = unstable_cache(
+  async (cleanSlug: string): Promise<BankingInstitutionItem | null> => {
+    const { url, key } = resolveBankingSupabaseConfig();
+    const res = await fetch(
+      `${url}/rest/v1/banking_institutions?slug=eq.${encodeURIComponent(cleanSlug)}&is_active=eq.true&select=${BANKING_COLUMNS}&limit=1`,
+      {
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+        },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+    if (!res.ok) return null;
+    const rows = (await res.json()) as Array<Record<string, unknown>>;
+    return rows[0] ? mapBankingRow(rows[0]) : null;
+  },
+  ['banking-by-slug-v1'],
+  { revalidate: 3600, tags: ['banking-institutions'] }
+);
 
 export async function getPublicBankBySlug(
   slug: string
 ): Promise<BankingInstitutionItem | null> {
-  await connection();
-  const { url, key } = resolveBankingSupabaseConfig();
-  const res = await fetch(
-    `${url}/rest/v1/banking_institutions?slug=eq.${encodeURIComponent(slug)}&is_active=eq.true&select=*&limit=1`,
-    {
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-      },
-      next: { revalidate: 3600 },
-    }
-  );
-  if (!res.ok) return null;
-  const rows = (await res.json()) as Array<Record<string, unknown>>;
-  return rows[0] ? mapBankingRow(rows[0]) : null;
+  const cleanSlug = slug.trim();
+  if (!cleanSlug) return null;
+  return getPublicBankBySlugCached(cleanSlug);
 }

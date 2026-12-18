@@ -1,4 +1,4 @@
-﻿import { connection } from 'next/server';
+﻿import { unstable_cache } from 'next/cache';
 import type { AffiliatePickItem } from '@/lib/affiliate-categories';
 
 interface AffiliatePickRow {
@@ -22,6 +22,28 @@ interface AffiliatePickRow {
   created_at: string | null;
   updated_at: string | null;
 }
+
+const SELECT_COLUMNS = [
+  'id',
+  'title',
+  'category',
+  'merchant_name',
+  'description',
+  'badge_text',
+  'price_label',
+  'numeric_price',
+  'currency',
+  'image_url',
+  'destination_url',
+  'coupon_code',
+  'tags',
+  'is_featured',
+  'is_active',
+  'sort_order',
+  'click_count',
+  'created_at',
+  'updated_at',
+].join(',');
 
 function resolveSupabaseConfig(): { url: string; key: string } {
   const explicit =
@@ -85,26 +107,33 @@ export function mapPickRow(row: AffiliatePickRow): AffiliatePickItem {
   };
 }
 
-export async function getActiveAffiliatePicks(): Promise<AffiliatePickItem[]> {
-  await connection();
-  const { url, key } = resolveSupabaseConfig();
+const fetchActiveAffiliatePicksCached = unstable_cache(
+  async (): Promise<AffiliatePickItem[]> => {
+    const { url, key } = resolveSupabaseConfig();
 
-  const res = await fetch(
-    `${url}/rest/v1/affiliate_picks?is_active=eq.true&select=*&order=is_featured.desc,sort_order.asc,created_at.desc`,
-    {
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        Range: '0-999',
-      },
-      next: { revalidate: 3600 },
+    const res = await fetch(
+      `${url}/rest/v1/affiliate_picks?is_active=eq.true&select=${SELECT_COLUMNS}&order=is_featured.desc,sort_order.asc,created_at.desc`,
+      {
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          Range: '0-999',
+        },
+        next: { revalidate: 3600 },
+      }
+    );
+
+    if (!res.ok) {
+      return [];
     }
-  );
 
-  if (!res.ok) {
-    return [];
-  }
+    const rows = (await res.json()) as AffiliatePickRow[];
+    return Array.isArray(rows) ? rows.map(mapPickRow) : [];
+  },
+  ['active-affiliate-picks-v1'],
+  { revalidate: 3600, tags: ['affiliate-picks'] }
+);
 
-  const rows = (await res.json()) as AffiliatePickRow[];
-  return Array.isArray(rows) ? rows.map(mapPickRow) : [];
+export async function getActiveAffiliatePicks(): Promise<AffiliatePickItem[]> {
+  return fetchActiveAffiliatePicksCached();
 }
