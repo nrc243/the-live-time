@@ -473,8 +473,8 @@ export function LandingClient({
               type="button"
               onClick={() => setSelectedCategory('all')}
               className={`rounded-full px-4 py-2 text-xs font-semibold leading-relaxed transition ${selectedCategory === 'all'
-                  ? 'bg-slate-900 text-white'
-                  : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:border-slate-300'
+                ? 'bg-slate-900 text-white'
+                : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:border-slate-300'
                 }`}
             >
               {tFilters('all')}
@@ -488,8 +488,8 @@ export function LandingClient({
                   type="button"
                   onClick={() => setSelectedCategory(key)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold leading-relaxed transition ${active
-                      ? 'bg-blue-600 text-white shadow-xs'
-                      : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:border-indigo-300 hover:text-indigo-700'
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:border-indigo-300 hover:text-indigo-700'
                     }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -510,8 +510,8 @@ export function LandingClient({
                 type="button"
                 onClick={() => setSelectedCountry('all')}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${selectedCountry === 'all'
-                    ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
-                    : 'bg-white dark:bg-[#1E293B] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
+                  ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
+                  : 'bg-white dark:bg-[#1E293B] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
                   }`}
               >
                 {tFilters('allCountries')} ({attractions.length})
@@ -525,8 +525,8 @@ export function LandingClient({
                     type="button"
                     onClick={() => setSelectedCountry(country)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${active
-                        ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
-                        : 'bg-white dark:bg-[#1E293B] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
+                      ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
+                      : 'bg-white dark:bg-[#1E293B] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 hover:bg-slate-50'
                       }`}
                   >
                     {country} ({count})
@@ -541,8 +541,8 @@ export function LandingClient({
                 type="button"
                 onClick={() => setPromoOnly((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${promoOnly
-                    ? 'bg-emerald-600 text-white'
-                    : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-50'
+                  ? 'bg-emerald-600 text-white'
+                  : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-50'
                   }`}
               >
                 <Ticket className="h-3.5 w-3.5" />
@@ -554,8 +554,8 @@ export function LandingClient({
                   type="button"
                   onClick={() => setGroupByCountry((prev) => !prev)}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${groupByCountry
-                      ? 'bg-slate-900 text-white'
-                      : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-50'
+                    ? 'bg-slate-900 text-white'
+                    : 'border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:bg-slate-50'
                     }`}
                 >
                   <Layers className="h-3.5 w-3.5" />
@@ -643,9 +643,9 @@ export function LandingClient({
               {tFooter('allowlisted')}
             </span>
             <span>© 2026 thelivetime.com</span>
+            <AdSlot slotId={horizontalSlotId} format="fluid" layoutKey="-ef+6k-30-ac+ty" fullWidth />
           </div>
         </div>
-        <AdSlot slotId={horizontalSlotId} format="fluid" layoutKey="-ef+6k-30-ac+ty" fullWidth />
       </footer>
     </div>
   );
