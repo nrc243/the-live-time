@@ -22,8 +22,6 @@ import {
 } from 'lucide-react';
 import { Navbar, SUBCATEGORY_ITEMS } from './Navbar';
 import { useCurrency } from '@/lib/currency';
-import { AdSlot } from '@/components/AdSlot';
-const horizontalSlotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HZ_ID ?? '';
 export interface PartnerDealOption {
   id: string;
   offerId: string;
@@ -643,7 +641,6 @@ export function LandingClient({
               {tFooter('allowlisted')}
             </span>
             <span>© 2026 thelivetime.com</span>
-            <AdSlot slotId={horizontalSlotId} format="fluid" layoutKey="-ef+6k-30-ac+ty" fullWidth />
           </div>
         </div>
       </footer>
