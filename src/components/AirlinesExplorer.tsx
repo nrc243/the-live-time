@@ -9,6 +9,10 @@ import {
 } from 'lucide-react';
 import type { AviationAirlineItem } from '@/lib/aviation-types';
 import { DetailVoteButtons } from '@/components/DetailVoteButtons';
+import { AdChunkedGrid } from '@/components/AdChunkedGrid';
+
+const HORIZONTAL_SLOT_ID = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HZ_ID ?? '';
+const FLUID_LAYOUT_KEY = '-ef+6k-30-ac+ty';
 const ALLIANCE_GROUPS = ['Star Alliance', 'oneworld', 'SkyTeam', 'Independent'];
 const CARRIER_TYPES = ['Full-Service', 'Low-Cost', 'Hybrid', 'Regional'];
 export function AirlinesExplorer({
@@ -323,24 +327,50 @@ export function AirlinesExplorer({
           </div>
         ) : groupByCountry ? (
           <div className="space-y-6">
-            {groupedByCountry.map(([country, list]) => (
-              <section key={country} className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2 dark:border-[#1E293B]">
-                  <div className="flex items-center gap-2">
-                    <Globe className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
-                    <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC] sm:text-base">
-                      {country}
-                    </h2>
-                  </div>
-                  <span className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[10px] font-bold text-[#475569] dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#94A3B8]">
-                    {list.length} {list.length === 1 ? 'airline' : 'airlines'}
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-                  {list.map(renderAirlineCard)}
-                </div>
-              </section>
-            ))}
+            {groupByCountry ? (
+              <AdChunkedGrid
+                items={groupedByCountry}
+                cardsPerAd={3}
+                maxAds={6}
+                slotId={HORIZONTAL_SLOT_ID}
+                format="fluid"
+                layoutKey={FLUID_LAYOUT_KEY}
+                gridClassName="space-y-6"
+                containerClassName="w-full"
+                getKey={([country]) => country}
+                renderItem={([country, list]) => (
+                  <section className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2 dark:border-[#1E293B]">
+                      <div className="flex items-center gap-2">
+                        <Globe className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                        <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC] sm:text-base">
+                          {country}
+                        </h2>
+                      </div>
+                      <span className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[10px] font-bold text-[#475569] dark:border-[#1E293B] dark:bg-[#111827] dark:text-[#94A3B8]">
+                        {list.length} {list.length === 1 ? 'airline' : 'airlines'}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+                      {list.map(renderAirlineCard)}
+                    </div>
+                  </section>
+                )}
+              />
+            ) : (
+              <AdChunkedGrid
+                items={filteredAirlines}
+                cardsPerAd={9}
+                maxAds={4}
+                slotId={HORIZONTAL_SLOT_ID}
+                format="fluid"
+                layoutKey={FLUID_LAYOUT_KEY}
+                gridClassName="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"
+                containerClassName="w-full"
+                getKey={(al) => al.id}
+                renderItem={renderAirlineCard}
+              />
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
