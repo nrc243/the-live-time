@@ -76,7 +76,14 @@ export default async function AffiliatePicksPage({ params }: LocalePageProps) {
           fallback={
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
               <div className="h-80 animate-pulse rounded-xl bg-slate-200/70 dark:bg-[#111827] lg:col-span-3" />
-              <div className="h-80 animate-pulse rounded-xl bg-slate-200/70 dark:bg-[#111827] lg:col-span-9" />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="h-80 animate-pulse rounded-xl border border-[#E2E8F0] bg-slate-200/70 dark:border-white/10 dark:bg-[#111827]"
+                  />
+                ))}
+              </div>
             </div>
           }
         >

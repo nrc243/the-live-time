@@ -336,19 +336,19 @@ export function AffiliatePicksExplorer({
               )}
             </div>
 
-              <div className="flex items-center gap-2">
-                <DetailVoteButtons entityType='affiliate-pick' slug={pick.id} compact />
-            <a
-              href={`/go/pick/${pick.id}`}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              onClick={() => handleTrackClick(pick.id)}
-              className="tlt-cta-btn inline-flex shrink-0 items-center gap-1 px-3 py-1.5 text-xs"
-            >
-              <span>Buy</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-              </div>
+            <div className="flex items-center gap-2">
+              <DetailVoteButtons entityType='affiliate-pick' slug={pick.id} compact />
+              <a
+                href={`/go/pick/${pick.id}`}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                onClick={() => handleTrackClick(pick.id)}
+                className="tlt-cta-btn inline-flex shrink-0 items-center gap-1 px-3 py-1.5 text-xs"
+              >
+                <span>Buy</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </article>
@@ -547,7 +547,7 @@ export function AffiliatePicksExplorer({
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {section.items.map(renderPickCard)}
                 </div>
               </section>

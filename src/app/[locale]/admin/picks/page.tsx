@@ -90,7 +90,7 @@ export default function AffiliatePicksAdminPage() {
       }
       setPicks(data.picks || []);
       setUnlocked(true);
-          } catch {
+    } catch {
       setIsError(true);
       setStatusMsg('Failed to connect to admin API.');
     } finally {
@@ -100,9 +100,9 @@ export default function AffiliatePicksAdminPage() {
 
   useEffect(() => {
     void fetch('/api/admin/auth/session', { credentials: 'same-origin', cache: 'no-store' })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((d) => { if (d?.authenticated) { setUnlocked(true); void fetchPicks(); } })
-          .catch(() => {});
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d?.authenticated) { setUnlocked(true); void fetchPicks(); } })
+      .catch(() => { });
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -148,7 +148,8 @@ export default function AffiliatePicksAdminPage() {
         method: editingId ? 'PATCH' : 'POST',
         headers: {
           'Content-Type': 'application/json',
-                  },
+        },
+        credentials: 'same-origin',
         body: JSON.stringify(payload),
       });
       const data = await res.json();
@@ -211,7 +212,7 @@ export default function AffiliatePicksAdminPage() {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-                  },
+        },
         body: JSON.stringify({ id, ...patch }),
       });
       const data = await res.json();
@@ -304,28 +305,28 @@ export default function AffiliatePicksAdminPage() {
         </div>
 
         {!unlocked ? (
-            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center dark:border-white/10 dark:bg-[#090D16]">
-              <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Affiliate Picks Requires Admin Session</h2>
-              <p className="mt-1.5 text-xs text-[#475569] dark:text-[#94A3B8]">
-                Sign in with your admin credentials on the main Admin portal to access this section.
-              </p>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href="../admin"
-                  className="rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
-                >
-                  Go to Admin Sign-In
-                </a>
-                <button
-                  type="button"
-                  onClick={() => void fetchPicks()}
-                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
-                >
-                  Retry Session Check
-                </button>
-              </div>
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center dark:border-white/10 dark:bg-[#090D16]">
+            <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">Affiliate Picks Requires Admin Session</h2>
+            <p className="mt-1.5 text-xs text-[#475569] dark:text-[#94A3B8]">
+              Sign in with your admin credentials on the main Admin portal to access this section.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="../admin"
+                className="rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+              >
+                Go to Admin Sign-In
+              </a>
+              <button
+                type="button"
+                onClick={() => void fetchPicks()}
+                className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+              >
+                Retry Session Check
+              </button>
             </div>
-          ) : (
+          </div>
+        ) : (
           <>
             {/* Add / Edit Form */}
             <form
@@ -589,11 +590,10 @@ export default function AffiliatePicksAdminPage() {
 
             {statusMsg && (
               <div
-                className={`mt-4 rounded-xl border px-4 py-3 text-xs font-semibold ${
-                  isError
-                    ? 'border-rose-200 bg-rose-50 text-rose-800'
-                    : 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                }`}
+                className={`mt-4 rounded-xl border px-4 py-3 text-xs font-semibold ${isError
+                  ? 'border-rose-200 bg-rose-50 text-rose-800'
+                  : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                  }`}
               >
                 {statusMsg}
               </div>
@@ -634,7 +634,11 @@ export default function AffiliatePicksAdminPage() {
                       setPicksPage(1);
                     }}
                     className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 font-semibold text-[#0F172A] dark:border-white/15 dark:bg-[#090D16] dark:text-[#F8FAFC]"
-                  ></select>
+                  >
+                    <option value="all">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Hidden</option>
+                  </select>
                 </div>
               </div>
 
@@ -699,6 +703,7 @@ export default function AffiliatePicksAdminPage() {
                               <button
                                 type="button"
                                 onClick={() => handleQuickPatch(item.id, { isActive: !item.isActive })}
+                                disabled={loading}
                                 className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                               >
                                 {item.isActive ? 'Hide' : 'Activate'}
@@ -706,6 +711,7 @@ export default function AffiliatePicksAdminPage() {
                               <button
                                 type="button"
                                 onClick={() => handleQuickPatch(item.id, { isFeatured: !item.isFeatured })}
+                                disabled={loading}
                                 className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:bg-slate-100 dark:hover:bg-[#1E293B] dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
                               >
                                 {item.isFeatured ? 'Unpin' : 'Feature'}
@@ -713,6 +719,7 @@ export default function AffiliatePicksAdminPage() {
                               <button
                                 type="button"
                                 onClick={() => startEdit(item)}
+                                disabled={loading}
                                 className="rounded-lg border border-[#E2E8F0] bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-950/60 dark:text-indigo-300"
                               >
                                 Edit
@@ -720,6 +727,7 @@ export default function AffiliatePicksAdminPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDelete(item)}
+                                disabled={loading}
                                 className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300"
                               >
                                 Delete

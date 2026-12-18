@@ -8,7 +8,6 @@ import {
   CreditCard,
   ExternalLink,
   Plane,
-  Sparkles,
   Ticket,
   CheckCircle2,
   MapPin,
@@ -95,33 +94,6 @@ const FALLBACK_BRIEFS: Array<{
     },
   ];
 
-const X_LIVE_POSTS = [
-  {
-    id: 'x-1',
-    handle: '@the_live_time',
-    tag: 'AVIATION',
-    time: '2h',
-    text: 'Air India welcoming the first A350-1000 widebody configuration — full breakdown of business suites, premium economy pitch, and initial long-haul routes.',
-    url: 'https://x.com/the_live_time',
-  },
-  {
-    id: 'x-2',
-    handle: '@the_live_time',
-    tag: 'CREDIT CARDS',
-    time: '5h',
-    text: 'RBI & issuer update: major Indian banks are tightening spend-based airport lounge thresholds. Here is the updated card-by-card access tracker.',
-    url: 'https://x.com/the_live_time',
-  },
-  {
-    id: 'x-3',
-    handle: '@the_live_time',
-    tag: 'LOUNGE & FOREX',
-    time: '1d',
-    text: 'Quick guide: Best zero-forex & lounge-enabled credit cards for Mumbai T2 & Delhi T3 international departures right now.',
-    url: 'https://x.com/the_live_time',
-  },
-];
-
 
 const R2_CARD_BASE = (
   process.env.NEXT_PUBLIC_R2_PUBLIC_URL ||
@@ -203,34 +175,6 @@ export function HomeEditorialLanding({
 }: HomeEditorialLandingProps) {
 
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [liveXPosts, setLiveXPosts] = useState(X_LIVE_POSTS);
-  useEffect(() => {
-    window.setTimeout(() => {
-      let active = true;
-      fetch('/api/admin/x-posts', { cache: 'no-store' })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (!active || !Array.isArray(d?.posts)) return;
-          const activeRows = d.posts.filter((p: Record<string, unknown>) => p.is_active !== false);
-          if (activeRows.length > 0) {
-            setLiveXPosts(
-              activeRows.slice(0, 3).map((p: Record<string, unknown>, idx: number) => ({
-                id: String(p.id || `x-db-${idx}`),
-                handle: String(p.handle || '@the_live_time'),
-                tag: String(p.tag || 'HIGHLIGHT'),
-                time: String(p.time_label || 'Pinned'),
-                text: String(p.post_text || ''),
-                url: String(p.post_url || 'https://x.com/the_live_time'),
-              }))
-            );
-          }
-        })
-        .catch(() => { });
-      return () => {
-        active = false;
-      };
-    }, 0);
-  }, []);
 
   useEffect(() => {
     window.setTimeout(() => {
@@ -1003,48 +947,6 @@ export function HomeEditorialLanding({
             <span>Join the Conversation on X</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {liveXPosts.map((post) => (
-            <a
-              key={post.id}
-              href={post.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`flex flex-col justify-between rounded-2xl border p-4 transition ${isDark
-                ? 'border-white/10 bg-[#111827] hover:border-slate-700'
-                : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-md'
-                }`}
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-900 text-[10px] font-black text-white ring-1 ring-white/15">
-                      TLT
-                    </span>
-                    <div>
-                      <p className="text-xs font-extrabold">{post.handle}</p>
-                      <p
-                        className={`text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500'
-                          }`}
-                      >
-                        {post.tag} • {post.time}
-                      </p>
-                    </div>
-                  </div>
-                  <Sparkles className="h-3.5 w-3.5 text-orange-500" />
-                </div>
-
-                <p
-                  className={`mt-3 text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'
-                    }`}
-                >
-                  {post.text}
-                </p>
-              </div>
-            </a>
-          ))}
         </div>
       </section>
     </div>
