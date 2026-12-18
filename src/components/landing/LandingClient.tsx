@@ -645,7 +645,7 @@ export function LandingClient({
             <span>© 2026 thelivetime.com</span>
           </div>
         </div>
-        <AdSlot slotId={horizontalSlotId} format="fluid" layoutKey="-ef+6k-30-ac+ty" />
+        <AdSlot slotId={horizontalSlotId} format="fluid" layoutKey="-ef+6k-30-ac+ty" fullWidth />
       </footer>
     </div>
   );
