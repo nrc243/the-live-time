@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { ArrowUpRight, Building2, CreditCard, ExternalLink, Lock, Plane, RefreshCw, Search, Sparkles, Tag, Ticket } from 'lucide-react';
+import { ManualDealsSyncCard } from '@/components/admin/ManualDealsSyncCard';
 
 interface AdminSummary {
   articlesCount: number;
@@ -105,13 +106,13 @@ export default function AdminDashboardHubPage() {
   };
 
   useEffect(() => {
-        window.setTimeout(() => {
+    window.setTimeout(() => {
       if (unlocked) {
-            void loadAccountProfile();
-          }
+        void loadAccountProfile();
+      }
     }, 0);
   }, [unlocked]);
-const handleUpdateAccount = async (e: FormEvent) => {
+  const handleUpdateAccount = async (e: FormEvent) => {
     e.preventDefault();
     setAccountSaving(true);
     setAccountFeedback(null);
@@ -162,7 +163,7 @@ const handleUpdateAccount = async (e: FormEvent) => {
           fetchSummary();
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       active = false;
     };
@@ -522,6 +523,7 @@ const handleUpdateAccount = async (e: FormEvent) => {
                     <p className='mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]'>
                       Run on-demand partner link generation and inspect your live XML sitemap.
                     </p>
+                    <ManualDealsSyncCard />
                   </div>
                   <div className='flex flex-wrap items-center gap-2'>
                     <button
