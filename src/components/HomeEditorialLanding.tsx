@@ -789,8 +789,8 @@ export function HomeEditorialLanding({
       </section>
       <AdSlot
         slotId={horizontalSlotId}
-        format="horizontal"
-        minHeight={90}
+        format="fluid"
+        layoutKey="-ef+6k-30-ac+ty"
         fullWidth
       />
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">

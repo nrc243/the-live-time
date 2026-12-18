@@ -12,6 +12,7 @@ declare global {
 interface AdSlotProps {
     slotId: string;
     format?: 'auto' | 'horizontal' | 'vertical' | 'rectangle' | 'fluid';
+    layoutKey?: string;
     minHeight?: number;
     className?: string;
     fullWidth?: boolean;
@@ -31,7 +32,7 @@ export function AdSlot({
     const containerWidthClass = fullWidth
         ? 'w-full max-w-none px-0'
         : 'mx-auto w-full max-w-6xl px-4';
-
+    const isFluid = format === 'fluid';
     useEffect(() => {
         if (!clientId || !slotId || pushedRef.current) return;
         const ins = insRef.current;
@@ -53,17 +54,18 @@ export function AdSlot({
     return (
         <div
             className={`my-6 ${containerWidthClass} ${className}`}
-            style={{ minHeight }}
+            style={isFluid ? undefined : { minHeight }}
             aria-label="Advertisement"
         >
             <ins
                 ref={insRef}
                 className="adsbygoogle block w-full"
-                style={{ display: 'block', minHeight }}
+                style={isFluid ? { display: 'block' } : { display: 'block', minHeight }}
                 data-ad-client={clientId}
                 data-ad-slot={slotId}
                 data-ad-format={format}
-                data-full-width-responsive="true"
+                {...(isFluid && layoutKey ? { 'data-ad-layout-key': layoutKey } : {})}
+                {...(!isFluid ? { 'data-full-width-responsive': 'true' } : {})}
             />
         </div>
     );
