@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { GET as runCronSync } from '@/app/api/cron/sync-deals/route';
 
 const ALLOWED_PROVIDERS = new Set([
     'feedico',
@@ -8,9 +9,11 @@ const ALLOWED_PROVIDERS = new Set([
     'viator',
 ]);
 
+const SYNC_TIMEOUT_MS = 25_000;
+
 export async function POST(req: NextRequest) {
-    // Replace this with your actual admin session/cookie check
-    // e.g. const session = await requireAdminSession(req);
+    // Replace with your existing admin session/cookie check if applicable:
+    // const session = await requireAdminSession(req);
     // if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const cronSecret = process.env.CRON_SECRET;
@@ -28,30 +31,40 @@ export async function POST(req: NextRequest) {
             provider = body.provider.trim();
         }
     } catch {
-        // Empty JSON body is fine (triggers automatic round-robin)
+        // Empty body defaults to automatic round-robin
     }
 
     if (provider && !ALLOWED_PROVIDERS.has(provider)) {
         return NextResponse.json({ error: 'Invalid provider.' }, { status: 400 });
     }
 
-    const origin = req.nextUrl.origin;
-    const targetUrl = new URL('/api/cron/sync-deals', origin);
+    const targetUrl = new URL('/api/cron/sync-deals', req.nextUrl.origin);
     if (provider) {
         targetUrl.searchParams.set('provider', provider);
     }
 
+    // Construct an internal NextRequest and invoke the cron handler directly
+    // (avoids Cloudflare Worker self-origin fetch() and HTTP 522 timeouts)
+    const internalReq = new NextRequest(targetUrl.toString(), {
+        method: 'GET',
+        headers: {
+            Authorization: `Bearer ${cronSecret}`,
+            Accept: 'application/json',
+        },
+    });
+
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
     try {
-        const res = await fetch(targetUrl.toString(), {
-            method: 'GET',
-            headers: {
-                Authorization: `Bearer ${cronSecret}`,
-                Accept: 'application/json',
-            },
-            cache: 'no-store',
+        const timeoutPromise = new Promise<never>((_, reject) => {
+            timeoutId = setTimeout(
+                () => reject(new Error(`Sync timed out after ${SYNC_TIMEOUT_MS / 1000}s`)),
+                SYNC_TIMEOUT_MS
+            );
         });
 
+        const res = await Promise.race([runCronSync(internalReq), timeoutPromise]);
         const data = await res.json().catch(() => null);
+
         return NextResponse.json(
             {
                 ok: res.ok,
@@ -62,11 +75,14 @@ export async function POST(req: NextRequest) {
             { status: res.ok ? 200 : res.status }
         );
     } catch (err) {
+        const message =
+            err instanceof Error ? err.message : 'Failed to execute sync.';
+        const isTimeout = message.toLowerCase().includes('timed out');
         return NextResponse.json(
-            {
-                error: err instanceof Error ? err.message : 'Failed to trigger sync.',
-            },
-            { status: 502 }
+            { ok: false, error: message, provider: provider || 'round-robin' },
+            { status: isTimeout ? 504 : 500 }
         );
+    } finally {
+        if (timeoutId) clearTimeout(timeoutId);
     }
 }
