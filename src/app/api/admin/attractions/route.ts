@@ -1,5 +1,6 @@
 import { hasAdminSessionOrCron } from '@/lib/security';
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 
 async function isAuthorized(request: Request): Promise<boolean> {
   return hasAdminSessionOrCron(request);
@@ -236,6 +237,7 @@ export async function PATCH(request: Request) {
 
       if (!res.ok) {
         const errText = await res.text();
+
         return NextResponse.json({ error: errText }, { status: 500 });
       }
     }
@@ -243,8 +245,8 @@ export async function PATCH(request: Request) {
     if (body?.dealId) {
       const priceNum =
         body.overridePrice === null ||
-        body.overridePrice === '' ||
-        body.overridePrice === undefined
+          body.overridePrice === '' ||
+          body.overridePrice === undefined
           ? null
           : Number(body.overridePrice);
 
@@ -306,7 +308,8 @@ export async function PATCH(request: Request) {
         }
       }
     }
-
+    revalidateTag('attractions-comparison', 'max');
+    revalidateTag('attraction-detail', 'max');
     return NextResponse.json({ ok: true });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Update failed';

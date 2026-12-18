@@ -6,6 +6,7 @@ import {
   sanitizePlainText,
 } from '@/lib/security';
 import { mapPickRow } from '@/lib/data/affiliate-picks';
+import { revalidateTag } from 'next/cache';
 
 const PickPayloadSchema = z.object({
   title: z.string().min(2).max(200),
@@ -193,7 +194,7 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
-
+  revalidateTag('affiliate-picks', 'max');
   const picks = await fetchAllPicks(url, key);
   return NextResponse.json({ ok: true, picks });
 }
@@ -294,7 +295,7 @@ export async function PATCH(request: Request) {
       { status: 500 }
     );
   }
-
+  revalidateTag('affiliate-picks', 'max');
   const picks = await fetchAllPicks(url, key);
   return NextResponse.json({ ok: true, picks });
 }
@@ -326,7 +327,7 @@ export async function DELETE(request: Request) {
       { status: 500 }
     );
   }
-
+  revalidateTag('affiliate-picks', 'max');
   const picks = await fetchAllPicks(url, key);
   return NextResponse.json({ ok: true, picks });
 }

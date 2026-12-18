@@ -13,6 +13,7 @@ import {
   mapLoungeRow,
 } from '@/lib/data/aviation';
 import type { AviationEntityKey } from '@/lib/aviation-types';
+import { revalidateTag } from 'next/cache';
 
 const TABLE_BY_ENTITY: Record<AviationEntityKey, string> = {
   articles: 'aviation_articles',
@@ -21,6 +22,12 @@ const TABLE_BY_ENTITY: Record<AviationEntityKey, string> = {
   airlines: 'aviation_airlines',
   credit_cards: 'aviation_credit_cards',
 };
+function revalidateAviationTags(entity: AviationEntityKey) {
+  revalidateTag('aviation-bundle', 'max');
+  if (entity === 'articles') {
+    revalidateTag('aviation-articles', 'max');
+  }
+}
 
 function resolveSupabaseRestConfig(): { url: string; key: string } {
   const explicit =
@@ -558,7 +565,7 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
-
+  revalidateAviationTags(entity);
   const payload = await fetchAllAviationAdmin(url, key);
   return NextResponse.json({ ok: true, ...payload });
 }
@@ -601,7 +608,7 @@ export async function PATCH(request: Request) {
       { status: 500 }
     );
   }
-
+  revalidateAviationTags(entity);
   const payload = await fetchAllAviationAdmin(url, key);
   return NextResponse.json({ ok: true, ...payload });
 }
@@ -637,7 +644,7 @@ export async function DELETE(request: Request) {
       { status: 500 }
     );
   }
-
+  revalidateAviationTags(entity);
   const payload = await fetchAllAviationAdmin(url, key);
   return NextResponse.json({ ok: true, ...payload });
 }

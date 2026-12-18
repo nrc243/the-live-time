@@ -16,6 +16,7 @@ const MIME_TO_EXT: Record<string, string> = {
 function sanitizeFolder(raw: unknown): string {
   const clean = String(raw || 'articles')
     .toLowerCase()
+    .replace(/\.\./g, '')
     .replace(/[^a-z0-9/_-]/g, '')
     .replace(/^\/+|\/+$/g, '');
   return clean || 'articles';
@@ -39,7 +40,11 @@ export async function POST(req: Request) {
   try {
     const formData = await req.formData();
     const fileEntry = formData.get('file');
-    if (!fileEntry || typeof fileEntry === 'string' || typeof (fileEntry as File).arrayBuffer !== 'function') {
+    if (
+      !fileEntry ||
+      typeof fileEntry === 'string' ||
+      typeof (fileEntry as File).arrayBuffer !== 'function'
+    ) {
       return NextResponse.json({ error: 'Missing image file' }, { status: 400 });
     }
 
@@ -75,75 +80,34 @@ export async function POST(req: Request) {
       .trim()
       .replace(/\/+$/g, '');
 
-    if (accountId && accessKeyId && secretAccessKey && bucket) {
-      const s3 = new S3Client({
-        region: 'auto',
-        endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
-        credentials: {
-          accessKeyId,
-          secretAccessKey,
-        },
-      });
-
-      await s3.send(
-        new PutObjectCommand({
-          Bucket: bucket,
-          Key: objectKey,
-          Body: buffer,
-          ContentType: file.type,
-          CacheControl: 'public, max-age=31536000, immutable',
-        })
+    if (!accountId || !accessKeyId || !secretAccessKey || !bucket) {
+      return NextResponse.json(
+        { error: 'R2 storage credentials are not configured.' },
+        { status: 500 }
       );
-
-      const url = `${publicBase}/${objectKey}`;
-      return NextResponse.json({ ok: true, provider: 'r2', key: objectKey, url });
     }
 
-    const supabaseUrl = (
-      process.env.SUPABASE_URL ||
-      process.env.NEXT_PUBLIC_SUPABASE_URL ||
-      ''
-    )
-      .trim()
-      .replace(/\/+$/g, '');
-    const serviceKey = (
-      process.env.SUPABASE_SERVICE_ROLE_KEY ||
-      process.env.SUPABASE_SECRET_KEY ||
-      ''
-    ).trim();
+    const s3 = new S3Client({
+      region: 'auto',
+      endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+      credentials: {
+        accessKeyId,
+        secretAccessKey,
+      },
+    });
 
-    if (supabaseUrl && serviceKey) {
-      const supaBucket = 'media';
-      const uploadRes = await fetch(
-        `${supabaseUrl}/storage/v1/object/${supaBucket}/${objectKey}`,
-        {
-          method: 'POST',
-          headers: {
-            apikey: serviceKey,
-            Authorization: `Bearer ${serviceKey}`,
-            'Content-Type': file.type,
-            'x-upsert': 'true',
-          },
-          body: buffer,
-        }
-      );
-
-      if (!uploadRes.ok) {
-        const errText = await uploadRes.text();
-        return NextResponse.json(
-          { error: `Supabase Storage upload failed: ${errText}` },
-          { status: 500 }
-        );
-      }
-
-      const url = `${supabaseUrl}/storage/v1/object/public/${supaBucket}/${objectKey}`;
-      return NextResponse.json({ ok: true, provider: 'supabase', key: objectKey, url });
-    }
-
-    return NextResponse.json(
-      { error: 'No R2 or Supabase Storage credentials configured.' },
-      { status: 500 }
+    await s3.send(
+      new PutObjectCommand({
+        Bucket: bucket,
+        Key: objectKey,
+        Body: buffer,
+        ContentType: file.type,
+        CacheControl: 'public, max-age=31536000, immutable',
+      })
     );
+
+    const url = `${publicBase}/${objectKey}`;
+    return NextResponse.json({ ok: true, provider: 'r2', key: objectKey, url });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Upload failed';
     return NextResponse.json({ error: message }, { status: 500 });

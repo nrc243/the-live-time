@@ -9,6 +9,7 @@ import {
   resolveCardsSupabaseConfig,
 } from '@/lib/data/credit-cards';
 import type { CardComplimentaryDetail } from '@/lib/credit-card-types';
+import { revalidateTag } from 'next/cache';
 
 function toSlug(raw: string): string {
   return raw
@@ -329,6 +330,7 @@ export async function POST(request: Request) {
     }
     const rows = text ? JSON.parse(text) : [];
     const created = Array.isArray(rows) ? rows[0] : rows;
+    revalidateTag('credit-cards', 'max');
     return NextResponse.json({ ok: true, item: created ? mapCreditCardRow(created) : null }, { status: 201 });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Failed to create credit card.';
@@ -381,6 +383,7 @@ export async function PATCH(request: Request) {
     }
     const rows = text ? JSON.parse(text) : [];
     const updated = Array.isArray(rows) ? rows[0] : rows;
+    revalidateTag('credit-cards', 'max');
     return NextResponse.json({ ok: true, item: updated ? mapCreditCardRow(updated) : null });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Failed to update credit card.';
@@ -415,7 +418,7 @@ export async function DELETE(request: Request) {
       { status: 500 }
     );
   }
-
+  revalidateTag('credit-cards', 'max');
   const cards = await fetchAllCardsAdmin(url, key);
   return NextResponse.json({ ok: true, cards });
 }

@@ -9,6 +9,7 @@ import {
   resolveBankingSupabaseConfig,
 } from '@/lib/data/banking';
 import type { BankProductItem } from '@/lib/banking-types';
+import { revalidateTag } from 'next/cache';
 
 function toSlug(raw: string): string {
   return raw
@@ -153,8 +154,8 @@ function buildBankRecord(
   if (!isUpdate || data.foundedYear !== undefined) {
     record.founded_year =
       data.foundedYear !== null &&
-      data.foundedYear !== '' &&
-      !Number.isNaN(Number(data.foundedYear))
+        data.foundedYear !== '' &&
+        !Number.isNaN(Number(data.foundedYear))
         ? Number(data.foundedYear)
         : null;
   }
@@ -282,7 +283,7 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
-
+  revalidateTag('banking-institutions', 'max');
   const banks = await fetchAllBanksAdmin(url, key);
   return NextResponse.json({ ok: true, banks });
 }
@@ -322,7 +323,7 @@ export async function PATCH(request: Request) {
       { status: 500 }
     );
   }
-
+  revalidateTag('banking-institutions', 'max');
   const banks = await fetchAllBanksAdmin(url, key);
   return NextResponse.json({ ok: true, banks });
 }
@@ -354,7 +355,7 @@ export async function DELETE(request: Request) {
       { status: 500 }
     );
   }
-
+  revalidateTag('banking-institutions', 'max');
   const banks = await fetchAllBanksAdmin(url, key);
   return NextResponse.json({ ok: true, banks });
 }

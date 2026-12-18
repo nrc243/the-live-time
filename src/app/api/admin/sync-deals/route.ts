@@ -1,6 +1,7 @@
+import { revalidateTag } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 import { GET as runCronSync } from '@/app/api/cron/sync-deals/route';
-
+import { hasAdminSessionOrCron } from '@/lib/security';
 const ALLOWED_PROVIDERS = new Set([
     'feedico',
     'cuelinks_cat',
@@ -15,7 +16,9 @@ export async function POST(req: NextRequest) {
     // Replace with your existing admin session/cookie check if applicable:
     // const session = await requireAdminSession(req);
     // if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
+    if (!(await hasAdminSessionOrCron(req))) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
     const cronSecret = process.env.CRON_SECRET;
     if (!cronSecret) {
         return NextResponse.json(
@@ -64,6 +67,12 @@ export async function POST(req: NextRequest) {
 
         const res = await Promise.race([runCronSync(internalReq), timeoutPromise]);
         const data = await res.json().catch(() => null);
+
+        if (res.ok) {
+            revalidateTag('attractions-comparison', 'max');
+            revalidateTag('attraction-detail', 'max');
+            revalidateTag('affiliate-picks', 'max');
+        }
 
         return NextResponse.json(
             {

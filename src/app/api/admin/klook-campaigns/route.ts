@@ -6,6 +6,7 @@ import {
   syncKlookCampaigns,
   type KlookCampaignInput,
 } from '@/lib/sync/klook';
+import { revalidateTag } from 'next/cache';
 
 async function isAuthorized(request: Request): Promise<boolean> {
   return hasAdminSessionOrCron(request);
@@ -41,6 +42,8 @@ export async function POST(request: Request) {
     }
 
     const result = await syncKlookCampaigns(campaigns);
+    revalidateTag('attractions-comparison', 'max');
+    revalidateTag('attraction-detail', 'max');
     const active = await getActiveKlookCampaigns();
     return NextResponse.json({ ok: true, ...result, campaigns: active });
   } catch (err) {
@@ -61,6 +64,8 @@ export async function DELETE(request: Request) {
   }
 
   await revokeKlookCampaignCode(code);
+  revalidateTag('attractions-comparison', 'max');
+  revalidateTag('attraction-detail', 'max');
   const active = await getActiveKlookCampaigns();
   return NextResponse.json({ ok: true, campaigns: active });
 }
