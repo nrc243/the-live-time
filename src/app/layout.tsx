@@ -89,8 +89,9 @@ export default function RootLayout({
         />
         <AdSlot
           slotId={horizontalSlotId}
-          format="horizontal"
+          format="fluid"
           layoutKey="-ef+6k-30-ac+ty"
+          fullWidth
         />
       </body>
     </html>
