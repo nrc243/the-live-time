@@ -26,6 +26,8 @@
     ]
   },
   "vars": {
+    "NEXT_PUBLIC_ADSENSE_SLOT_FOOTER": "8561246090",
+    "NEXT_PUBLIC_ADSENSE_SLOT_HZ_ID": "9754521224",
     "NEXT_PUBLIC_SITE_URL": "https://thelivetime.com",
     "NEXT_PUBLIC_APP_URL": "https://thelivetime.com",
     "NEXT_PUBLIC_R2_PUBLIC_URL": "https://pub-2cc7e62dac4e483f99ea3ee1009b49a7.r2.dev",

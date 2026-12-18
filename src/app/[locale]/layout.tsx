@@ -7,7 +7,6 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { BackToTopButton } from '@/components/BackToTopButton';
 import { CurrencyProvider } from '@/lib/currency';
 import { AdSlot } from '@/components/AdSlot';
-import { SideRailAds } from '@/components/SideRailAds';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -30,8 +29,6 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
 
-  const leftSlotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_LEFT_ID ?? '';
-  const rightSlotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_RIGHT_ID ?? '';
   const footerSlotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_FOOTER ?? '';
 
   return (
@@ -39,7 +36,6 @@ export default async function LocaleLayout({
       <NextIntlClientProvider messages={messages}>
         <CurrencyProvider>
           <SiteHeader currentLocale={locale} />
-          <SideRailAds leftSlotId={leftSlotId} rightSlotId={rightSlotId} />
           <div className="flex-1">{children}</div>
           <AdSlot slotId={footerSlotId} format="horizontal" minHeight={90} />
           <SiteFooter currentLocale={locale} />
