@@ -20,7 +20,7 @@ const SPEND_CATEGORIES = [
   { id: 'dining', label: 'Dining & Lifestyle' },
   { id: 'fuel', label: 'Fuel & Everyday' },
 ];
-const horizontalSlotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HORIZONTAL ?? '';
+const horizontalSlotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HZ_ID ?? '';
 const R2_PUBLIC_BASE = (
   process.env.NEXT_PUBLIC_R2_PUBLIC_URL ||
   'https://pub-2cc7e62dac4e483f99ea3ee1009b49a7.r2.dev'
