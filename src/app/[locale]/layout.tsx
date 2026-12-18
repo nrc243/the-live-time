@@ -37,7 +37,7 @@ export default async function LocaleLayout({
         <CurrencyProvider>
           <SiteHeader currentLocale={locale} />
           <div className="flex-1">{children}</div>
-          <AdSlot slotId={footerSlotId} format="horizontal" minHeight={90} fullWidth/>
+          <AdSlot slotId={footerSlotId} format="horizontal" minHeight={90}/>
           <SiteFooter currentLocale={locale} />
           <BackToTopButton />
         </CurrencyProvider>
