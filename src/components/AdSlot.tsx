@@ -31,7 +31,7 @@ export function AdSlot({
     const pathname = usePathname();
     const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
     const containerWidthClass = fullWidth
-        ? 'w-full max-w-none px-0'
+        ? 'mx-auto w-full max-w-none px-4'
         : 'mx-auto w-full max-w-6xl px-4';
     const isFluid = format === 'fluid';
     useEffect(() => {
