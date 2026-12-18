@@ -21,6 +21,7 @@ interface AdSlotProps {
 export function AdSlot({
     slotId,
     format = 'auto',
+    layoutKey,
     minHeight = 90,
     className = '',
     fullWidth = false,
