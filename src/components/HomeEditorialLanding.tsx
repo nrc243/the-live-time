@@ -789,7 +789,7 @@ export function HomeEditorialLanding({
       </section>
       <AdSlot
         slotId={horizontalSlotId}
-        format="auto"
+        format="fluid"
         layoutKey="-ef+6k-30-ac+ty"
         fullWidth
       />
