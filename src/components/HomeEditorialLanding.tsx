@@ -925,31 +925,6 @@ export function HomeEditorialLanding({
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pt-4 pb-12 sm:px-6 lg:px-8">
-        <div className="mb-4 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <h2 className="text-lg font-extrabold tracking-tight sm:text-xl">
-              Live on X (@the_live_time)
-            </h2>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/10 px-2.5 py-0.5 text-[10px] font-bold text-orange-600 dark:text-orange-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
-              LIVE UPDATE
-            </span>
-          </div>
-          <a
-            href="https://x.com/the_live_time"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1 text-xs font-bold ${isDark
-              ? 'text-[#60A5FA] hover:text-sky-300'
-              : 'text-[#1D4ED8] hover:text-blue-700'
-              }`}
-          >
-            <span>Join the Conversation on X</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </div>
-      </section>
     </div>
   );
 }
