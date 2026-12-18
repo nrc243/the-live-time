@@ -31,8 +31,8 @@ export function AdSlot({
     const pathname = usePathname();
     const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
     const containerWidthClass = fullWidth
-        ? 'mx-auto w-full max-w-none px-4'
-        : 'mx-auto w-full max-w-6xl px-4';
+        ? 'mx-auto w-full max-w-none px-4 flex justify-center'
+        : 'mx-auto w-full max-w-6xl px-4 flex justify-center';
     const isFluid = format === 'fluid';
     useEffect(() => {
         if (!clientId || !slotId || pushedRef.current) return;
@@ -60,8 +60,8 @@ export function AdSlot({
         >
             <ins
                 ref={insRef}
-                className="adsbygoogle block w-full"
-                style={isFluid ? { display: 'block' } : { display: 'block', minHeight }}
+                className="adsbygoogle mx-auto block w-full"
+                style={isFluid ? { display: 'block', marginInline: 'auto' } : { display: 'block', minHeight, marginInline: 'auto' }}
                 data-ad-client={clientId}
                 data-ad-slot={slotId}
                 data-ad-format={format}
