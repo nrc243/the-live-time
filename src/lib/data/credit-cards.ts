@@ -263,26 +263,54 @@ export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
   };
 }
 
+const memoryCache = new Map<string, { expiresAt: number; data: unknown }>();
+const TTL_MS = 5 * 60 * 1000;
+
+async function cachedSupabaseJson<T>(
+  url: string,
+  headers: HeadersInit
+): Promise<T> {
+  const now = Date.now();
+  const hit = memoryCache.get(url);
+  if (hit && hit.expiresAt > now) {
+    return hit.data as T;
+  }
+
+  const res = await fetch(url, {
+    headers,
+    signal: AbortSignal.timeout(5000),
+    next: { revalidate: 300, tags: ['credit-cards'] },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Supabase error ${res.status}`);
+  }
+
+  const data = (await res.json()) as T;
+  memoryCache.set(url, { expiresAt: now + TTL_MS, data });
+  return data;
+}
+
 const getPublicCreditCardsCached = unstable_cache(
   async (): Promise<CreditCardItem[]> => {
     const { url, key } = resolveCardsSupabaseConfig();
-    const res = await fetch(
-      `${url}/rest/v1/credit_cards?is_active=eq.true&select=${CREDIT_CARD_COLUMNS}&order=is_featured.desc,sort_order.asc,name.asc`,
-      {
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-          Range: '0-499',
-        },
-        signal: AbortSignal.timeout(5000),
-        next: { revalidate: 300, tags: ['credit-cards'] },
-      }
-    );
-    if (!res.ok) return [];
-    const data = await res.json();
-    return Array.isArray(data)
-      ? (data as Array<Record<string, unknown>>).map(mapCreditCardRow)
-      : [];
+    const endpoint = `${url}/rest/v1/credit_cards?is_active=eq.true&select=${CREDIT_CARD_COLUMNS}&order=is_featured.desc,sort_order.asc,name.asc`;
+    const headers: HeadersInit = {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      Range: '0-499',
+    };
+
+    try {
+      const data =
+        await cachedSupabaseJson<Array<Record<string, unknown>>>(
+          endpoint,
+          headers
+        );
+      return Array.isArray(data) ? data.map(mapCreditCardRow) : [];
+    } catch {
+      return [];
+    }
   },
   ['credit-cards-public-list-v1'],
   { revalidate: 3600, tags: ['credit-cards'] }
@@ -295,20 +323,22 @@ export async function getPublicCreditCards(): Promise<CreditCardItem[]> {
 const getPublicCreditCardBySlugCached = unstable_cache(
   async (cleanSlug: string): Promise<CreditCardItem | null> => {
     const { url, key } = resolveCardsSupabaseConfig();
-    const res = await fetch(
-      `${url}/rest/v1/credit_cards?slug=eq.${encodeURIComponent(cleanSlug)}&is_active=eq.true&select=${CREDIT_CARD_COLUMNS}&limit=1`,
-      {
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-        },
-        signal: AbortSignal.timeout(5000),
-        next: { revalidate: 300, tags: ['credit-cards'] },
-      }
-    );
-    if (!res.ok) return null;
-    const rows = (await res.json()) as Array<Record<string, unknown>>;
-    return rows[0] ? mapCreditCardRow(rows[0]) : null;
+    const endpoint = `${url}/rest/v1/credit_cards?slug=eq.${encodeURIComponent(cleanSlug)}&is_active=eq.true&select=${CREDIT_CARD_COLUMNS}&limit=1`;
+    const headers: HeadersInit = {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+    };
+
+    try {
+      const rows =
+        await cachedSupabaseJson<Array<Record<string, unknown>>>(
+          endpoint,
+          headers
+        );
+      return rows[0] ? mapCreditCardRow(rows[0]) : null;
+    } catch {
+      return null;
+    }
   },
   ['credit-cards-by-slug-v1'],
   { revalidate: 3600, tags: ['credit-cards'] }

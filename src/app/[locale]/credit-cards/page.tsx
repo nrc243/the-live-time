@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
-import { setRequestLocale } from 'next-intl/server';
 import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import { CreditCardsExplorer } from '@/components/CreditCardsExplorer';
 
@@ -38,7 +37,6 @@ export default async function CreditCardsHubPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
   const allCards = await getPublicCreditCards();
   const totalCount = allCards.length;
   const initialCards = allCards.slice(0, INITIAL_BATCH_SIZE);

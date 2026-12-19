@@ -2,7 +2,6 @@ import sanitizeHtml from 'sanitize-html';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { setRequestLocale } from 'next-intl/server';
 import type { AviationArticleItem } from '@/lib/aviation-types';
 import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
 import { DetailVoteButtons } from '@/components/DetailVoteButtons';
@@ -153,7 +152,6 @@ export default async function ArticleDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  setRequestLocale(locale);
   const [article, shortInfo] = await Promise.all([
     getArticleBySlug(slug),
     getShortInfoBySlug('article', slug, locale),

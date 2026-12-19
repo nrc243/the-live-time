@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
 
 export const revalidate = 300;
 
@@ -71,7 +70,6 @@ export default async function ArticlesIndexPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
   const articles = await getPublishedArticles();
 
   return (

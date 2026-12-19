@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -43,7 +42,6 @@ export default async function BankDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  setRequestLocale(locale);
 
   const [bank, allBanks, shortInfo] = await Promise.all([
     getPublicBankBySlug(slug),

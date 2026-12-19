@@ -1,7 +1,6 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { setRequestLocale } from 'next-intl/server';
 import { ArrowUpRight, Info } from 'lucide-react';
 import { getActiveAffiliatePicks } from '@/lib/data/affiliate-picks';
 import { AffiliatePicksExplorer } from '@/components/AffiliatePicksExplorer';
@@ -40,7 +39,6 @@ async function LivePicksContent({ locale }: { locale: string }) {
 
 export default async function AffiliatePicksPage({ params }: LocalePageProps) {
   const { locale } = await params;
-  setRequestLocale(locale);
 
   return (
     <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC]">

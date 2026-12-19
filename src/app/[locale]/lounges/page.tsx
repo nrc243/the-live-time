@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
 import { getStaticAviationLounges } from '@/lib/data/aviation';
 import { AirportLoungesExplorer } from '@/components/AirportLoungesExplorer';
 
@@ -15,7 +14,6 @@ export default async function AirportLoungesPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
   const lounges = await getStaticAviationLounges();
 
   return (

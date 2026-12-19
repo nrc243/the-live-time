@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
 import { getPublicBanks } from '@/lib/data/banking';
 import { BankingExplorer } from '@/components/BankingExplorer';
 
@@ -29,7 +28,6 @@ export default async function BankingHubPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
   const banks = await getPublicBanks();
 
   return (

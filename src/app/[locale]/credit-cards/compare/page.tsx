@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
 import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import { CreditCardsCompareView } from '@/components/CreditCardsCompareView';
 
@@ -17,7 +16,6 @@ export default async function CompareCreditCardsPage({
 }) {
   const { locale } = await params;
   const resolvedSearch = await searchParams;
-  setRequestLocale(locale);
 
   const cards = await getPublicCreditCards();
   const initialSlugs = (resolvedSearch?.cards || '')
