@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getLiveComparisonData } from '@/lib/data/attractions';
 import { getPublicCreditCards } from '@/lib/data/credit-cards';
-import { getPublicAviationBundle } from '@/lib/data/aviation';
 import { HomeEditorialLanding } from '@/components/HomeEditorialLanding';
+import { getStaticAviationAircrafts, getStaticAviationLounges } from '@/lib/data/aviation';
 
 export async function generateMetadata({
   params,
@@ -38,19 +38,20 @@ function EditorialHomeSkeleton() {
 }
 
 async function EditorialHomeContent({ locale }: { locale: string }) {
-  const [comparisonData, creditCards, aviationBundle] = await Promise.all([
+  const [comparisonData, creditCards, aircrafts, lounges] = await Promise.all([
     getLiveComparisonData(),
     getPublicCreditCards(),
-    getPublicAviationBundle(),
+    Promise.resolve(getStaticAviationAircrafts()),
+    Promise.resolve(getStaticAviationLounges()),
   ]);
 
   return (
     <HomeEditorialLanding
       locale={locale}
       creditCards={creditCards}
-      articles={aviationBundle.articles}
-      aircrafts={aviationBundle.aircrafts}
-      lounges={aviationBundle.lounges}
+      articles={[]}
+      aircrafts={aircrafts}
+      lounges={lounges}
       attractions={comparisonData.items}
       activeOfferCount={comparisonData.activeOfferCount}
     />

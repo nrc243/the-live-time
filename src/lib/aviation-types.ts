@@ -1,9 +1,7 @@
 export type AviationEntityKey =
-  | 'articles'
   | 'aircrafts'
   | 'lounges'
-  | 'airlines'
-  | 'credit_cards';
+  | 'airlines';
 
 export interface AviationArticleItem {
   id: string;

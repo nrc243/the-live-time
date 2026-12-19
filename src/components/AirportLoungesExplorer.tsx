@@ -273,7 +273,7 @@ export function AirportLoungesExplorer({
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-2 dark:border-[#1E293B]">
         <Link
-          href={'/en/aviation/credit-cards?lounge=' + encodeURIComponent(lng.airportCode)}
+          href={'/en/credit-cards?lounge=' + encodeURIComponent(lng.airportCode)}
           className="tlt-text-indigo inline-flex items-center gap-1 text-[11px] font-bold hover:underline"
         >
           <span>Check Card Eligibility</span>

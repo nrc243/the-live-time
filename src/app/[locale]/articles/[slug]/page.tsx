@@ -3,11 +3,64 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { setRequestLocale } from 'next-intl/server';
-import { getPublicArticleBySlug } from '@/lib/data/aviation';
-import { AviationSubNav } from '@/components/AviationSubNav';
+import type { AviationArticleItem } from '@/lib/aviation-types';
 import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
 import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 import { getShortInfoBySlug } from '@/lib/short-urls';
+
+export const dynamic = 'force-dynamic';
+
+function resolveSupabaseConfig(): { url: string; key: string } | null {
+  const explicit =
+    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+  const url = explicit.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    '';
+  return url && key ? { url, key } : null;
+}
+
+async function getArticleBySlug(slug: string): Promise<AviationArticleItem | null> {
+  const cfg = resolveSupabaseConfig();
+  if (!cfg) return null;
+
+  const res = await fetch(
+    `${cfg.url}/rest/v1/articles?slug=eq.${encodeURIComponent(slug)}&is_published=eq.true&select=*&limit=1`,
+    {
+      headers: {
+        apikey: cfg.key,
+        Authorization: `Bearer ${cfg.key}`,
+      },
+      cache: 'no-store',
+    }
+  ).catch(() => null);
+
+  if (!res || !res.ok) return null;
+  const rows = (await res.json().catch(() => [])) as Record<string, unknown>[];
+  const row = Array.isArray(rows) ? rows[0] : null;
+  if (!row) return null;
+
+  const nowIso = new Date().toISOString();
+  return {
+    id: String(row.id ?? ''),
+    title: String(row.title ?? ''),
+    slug: String(row.slug ?? slug),
+    category: String(row.category ?? 'Guides'),
+    summary: row.summary ? String(row.summary) : null,
+    content: String(row.content ?? ''),
+    coverImageUrl: row.cover_image_url ? String(row.cover_image_url) : null,
+    authorName: String(row.author_name ?? 'The Live Time Editorial'),
+    readTimeMinutes: Number(row.read_time_minutes ?? 5),
+    tags: Array.isArray(row.tags) ? row.tags.map(String) : [],
+    isFeatured: Boolean(row.is_featured),
+    isPublished: row.is_published !== false,
+    publishedAt: String(row.published_at ?? row.created_at ?? nowIso),
+    createdAt: String(row.created_at ?? nowIso),
+    updatedAt: String(row.updated_at ?? row.published_at ?? row.created_at ?? nowIso),
+  };
+}
 
 export async function generateMetadata({
   params,
@@ -16,7 +69,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const [article, shortInfo] = await Promise.all([
-    getPublicArticleBySlug(slug),
+    getArticleBySlug(slug),
     getShortInfoBySlug('article', slug, locale),
   ]);
   if (!article) {
@@ -24,8 +77,7 @@ export async function generateMetadata({
   }
   const title = `${article.title} | The Live Time`;
   const description =
-    article.summary?.slice(0, 180) ||
-    article.content.slice(0, 180);
+    article.summary?.slice(0, 180) || article.content.slice(0, 180);
   const url = shortInfo
     ? `https://${shortInfo.shortUrl}`
     : `https://thelivetime.com/${locale}/articles/${encodeURIComponent(slug)}`;
@@ -54,38 +106,9 @@ export async function generateMetadata({
 function sanitizeArticleHtml(raw: string): string {
   return sanitizeHtml(raw, {
     allowedTags: [
-      'h1',
-      'h2',
-      'h3',
-      'h4',
-      'p',
-      'div',
-      'br',
-      'hr',
-      'strong',
-      'b',
-      'em',
-      'i',
-      'u',
-      's',
-      'strike',
-      'sub',
-      'sup',
-      'span',
-      'ul',
-      'ol',
-      'li',
-      'blockquote',
-      'pre',
-      'code',
-      'table',
-      'thead',
-      'tbody',
-      'tr',
-      'th',
-      'td',
-      'a',
-      'img',
+      'h1', 'h2', 'h3', 'h4', 'p', 'div', 'br', 'hr', 'strong', 'b', 'em', 'i',
+      'u', 's', 'strike', 'sub', 'sup', 'span', 'ul', 'ol', 'li', 'blockquote',
+      'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'a', 'img',
     ],
     allowedAttributes: {
       a: ['href', 'name', 'target', 'rel'],
@@ -102,16 +125,11 @@ function sanitizeArticleHtml(raw: string): string {
       blockquote: ['style'],
     },
     allowedSchemes: ['https', 'mailto'],
-    allowedSchemesByTag: {
-      img: ['https'],
-    },
+    allowedSchemesByTag: { img: ['https'] },
     allowedStyles: {
       '*': {
         color: [/^#[0-9a-fA-F]{3,6}$/, /^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/],
-        'background-color': [
-          /^#[0-9a-fA-F]{3,6}$/,
-          /^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/,
-        ],
+        'background-color': [/^#[0-9a-fA-F]{3,6}$/, /^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/],
         'text-align': [/^(left|right|center|justify)$/],
       },
     },
@@ -128,7 +146,7 @@ function isRichHtmlContent(raw: string): boolean {
   return /<(p|h1|h2|h3|h4|ul|ol|li|blockquote|table|pre|strong|em|b|i|u|s|br|div)\b/i.test(raw);
 }
 
-export default async function AviationArticleDetailPage({
+export default async function ArticleDetailPage({
   params,
 }: {
   params: Promise<{ locale: string; slug: string }>;
@@ -136,7 +154,7 @@ export default async function AviationArticleDetailPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const [article, shortInfo] = await Promise.all([
-    getPublicArticleBySlug(slug),
+    getArticleBySlug(slug),
     getShortInfoBySlug('article', slug, locale),
   ]);
   if (!article) notFound();
@@ -145,7 +163,6 @@ export default async function AviationArticleDetailPage({
 
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-[#090D16]">
-      <AviationSubNav locale={locale} />
       <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -219,7 +236,7 @@ export default async function AviationArticleDetailPage({
             </div>
           )}
 
-{article.tags.length > 0 && (
+          {article.tags.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
               {article.tags.map((tag) => (
                 <span

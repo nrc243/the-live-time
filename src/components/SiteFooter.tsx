@@ -86,18 +86,10 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               </li>
               <li>
                 <Link
-                  href={`/${currentLocale}/aviation/lounges`}
+                  href={`/${currentLocale}/lounges`}
                   className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
-                  Lounge Finder
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${currentLocale}/aviation`}
-                  className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
-                >
-                  Aviation Hub
+                  Lounges
                 </Link>
               </li>
               <li>

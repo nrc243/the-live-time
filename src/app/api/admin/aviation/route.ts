@@ -8,25 +8,18 @@ import {
 import {
   mapAircraftRow,
   mapAirlineRow,
-  mapArticleRow,
-  mapCardRow,
   mapLoungeRow,
 } from '@/lib/data/aviation';
 import type { AviationEntityKey } from '@/lib/aviation-types';
 import { revalidateTag } from 'next/cache';
 
 const TABLE_BY_ENTITY: Record<AviationEntityKey, string> = {
-  articles: 'aviation_articles',
   aircrafts: 'aviation_aircrafts',
   lounges: 'aviation_lounges',
   airlines: 'aviation_airlines',
-  credit_cards: 'aviation_credit_cards',
 };
 function revalidateAviationTags(entity: AviationEntityKey) {
   revalidateTag('aviation-bundle', 'max');
-  if (entity === 'articles') {
-    revalidateTag('aviation-articles', 'max');
-  }
 }
 
 function resolveSupabaseRestConfig(): { url: string; key: string } {
@@ -202,9 +195,6 @@ async function fetchAllAviationAdmin(url: string, key: string) {
       }),
     ]);
 
-  const articles = artRes.ok
-    ? ((await artRes.json()) as Array<Record<string, unknown>>).map(mapArticleRow)
-    : [];
   const aircrafts = airRes.ok
     ? ((await airRes.json()) as Array<Record<string, unknown>>).map(mapAircraftRow)
     : [];
@@ -214,26 +204,19 @@ async function fetchAllAviationAdmin(url: string, key: string) {
   const airlines = alnRes.ok
     ? ((await alnRes.json()) as Array<Record<string, unknown>>).map(mapAirlineRow)
     : [];
-  const creditCards = crdRes.ok
-    ? ((await crdRes.json()) as Array<Record<string, unknown>>).map(mapCardRow)
-    : [];
   const picks = picksRes.ok
     ? ((await picksRes.json()) as Array<{ id: string; is_active: boolean }>)
     : [];
   const offers = offersRes.ok ? ((await offersRes.json()) as Array<{ id: string }>) : [];
 
   return {
-    articles,
     aircrafts,
     lounges,
     airlines,
-    creditCards,
     summary: {
-      articlesCount: articles.length,
       aircraftsCount: aircrafts.length,
       loungesCount: lounges.length,
       airlinesCount: airlines.length,
-      creditCardsCount: creditCards.length,
       affiliatePicksCount: picks.length,
       activeOffersCount: offers.length,
     },
@@ -247,47 +230,6 @@ function buildDbRecord(
 ): Record<string, unknown> {
   const nowIso = new Date().toISOString();
   const base: Record<string, unknown> = { updated_at: nowIso };
-
-  if (entity === 'articles') {
-    if (!isUpdate || data.title !== undefined) {
-      const title = sanitizePlainText(String(data.title || ''));
-      base.title = title;
-      if (!isUpdate || data.slug !== undefined) {
-        const rawSlug = data.slug ? String(data.slug) : title;
-        base.slug = toSlug(rawSlug) || `article-${Date.now()}`;
-      }
-    }
-    if (!isUpdate || data.category !== undefined) {
-      base.category = sanitizePlainText(String(data.category || 'Aviation Guide'));
-    }
-    if (!isUpdate || data.summary !== undefined) {
-      base.summary = data.summary ? sanitizePlainText(String(data.summary)) : null;
-    }
-    if (!isUpdate || data.content !== undefined) {
-      base.content = sanitizeArticleBody(String(data.content || ''));
-    }
-    if (!isUpdate || data.coverImageUrl !== undefined) {
-      base.cover_image_url = validateHttpsUrl(data.coverImageUrl);
-    }
-    if (!isUpdate || data.authorName !== undefined) {
-      base.author_name =
-        sanitizePlainText(String(data.authorName || '')) ||
-        'The Live Time Editorial';
-    }
-    if (!isUpdate || data.readTimeMinutes !== undefined) {
-      base.read_time_minutes = Math.max(1, Number(data.readTimeMinutes || 4));
-    }
-    if (!isUpdate || data.tags !== undefined) {
-      base.tags = parseList(data.tags);
-    }
-    if (!isUpdate || data.isFeatured !== undefined) {
-      base.is_featured = Boolean(data.isFeatured);
-    }
-    if (!isUpdate || data.isPublished !== undefined) {
-      base.is_published = data.isPublished !== false;
-    }
-    return base;
-  }
 
   if (entity === 'aircrafts') {
     if (!isUpdate || data.modelName !== undefined) {

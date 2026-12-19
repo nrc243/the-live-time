@@ -316,7 +316,7 @@ export function HomeEditorialLanding({
               </Link>
 
               <Link
-                href={`/${locale}/aviation/lounges`}
+                href={`/${locale}/lounges`}
                 className={`inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-bold transition sm:text-sm ${isDark
                   ? 'border-white/15 bg-[#111827] text-[#F8FAFC] hover:border-white/25'
                   : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-slate-50'
@@ -559,7 +559,7 @@ export function HomeEditorialLanding({
           </Link>
 
           <Link
-            href={`/${locale}/aviation/lounges`}
+            href={`/${locale}/lounges`}
             className={`flex items-start gap-3 rounded-xl p-3 transition ${isDark ? 'hover:bg-slate-800/80' : 'hover:bg-slate-50'
               }`}
           >
@@ -579,7 +579,7 @@ export function HomeEditorialLanding({
           </Link>
 
           <Link
-            href={`/${locale}/aviation`}
+            href={`/${locale}/lounges`}
             className={`flex items-start gap-3 rounded-xl p-3 transition ${isDark ? 'hover:bg-slate-800/80' : 'hover:bg-slate-50'
               }`}
           >
@@ -587,7 +587,7 @@ export function HomeEditorialLanding({
               <Plane className="h-4 w-4" />
             </span>
             <div>
-              <p className="text-xs font-extrabold">Aviation Hub</p>
+              <p className="text-xs font-extrabold">Aviation</p>
               <p
                 className={`mt-0.5 text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'
                   }`}
@@ -832,7 +832,7 @@ export function HomeEditorialLanding({
             Aviation &amp; Aircraft Guides
           </h2>
           <Link
-            href={`/${locale}/aviation/aircrafts`}
+            href={`/${locale}/aircrafts`}
             className={`inline-flex items-center gap-1 text-xs font-bold ${isDark
               ? 'text-[#60A5FA] hover:text-sky-300'
               : 'text-[#1D4ED8] hover:text-blue-700'
@@ -845,7 +845,7 @@ export function HomeEditorialLanding({
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <Link
-            href={`/${locale}/aviation/aircrafts`}
+            href={`/${locale}/aircrafts`}
             className={`group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-2xl border p-5 lg:col-span-6 ${isDark
               ? 'border-white/10 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950'
               : 'border-[#E2E8F0] bg-gradient-to-br from-sky-100 via-white to-blue-50 shadow-xs'
@@ -877,7 +877,7 @@ export function HomeEditorialLanding({
 
           <div className="flex flex-col gap-4 lg:col-span-6">
             <Link
-              href={`/${locale}/aviation/aircrafts`}
+              href={`/${locale}/aircrafts`}
               className={`flex items-center justify-between rounded-2xl border p-4 transition ${isDark
                 ? 'border-white/10 bg-[#111827] hover:border-slate-700'
                 : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-sm'
@@ -901,7 +901,7 @@ export function HomeEditorialLanding({
             </Link>
 
             <Link
-              href={`/${locale}/aviation/lounges`}
+              href={`/${locale}/lounges`}
               className={`flex items-center justify-between rounded-2xl border p-4 transition ${isDark
                 ? 'border-white/10 bg-[#111827] hover:border-slate-700'
                 : 'border-[#E2E8F0] bg-white shadow-xs hover:shadow-sm'

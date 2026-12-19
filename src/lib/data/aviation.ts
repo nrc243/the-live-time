@@ -11,45 +11,6 @@ import type {
   AviationLoungeItem,
 } from '@/lib/aviation-types';
 
-const ARTICLE_COLUMNS = [
-  'id',
-  'title',
-  'slug',
-  'category',
-  'summary',
-  'content',
-  'cover_image_url',
-  'author_name',
-  'read_time_minutes',
-  'tags',
-  'is_featured',
-  'is_published',
-  'published_at',
-  'created_at',
-  'updated_at',
-].join(',');
-
-const CARD_COLUMNS = [
-  'id',
-  'card_name',
-  'issuer_bank',
-  'country',
-  'card_network',
-  'airline_partner',
-  'annual_fee',
-  'reward_rate',
-  'lounge_benefit',
-  'forex_markup',
-  'welcome_benefit',
-  'highlights',
-  'apply_url',
-  'badge_text',
-  'is_featured',
-  'is_active',
-  'sort_order',
-  'created_at',
-].join(',');
-
 function resolveSupabaseConfig(): { url: string; key: string } {
   const explicit =
     process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -88,25 +49,6 @@ function toStringArray(val: unknown): string[] {
   return [];
 }
 
-export function mapArticleRow(r: Record<string, unknown>): AviationArticleItem {
-  return {
-    id: String(r.id || ''),
-    title: String(r.title || ''),
-    slug: String(r.slug || ''),
-    category: String(r.category || 'Aviation Guide'),
-    summary: r.summary ? String(r.summary) : null,
-    content: String(r.content || ''),
-    coverImageUrl: r.cover_image_url ? String(r.cover_image_url) : null,
-    authorName: String(r.author_name || 'The Live Time Editorial'),
-    readTimeMinutes: Number(r.read_time_minutes || 4),
-    tags: toStringArray(r.tags),
-    isFeatured: Boolean(r.is_featured),
-    isPublished: r.is_published !== false,
-    publishedAt: String(r.published_at || new Date().toISOString()),
-    createdAt: String(r.created_at || new Date().toISOString()),
-    updatedAt: String(r.updated_at || new Date().toISOString()),
-  };
-}
 
 export function mapAircraftRow(r: Record<string, unknown>): AviationAircraftItem {
   return {
@@ -177,28 +119,6 @@ export function mapAirlineRow(r: Record<string, unknown>): AviationAirlineItem {
   };
 }
 
-export function mapCardRow(r: Record<string, unknown>): AviationCreditCardItem {
-  return {
-    id: String(r.id || ''),
-    cardName: String(r.card_name || ''),
-    issuerBank: String(r.issuer_bank || ''),
-    country: String(r.country || 'India'),
-    cardNetwork: r.card_network ? String(r.card_network) : null,
-    airlinePartner: r.airline_partner ? String(r.airline_partner) : null,
-    annualFee: r.annual_fee ? String(r.annual_fee) : null,
-    rewardRate: r.reward_rate ? String(r.reward_rate) : null,
-    loungeBenefit: r.lounge_benefit ? String(r.lounge_benefit) : null,
-    forexMarkup: r.forex_markup ? String(r.forex_markup) : null,
-    welcomeBenefit: r.welcome_benefit ? String(r.welcome_benefit) : null,
-    highlights: toStringArray(r.highlights),
-    applyUrl: r.apply_url ? String(r.apply_url) : null,
-    badgeText: r.badge_text ? String(r.badge_text) : null,
-    isFeatured: Boolean(r.is_featured),
-    isActive: r.is_active !== false,
-    sortOrder: Number(r.sort_order || 0),
-    createdAt: String(r.created_at || new Date().toISOString()),
-  };
-}
 
 function loadStaticRows(jsonData: unknown): Array<Record<string, unknown>> {
   if (!Array.isArray(jsonData)) return [];
@@ -275,59 +195,4 @@ async function fetchTable(
   if (!res.ok) return [];
   const data = await res.json();
   return Array.isArray(data) ? (data as Array<Record<string, unknown>>) : [];
-}
-
-const getPublicAviationBundleCached = unstable_cache(
-  async (): Promise<AviationBundle> => {
-    const { url, key } = resolveSupabaseConfig();
-
-    const [articleRows, cardRows] = await Promise.all([
-      fetchTable(
-        url,
-        key,
-        `aviation_articles?is_published=eq.true&select=${ARTICLE_COLUMNS}&order=is_featured.desc,published_at.desc`
-      ),
-      fetchTable(
-        url,
-        key,
-        `aviation_credit_cards?is_active=eq.true&select=${CARD_COLUMNS}&order=is_featured.desc,sort_order.asc,card_name.asc`
-      ),
-    ]);
-
-    return {
-      articles: articleRows.map(mapArticleRow),
-      aircrafts: getStaticAviationAircrafts(),
-      lounges: getStaticAviationLounges(),
-      airlines: getStaticAviationAirlines(),
-      creditCards: cardRows.map(mapCardRow),
-    };
-  },
-  ['aviation-public-bundle-v2'],
-  { revalidate: 3600, tags: ['aviation-bundle'] }
-);
-
-export async function getPublicAviationBundle(): Promise<AviationBundle> {
-  return getPublicAviationBundleCached();
-}
-
-const getPublicArticleBySlugCached = unstable_cache(
-  async (cleanSlug: string): Promise<AviationArticleItem | null> => {
-    const { url, key } = resolveSupabaseConfig();
-    const rows = await fetchTable(
-      url,
-      key,
-      `aviation_articles?slug=eq.${encodeURIComponent(cleanSlug)}&is_published=eq.true&select=${ARTICLE_COLUMNS}&limit=1`
-    );
-    return rows[0] ? mapArticleRow(rows[0]) : null;
-  },
-  ['aviation-article-by-slug-v1'],
-  { revalidate: 3600, tags: ['aviation-articles'] }
-);
-
-export async function getPublicArticleBySlug(
-  slug: string
-): Promise<AviationArticleItem | null> {
-  const cleanSlug = slug.trim();
-  if (!cleanSlug) return null;
-  return getPublicArticleBySlugCached(cleanSlug);
 }
