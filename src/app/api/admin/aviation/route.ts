@@ -166,7 +166,7 @@ async function fetchAllAviationAdmin(url: string, key: string) {
   const [artRes, airRes, lngRes, alnRes, crdRes, picksRes, offersRes] =
     await Promise.all([
       fetch(
-        `${url}/rest/v1/aviation_articles?select=*&order=is_featured.desc,published_at.desc`,
+        `${url}/rest/v1/articles?select=*&order=is_featured.desc,created_at.desc`,
         { headers, cache: 'no-store' }
       ),
       fetch(
