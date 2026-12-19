@@ -278,7 +278,7 @@ export function AttractionComparisonExplorer({
         if (typeof data.totalCount === 'number') {
           setTotalItems(data.totalCount);
         }
-        if (Array.isArray(data.destinations)) {
+        if (Array.isArray(data.destinations) && serverDestinations.length === 0) {
           setServerDestinations(data.destinations);
         }
         if (data.categoryCounts) {
@@ -572,8 +572,8 @@ export function AttractionComparisonExplorer({
         </select>
 
         {destinations.length > 0 && (
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {destinations.slice(0, 6).map(([dest, count]) => {
+          <div className="mt-2.5 flex max-h-48 flex-wrap gap-1.5 overflow-y-auto pr-1">
+            {destinations.map(([dest, count]) => {
               const active = selectedDestination === dest;
               return (
                 <button
@@ -583,8 +583,8 @@ export function AttractionComparisonExplorer({
                     setSelectedDestination(active ? 'all' : dest)
                   }
                   className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${active
-                      ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-[#60A5FA] dark:bg-sky-950/70 dark:text-[#60A5FA]'
-                      : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                    ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-[#60A5FA] dark:bg-sky-950/70 dark:text-[#60A5FA]'
+                    : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
                     }`}
                 >
                   {dest.split(',')[0]} ({count})
@@ -594,85 +594,6 @@ export function AttractionComparisonExplorer({
           </div>
         )}
       </div>
-
-      {/* Bank Filter */}
-      {bankOptions.length > 0 && (
-        <div className="border-t border-[#E2E8F0] pt-4 dark:border-white/10">
-          <label
-            htmlFor="attractions-bank-select"
-            className="block text-[11px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]"
-          >
-            Your Bank Card
-          </label>
-          <select
-            id="attractions-bank-select"
-            value={selectedBank}
-            onChange={(e) => setSelectedBank(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:[&>option]:bg-[#111827] dark:[&>option]:text-[#F8FAFC] dark:focus:border-[#60A5FA]"
-          >
-            <option value="all">All Cards &amp; Banks</option>
-            {bankOptions.map((bank) => (
-              <option key={bank} value={bank}>
-                {bank}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
-      {/* Live Bank Offers */}
-      {featuredBankOffers.length > 0 && (
-        <div className="border-t border-[#E2E8F0] pt-4 dark:border-white/10">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
-              Live Bank Offers
-            </span>
-            <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-[#1D4ED8] dark:bg-sky-950/70 dark:text-[#60A5FA]">
-              {featuredBankOffers.length}
-            </span>
-          </div>
-
-          <div className="mt-2.5 space-y-2">
-            {featuredBankOffers.slice(0, 4).map((bo) => {
-              const code = cleanCopy(bo.promoCode);
-              return (
-                <div
-                  key={bo.id}
-                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 dark:border-white/10 dark:bg-[#090D16]"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                      {cleanCopy(bo.bankOrNetwork)}
-                    </span>
-                    {code && (
-                      <button
-                        type="button"
-                        onClick={() => handleCopyCode(code)}
-                        className="inline-flex items-center gap-1 rounded bg-white px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-[#1D4ED8] ring-1 ring-[#E2E8F0] transition hover:bg-blue-50 dark:bg-[#1E293B] dark:text-[#60A5FA] dark:ring-white/15"
-                      >
-                        {copiedCode === code ? (
-                          <>
-                            <Check className="h-2.5 w-2.5 text-emerald-500" />
-                            <span>Copied</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-2.5 w-2.5" />
-                            <span>{code}</span>
-                          </>
-                        )}
-                      </button>
-                    )}
-                  </div>
-                  <p className="mt-1 line-clamp-2 text-[11px] text-[#475569] dark:text-[#94A3B8]">
-                    {cleanCopy(bo.offerHeadline)}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
     </div>
   );
 
@@ -706,8 +627,8 @@ export function AttractionComparisonExplorer({
                   type="button"
                   onClick={() => handleSelectCategory(cat.id)}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${active
-                      ? 'bg-[#1D4ED8] text-white shadow-2xs dark:bg-[#2563EB]'
-                      : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                    ? 'bg-[#1D4ED8] text-white shadow-2xs dark:bg-[#2563EB]'
+                    : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
                     }`}
                 >
                   <span>{cat.label}</span>
@@ -968,8 +889,8 @@ export function AttractionComparisonExplorer({
                                       </div>
                                       <div
                                         className={`mt-1 text-sm font-black tabular-nums ${isBest
-                                            ? 'text-emerald-600 dark:text-emerald-400'
-                                            : 'text-[#0F172A] dark:text-[#F8FAFC]'
+                                          ? 'text-emerald-600 dark:text-emerald-400'
+                                          : 'text-[#0F172A] dark:text-[#F8FAFC]'
                                           }`}
                                       >
                                         {typeof deal.dealPrice === 'number' &&
@@ -993,8 +914,8 @@ export function AttractionComparisonExplorer({
                                       target="_blank"
                                       rel="noopener noreferrer sponsored"
                                       className={`mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition ${isBest
-                                          ? 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#2563EB]'
-                                          : 'border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC]'
+                                        ? 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#2563EB]'
+                                        : 'border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC]'
                                         }`}
                                     >
                                       <span>Book</span>

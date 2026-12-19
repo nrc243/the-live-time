@@ -1215,7 +1215,15 @@ export async function getAttractionsPage(
   const destMap = new Map<string, number>();
   const catCounts: Record<string, number> = {};
   let maxUpdatedMs = 0;
-
+  for (const item of combined) {
+    const label = [item.city?.trim(), item.country?.trim()]
+      .filter(Boolean)
+      .join(', ');
+    if (label) {
+      destMap.set(label, (destMap.get(label) || 0) + 1);
+    }
+  }
+  const destinations = Array.from(destMap.entries()).sort((a, b) => b[1] - a[1]);
   const bumpCat = (type: string) => {
     const t = (type || '').toLowerCase();
     const bucket =
