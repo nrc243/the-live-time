@@ -622,7 +622,7 @@ export function HomeEditorialLanding({
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-extrabold tracking-tight sm:text-xl">
-            The Live Brief — Editorial &amp; Aviation Feature
+            Live Time — Articles
           </h2>
           <Link
             href={`/${locale}/articles`}
@@ -631,7 +631,7 @@ export function HomeEditorialLanding({
               : 'text-[#1D4ED8] hover:text-blue-700'
               }`}
           >
-            <span>All Briefs</span>
+            <span>View All</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

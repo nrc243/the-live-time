@@ -3,7 +3,20 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowUpRight, Building2, CreditCard, ExternalLink, Lock, Plane, RefreshCw, Search, Sparkles, Tag, Ticket } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Building2,
+  CreditCard,
+  ExternalLink,
+  FileText,
+  Lock,
+  Plane,
+  RefreshCw,
+  Search,
+  Sparkles,
+  Tag,
+  Ticket,
+} from 'lucide-react';
 import { ManualDealsSyncCard } from '@/components/admin/ManualDealsSyncCard';
 
 interface AdminSummary {
@@ -47,13 +60,33 @@ export default function AdminDashboardHubPage() {
     setStatusMsg(null);
     setIsError(false);
     try {
-      const res = await fetch('/api/admin/aviation', { cache: 'no-store' });
-      const data = await res.json();
-      if (!res.ok) {
+      const [aviationRes, articlesRes] = await Promise.all([
+        fetch('/api/admin/aviation', { cache: 'no-store' }),
+        fetch('/api/admin/articles', { cache: 'no-store' }).catch(() => null),
+      ]);
+      const data = await aviationRes.json();
+      if (!aviationRes.ok) {
         setUnlocked(false);
         return false;
       }
-      setSummary(data.summary || null);
+
+      let articlesCount = Number(data.summary?.articlesCount ?? 0);
+      if (articlesRes?.ok) {
+        const articlesData = await articlesRes.json().catch(() => null);
+        if (Array.isArray(articlesData?.articles)) {
+          articlesCount = articlesData.articles.length;
+        }
+      }
+
+      setSummary({
+        articlesCount,
+        aircraftsCount: Number(data.summary?.aircraftsCount ?? 0),
+        loungesCount: Number(data.summary?.loungesCount ?? 0),
+        airlinesCount: Number(data.summary?.airlinesCount ?? 0),
+        creditCardsCount: Number(data.summary?.creditCardsCount ?? 0),
+        affiliatePicksCount: Number(data.summary?.affiliatePicksCount ?? 0),
+        activeOffersCount: Number(data.summary?.activeOffersCount ?? 0),
+      });
       setUnlocked(true);
       return true;
     } catch {
@@ -112,6 +145,7 @@ export default function AdminDashboardHubPage() {
       }
     }, 0);
   }, [unlocked]);
+
   const handleUpdateAccount = async (e: FormEvent) => {
     e.preventDefault();
     setAccountSaving(true);
@@ -160,7 +194,7 @@ export default function AdminDashboardHubPage() {
       .then((r) => r.json())
       .then((d) => {
         if (active && d?.authenticated) {
-          fetchSummary();
+          void fetchSummary();
         }
       })
       .catch(() => { });
@@ -183,8 +217,14 @@ export default function AdminDashboardHubPage() {
         setIsError(true);
         setStatusMsg(data.error || 'KKday sync failed.');
       } else {
-        setStatusMsg('KKday sync complete: ' + data.synced + ' attractions updated (' + data.newlyGeneratedLinks + ' new links generated).');
-        fetchSummary();
+        setStatusMsg(
+          'KKday sync complete: ' +
+          data.synced +
+          ' attractions updated (' +
+          data.newlyGeneratedLinks +
+          ' new links generated).'
+        );
+        void fetchSummary();
       }
     } catch {
       setIsError(true);
@@ -203,10 +243,13 @@ export default function AdminDashboardHubPage() {
         badgeClass: 'bg-blue-600 text-white dark:bg-[#3B82F6] dark:text-white',
         icon: CreditCard,
         title: 'Credit Cards & Hero Spotlight',
-        description: 'Manage Indian credit cards, Home Hero Banner Spotlight (Card of the Week), featured list order, fees, and affiliate URLs.',
+        description:
+          'Manage Indian credit cards, Home Hero Banner Spotlight (Card of the Week), featured list order, fees, and affiliate URLs.',
         href: '/' + locale + '/admin/credit-cards',
         cta: 'Manage Credit Cards',
-        quickLinks: [{ label: 'Public Cards', href: '/' + locale + '/credit-cards', external: true }] as QuickLinkItem[],
+        quickLinks: [
+          { label: 'Public Cards', href: '/' + locale + '/credit-cards', external: true },
+        ] as QuickLinkItem[],
       },
       {
         id: 'banking',
@@ -215,10 +258,28 @@ export default function AdminDashboardHubPage() {
         badgeClass: 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-white',
         icon: Building2,
         title: 'Savings Accounts & Banks',
-        description: 'Update savings account referral links, interest rate slabs, hero products, and Indian bank directory details.',
+        description:
+          'Update savings account referral links, interest rate slabs, hero products, and Indian bank directory details.',
         href: '/' + locale + '/admin/banking',
         cta: 'Manage Banks',
-        quickLinks: [{ label: 'Public Banking', href: '/' + locale + '/banking', external: true }] as QuickLinkItem[],
+        quickLinks: [
+          { label: 'Public Banking', href: '/' + locale + '/banking', external: true },
+        ] as QuickLinkItem[],
+      },
+      {
+        id: 'articles',
+        group: 'aviation' as const,
+        badge: 'EDITORIAL CMS',
+        badgeClass: 'bg-violet-600 text-white dark:bg-violet-500 dark:text-white',
+        icon: FileText,
+        title: 'Articles & Guides',
+        description:
+          'Create, edit, and publish editorial guides and travel articles backed by public.articles.',
+        href: '/' + locale + '/admin/articles',
+        cta: 'Manage Articles',
+        quickLinks: [
+          { label: 'Public Articles', href: '/' + locale + '/articles', external: true },
+        ] as QuickLinkItem[],
       },
       {
         id: 'aviation',
@@ -227,11 +288,11 @@ export default function AdminDashboardHubPage() {
         badgeClass: 'bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white',
         icon: Plane,
         title: 'Aviation Content & Directories',
-        description: 'Publish Aviation Articles, edit Aircraft fleet specs, maintain Airport Lounges, Airlines, and Airline Loyalty cards.',
+        description:
+          'Edit Aircraft fleet specs, and maintain Airport Lounges and Country-wise Airlines directories.',
         href: '/' + locale + '/admin/aviation',
         cta: 'Manage Aviation',
         quickLinks: [
-          { label: 'Articles', href: '/' + locale + '/admin/aviation?tab=articles', external: false },
           { label: 'Aircrafts', href: '/' + locale + '/admin/aviation?tab=aircrafts', external: false },
           { label: 'Lounges', href: '/' + locale + '/admin/aviation?tab=lounges', external: false },
           { label: 'Airlines', href: '/' + locale + '/admin/aviation?tab=airlines', external: false },
@@ -244,10 +305,13 @@ export default function AdminDashboardHubPage() {
         badgeClass: 'bg-amber-600 text-white dark:bg-amber-500 dark:text-white',
         icon: Ticket,
         title: 'Attractions & Partner Offers',
-        description: 'Control attraction listings, ticket pricing, availability status, and verified Viator, Klook & KKday booking rows.',
+        description:
+          'Control attraction listings, ticket pricing, availability status, and verified Viator, Klook & KKday booking rows.',
         href: '/' + locale + '/admin/attractions',
         cta: 'Manage Attractions',
-        quickLinks: [{ label: 'Public Attractions', href: '/' + locale + '/attractions', external: true }] as QuickLinkItem[],
+        quickLinks: [
+          { label: 'Public Attractions', href: '/' + locale + '/attractions', external: true },
+        ] as QuickLinkItem[],
       },
       {
         id: 'klook',
@@ -256,7 +320,8 @@ export default function AdminDashboardHubPage() {
         badgeClass: 'bg-teal-600 text-white dark:bg-teal-500 dark:text-white',
         icon: Tag,
         title: 'Klook Promo Campaigns',
-        description: 'Apply or revoke destination-specific Klook discount promo codes across eligible attraction comparison cards.',
+        description:
+          'Apply or revoke destination-specific Klook discount promo codes across eligible attraction comparison cards.',
         href: '/' + locale + '/admin/klook',
         cta: 'Manage Klook Promos',
         quickLinks: [] as QuickLinkItem[],
@@ -268,10 +333,13 @@ export default function AdminDashboardHubPage() {
         badgeClass: 'bg-orange-600 text-white dark:bg-orange-500 dark:text-white',
         icon: Sparkles,
         title: 'Affiliate Picks Catalog',
-        description: 'Curate category-wise travel gear, eSIMs, forex tools, and lifestyle recommendations for the Affiliate Picks page.',
+        description:
+          'Curate category-wise travel gear, eSIMs, forex tools, and lifestyle recommendations for the Affiliate Picks page.',
         href: '/' + locale + '/admin/picks',
         cta: 'Manage Affiliate Picks',
-        quickLinks: [{ label: 'Public Picks', href: '/' + locale + '/affiliate-picks', external: true }] as QuickLinkItem[],
+        quickLinks: [
+          { label: 'Public Picks', href: '/' + locale + '/affiliate-picks', external: true },
+        ] as QuickLinkItem[],
       },
     ],
     [locale]
@@ -289,11 +357,10 @@ export default function AdminDashboardHubPage() {
   const statCards = useMemo(() => {
     if (!summary) return [];
     return [
-      { label: 'Articles', val: summary.articlesCount, href: '/' + locale + '/admin/aviation?tab=articles' },
+      { label: 'Articles', val: summary.articlesCount, href: '/' + locale + '/admin/articles' },
       { label: 'Aircrafts', val: summary.aircraftsCount, href: '/' + locale + '/admin/aviation?tab=aircrafts' },
       { label: 'Lounges', val: summary.loungesCount, href: '/' + locale + '/admin/aviation?tab=lounges' },
       { label: 'Airlines', val: summary.airlinesCount, href: '/' + locale + '/admin/aviation?tab=airlines' },
-      { label: 'Airline Cards', val: summary.creditCardsCount, href: '/' + locale + '/admin/aviation?tab=credit_cards' },
       { label: 'Affiliate Picks', val: summary.affiliatePicksCount, href: '/' + locale + '/admin/picks' },
       { label: 'Attraction Offers', val: summary.activeOffersCount, href: '/' + locale + '/admin/attractions' },
     ];
@@ -312,7 +379,7 @@ export default function AdminDashboardHubPage() {
                 Backend Management Hub
               </h1>
               <p className='mt-1.5 max-w-2xl text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8] sm:text-sm'>
-                Manage credit cards, hero spotlights, banking offers, aviation directories, attractions, and partner sync jobs from one workspace.
+                Manage credit cards, hero spotlights, banking offers, articles, aviation directories, attractions, and partner sync jobs from one workspace.
               </p>
             </div>
 
@@ -320,7 +387,7 @@ export default function AdminDashboardHubPage() {
               <div className='flex items-center gap-2'>
                 <button
                   type='button'
-                  onClick={() => fetchSummary()}
+                  onClick={() => void fetchSummary()}
                   disabled={loading}
                   className='inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:hover:bg-[#1E293B] disabled:opacity-60 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-slate-700'
                 >
@@ -387,7 +454,7 @@ export default function AdminDashboardHubPage() {
           ) : (
             <div className='space-y-6'>
               {statCards.length > 0 ? (
-                <div className='mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7'>
+                <div className='mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6'>
                   {statCards.map((stat) => (
                     <Link
                       key={stat.label}
@@ -408,9 +475,9 @@ export default function AdminDashboardHubPage() {
               <div className='flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-5 dark:border-white/10'>
                 <div className='flex flex-wrap items-center gap-1.5'>
                   {[
-                    { id: 'all' as const, label: 'All Managers (6)' },
+                    { id: 'all' as const, label: `All Managers (${managers.length})` },
                     { id: 'finance' as const, label: 'Cards & Banking' },
-                    { id: 'aviation' as const, label: 'Aviation CMS' },
+                    { id: 'aviation' as const, label: 'Articles & Aviation' },
                     { id: 'deals' as const, label: 'Attractions & Picks' },
                   ].map((tab) => {
                     const active = activeGroup === tab.id;
@@ -419,7 +486,11 @@ export default function AdminDashboardHubPage() {
                         key={tab.id}
                         type='button'
                         onClick={() => setActiveGroup(tab.id)}
-                        className={active ? 'rounded-full bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-bold text-white transition dark:bg-[#3B82F6] dark:text-white' : 'rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-bold text-[#475569] transition hover:text-[#0F172A] dark:border-white/10 dark:bg-[#1E293B] dark:text-slate-300 dark:hover:text-white'}
+                        className={
+                          active
+                            ? 'rounded-full bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-bold text-white transition dark:bg-[#3B82F6] dark:text-white'
+                            : 'rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-bold text-[#475569] transition hover:text-[#0F172A] dark:border-white/10 dark:bg-[#1E293B] dark:text-slate-300 dark:hover:text-white'
+                        }
                       >
                         {tab.label}
                       </button>
@@ -593,7 +664,11 @@ export default function AdminDashboardHubPage() {
 
           {statusMsg ? (
             <div
-              className={isError ? 'mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/60 dark:text-rose-200' : 'mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/60 dark:text-emerald-200'}
+              className={
+                isError
+                  ? 'mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/60 dark:text-rose-200'
+                  : 'mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/60 dark:text-emerald-200'
+              }
             >
               {statusMsg}
             </div>
