@@ -4,7 +4,9 @@ import { ArrowUpRight } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
 import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import { CreditCardsExplorer } from '@/components/CreditCardsExplorer';
+
 export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Credit Cards Comparison & Reviews | The Live Time',
   description: 'Compare Indian credit cards, lounge access, reward rates, annual fees, and transfer ratios.',
@@ -28,6 +30,8 @@ export const metadata: Metadata = {
   },
 };
 
+const INITIAL_BATCH_SIZE = 9;
+
 export default async function CreditCardsHubPage({
   params,
 }: {
@@ -35,7 +39,9 @@ export default async function CreditCardsHubPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const cards = await getPublicCreditCards();
+  const allCards = await getPublicCreditCards();
+  const totalCount = allCards.length;
+  const initialCards = allCards.slice(0, INITIAL_BATCH_SIZE);
 
   return (
     <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC]">
@@ -47,7 +53,7 @@ export default async function CreditCardsHubPage({
             </h1>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/60 dark:text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span>{cards.length} Cards Verified</span>
+              <span>{totalCount} Cards Verified</span>
             </span>
           </div>
 
@@ -78,7 +84,10 @@ export default async function CreditCardsHubPage({
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <CreditCardsExplorer initialCards={cards} locale={locale} />
+        <CreditCardsExplorer
+          initialCards={allCards}
+          locale={locale}
+        />
       </div>
     </main>
   );
