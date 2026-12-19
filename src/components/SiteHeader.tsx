@@ -93,7 +93,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: 'Aircraft Type List', href: '/aircrafts' },
     ],
   },
-  { id: 'attractions', label: 'Attractions & Places', href: '/attractions', enabled: true },
+  // { id: 'attractions', label: 'Attractions & Places', href: '/attractions', enabled: true },
   { id: 'affiliate-picks', label: 'Affiliate Picks', href: '/affiliate-picks', enabled: true },
 ];
 

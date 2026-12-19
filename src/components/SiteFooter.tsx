@@ -92,14 +92,14 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
                   Lounges
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link
                   href={`/${currentLocale}/attractions`}
                   className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Attractions &amp; Deals
                 </Link>
-              </li>
+              </li> */}
             </ul>
           </div>
 
