@@ -579,7 +579,7 @@ export function HomeEditorialLanding({
           </Link>
 
           <Link
-            href={`/${locale}/lounges`}
+            href={`/${locale}/airlines-loyalty`}
             className={`flex items-start gap-3 rounded-xl p-3 transition ${isDark ? 'hover:bg-slate-800/80' : 'hover:bg-slate-50'
               }`}
           >
@@ -587,32 +587,12 @@ export function HomeEditorialLanding({
               <Plane className="h-4 w-4" />
             </span>
             <div>
-              <p className="text-xs font-extrabold">Aviation</p>
+              <p className="text-xs font-extrabold">Loyalty Programmes</p>
               <p
                 className={`mt-0.5 text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'
                   }`}
               >
-                Fleet guides, seat maps &amp; news
-              </p>
-            </div>
-          </Link>
-
-          <Link
-            href={`/${locale}/attractions`}
-            className={`flex items-start gap-3 rounded-xl p-3 transition ${isDark ? 'hover:bg-slate-800/80' : 'hover:bg-slate-50'
-              }`}
-          >
-            <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600">
-              <Ticket className="h-4 w-4" />
-            </span>
-            <div>
-              <p className="text-xs font-extrabold">Deals &amp; Coupons</p>
-              <p
-                className={`mt-0.5 text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'
-                  }`}
-              >
-                {activeOfferCount > 0 ? `${activeOfferCount}+` : '180+'} Live
-                attraction rates &amp; promo codes
+                Airline loyalty programmes &amp; transfer partners
               </p>
             </div>
           </Link>

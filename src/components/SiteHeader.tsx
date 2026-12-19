@@ -71,7 +71,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'credit-cards', label: 'Credit Cards', href: '/credit-cards', enabled: true },
-  { id: 'banking', label: 'Banking', href: '/banking', enabled: true },
+  // { id: 'banking', label: 'Banking', href: '/banking', enabled: true },
   {
     id: 'points-miles',
     label: 'Points & Miles',
