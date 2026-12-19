@@ -72,29 +72,29 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { id: 'credit-cards', label: 'Credit Cards', href: '/credit-cards', enabled: true },
   // { id: 'banking', label: 'Banking', href: '/banking', enabled: true },
-  {
-    id: 'points-miles',
-    label: 'Points & Miles',
-    href: '/airlines-loyalty',
-    enabled: true,
-    children: [
-      { label: 'Airline Loyalty Programmes', href: '/airlines-loyalty' },
-      { label: 'Hotel Chain Programmes', href: '/hotels' },
-    ],
-  },
-  {
-    id: 'aviation',
-    label: 'Aviation',
-    href: '/lounges',
-    enabled: true,
-    children: [
-      { label: 'Airport Lounge List', href: '/lounges' },
-      { label: 'Airlines List', href: '/airlines' },
-      { label: 'Aircraft Type List', href: '/aircrafts' },
-    ],
-  },
+  // {
+  //   id: 'points-miles',
+  //   label: 'Points & Miles',
+  //   href: '/airlines-loyalty',
+  //   enabled: true,
+  //   children: [
+  //     { label: 'Airline Loyalty Programmes', href: '/airlines-loyalty' },
+  //     { label: 'Hotel Chain Programmes', href: '/hotels' },
+  //   ],
+  // },
+  // {
+  //   id: 'aviation',
+  //   label: 'Aviation',
+  //   href: '/lounges',
+  //   enabled: true,
+  //   children: [
+  //     { label: 'Airport Lounge List', href: '/lounges' },
+  //     { label: 'Airlines List', href: '/airlines' },
+  //     { label: 'Aircraft Type List', href: '/aircrafts' },
+  //   ],
+  // },
   // { id: 'attractions', label: 'Attractions & Places', href: '/attractions', enabled: true },
-  { id: 'affiliate-picks', label: 'Affiliate Picks', href: '/affiliate-picks', enabled: true },
+  // { id: 'affiliate-picks', label: 'Affiliate Picks', href: '/affiliate-picks', enabled: true },
 ];
 
 const LOCALES = [

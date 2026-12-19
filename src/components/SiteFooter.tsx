@@ -84,14 +84,14 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
                   Credit Cards
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link
                   href={`/${currentLocale}/lounges`}
                   className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Lounges
                 </Link>
-              </li>
+              </li> */}
               {/* <li>
                 <Link
                   href={`/${currentLocale}/attractions`}
@@ -140,14 +140,14 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
                   Terms of Service
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link
                   href={`/${currentLocale}/affiliate-disclosure`}
                   className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Affiliate &amp; Advertising Disclosure
                 </Link>
-              </li>
+              </li> */}
             </ul>
           </div>
         </div>
