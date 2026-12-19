@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Articles & Guides | The Live Time',
@@ -55,7 +55,7 @@ async function getPublishedArticles(): Promise<PublicArticleRow[]> {
         Authorization: `Bearer ${key}`,
       },
       signal: AbortSignal.timeout(5000),
-      cache: 'no-store',
+      next: { revalidate: 300 },
     });
     if (!res.ok) return [];
     const data = await res.json();

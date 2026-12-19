@@ -5,7 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import { CreditCardsExplorer } from '@/components/CreditCardsExplorer';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Credit Cards Comparison & Reviews | The Live Time',
