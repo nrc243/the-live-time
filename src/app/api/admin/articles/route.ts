@@ -52,12 +52,8 @@ function normalizeArticle(row: Record<string, unknown>) {
         summary: summaryText,
         content: String(row.content ?? ''),
         coverImageUrl: row.cover_image_url ? String(row.cover_image_url) : '',
-        categoryId: row.category_id ? String(row.category_id) : '',
-        brandId: row.brand_id ? String(row.brand_id) : '',
-        authorId: row.author_id ? String(row.author_id) : '',
-        authorName: 'The Live Time Editorial',
-        readTimeMinutes: 4,
-        tags: [] as string[],
+        category: row.category ? String(row.category) : 'Guides',
+        authorName: row.author_name ? String(row.author_name) : 'The Live Time Editorial',
         isFeatured: Boolean(row.is_featured),
         isPublished: row.is_published !== false,
         publishedAt: row.published_at ? String(row.published_at) : null,
@@ -94,11 +90,6 @@ function buildPayload(data: Record<string, unknown>, isCreate: boolean) {
     const summary = String(data.summary ?? data.excerpt ?? '').trim() || null;
     const nowIso = new Date().toISOString();
 
-    const optionalUuid = (val: unknown) => {
-        const s = String(val ?? '').trim();
-        return s || null;
-    };
-
     return {
         title,
         slug,
@@ -106,9 +97,8 @@ function buildPayload(data: Record<string, unknown>, isCreate: boolean) {
         summary,
         content: String(data.content ?? ''),
         cover_image_url: String(data.coverImageUrl ?? '').trim() || null,
-        category_id: optionalUuid(data.categoryId),
-        brand_id: optionalUuid(data.brandId),
-        author_id: optionalUuid(data.authorId),
+        category: String(data.category ?? 'Guides').trim() || 'Guides',
+        author_name: String(data.authorName ?? 'The Live Time Editorial').trim() || 'The Live Time Editorial',
         is_featured: Boolean(data.isFeatured),
         is_published: isPublished,
         ...(isCreate && isPublished ? { published_at: nowIso } : {}),
