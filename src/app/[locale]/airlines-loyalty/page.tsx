@@ -7,7 +7,7 @@ import type { Metadata } from 'next';
 import { LoyaltyDirectoryExplorer, type LoyaltyDirectoryItem } from '@/components/LoyaltyDirectoryExplorer';
 
 
-
+export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
 
   title: 'Airline Miles & Frequent Flyer Programs | The Live Time',
