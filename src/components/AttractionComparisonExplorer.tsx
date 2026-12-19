@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { AdChunkedGrid } from '@/components/AdChunkedGrid';
 import {
@@ -82,6 +82,15 @@ export interface HomeComparisonShowcaseProps {
   initialCategoryCounts?: Record<string, number>;
 }
 
+interface AttractionsApiResponse {
+  items?: AttractionCardItem[];
+  page?: number;
+  pageSize?: number;
+  totalCount?: number;
+  destinations?: Array<[string, number]>;
+  categoryCounts?: Record<string, number>;
+}
+
 const HORIZONTAL_SLOT_ID = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HZ_ID ?? '';
 const FLUID_LAYOUT_KEY = '-ef+6k-30-ac+ty';
 
@@ -152,6 +161,7 @@ function getBookingHref(deal: PartnerDealItem, attractionSlug?: string): string 
   }
   return attractionSlug ? '/en/attractions' : '/attractions';
 }
+
 function formatPrice(amount: number, currency = 'INR'): string {
   const code = (currency || 'INR').toUpperCase();
   try {
@@ -164,36 +174,184 @@ function formatPrice(amount: number, currency = 'INR'): string {
     return `${code} ${amount.toLocaleString('en-IN')}`;
   }
 }
+
 export function AttractionComparisonExplorer({
   items,
   featuredBankOffers = [],
   externalCategory,
   onCategoryChange,
+  totalCount,
+  initialPage = 1,
+  pageSize = 24,
+  initialDestinations,
+  initialCategoryCounts,
 }: HomeComparisonShowcaseProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>(
     externalCategory || 'all'
   );
-  const handleSelectCategory = (nextCat: string) => {
-    setSelectedCategory(nextCat);
-    onCategoryChange?.(nextCat);
-  };
-
-  const locale = useLocale();
-  const formatDealPrice = (amount: number, currency = 'USD'): string =>
-    formatPrice(amount, (currency || 'USD').toUpperCase());
-
   const [selectedDestination, setSelectedDestination] = useState<string>('all');
   const [selectedBank, setSelectedBank] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'views' | 'bestPrice' | 'rating' | 'name'>(
     'views'
   );
+
+  const [loadedItems, setLoadedItems] = useState<AttractionCardItem[]>(items);
+  const [page, setPage] = useState<number>(initialPage);
+  const [totalItems, setTotalItems] = useState<number>(
+    typeof totalCount === 'number' ? totalCount : items.length
+  );
+  const [serverDestinations, setServerDestinations] = useState<
+    Array<[string, number]>
+  >(initialDestinations ?? []);
+  const [serverCategoryCounts, setServerCategoryCounts] = useState<
+    Record<string, number>
+  >(initialCategoryCounts ?? {});
+  const [isLoadingPage, setIsLoadingPage] = useState<boolean>(false);
+  const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
+  const [hasServerFiltered, setHasServerFiltered] = useState<boolean>(false);
+
   const [extraClicksBySlug] = useState<Record<string, number>>({});
   const [brokenImageKeys, setBrokenImageKeys] = useState<Record<string, boolean>>(
     {}
   );
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
+
+  const locale = useLocale();
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const didMountFilterEffect = useRef<boolean>(false);
+
+  const formatDealPrice = (amount: number, currency = 'USD'): string =>
+    formatPrice(amount, (currency || 'USD').toUpperCase());
+
+  const fetchAttractions = useCallback(
+    async (opts: {
+      nextPage: number;
+      append: boolean;
+      category?: string;
+      destination?: string;
+      search?: string;
+      sort?: 'views' | 'bestPrice' | 'rating' | 'name';
+    }) => {
+      const cat = opts.category ?? selectedCategory;
+      const dest = opts.destination ?? selectedDestination;
+      const q = (opts.search ?? searchQuery).trim();
+      const nextSort = opts.sort ?? sortBy;
+
+      if (opts.append) {
+        setIsLoadingMore(true);
+      } else {
+        setIsLoadingPage(true);
+      }
+
+      try {
+        const params = new URLSearchParams({
+          page: String(opts.nextPage),
+          pageSize: String(pageSize || 24),
+          category: cat,
+          destination: dest,
+          q,
+          sortBy: nextSort,
+        });
+
+        const res = await fetch(`/api/attractions?${params.toString()}`);
+        if (!res.ok) return;
+
+        const data = (await res.json()) as AttractionsApiResponse;
+        const batch = Array.isArray(data.items) ? data.items : [];
+
+        setLoadedItems((prev) => {
+          if (!opts.append) return batch;
+          const seen = new Set(prev.map((entry) => entry.id));
+          const merged = [...prev];
+          for (const entry of batch) {
+            if (!seen.has(entry.id)) {
+              seen.add(entry.id);
+              merged.push(entry);
+            }
+          }
+          return merged;
+        });
+
+        setPage(data.page || opts.nextPage);
+        if (typeof data.totalCount === 'number') {
+          setTotalItems(data.totalCount);
+        }
+        if (Array.isArray(data.destinations)) {
+          setServerDestinations(data.destinations);
+        }
+        if (data.categoryCounts) {
+          setServerCategoryCounts(data.categoryCounts);
+        }
+        setHasServerFiltered(
+          cat !== 'all' || dest !== 'all' || q.length > 0 || nextSort !== 'views'
+        );
+      } finally {
+        setIsLoadingPage(false);
+        setIsLoadingMore(false);
+      }
+    },
+    [pageSize, searchQuery, selectedCategory, selectedDestination, sortBy]
+  );
+
+  const handleSelectCategory = (nextCat: string) => {
+    setSelectedCategory(nextCat);
+    onCategoryChange?.(nextCat);
+  };
+
+  useEffect(() => {
+    if (externalCategory && externalCategory !== selectedCategory) {
+      setSelectedCategory(externalCategory);
+    }
+  }, [externalCategory, selectedCategory]);
+
+  // Trigger server-side query on filter/search/sort changes (debounced for search)
+  useEffect(() => {
+    if (!didMountFilterEffect.current) {
+      didMountFilterEffect.current = true;
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      void fetchAttractions({
+        nextPage: 1,
+        append: false,
+        category: selectedCategory,
+        destination: selectedDestination,
+        search: searchQuery,
+        sort: sortBy,
+      });
+    }, 250);
+
+    return () => clearTimeout(timer);
+  }, [
+    selectedCategory,
+    selectedDestination,
+    searchQuery,
+    sortBy,
+    fetchAttractions,
+  ]);
+
+  const hasMore = loadedItems.length < totalItems;
+
+  // Infinite scroll sentinel
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || !hasMore || isLoadingMore || isLoadingPage) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          void fetchAttractions({ nextPage: page + 1, append: true });
+        }
+      },
+      { rootMargin: '400px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasMore, isLoadingMore, isLoadingPage, page, fetchAttractions]);
 
   const handleCopyCode = (code: string) => {
     const clean = code.trim();
@@ -205,16 +363,25 @@ export function AttractionComparisonExplorer({
 
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>();
-    for (const item of items) {
+    if (Object.keys(serverCategoryCounts).length > 0) {
+      for (const [k, v] of Object.entries(serverCategoryCounts)) {
+        map.set(k, Number(v) || 0);
+      }
+      return map;
+    }
+    for (const item of loadedItems) {
       const b = getCategoryBucket(item.attractionType);
       map.set(b, (map.get(b) || 0) + 1);
     }
     return map;
-  }, [items]);
+  }, [loadedItems, serverCategoryCounts]);
 
   const destinations = useMemo(() => {
+    if (serverDestinations.length > 0) {
+      return serverDestinations;
+    }
     const map = new Map<string, number>();
-    for (const item of items) {
+    for (const item of loadedItems) {
       const label = [cleanCopy(item.city), cleanCopy(item.country)]
         .filter(Boolean)
         .join(', ');
@@ -223,23 +390,32 @@ export function AttractionComparisonExplorer({
       }
     }
     return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
-  }, [items]);
+  }, [loadedItems, serverDestinations]);
+
+  const totalCatalogCount = useMemo(() => {
+    if (totalItems > 0) return totalItems;
+    const sumFromCats = Array.from(categoryCounts.values()).reduce(
+      (a, b) => a + b,
+      0
+    );
+    return sumFromCats > loadedItems.length ? sumFromCats : loadedItems.length;
+  }, [totalItems, categoryCounts, loadedItems.length]);
 
   const bankOptions = useMemo(() => {
     const set = new Set<string>();
     for (const b of featuredBankOffers) {
       if (b.bankOrNetwork?.trim()) set.add(cleanCopy(b.bankOrNetwork));
     }
-    for (const item of items) {
+    for (const item of loadedItems) {
       for (const bo of item.bankOffers || []) {
         if (bo.bankOrNetwork?.trim()) set.add(cleanCopy(bo.bankOrNetwork));
       }
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [items, featuredBankOffers]);
+  }, [loadedItems, featuredBankOffers]);
 
   const enrichedItems = useMemo(() => {
-    return items.map((item) => {
+    return loadedItems.map((item) => {
       const validDeals = (item.partnerDeals || []).filter(
         (d) => typeof d.dealPrice === 'number' && d.dealPrice > 0
       );
@@ -289,23 +465,25 @@ export function AttractionComparisonExplorer({
         benchmarkCurrency,
       };
     });
-  }, [items]);
+  }, [loadedItems]);
 
   const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = hasServerFiltered ? '' : searchQuery.trim().toLowerCase();
 
     const list = enrichedItems.filter(({ item, destinationLabel }) => {
-      if (
-        selectedCategory !== 'all' &&
-        getCategoryBucket(item.attractionType) !== selectedCategory
-      ) {
-        return false;
-      }
-      if (
-        selectedDestination !== 'all' &&
-        destinationLabel !== selectedDestination
-      ) {
-        return false;
+      if (!hasServerFiltered) {
+        if (
+          selectedCategory !== 'all' &&
+          getCategoryBucket(item.attractionType) !== selectedCategory
+        ) {
+          return false;
+        }
+        if (
+          selectedDestination !== 'all' &&
+          destinationLabel !== selectedDestination
+        ) {
+          return false;
+        }
       }
       if (selectedBank !== 'all') {
         const hasBank = (item.bankOffers || []).some(
@@ -349,6 +527,7 @@ export function AttractionComparisonExplorer({
     return copy;
   }, [
     enrichedItems,
+    hasServerFiltered,
     selectedCategory,
     selectedDestination,
     selectedBank,
@@ -384,7 +563,7 @@ export function AttractionComparisonExplorer({
           onChange={(e) => setSelectedDestination(e.target.value)}
           className="mt-2 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:[&>option]:bg-[#111827] dark:[&>option]:text-[#F8FAFC] dark:focus:border-[#60A5FA]"
         >
-          <option value="all">All Destinations ({items.length})</option>
+          <option value="all">All Destinations ({totalCatalogCount})</option>
           {destinations.map(([dest, count]) => (
             <option key={dest} value={dest}>
               {dest} ({count})
@@ -509,7 +688,7 @@ export function AttractionComparisonExplorer({
               </h1>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-bold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/60 dark:text-emerald-300">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                <span>{items.length} Verified</span>
+                <span>{totalCatalogCount} Verified</span>
               </span>
             </div>
           </div>
@@ -519,7 +698,7 @@ export function AttractionComparisonExplorer({
               const active = selectedCategory === cat.id;
               const count =
                 cat.id === 'all'
-                  ? items.length
+                  ? totalCatalogCount
                   : categoryCounts.get(cat.id) || 0;
               return (
                 <button
@@ -556,7 +735,7 @@ export function AttractionComparisonExplorer({
               </span>
             </button>
             <span className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">
-              {filteredItems.length} attractions
+              {filteredItems.length} of {totalCatalogCount} attractions
             </span>
           </div>
 
@@ -572,7 +751,8 @@ export function AttractionComparisonExplorer({
           <div className="min-w-0 flex-1 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] sm:text-sm">
-                Showing {filteredItems.length} attractions
+                Showing {filteredItems.length} of {totalCatalogCount} attractions
+                {isLoadingPage ? ' (updating...)' : ''}
               </p>
 
               <select
@@ -592,7 +772,7 @@ export function AttractionComparisonExplorer({
               </select>
             </div>
 
-            {filteredItems.length === 0 ? (
+            {filteredItems.length === 0 && !isLoadingPage ? (
               <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-white p-12 text-center dark:border-white/15 dark:bg-[#111827]">
                 <p className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   No attractions match your current filter
@@ -611,234 +791,261 @@ export function AttractionComparisonExplorer({
                 </button>
               </div>
             ) : (
-              <AdChunkedGrid
-                items={filteredItems}
-                cardsPerAd={9}
-                maxAds={4}
-                slotId={HORIZONTAL_SLOT_ID}
-                format="fluid"
-                layoutKey={FLUID_LAYOUT_KEY}
-                gridClassName="space-y-4"
-                containerClassName="w-full"
-                getKey={(entry) => entry.item.id}
-                renderItem={({
-                  item,
-                  destinationLabel,
-                  sortedDeals,
-                  bestDeal,
-                  bestPrice,
-                  bestCurrency,
-                  benchmarkPrice,
-                  benchmarkCurrency,
-                }) => {
-                  const hasViatorBenchmark = Boolean(
-                    (item.partnerDeals || []).find(
-                      (d) =>
-                        d.isViatorBenchmark &&
-                        typeof d.dealPrice === 'number' &&
-                        d.dealPrice > 0
-                    )
-                  );
-                  const ratingNum = Number(item.rating || 0);
-                  const totalClicks = (item.partnerDeals || []).reduce(
-                    (sum, d) => sum + (Number(d.clickCount) || 0),
-                    0
-                  );
-                  const promoCode = cleanCopy(bestDeal?.couponCode);
-                  const imgKey = `${item.slug}::${item.imageUrl || ''}`;
-                  const hasBrokenImage = Boolean(brokenImageKeys[imgKey]);
+              <>
+                <AdChunkedGrid
+                  items={filteredItems}
+                  cardsPerAd={9}
+                  maxAds={4}
+                  slotId={HORIZONTAL_SLOT_ID}
+                  format="fluid"
+                  layoutKey={FLUID_LAYOUT_KEY}
+                  gridClassName="space-y-4"
+                  containerClassName="w-full"
+                  getKey={(entry) => entry.item.id}
+                  renderItem={({
+                    item,
+                    destinationLabel,
+                    sortedDeals,
+                    bestDeal,
+                    bestPrice,
+                    bestCurrency,
+                    benchmarkPrice,
+                    benchmarkCurrency,
+                  }) => {
+                    const hasViatorBenchmark = Boolean(
+                      (item.partnerDeals || []).find(
+                        (d) =>
+                          d.isViatorBenchmark &&
+                          typeof d.dealPrice === 'number' &&
+                          d.dealPrice > 0
+                      )
+                    );
+                    const ratingNum = Number(item.rating || 0);
+                    const totalClicks = (item.partnerDeals || []).reduce(
+                      (sum, d) => sum + (Number(d.clickCount) || 0),
+                      0
+                    );
+                    const promoCode = cleanCopy(bestDeal?.couponCode);
+                    const imgKey = `${item.slug}::${item.imageUrl || ''}`;
+                    const hasBrokenImage = Boolean(brokenImageKeys[imgKey]);
 
-                  return (
-                    <article className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-2xs transition hover:border-[#1D4ED8]/40 dark:border-white/10 dark:bg-[#111827] dark:hover:border-sky-400/35 sm:p-5">
-                      <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-start">
-                        {/* Attraction Visual Box */}
-                        <div className="relative flex h-36 w-full items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#1D4ED8] dark:border-white/10 dark:bg-[#090D16] dark:text-[#60A5FA] md:col-span-3 md:h-36">
-                          {item.imageUrl && !hasBrokenImage ? (
-                            <img
-                              src={item.imageUrl}
-                              alt={item.name}
-                              loading="lazy"
-                              onError={() =>
-                                setBrokenImageKeys((prev) =>
-                                  prev[imgKey]
-                                    ? prev
-                                    : { ...prev, [imgKey]: true }
-                                )
-                              }
-                              className="h-full w-full object-cover"
-                            />
-                          ) : (
-                            <div className="flex flex-col items-center gap-1.5 text-center">
-                              <AttractionCategoryIcon
-                                attractionType={item.attractionType}
-                                className="h-8 w-8"
+                    return (
+                      <article className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-2xs transition hover:border-[#1D4ED8]/40 dark:border-white/10 dark:bg-[#111827] dark:hover:border-sky-400/35 sm:p-5">
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-start">
+                          {/* Attraction Visual Box */}
+                          <div className="relative flex h-36 w-full items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#1D4ED8] dark:border-white/10 dark:bg-[#090D16] dark:text-[#60A5FA] md:col-span-3 md:h-36">
+                            {item.imageUrl && !hasBrokenImage ? (
+                              <img
+                                src={item.imageUrl}
+                                alt={item.name}
+                                loading="lazy"
+                                onError={() =>
+                                  setBrokenImageKeys((prev) =>
+                                    prev[imgKey]
+                                      ? prev
+                                      : { ...prev, [imgKey]: true }
+                                  )
+                                }
+                                className="h-full w-full object-cover"
                               />
-                              <span className="px-2 text-[10px] font-bold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
-                                {cleanCopy(item.attractionType) || 'Attraction'}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Center Info */}
-                        <div className="space-y-1.5 md:col-span-6">
-                          <div className="flex flex-wrap items-center gap-2 text-xs">
-                            {destinationLabel && (
-                              <span className="inline-flex items-center gap-1 font-bold text-[#475569] dark:text-[#94A3B8]">
-                                <MapPin className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
-                                <span>{destinationLabel}</span>
-                              </span>
+                            ) : (
+                              <div className="flex flex-col items-center gap-1.5 text-center">
+                                <AttractionCategoryIcon
+                                  attractionType={item.attractionType}
+                                  className="h-8 w-8"
+                                />
+                                <span className="px-2 text-[10px] font-bold tracking-wider text-[#475569] uppercase dark:text-[#94A3B8]">
+                                  {cleanCopy(item.attractionType) ||
+                                    'Attraction'}
+                                </span>
+                              </div>
                             )}
+                          </div>
 
-                            {ratingNum > 0 && (
-                              <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                                <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
-                                <span>{ratingNum.toFixed(1)}</span>
-                              </span>
-                            )}
-
-                            {totalClicks + (extraClicksBySlug[item.slug] || 0) >
-                              0 && (
-                                <span className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-bold text-[#475569] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
-                                  <Eye className="h-3 w-3 text-[#1D4ED8] dark:text-[#60A5FA]" />
-                                  <span>
-                                    {(
-                                      totalClicks +
-                                      (extraClicksBySlug[item.slug] || 0)
-                                    ).toLocaleString('en-IN')}
-                                  </span>
+                          {/* Center Info */}
+                          <div className="space-y-1.5 md:col-span-6">
+                            <div className="flex flex-wrap items-center gap-2 text-xs">
+                              {destinationLabel && (
+                                <span className="inline-flex items-center gap-1 font-bold text-[#475569] dark:text-[#94A3B8]">
+                                  <MapPin className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                                  <span>{destinationLabel}</span>
                                 </span>
                               )}
-                          </div>
 
-                          <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC] sm:text-lg">
-                            <Link
-                              href={`/${locale}/attractions/${encodeURIComponent(item.slug)}`}
-                              className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
-                            >
-                              {cleanCopy(item.name)}
-                            </Link>
-                          </h2>
+                              {ratingNum > 0 && (
+                                <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-extrabold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                  <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                                  <span>{ratingNum.toFixed(1)}</span>
+                                </span>
+                              )}
 
-                          {item.description && (
-                            <p className="line-clamp-2 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                              {cleanCopy(item.description)}
-                            </p>
-                          )}
-                        </div>
-
-                        {/* Right Price Summary */}
-                        <div className="flex flex-row items-baseline justify-between gap-2 md:col-span-3 md:flex-col md:items-end md:text-right">
-                          {benchmarkPrice > 0 && (
-                            <div className="text-xs font-semibold text-[#475569] line-through dark:text-[#94A3B8]">
-                              <span>
-                                {formatDealPrice(
-                                  benchmarkPrice,
-                                  benchmarkCurrency
+                              {totalClicks +
+                                (extraClicksBySlug[item.slug] || 0) >
+                                0 && (
+                                  <span className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-bold text-[#475569] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
+                                    <Eye className="h-3 w-3 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                                    <span>
+                                      {(
+                                        totalClicks +
+                                        (extraClicksBySlug[item.slug] || 0)
+                                      ).toLocaleString('en-IN')}
+                                    </span>
+                                  </span>
                                 )}
-                              </span>
-                              <span className="block text-[10px] font-semibold no-underline">
-                                {hasViatorBenchmark
-                                  ? 'Viator Benchmark'
-                                  : 'Benchmark Rate'}
-                              </span>
                             </div>
-                          )}
 
-                          {bestPrice > 0 ? (
-                            <div>
-                              <div className="text-lg font-black text-emerald-600 tabular-nums dark:text-emerald-400">
-                                {formatDealPrice(bestPrice, bestCurrency)}
-                              </div>
-                              <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
-                                {promoCode
-                                  ? `Best via ${cleanCopy(bestDeal?.partnerName)} (${promoCode})`
-                                  : `Best via ${cleanCopy(bestDeal?.partnerName || 'Partner')}`}
-                              </div>
-                            </div>
-                          ) : (
-                            <div className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">
-                              Check live partner rates
-                            </div>
-                          )}
-                        </div>
-                      </div>
+                            <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC] sm:text-lg">
+                              <Link
+                                href={`/${locale}/attractions/${encodeURIComponent(item.slug)}`}
+                                className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
+                              >
+                                {cleanCopy(item.name)}
+                              </Link>
+                            </h2>
 
-                      {/* Compare & Book Across OTAs */}
-                      {sortedDeals.length > 0 && (
-                        <div className="mt-4 border-t border-[#E2E8F0] pt-3.5 dark:border-white/10">
-                          <div className="mb-2 text-[11px] font-bold text-[#475569] dark:text-[#94A3B8]">
-                            Compare &amp; Book Across OTAs
+                            {item.description && (
+                              <p className="line-clamp-2 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                                {cleanCopy(item.description)}
+                              </p>
+                            )}
                           </div>
-                          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                            {sortedDeals.map((deal, idx) => {
-                              const href = getBookingHref(deal, item.slug);
-                              const isBest = idx === 0;
-                              return (
-                                <div
-                                  key={deal.id}
-                                  className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-white/10 dark:bg-[#090D16]"
-                                >
-                                  <div>
-                                    <div className="text-xs font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                                      {cleanCopy(deal.partnerName)}
+
+                          {/* Right Price Summary */}
+                          <div className="flex flex-row items-baseline justify-between gap-2 md:col-span-3 md:flex-col md:items-end md:text-right">
+                            {benchmarkPrice > 0 && (
+                              <div className="text-xs font-semibold text-[#475569] line-through dark:text-[#94A3B8]">
+                                <span>
+                                  {formatDealPrice(
+                                    benchmarkPrice,
+                                    benchmarkCurrency
+                                  )}
+                                </span>
+                                <span className="block text-[10px] font-semibold no-underline">
+                                  {hasViatorBenchmark
+                                    ? 'Viator Benchmark'
+                                    : 'Benchmark Rate'}
+                                </span>
+                              </div>
+                            )}
+
+                            {bestPrice > 0 ? (
+                              <div>
+                                <div className="text-lg font-black text-emerald-600 tabular-nums dark:text-emerald-400">
+                                  {formatDealPrice(bestPrice, bestCurrency)}
+                                </div>
+                                <div className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
+                                  {promoCode
+                                    ? `Best via ${cleanCopy(bestDeal?.partnerName)} (${promoCode})`
+                                    : `Best via ${cleanCopy(bestDeal?.partnerName || 'Partner')}`}
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="text-xs font-bold text-[#475569] dark:text-[#94A3B8]">
+                                Check live partner rates
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Compare & Book Across OTAs */}
+                        {sortedDeals.length > 0 && (
+                          <div className="mt-4 border-t border-[#E2E8F0] pt-3.5 dark:border-white/10">
+                            <div className="mb-2 text-[11px] font-bold text-[#475569] dark:text-[#94A3B8]">
+                              Compare &amp; Book Across OTAs
+                            </div>
+                            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                              {sortedDeals.map((deal, idx) => {
+                                const href = getBookingHref(deal, item.slug);
+                                const isBest = idx === 0;
+                                return (
+                                  <div
+                                    key={deal.id}
+                                    className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-white/10 dark:bg-[#090D16]"
+                                  >
+                                    <div>
+                                      <div className="text-xs font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                                        {cleanCopy(deal.partnerName)}
+                                      </div>
+                                      <div
+                                        className={`mt-1 text-sm font-black tabular-nums ${isBest
+                                            ? 'text-emerald-600 dark:text-emerald-400'
+                                            : 'text-[#0F172A] dark:text-[#F8FAFC]'
+                                          }`}
+                                      >
+                                        {typeof deal.dealPrice === 'number' &&
+                                          deal.dealPrice > 0
+                                          ? formatDealPrice(
+                                            deal.dealPrice,
+                                            deal.currency || 'INR'
+                                          )
+                                          : 'View Rate'}
+                                      </div>
+                                      <div className="mt-0.5 line-clamp-1 text-[10px] text-[#475569] dark:text-[#94A3B8]">
+                                        {deal.couponCode
+                                          ? `Code ${cleanCopy(deal.couponCode)}`
+                                          : cleanCopy(deal.ticketTierName) ||
+                                          'Standard Rate'}
+                                      </div>
                                     </div>
-                                    <div
-                                      className={`mt-1 text-sm font-black tabular-nums ${isBest
-                                          ? 'text-emerald-600 dark:text-emerald-400'
-                                          : 'text-[#0F172A] dark:text-[#F8FAFC]'
+
+                                    <a
+                                      href={href}
+                                      target="_blank"
+                                      rel="noopener noreferrer sponsored"
+                                      className={`mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition ${isBest
+                                          ? 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#2563EB]'
+                                          : 'border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC]'
                                         }`}
                                     >
-                                      {typeof deal.dealPrice === 'number' &&
-                                        deal.dealPrice > 0
-                                        ? formatDealPrice(
-                                          deal.dealPrice,
-                                          deal.currency || 'INR'
-                                        )
-                                        : 'View Rate'}
-                                    </div>
-                                    <div className="mt-0.5 line-clamp-1 text-[10px] text-[#475569] dark:text-[#94A3B8]">
-                                      {deal.couponCode
-                                        ? `Code ${cleanCopy(deal.couponCode)}`
-                                        : cleanCopy(deal.ticketTierName) ||
-                                        'Standard Rate'}
-                                    </div>
+                                      <span>Book</span>
+                                      <ArrowUpRight className="h-3.5 w-3.5" />
+                                    </a>
                                   </div>
-
-                                  <a
-                                    href={href}
-                                    target="_blank"
-                                    rel="noopener noreferrer sponsored"
-                                    className={`mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition ${isBest
-                                        ? 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#2563EB]'
-                                        : 'border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC]'
-                                      }`}
-                                  >
-                                    <span>Book</span>
-                                    <ArrowUpRight className="h-3.5 w-3.5" />
-                                  </a>
-                                </div>
-                              );
-                            })}
+                                );
+                              })}
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        )}
 
-                      {item.ticketRequirements.length > 0 && (
-                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-2.5 text-[11px] text-[#475569] dark:border-white/10 dark:text-[#94A3B8]">
-                          <span>{cleanCopy(item.ticketRequirements[0])}</span>
-                          <Link
-                            href={`/${locale}/attractions`}
-                            className="font-bold text-[#1D4ED8] hover:underline dark:text-[#60A5FA]"
-                          >
-                            {destinationLabel}
-                          </Link>
-                        </div>
-                      )}
-                    </article>
-                  );
-                }}
-              />
+                        {item.ticketRequirements.length > 0 && (
+                          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-2.5 text-[11px] text-[#475569] dark:border-white/10 dark:text-[#94A3B8]">
+                            <span>{cleanCopy(item.ticketRequirements[0])}</span>
+                            <Link
+                              href={`/${locale}/attractions`}
+                              className="font-bold text-[#1D4ED8] hover:underline dark:text-[#60A5FA]"
+                            >
+                              {destinationLabel}
+                            </Link>
+                          </div>
+                        )}
+                      </article>
+                    );
+                  }}
+                />
+
+                {hasMore && (
+                  <div
+                    ref={loadMoreRef}
+                    className="flex flex-col items-center gap-2 py-6"
+                  >
+                    <button
+                      type="button"
+                      disabled={isLoadingMore}
+                      onClick={() =>
+                        void fetchAttractions({
+                          nextPage: page + 1,
+                          append: true,
+                        })
+                      }
+                      className="rounded-xl border border-[#E2E8F0] bg-white px-5 py-2.5 text-xs font-bold text-[#0F172A] shadow-2xs transition hover:border-[#1D4ED8] disabled:opacity-60 dark:border-white/15 dark:bg-[#111827] dark:text-[#F8FAFC]"
+                    >
+                      {isLoadingMore
+                        ? 'Loading more attractions...'
+                        : `Load More (${filteredItems.length} of ${totalCatalogCount})`}
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>
