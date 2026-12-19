@@ -145,8 +145,8 @@ const getPublicBanksCached = unstable_cache(
           Authorization: `Bearer ${key}`,
           Range: '0-499',
         },
-        cache: 'no-store',
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(5000),
+        next: { revalidate: 300, tags: ['banking-institutions'] },
       }
     );
     if (!res.ok) return [];
@@ -173,8 +173,8 @@ const getPublicBankBySlugCached = unstable_cache(
           apikey: key,
           Authorization: `Bearer ${key}`,
         },
-        cache: 'no-store',
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(5000),
+        next: { revalidate: 300, tags: ['banking-institutions'] },
       }
     );
     if (!res.ok) return null;

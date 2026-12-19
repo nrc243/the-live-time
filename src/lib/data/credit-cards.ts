@@ -274,8 +274,8 @@ const getPublicCreditCardsCached = unstable_cache(
           Authorization: `Bearer ${key}`,
           Range: '0-499',
         },
-        cache: 'no-store',
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(5000),
+        next: { revalidate: 300, tags: ['credit-cards'] },
       }
     );
     if (!res.ok) return [];
@@ -302,8 +302,8 @@ const getPublicCreditCardBySlugCached = unstable_cache(
           apikey: key,
           Authorization: `Bearer ${key}`,
         },
-        cache: 'no-store',
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(5000),
+        next: { revalidate: 300, tags: ['credit-cards'] },
       }
     );
     if (!res.ok) return null;

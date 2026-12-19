@@ -189,8 +189,8 @@ async function fetchTable(
       Authorization: `Bearer ${key}`,
       Range: '0-999',
     },
-    cache: 'no-store',
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(5000),
+    next: { revalidate: 300, tags: ['aviation-bundle'] },
   });
   if (!res.ok) return [];
   const data = await res.json();
