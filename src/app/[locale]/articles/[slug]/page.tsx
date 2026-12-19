@@ -184,7 +184,7 @@ export default async function ArticleDetailPage({
           </div>
         </div>
 
-        <div className="mt-4 border-slate-200 dark:border-white/10">
+        <div className="mt-4 rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-xs sm:p-10">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded-full bg-indigo-50 px-3 py-1 font-bold text-indigo-700">
               {article.category}
