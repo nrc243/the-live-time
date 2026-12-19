@@ -26,6 +26,7 @@ interface AttractionRow {
   rating: string | number | null;
   ticket_requirements: unknown;
   image_url?: string | null;
+  updated_at?: string | null;
 }
 
 interface PartnerDealRow {
@@ -220,7 +221,9 @@ function toIsoOrNull(value: unknown): string | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
 
-function stripBrandId<T extends { brandId?: unknown }>(item: T): Omit<T, 'brandId'> {
+function stripBrandId<T extends { brandId?: unknown }>(
+  item: T
+): Omit<T, 'brandId'> {
   const copy = { ...item };
   delete copy.brandId;
   return copy as Omit<T, 'brandId'>;
@@ -250,23 +253,6 @@ const getLiveComparisonDataCached = unstable_cache(
     const encodedNow = encodeURIComponent(bucketIso);
     const { url, key } = resolveSupabaseConfig();
 
-    let lastSyncedAt = nowIso;
-    try {
-      const checkpoints = await fetchRest<{
-        last_extract_unix?: number | string | null;
-      }>(
-        url,
-        key,
-        'sync_checkpoints?select=last_extract_unix&order=last_extract_unix.desc&limit=1'
-      );
-      const maxUnix = Number(checkpoints[0]?.last_extract_unix || 0);
-      if (maxUnix > 0) {
-        lastSyncedAt = new Date(maxUnix * 1000).toISOString();
-      }
-    } catch {
-      // Fall back to current request timestamp if sync_checkpoints is empty
-    }
-
     const [
       activeAttractions,
       activeDeals,
@@ -277,7 +263,7 @@ const getLiveComparisonDataCached = unstable_cache(
       fetchRest<AttractionRow>(
         url,
         key,
-        'attractions?is_active=eq.true&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements,image_url&order=rating.desc.nullslast,updated_at.desc'
+        'attractions?is_active=eq.true&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements,image_url,updated_at&order=rating.desc.nullslast,updated_at.desc'
       ),
       fetchRest<PartnerDealRow>(
         url,
@@ -363,9 +349,9 @@ const getLiveComparisonDataCached = unstable_cache(
         ticketTierName: deal.ticket_tier_name,
         dealPrice:
           deal.deal_price !== null &&
-            deal.deal_price !== undefined &&
-            deal.deal_price !== '' &&
-            !Number.isNaN(Number(deal.deal_price))
+          deal.deal_price !== undefined &&
+          deal.deal_price !== '' &&
+          !Number.isNaN(Number(deal.deal_price))
             ? Number(deal.deal_price)
             : null,
         originalPrice:
@@ -403,6 +389,12 @@ const getLiveComparisonDataCached = unstable_cache(
         minSpendNote: bankOffer.min_spend_note ?? null,
         firstSeenAt: toIsoOrNull(bankOffer.first_seen_at) ?? nowIso,
       });
+    }
+
+    let maxUpdatedMs = 0;
+    for (const attr of activeAttractions) {
+      const ts = attr.updated_at ? Date.parse(attr.updated_at) : 0;
+      if (Number.isFinite(ts) && ts > maxUpdatedMs) maxUpdatedMs = ts;
     }
 
     const items: AttractionCardItem[] = [];
@@ -565,6 +557,9 @@ const getLiveComparisonDataCached = unstable_cache(
       );
 
       for (const row of stateRows) {
+        const ts = row.updated_at ? Date.parse(row.updated_at) : 0;
+        if (Number.isFinite(ts) && ts > maxUpdatedMs) maxUpdatedMs = ts;
+
         if (!row.slug || seenSlugs.has(row.slug)) continue;
         seenSlugs.add(row.slug);
 
@@ -582,30 +577,30 @@ const getLiveComparisonDataCached = unstable_cache(
         );
         const partnerDeals: PartnerDealItem[] = directBookingUrl
           ? [
-            {
-              id: hasAffiliate ? `sa-deal-${row.id}` : `sa-off-${row.id}`,
-              offerId: directBookingUrl,
-              partnerName: hasAffiliate
-                ? `${row.state_name} Travel`
-                : 'Official Site',
-              partnerSlug: hasAffiliate
-                ? 'india-state-tourism'
-                : 'official-site',
-              ticketTierName: 'Standard Entry',
-              isViatorBenchmark: false,
-              isManualOverride: false,
-              dealPrice: null,
-              originalPrice: null,
-              currency: 'INR',
-              couponCode: cleanCoupon,
-              dealSummary:
-                row.short_summary ||
-                `Official booking & info for ${row.name}`,
-              firstSeenAt: row.updated_at || new Date().toISOString(),
-              expiresAt: null,
-              clickCount: 0,
-            },
-          ]
+              {
+                id: hasAffiliate ? `sa-deal-${row.id}` : `sa-off-${row.id}`,
+                offerId: directBookingUrl,
+                partnerName: hasAffiliate
+                  ? `${row.state_name} Travel`
+                  : 'Official Site',
+                partnerSlug: hasAffiliate
+                  ? 'india-state-tourism'
+                  : 'official-site',
+                ticketTierName: 'Standard Entry',
+                isViatorBenchmark: false,
+                isManualOverride: false,
+                dealPrice: null,
+                originalPrice: null,
+                currency: 'INR',
+                couponCode: cleanCoupon,
+                dealSummary:
+                  row.short_summary ||
+                  `Official booking & info for ${row.name}`,
+                firstSeenAt: row.updated_at || nowIso,
+                expiresAt: null,
+                clickCount: 0,
+              },
+            ]
           : [];
 
         const reqs: string[] = [
@@ -638,6 +633,9 @@ const getLiveComparisonDataCached = unstable_cache(
       // Keep existing items if state_attractions is unavailable
     }
 
+    const lastSyncedAt =
+      maxUpdatedMs > 0 ? new Date(maxUpdatedMs).toISOString() : nowIso;
+
     return {
       items,
       featuredBankOffers,
@@ -646,7 +644,7 @@ const getLiveComparisonDataCached = unstable_cache(
     };
   },
   ['attractions-live-comparison-v1'],
-  { revalidate: 3600, tags: ['attractions-comparison'] }
+  { revalidate: 3600, tags: ['attractions', 'attractions-comparison'] }
 );
 
 export async function getLiveComparisonData(): Promise<LiveComparisonPayload> {
@@ -701,13 +699,13 @@ function parseTransportList(value: unknown): PublicTransportStop[] {
     ? value
     : typeof value === 'string' && value.startsWith('[')
       ? (() => {
-        try {
-          const p = JSON.parse(value);
-          return Array.isArray(p) ? p : [];
-        } catch {
-          return [];
-        }
-      })()
+          try {
+            const p = JSON.parse(value);
+            return Array.isArray(p) ? p : [];
+          } catch {
+            return [];
+          }
+        })()
       : [];
 
   return rawList.flatMap((entry): PublicTransportStop[] => {
@@ -739,13 +737,13 @@ function parseRatingsList(
     ? value
     : typeof value === 'string' && value.startsWith('[')
       ? (() => {
-        try {
-          const p = JSON.parse(value);
-          return Array.isArray(p) ? p : [];
-        } catch {
-          return [];
-        }
-      })()
+          try {
+            const p = JSON.parse(value);
+            return Array.isArray(p) ? p : [];
+          } catch {
+            return [];
+          }
+        })()
       : [];
 
   const parsed: PlatformRatingItem[] = rawList.flatMap(
@@ -792,8 +790,8 @@ const getAttractionBySlugCached = unstable_cache(
     ).toISOString();
     const encodedNow = encodeURIComponent(bucketIso);
 
-    const extendedQuery = `attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements,address,opening_hours,closures,public_transport,ratings,about_details&limit=1`;
-    const basicQuery = `attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements&limit=1`;
+    const extendedQuery = `attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements,image_url,address,opening_hours,closures,public_transport,ratings,about_details&limit=1`;
+    const basicQuery = `attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,name,slug,attraction_type,city,country,description,rating,ticket_requirements,image_url&limit=1`;
 
     const rows = await fetchRest<ExtendedAttractionRow>(
       url,
@@ -823,12 +821,13 @@ const getAttractionBySlugCached = unstable_cache(
           coupon_code: string | null;
           rating: number | string | null;
           updated_at: string | null;
+          image_url?: string | null;
         }
 
         const stateRows = await fetchRest<StateDetailRow>(
           url,
           key,
-          `state_attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,slug,name,state_code,state_name,region_type,primary_category,tags,short_summary,is_unesco,latitude,longitude,wikipedia_url,official_url,affiliate_url,coupon_code,rating,updated_at&limit=1`
+          `state_attractions?is_active=eq.true&slug=eq.${encodedSlug}&select=id,slug,name,state_code,state_name,region_type,primary_category,tags,short_summary,is_unesco,latitude,longitude,wikipedia_url,official_url,affiliate_url,coupon_code,rating,updated_at,image_url&limit=1`
         );
         const sRow = stateRows[0];
         if (!sRow) return null;
@@ -855,31 +854,31 @@ const getAttractionBySlugCached = unstable_cache(
 
         const fallbackDeals: PartnerDealItem[] = externalUrl
           ? [
-            {
-              id: `sa-ext-${sRow.id}`,
-              offerId: externalUrl,
-              partnerName: sRow.affiliate_url
-                ? `${sRow.state_name} Travel`
-                : 'Official Site',
-              partnerSlug: 'india-state-tourism',
-              isViatorBenchmark: false,
-              isManualOverride: false,
-              ticketTierName: sRow.is_unesco
-                ? 'UNESCO World Heritage'
-                : sRow.primary_category || 'Landmark Guide',
-              dealPrice: null,
-              originalPrice: null,
-              currency: 'INR',
-              couponCode: cleanCoupon,
-              dealSummary:
-                sRow.short_summary ||
-                `${sRow.name} in ${sRow.state_name}, India.`,
-              firstSeenAt: toIsoOrNull(sRow.updated_at) ?? nowIso,
-              lastVerifiedAt: toIsoOrNull(sRow.updated_at),
-              expiresAt: null,
-              clickCount: 0,
-            },
-          ]
+              {
+                id: `sa-ext-${sRow.id}`,
+                offerId: externalUrl,
+                partnerName: sRow.affiliate_url
+                  ? `${sRow.state_name} Travel`
+                  : 'Official Site',
+                partnerSlug: 'india-state-tourism',
+                isViatorBenchmark: false,
+                isManualOverride: false,
+                ticketTierName: sRow.is_unesco
+                  ? 'UNESCO World Heritage'
+                  : sRow.primary_category || 'Landmark Guide',
+                dealPrice: null,
+                originalPrice: null,
+                currency: 'INR',
+                couponCode: cleanCoupon,
+                dealSummary:
+                  sRow.short_summary ||
+                  `${sRow.name} in ${sRow.state_name}, India.`,
+                firstSeenAt: toIsoOrNull(sRow.updated_at) ?? nowIso,
+                lastVerifiedAt: toIsoOrNull(sRow.updated_at),
+                expiresAt: null,
+                clickCount: 0,
+              },
+            ]
           : [];
         const enriched = buildStateAttractionEnrichment(sRow);
         return {
@@ -892,6 +891,7 @@ const getAttractionBySlugCached = unstable_cache(
           description: enriched.description,
           rating: sRow.rating != null ? String(sRow.rating) : '4.5',
           ticketRequirements: Array.from(new Set(reqs)),
+          imageUrl: normalizeAttractionImageUrl(sRow.image_url),
           partnerDeals: fallbackDeals,
           bankOffers: [],
           address: `${sRow.state_name}, India`,
@@ -969,9 +969,9 @@ const getAttractionBySlugCached = unstable_cache(
         ticketTierName: deal.ticket_tier_name,
         dealPrice:
           deal.deal_price !== null &&
-            deal.deal_price !== undefined &&
-            deal.deal_price !== '' &&
-            !Number.isNaN(Number(deal.deal_price))
+          deal.deal_price !== undefined &&
+          deal.deal_price !== '' &&
+          !Number.isNaN(Number(deal.deal_price))
             ? Number(deal.deal_price)
             : null,
         originalPrice:
@@ -1024,9 +1024,9 @@ const getAttractionBySlugCached = unstable_cache(
         ? rawHours.startsWith('[')
           ? parseStringArray(rawHours)
           : rawHours
-            .split(/\r?\n|\s*\|\s*/)
-            .map((s) => s.trim())
-            .filter(Boolean)
+              .split(/\r?\n|\s*\|\s*/)
+              .map((s) => s.trim())
+              .filter(Boolean)
         : [];
 
     const closures = parseStringArray(attr.closures);
@@ -1044,6 +1044,7 @@ const getAttractionBySlugCached = unstable_cache(
           ? String(attr.rating)
           : null,
       ticketRequirements: parseStringArray(attr.ticket_requirements),
+      imageUrl: normalizeAttractionImageUrl(attr.image_url),
       partnerDeals,
       bankOffers: matchingBankOffers,
       address: attr.address ? String(attr.address) : null,
@@ -1055,12 +1056,12 @@ const getAttractionBySlugCached = unstable_cache(
         const rawAbout =
           typeof attr.about_details === 'string'
             ? (() => {
-              try {
-                return JSON.parse(attr.about_details);
-              } catch {
-                return null;
-              }
-            })()
+                try {
+                  return JSON.parse(attr.about_details);
+                } catch {
+                  return null;
+                }
+              })()
             : attr.about_details;
         const obj =
           rawAbout && typeof rawAbout === 'object'
@@ -1085,17 +1086,17 @@ const getAttractionBySlugCached = unstable_cache(
               : undefined,
           suggestedDuration:
             typeof obj.suggestedDuration === 'string' &&
-              obj.suggestedDuration.trim()
+            obj.suggestedDuration.trim()
               ? obj.suggestedDuration.trim()
               : typeof obj.suggested_duration === 'string' &&
-                obj.suggested_duration.trim()
+                  obj.suggested_duration.trim()
                 ? obj.suggested_duration.trim()
                 : undefined,
           whatToExpect:
             typeof obj.whatToExpect === 'string' && obj.whatToExpect.trim()
               ? obj.whatToExpect.trim()
               : typeof obj.what_to_expect === 'string' &&
-                obj.what_to_expect.trim()
+                  obj.what_to_expect.trim()
                 ? obj.what_to_expect.trim()
                 : undefined,
           tips: parseStringArray(obj.tips),
@@ -1104,7 +1105,7 @@ const getAttractionBySlugCached = unstable_cache(
             typeof obj.ratingSource === 'string' && obj.ratingSource.trim()
               ? obj.ratingSource.trim()
               : typeof obj.rating_source === 'string' &&
-                obj.rating_source.trim()
+                  obj.rating_source.trim()
                 ? obj.rating_source.trim()
                 : 'Google',
         };
@@ -1112,7 +1113,7 @@ const getAttractionBySlugCached = unstable_cache(
     };
   },
   ['attraction-detail-v1'],
-  { revalidate: 3600, tags: ['attraction-detail'] }
+  { revalidate: 3600, tags: ['attractions', 'attraction-detail'] }
 );
 
 export async function getAttractionBySlug(

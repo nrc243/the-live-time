@@ -310,6 +310,7 @@ export async function PATCH(request: Request) {
     }
     revalidateTag('attractions-comparison', 'max');
     revalidateTag('attraction-detail', 'max');
+    revalidateTag('attractions', 'max');
     return NextResponse.json({ ok: true });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Update failed';

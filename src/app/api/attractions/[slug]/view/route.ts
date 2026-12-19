@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getLiveComparisonData } from '@/lib/data/attractions';
+import { getAttractionBySlug } from '@/lib/data/attractions';
 
 function resolveSupabaseConfig(): { url: string; key: string } | null {
   const explicit =
@@ -36,8 +36,7 @@ export async function POST(
   }
 
   try {
-    const comparison = await getLiveComparisonData();
-    const matched = comparison.items.find((item) => item.slug === decodedSlug);
+    const matched = await getAttractionBySlug(decodedSlug);
     const deals = matched?.partnerDeals || [];
     const baseCount = deals.reduce(
       (sum, d) => sum + (Number(d.clickCount) || 0),
