@@ -1,4 +1,6 @@
-﻿export type ShortEntityType = 'attraction' | 'bank' | 'card' | 'article';
+﻿import attractionsJson from '@/data/attractions.json';
+
+export type ShortEntityType = 'attraction' | 'bank' | 'card' | 'article';
 
 export interface ShortEntityInfo {
   type: ShortEntityType;
@@ -28,6 +30,11 @@ interface EntityRow {
   bank_category?: string | null;
   cover_image_url?: string | null;
   image_url?: string | null;
+}
+
+function getStaticAttractionRows(): EntityRow[] {
+  if (!Array.isArray(attractionsJson)) return [];
+  return (attractionsJson as EntityRow[]).filter((r) => Boolean(r?.slug));
 }
 
 function getSupabaseConfig(): { url: string; key: string } | null {
@@ -63,6 +70,10 @@ async function fetchOrderedRows(
   table: string,
   selectCols: string
 ): Promise<EntityRow[]> {
+  if (table === 'attractions') {
+    return getStaticAttractionRows();
+  }
+
   const cfg = getSupabaseConfig();
   if (!cfg) return [];
 
@@ -75,9 +86,9 @@ async function fetchOrderedRows(
   const candidates = [
     ...(table !== 'articles'
       ? [
-        `${table}?is_active=eq.true&select=${selectCols}&order=created_at.asc,id.asc`,
-        `${table}?is_active=eq.true&select=${selectCols}&order=id.asc`,
-      ]
+          `${table}?is_active=eq.true&select=${selectCols}&order=created_at.asc,id.asc`,
+          `${table}?is_active=eq.true&select=${selectCols}&order=id.asc`,
+        ]
       : []),
     `${table}?select=${selectCols}&order=id.asc`,
   ];
