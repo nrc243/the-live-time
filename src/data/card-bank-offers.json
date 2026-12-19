@@ -1,0 +1,822 @@
+[
+  {
+    "id": "890ed453-844a-4a05-afb1-bed4fe576c6d",
+    "partner_brand_id": "117c8c5a-3477-40e8-8006-fa5045c00940",
+    "bank_or_network": "Yes Bank Cards",
+    "offer_headline": "Discover Exclusive Discounts with YES BANK Novio Credit Card!",
+    "promo_code": null,
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-15T07:19:12.912657+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "bc70db45-1e45-40cc-a295-6e002cf2f38f",
+    "partner_brand_id": "cfaa6fcc-581d-4f7e-8b42-fef8e9fa4eb3",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Chill Out with Our Winter Offer: Save Up to Rs. 2000 When You Use AU Bank Credit Card",
+    "promo_code": "AUWINTER",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-07T06:45:33.622642+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "5106df1e-2425-4051-871c-eceff11e5bcd",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "American Express Cards",
+    "offer_headline": "Get 25% discount",
+    "promo_code": "AMEXNET",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T19:24:14.053474+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "45ae3dee-54cc-49d9-9426-987bf8e772d2",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "RBL Bank Cards",
+    "offer_headline": "Flat 12% OFF",
+    "promo_code": "YTRBLEMI",
+    "min_spend_note": "Min. Booking of ₹3500",
+    "first_seen_at": "2026-12-05T19:24:09.223445+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "17b626ae-f05f-4834-bb0a-5a4d6c0d266e",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Yes Bank Cards",
+    "offer_headline": "18% Discount",
+    "promo_code": "YESFEST",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T19:24:03.684182+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "b775dc5a-2c77-4393-adb1-08a8287c6a70",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "SBI Card",
+    "offer_headline": "8% Off",
+    "promo_code": "YRSBICEMI",
+    "min_spend_note": "Min. Booking of ₹10000",
+    "first_seen_at": "2026-12-05T19:24:00.449141+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "1a7baa03-7bf6-48c8-aa7f-f47ba8195887",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Yes Bank Cards",
+    "offer_headline": "Get 11% off",
+    "promo_code": "YESFEST",
+    "min_spend_note": "Min. Booking of ₹10000",
+    "first_seen_at": "2026-12-05T19:23:58.769964+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "8f27b459-e41f-41c5-a061-b5aaabb4266a",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "RBL Bank Cards",
+    "offer_headline": "Up to ₹7500 discount",
+    "promo_code": "YTRBLEMI",
+    "min_spend_note": "Min. Booking of ₹15000",
+    "first_seen_at": "2026-12-05T19:23:42.589727+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "24536566-f019-4377-9e67-9de32d4038c9",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Avail Flat 10% discount",
+    "promo_code": "YATRAAU",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-05T19:23:40.132747+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "9ad23b2f-83ce-4472-97bd-9f7a6243d13f",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Get Flat 12% off",
+    "promo_code": "YTICICIEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T19:23:34.702485+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "6a0db8bb-6917-485c-ae3b-3e6bfc3585c9",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "HDFC Bank Cards",
+    "offer_headline": "Get Up to ₹7500 discount",
+    "promo_code": "YRHDFCCCEMI6",
+    "min_spend_note": "Min. Booking of ₹7500",
+    "first_seen_at": "2026-12-05T19:23:32.356426+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "6badd3fc-7f2c-41e7-a44c-c19655131bb7",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Get Up to ₹3000 OFF",
+    "promo_code": "YATRAAU",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-05T19:23:22.365282+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "27bc2e5f-0601-412d-9e63-3fc066b296bc",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Visa Cards",
+    "offer_headline": "Get ₹4000 Discount",
+    "promo_code": "VISAINFINITE",
+    "min_spend_note": "Min. Booking of ₹20000",
+    "first_seen_at": "2026-12-05T19:23:15.59683+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "db3c2658-371c-41d3-a513-d5228c37b942",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Visa Cards",
+    "offer_headline": "Get Upto ₹4000 Discount",
+    "promo_code": "YTHOTEL",
+    "min_spend_note": "Min. Booking of ₹20000",
+    "first_seen_at": "2026-12-05T19:23:13.331916+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "d9f8ac60-cc96-4c62-96c9-aad0f0601677",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Flat 10% Off",
+    "promo_code": "YTAMZICICIEMI",
+    "min_spend_note": "Min. Booking of ₹15000",
+    "first_seen_at": "2026-12-05T19:23:11.288831+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "aa9afc96-882f-42eb-bea2-817559a58c16",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Upto ₹1800 off",
+    "promo_code": "YRAMZICICI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T19:23:06.332662+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "b2cc1664-eea1-4865-964c-3efb37d235e0",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Visa Cards",
+    "offer_headline": "Avail Up To ₹4000 discount",
+    "promo_code": "YTHOTEL",
+    "min_spend_note": "Min. Booking of ₹20000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "ff2a8b8a-5ac8-461f-b78a-13165a4adade",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Visa Cards",
+    "offer_headline": "Avail ₹4000 discount",
+    "promo_code": "VISAINFINITE",
+    "min_spend_note": "Min. Booking of ₹20000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "4e078579-ce95-4566-b067-40b504b73156",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "IndusInd Bank Cards",
+    "offer_headline": "Get 12% discount",
+    "promo_code": "YRINDUSEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "843e53d3-e4fd-4ef4-b3dc-11a01c04489b",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Up To ₹3000 off",
+    "promo_code": "YATRAAU",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "47eb7b2f-c3d8-4f1e-b6c0-292ed6e731b5",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "HDFC Bank Cards",
+    "offer_headline": "Avail Upto ₹2000 discount",
+    "promo_code": "YRHDFCCCEMI6",
+    "min_spend_note": "Min. Booking of ₹7500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "0d97d952-630e-4f65-91e4-eccf5420d75f",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "HDFC Bank Cards",
+    "offer_headline": "Get Up to ₹7500 off",
+    "promo_code": "YRHDFCCCEMI6",
+    "min_spend_note": "Min. Booking of ₹7500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "06e85ac2-6f26-446b-b7ff-05d74104de7e",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Get 12% Off",
+    "promo_code": "YTICICIEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "66baafc8-70a4-4ca0-99c2-4f16f83dc619",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Get Flat 10% OFF",
+    "promo_code": "YATRAAU",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "826f0d5a-37ba-4488-a9fb-57ed7b6580f7",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "RBL Bank Cards",
+    "offer_headline": "Upto ₹7500 OFF",
+    "promo_code": "YTRBLEMI",
+    "min_spend_note": "Min. Booking of ₹15000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "d9d10b28-5f4b-4fc5-a350-ecdc3883a447",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Axis Bank Cards",
+    "offer_headline": "Get 12% Off",
+    "promo_code": "YRAXISEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "77cdc4a4-f7ac-4125-a15c-4aa7747447d3",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Yes Bank Cards",
+    "offer_headline": "Avail Flat 11% discount",
+    "promo_code": "YESFEST",
+    "min_spend_note": "Min. Booking of ₹10000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "19270793-1cf3-498f-a5ba-9675e4e61c75",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "SBI Card",
+    "offer_headline": "Get 8% discount",
+    "promo_code": "YRSBICEMI",
+    "min_spend_note": "Min. Booking of ₹10000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "a447ec38-df8e-4bcd-9fa4-a3ee8853fc22",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Yes Bank Cards",
+    "offer_headline": "Avail Flat 18% Off",
+    "promo_code": "YESFEST",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "44edce6d-8ff5-4a99-882a-04399a60ba23",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "RBL Bank Cards",
+    "offer_headline": "Get 12% Discount",
+    "promo_code": "YTRBLEMI",
+    "min_spend_note": "Min. Booking of ₹3500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "d2e1536b-5690-49d2-b041-d227f905d654",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "American Express Cards",
+    "offer_headline": "Get Flat 25% Discount",
+    "promo_code": "AMEXNET",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "61d7f98a-a891-4bb6-ba95-cfa3738ad5f3",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Get Up to ₹1800 discount",
+    "promo_code": "YRAMZICICI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "680da019-25cb-431d-8cbd-bc1883867456",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Get Flat 10% Discount",
+    "promo_code": "YTAMZICICIEMI",
+    "min_spend_note": "Min. Booking of ₹15000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "37aee8cf-8b22-45b8-aa87-6512d622d666",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Visa Cards",
+    "offer_headline": "Up To ₹4000 discount",
+    "promo_code": "YTHOTEL",
+    "min_spend_note": "Min. Booking of ₹20000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "3c5c9b7c-9a02-4b02-a0f8-f61c4a0232ea",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Visa Cards",
+    "offer_headline": "₹4000 discount",
+    "promo_code": "VISAINFINITE",
+    "min_spend_note": "Min. Booking of ₹20000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "517ea7cc-2a09-4582-b568-0ae32010b96b",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "IndusInd Bank Cards",
+    "offer_headline": "Get 12% off",
+    "promo_code": "YRINDUSEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "827b178c-e3fc-4074-a490-03bed01f5e4d",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Get Upto ₹3000 Discount",
+    "promo_code": "YATRAAU",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "9caf5e06-9c42-49e0-958a-549e6c22abd0",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "HDFC Bank Cards",
+    "offer_headline": "Get Upto ₹7500 Off",
+    "promo_code": "YRHDFCCCEMI6",
+    "min_spend_note": "Min. Booking of ₹7500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "fcf149be-b29e-4d18-9196-3b307abdd596",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Get 12% off",
+    "promo_code": "YTICICIEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "a46d0dc7-66e0-44ff-a731-5ebffea131fb",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Get 10% OFF",
+    "promo_code": "YATRAAU",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "f27b5470-efb8-4862-92e1-725df398062f",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "RBL Bank Cards",
+    "offer_headline": "Up to ₹7500 OFF",
+    "promo_code": "YTRBLEMI",
+    "min_spend_note": "Min. Booking of ₹15000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "52a59281-ffc2-4463-b858-56ee40331715",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Axis Bank Cards",
+    "offer_headline": "12% discount",
+    "promo_code": "YRAXISEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "fd938452-49d0-47c7-aa86-996af1d2efcc",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Yes Bank Cards",
+    "offer_headline": "Avail 11% off",
+    "promo_code": "YESFEST",
+    "min_spend_note": "Min. Booking of ₹10000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "0b97c1c3-0869-4f7f-a302-51a493e0a975",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "SBI Card",
+    "offer_headline": "Get 8% off",
+    "promo_code": "YRSBICEMI",
+    "min_spend_note": "Min. Booking of ₹10000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "bd458511-0b3b-4cf7-ab89-e851ef0797a1",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Yes Bank Cards",
+    "offer_headline": "Get Flat 18% off",
+    "promo_code": "YESFEST",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "fca042d8-f764-4be1-9c2e-1173beed3633",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "RBL Bank Cards",
+    "offer_headline": "Get 12% OFF",
+    "promo_code": "YTRBLEMI",
+    "min_spend_note": "Min. Booking of ₹3500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "96fd74ba-2a75-48e0-b152-03b4eeab14e1",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "American Express Cards",
+    "offer_headline": "Get Flat 25% off",
+    "promo_code": "AMEXNET",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "836ae869-1d55-4d2a-a3e1-a7cf1cf4c7a8",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Up to ₹1800 OFF",
+    "promo_code": "YRAMZICICI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "b814c38c-5fdf-42fd-9b13-16a682d306cf",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Axis Bank Cards",
+    "offer_headline": "12% Discount",
+    "promo_code": "YRAXISEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "643f07c6-18c5-4e37-b7b5-21e11f3e155b",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Flat 10% off",
+    "promo_code": "YTAMZICICIEMI",
+    "min_spend_note": "Min. Booking of ₹15000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "7de44502-b063-4b98-9150-0b8ae6cd411e",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Visa Cards",
+    "offer_headline": "Get Up To ₹4000 Discount",
+    "promo_code": "YTHOTEL",
+    "min_spend_note": "Min. Booking of ₹20000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "17608719-701f-44c0-8a99-bfff7ac8aa40",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Get Up To ₹1800 Off",
+    "promo_code": "YRAMZICICI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "6e21decd-564d-4854-a0cb-308bfd90d099",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Get Up to ₹3000 Discount",
+    "promo_code": "YATRAAU",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "9aa21da3-f032-4dbb-8432-ce10cf1c6d43",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "HDFC Bank Cards",
+    "offer_headline": "Get Upto ₹2000 off",
+    "promo_code": "YRHDFCCCEMI6",
+    "min_spend_note": "Min. Booking of ₹7500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "84d58a36-ceee-4a18-8fce-45b81fa8e02c",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "HDFC Bank Cards",
+    "offer_headline": "Get Up To ₹7500 OFF",
+    "promo_code": "YRHDFCCCEMI6",
+    "min_spend_note": "Min. Booking of ₹7500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "c78e22ef-81ad-4f9e-935c-21ae723d3b4d",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Avail 12% OFF",
+    "promo_code": "YTICICIEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "b75f651b-361e-4bf2-92f6-9197a9442a5b",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Flat 10% discount",
+    "promo_code": "YATRAAU",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "203b0bc3-a9c1-402e-87f7-e6cf4dc063ab",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "RBL Bank Cards",
+    "offer_headline": "Get Up to ₹7500 off",
+    "promo_code": "YTRBLEMI",
+    "min_spend_note": "Min. Booking of ₹15000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "85af52df-7c7d-4dac-930a-290fe94ec4e3",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Axis Bank Cards",
+    "offer_headline": "Avail 12% Discount",
+    "promo_code": "YRAXISEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "32a1c54f-981b-4a18-b2de-7cd9373d76a8",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Yes Bank Cards",
+    "offer_headline": "11% off",
+    "promo_code": "YESFEST",
+    "min_spend_note": "Min. Booking of ₹10000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "956f28e4-7d6f-4e8c-84ae-8939982adbf7",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "SBI Card",
+    "offer_headline": "8% discount",
+    "promo_code": "YRSBICEMI",
+    "min_spend_note": "Min. Booking of ₹10000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "28b3d096-8068-4a45-89d5-3f2ebac84f2d",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Yes Bank Cards",
+    "offer_headline": "Avail Flat 18% OFF",
+    "promo_code": "YESFEST",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "a424f397-a3fc-4be8-93b3-8240bf2bc855",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "RBL Bank Cards",
+    "offer_headline": "Flat 12% discount",
+    "promo_code": "YTRBLEMI",
+    "min_spend_note": "Min. Booking of ₹3500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "c054aa86-5e98-4c5a-99fa-ca98ebc19daf",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "American Express Cards",
+    "offer_headline": "Get Flat 25% OFF",
+    "promo_code": "AMEXNET",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "a5312abe-f6ac-4dba-b464-58d1f1243ddd",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "IndusInd Bank Cards",
+    "offer_headline": "12% OFF",
+    "promo_code": "YRINDUSEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "b5971eb0-38a5-412e-947d-e68813378e23",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "HDFC Bank Cards",
+    "offer_headline": "Up To ₹2000 discount",
+    "promo_code": "YRHDFCCCEMI6",
+    "min_spend_note": "Min. Booking of ₹7500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "3ce16f8a-546f-4553-9692-f27c210cf167",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Visa Cards",
+    "offer_headline": "Get Flat ₹4000 Off",
+    "promo_code": "VISAINFINITE",
+    "min_spend_note": "Min. Booking of ₹20000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "c9453cd7-60a8-4df8-ae09-3b68b04a93f3",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Get 10% off",
+    "promo_code": "YTAMZICICIEMI",
+    "min_spend_note": "Min. Booking of ₹15000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "94a50954-6d92-4fa5-86d1-e32907b1a094",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Visa Cards",
+    "offer_headline": "Up To ₹4000 off",
+    "promo_code": "YTHOTEL",
+    "min_spend_note": "Min. Booking of ₹20000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "f77260fa-60c6-47b2-82ae-d01b46b99fcf",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Visa Cards",
+    "offer_headline": "Avail Flat ₹4000 OFF",
+    "promo_code": "VISAINFINITE",
+    "min_spend_note": "Min. Booking of ₹20000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "60719efa-c27a-42e3-92f4-69f95482abbf",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "IndusInd Bank Cards",
+    "offer_headline": "Get 12% OFF",
+    "promo_code": "YRINDUSEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "8e02c1b9-03e7-4b85-9e38-91559e667002",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Upto ₹3000 Discount",
+    "promo_code": "YATRAAU",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "67b31ab0-0abd-4208-b1da-cc52807430d5",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "HDFC Bank Cards",
+    "offer_headline": "Up to ₹2000 off",
+    "promo_code": "YRHDFCCCEMI6",
+    "min_spend_note": "Min. Booking of ₹7500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "34aa79b0-8af4-4365-ad28-cc9daebd9163",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "HDFC Bank Cards",
+    "offer_headline": "Get Upto ₹7500 off",
+    "promo_code": "YRHDFCCCEMI6",
+    "min_spend_note": "Min. Booking of ₹7500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "d5c1c6dc-b919-4721-a45d-13cf1794a05c",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Avail Flat 12% discount",
+    "promo_code": "YTICICIEMI",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "a962f2f3-9e3f-4a7f-9c74-9d66540a782c",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "AU Bank Cards",
+    "offer_headline": "Flat 10% OFF",
+    "promo_code": "YATRAAU",
+    "min_spend_note": null,
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "72b32a7a-0d7e-48df-b9e8-c56b3cc0e082",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "RBL Bank Cards",
+    "offer_headline": "Up To ₹7500 OFF",
+    "promo_code": "YTRBLEMI",
+    "min_spend_note": "Min. Booking of ₹15000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "612c319b-2321-408e-aa54-14ff98bc7e1e",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "Yes Bank Cards",
+    "offer_headline": "Flat 11% Off",
+    "promo_code": "YESFEST",
+    "min_spend_note": "Min. Booking of ₹10000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "9a4b76a0-7f32-4b50-a449-1a70b1f10674",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "SBI Card",
+    "offer_headline": "Get 8% OFF",
+    "promo_code": "YRSBICEMI",
+    "min_spend_note": "Min. Booking of ₹10000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "e7fedec5-c819-45ad-b3b4-ff0aa1f0f731",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "RBL Bank Cards",
+    "offer_headline": "Avail Flat 12% off",
+    "promo_code": "YTRBLEMI",
+    "min_spend_note": "Min. Booking of ₹3500",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "84f91ed5-dff4-4faf-9f06-baf36c2ead4d",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "American Express Cards",
+    "offer_headline": "Flat 25% discount",
+    "promo_code": "AMEXNET",
+    "min_spend_note": "Min. Booking of ₹5000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  },
+  {
+    "id": "0e859680-3cfc-4cef-9db5-0cc89b20371e",
+    "partner_brand_id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "bank_or_network": "ICICI Bank Cards",
+    "offer_headline": "Get 10% Off",
+    "promo_code": "YTAMZICICIEMI",
+    "min_spend_note": "Min. Booking of ₹15000",
+    "first_seen_at": "2026-12-05T14:06:51.768504+00:00",
+    "expires_at": null
+  }
+]

@@ -1,4 +1,7 @@
 ﻿import { unstable_cache } from 'next/cache';
+import aircraftsJson from '@/data/aviation-aircrafts.json';
+import airlinesJson from '@/data/aviation-airlines.json';
+import loungesJson from '@/data/aviation-lounges.json';
 import type {
   AviationAircraftItem,
   AviationAirlineItem,
@@ -24,63 +27,6 @@ const ARTICLE_COLUMNS = [
   'published_at',
   'created_at',
   'updated_at',
-].join(',');
-
-const AIRCRAFT_COLUMNS = [
-  'id',
-  'model_name',
-  'slug',
-  'manufacturer',
-  'body_type',
-  'typical_seats',
-  'range_km',
-  'cruise_speed',
-  'cabin_highlights',
-  'notable_operators',
-  'operating_countries',
-  'image_url',
-  'image_credit',
-  'image_source_url',
-  'is_active',
-  'sort_order',
-  'created_at',
-].join(',');
-
-const LOUNGE_COLUMNS = [
-  'id',
-  'lounge_name',
-  'airport_code',
-  'airport_name',
-  'city',
-  'country',
-  'terminal',
-  'access_networks',
-  'eligible_cards_note',
-  'amenities',
-  'operating_hours',
-  'rating',
-  'is_active',
-  'sort_order',
-  'created_at',
-].join(',');
-
-const AIRLINE_COLUMNS = [
-  'id',
-  'name',
-  'iata_code',
-  'icao_code',
-  'country',
-  'region',
-  'airline_type',
-  'alliance',
-  'hub_airports',
-  'loyalty_program',
-  'website_url',
-  'logo_url',
-  'notes',
-  'is_active',
-  'sort_order',
-  'created_at',
 ].join(',');
 
 const CARD_COLUMNS = [
@@ -132,7 +78,14 @@ function resolveSupabaseConfig(): { url: string; key: string } {
 }
 
 function toStringArray(val: unknown): string[] {
-  return Array.isArray(val) ? val.map(String).filter(Boolean) : [];
+  if (Array.isArray(val)) return val.map(String).filter(Boolean);
+  if (typeof val === 'string' && val.trim()) {
+    return val
+      .split(/[,|]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  return [];
 }
 
 export function mapArticleRow(r: Record<string, unknown>): AviationArticleItem {
@@ -247,6 +200,64 @@ export function mapCardRow(r: Record<string, unknown>): AviationCreditCardItem {
   };
 }
 
+function loadStaticRows(jsonData: unknown): Array<Record<string, unknown>> {
+  if (!Array.isArray(jsonData)) return [];
+  return jsonData.filter(
+    (row): row is Record<string, unknown> =>
+      Boolean(row) && typeof row === 'object'
+  );
+}
+
+function sortByOrderThenText<T extends { sortOrder: number; primary: string; secondary?: string }>(
+  items: T[]
+): T[] {
+  return [...items].sort((a, b) => {
+    if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+    const p = a.primary.localeCompare(b.primary);
+    if (p !== 0) return p;
+    return (a.secondary || '').localeCompare(b.secondary || '');
+  });
+}
+
+export function getStaticAviationAircrafts(): AviationAircraftItem[] {
+  const mapped = loadStaticRows(aircraftsJson)
+    .map(mapAircraftRow)
+    .filter((item) => item.isActive);
+  return sortByOrderThenText(
+    mapped.map((item) => ({
+      sortOrder: item.sortOrder,
+      primary: item.modelName,
+      item,
+    }))
+  ).map((entry) => entry.item);
+}
+
+export function getStaticAviationLounges(): AviationLoungeItem[] {
+  const mapped = loadStaticRows(loungesJson)
+    .map(mapLoungeRow)
+    .filter((item) => item.isActive);
+  return sortByOrderThenText(
+    mapped.map((item) => ({
+      sortOrder: item.sortOrder,
+      primary: item.airportCode,
+      secondary: item.loungeName,
+      item,
+    }))
+  ).map((entry) => entry.item);
+}
+
+export function getStaticAviationAirlines(): AviationAirlineItem[] {
+  const mapped = loadStaticRows(airlinesJson)
+    .map(mapAirlineRow)
+    .filter((item) => item.isActive);
+  return [...mapped].sort((a, b) => {
+    const countryCmp = a.country.localeCompare(b.country);
+    if (countryCmp !== 0) return countryCmp;
+    if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+    return a.name.localeCompare(b.name);
+  });
+}
+
 async function fetchTable(
   url: string,
   key: string,
@@ -270,32 +281,11 @@ const getPublicAviationBundleCached = unstable_cache(
   async (): Promise<AviationBundle> => {
     const { url, key } = resolveSupabaseConfig();
 
-    const [
-      articleRows,
-      aircraftRows,
-      loungeRows,
-      airlineRows,
-      cardRows,
-    ] = await Promise.all([
+    const [articleRows, cardRows] = await Promise.all([
       fetchTable(
         url,
         key,
         `aviation_articles?is_published=eq.true&select=${ARTICLE_COLUMNS}&order=is_featured.desc,published_at.desc`
-      ),
-      fetchTable(
-        url,
-        key,
-        `aviation_aircrafts?is_active=eq.true&select=${AIRCRAFT_COLUMNS}&order=sort_order.asc,model_name.asc`
-      ),
-      fetchTable(
-        url,
-        key,
-        `aviation_lounges?is_active=eq.true&select=${LOUNGE_COLUMNS}&order=sort_order.asc,airport_code.asc,lounge_name.asc`
-      ),
-      fetchTable(
-        url,
-        key,
-        `aviation_airlines?is_active=eq.true&select=${AIRLINE_COLUMNS}&order=country.asc,sort_order.asc,name.asc`
       ),
       fetchTable(
         url,
@@ -306,13 +296,13 @@ const getPublicAviationBundleCached = unstable_cache(
 
     return {
       articles: articleRows.map(mapArticleRow),
-      aircrafts: aircraftRows.map(mapAircraftRow),
-      lounges: loungeRows.map(mapLoungeRow),
-      airlines: airlineRows.map(mapAirlineRow),
+      aircrafts: getStaticAviationAircrafts(),
+      lounges: getStaticAviationLounges(),
+      airlines: getStaticAviationAirlines(),
       creditCards: cardRows.map(mapCardRow),
     };
   },
-  ['aviation-public-bundle-v1'],
+  ['aviation-public-bundle-v2'],
   { revalidate: 3600, tags: ['aviation-bundle'] }
 );
 

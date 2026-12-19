@@ -1,0 +1,41 @@
+{
+  "exportedAt": "2026-12-19T08:44:58.015Z",
+  "files": {
+    "attractions.json": {
+      "rows": 198,
+      "bytes": 369310
+    },
+    "state-attractions.json": {
+      "rows": 398,
+      "bytes": 359500
+    },
+    "attraction-partner-deals.json": {
+      "rows": 210,
+      "bytes": 104523
+    },
+    "offers.json": {
+      "rows": 278,
+      "bytes": 130198
+    },
+    "card-bank-offers.json": {
+      "rows": 82,
+      "bytes": 30000
+    },
+    "brands.json": {
+      "rows": 14,
+      "bytes": 1527
+    },
+    "aviation-aircrafts.json": {
+      "rows": 36,
+      "bytes": 43210
+    },
+    "aviation-lounges.json": {
+      "rows": 105,
+      "bytes": 71241
+    },
+    "aviation-airlines.json": {
+      "rows": 100,
+      "bytes": 76528
+    }
+  }
+}

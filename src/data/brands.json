@@ -1,0 +1,72 @@
+[
+  {
+    "id": "56227b51-7f9c-4b56-a4a1-2ce4c43172cb",
+    "name": "Tiqets",
+    "slug": "tiqets"
+  },
+  {
+    "id": "27554f01-d90d-4273-9275-574bbf444909",
+    "name": "Airindia",
+    "slug": "airindia"
+  },
+  {
+    "id": "b47588b1-1b18-4f44-9645-9dfe3a14f358",
+    "name": "Alltricks",
+    "slug": "alltricks"
+  },
+  {
+    "id": "15a1ec5e-afee-449b-9f9c-5d82e6c4e28a",
+    "name": "Kmart",
+    "slug": "kmart"
+  },
+  {
+    "id": "af2a686a-b474-45c7-88cf-7eb9795ff90f",
+    "name": "Timesprime",
+    "slug": "timesprime"
+  },
+  {
+    "id": "29a03ffe-4863-42b0-af0f-3cf7ca93f644",
+    "name": "Yatra",
+    "slug": "yatra"
+  },
+  {
+    "id": "cfaa6fcc-581d-4f7e-8b42-fef8e9fa4eb3",
+    "name": "Klook",
+    "slug": "klook"
+  },
+  {
+    "id": "02299220-e781-4e3c-b779-0abd819a28a6",
+    "name": "Viator",
+    "slug": "viator"
+  },
+  {
+    "id": "b7a072b1-1bb8-4e2a-9edf-091e1b98fcc4",
+    "name": "Vietnamairlines",
+    "slug": "vietnamairlines"
+  },
+  {
+    "id": "911f9d6b-bae0-49c2-8d23-dc2406d021ca",
+    "name": "KKday",
+    "slug": "kkday"
+  },
+  {
+    "id": "47b7287a-8801-45fe-9168-42631ea255b4",
+    "name": "Thrillophilia",
+    "slug": "thrillophilia"
+  },
+  {
+    "id": "28306bbc-49b5-4ed4-a0ce-19dabb16ecbe",
+    "name": "Trip.com",
+    "slug": "trip-com"
+  },
+  {
+    "id": "a3ecd51c-6141-443f-b0d6-0d309ea2a26c",
+    "name": "Rail Yatri",
+    "slug": "rail-yatri"
+  },
+  {
+    "id": "117c8c5a-3477-40e8-8006-fa5045c00940",
+    "name": "Yes Bank - Novio Credit Card",
+    "slug": "yes-bank-novio-credit-card"
+  }
+]

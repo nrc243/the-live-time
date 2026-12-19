@@ -1,0 +1,2574 @@
+[
+  {
+    "id": "e221736c-e8d7-417b-9a11-210fc83c2d57",
+    "lounge_name": "The Lounge (Domestic)",
+    "airport_code": "AMD",
+    "airport_name": "Sardar Vallabhbhai Patel International Airport",
+    "city": "Ahmedabad",
+    "country": "India",
+    "terminal": "Terminal 1 (Domestic Departures)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Indian debit & credit cards via DreamFolks / direct network swipe",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Flight Monitors",
+      "Tea & Coffee"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.1,
+    "sort_order": 1
+  },
+  {
+    "id": "9460fcfd-f6bc-420f-aaf1-c9aa398060f7",
+    "lounge_name": "The Lounge (International)",
+    "airport_code": "AMD",
+    "airport_name": "Sardar Vallabhbhai Patel International Airport",
+    "city": "Ahmedabad",
+    "country": "India",
+    "terminal": "Terminal 2 (International Departures)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa Infinite",
+      "Mastercard World"
+    ],
+    "eligible_cards_note": "Accepts select HDFC, Axis, IDFC FIRST, IndusInd & ICICI cards with international lounge privileges",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Flight Monitors",
+      "Refreshments"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 1
+  },
+  {
+    "id": "7a1d8394-684a-4032-9feb-ba76abf7d887",
+    "lounge_name": "Adani Lounge (International)",
+    "airport_code": "BOM",
+    "airport_name": "Chhatrapati Shivaji Maharaj International Airport",
+    "city": "Mumbai",
+    "country": "India",
+    "terminal": "Terminal 2 (Level 4, Airside)",
+    "access_networks": [
+      "Priority Pass",
+      "Visa Infinite",
+      "Mastercard World Elite",
+      "Amex"
+    ],
+    "eligible_cards_note": "Eligible with HDFC Regalia Gold, Infinia, Axis Atlas & Priority Pass",
+    "amenities": [
+      "Live Cooking",
+      "Shower Suites",
+      "Bar",
+      "Wi-Fi",
+      "Quiet Zone"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.5,
+    "sort_order": 2
+  },
+  {
+    "id": "ff9b420c-d87b-422a-b263-7988fc311b81",
+    "lounge_name": "Encalm Lounge (International)",
+    "airport_code": "DEL",
+    "airport_name": "Indira Gandhi International Airport",
+    "city": "New Delhi",
+    "country": "India",
+    "terminal": "Terminal 3 (International Departures)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay Select"
+    ],
+    "eligible_cards_note": "Wide acceptance across Indian bank cards and Priority Pass",
+    "amenities": [
+      "Multi-Cuisine Buffet",
+      "Wi-Fi",
+      "Workstations",
+      "Beverages"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 3
+  },
+  {
+    "id": "26d81c69-26ec-40d8-bc18-83f99c3187bb",
+    "lounge_name": "Encalm Lounge (T3 Domestic)",
+    "airport_code": "DEL",
+    "airport_name": "Indira Gandhi International Airport",
+    "city": "New Delhi",
+    "country": "India",
+    "terminal": "Terminal 3 (Domestic Departures, Level 3)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay Select",
+      "Amex"
+    ],
+    "eligible_cards_note": "Wide acceptance across Indian bank credit & debit cards",
+    "amenities": [
+      "Multi-Cuisine Buffet",
+      "Live Counters",
+      "Wi-Fi",
+      "Workstations"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 3
+  },
+  {
+    "id": "68ad436a-bc55-4b8a-8d62-8800a4655f74",
+    "lounge_name": "Encalm Lounge (T3 International)",
+    "airport_code": "DEL",
+    "airport_name": "Indira Gandhi International Airport",
+    "city": "New Delhi",
+    "country": "India",
+    "terminal": "Terminal 3 (International Departures, Level 4)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa Infinite",
+      "Mastercard World"
+    ],
+    "eligible_cards_note": "Accepts Priority Pass and eligible Indian international-tier credit cards",
+    "amenities": [
+      "Multi-Cuisine Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Flight Screens"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 4
+  },
+  {
+    "id": "e44ccd72-76d2-4b6a-812a-2ee467f5974d",
+    "lounge_name": "SATS Premier Lounge",
+    "airport_code": "SIN",
+    "airport_name": "Singapore Changi Airport",
+    "city": "Singapore",
+    "country": "Singapore",
+    "terminal": "Terminal 1 & Terminal 3",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Complimentary entry with international Priority Pass visits",
+    "amenities": [
+      "Laksa Station",
+      "Showers",
+      "Massage Chairs",
+      "High-Speed Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 4
+  },
+  {
+    "id": "b8faaf4d-3817-4be0-aaa0-2078b601d146",
+    "lounge_name": "Encalm Privé Lounge",
+    "airport_code": "DEL",
+    "airport_name": "Indira Gandhi International Airport",
+    "city": "New Delhi",
+    "country": "India",
+    "terminal": "Terminal 3 (International Departures, Airside)",
+    "access_networks": [
+      "Airline Business/First Class",
+      "Select Invite"
+    ],
+    "eligible_cards_note": "Flagship luxury lounge for eligible Business & First Class passengers",
+    "amenities": [
+      "A La Carte Dining",
+      "Shower Suites",
+      "Spa",
+      "Bar",
+      "Quiet Pods"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.7,
+    "sort_order": 5
+  },
+  {
+    "id": "ead7a9d8-c5d6-4070-89c1-85424620238f",
+    "lounge_name": "The Coral Executive Lounge",
+    "airport_code": "DMK",
+    "airport_name": "Don Mueang International Airport",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "terminal": "Terminal 1 (International Airside)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Ideal for regional layovers on Thai AirAsia and low-cost carriers",
+    "amenities": [
+      "Thai Buffet",
+      "Shoulder Massage",
+      "Wi-Fi",
+      "Bar"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 5
+  },
+  {
+    "id": "fa92b613-33d8-4c80-ba35-3988e8d12324",
+    "lounge_name": "Encalm Lounge (T1 Domestic)",
+    "airport_code": "DEL",
+    "airport_name": "Indira Gandhi International Airport",
+    "city": "New Delhi",
+    "country": "India",
+    "terminal": "Terminal 1 (Domestic Departures)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Visa, Mastercard & RuPay domestic lounge cards",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Refreshments",
+      "Seating Zone"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 6
+  },
+  {
+    "id": "bcda7b5c-0c7d-48f7-aa06-06d040ea79e5",
+    "lounge_name": "Song Hong Business Lounge",
+    "airport_code": "HAN",
+    "airport_name": "Noi Bai International Airport",
+    "city": "Hanoi",
+    "country": "Vietnam",
+    "terminal": "Terminal 2 (International Departures)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "SkyTeam Elite"
+    ],
+    "eligible_cards_note": "Panoramic tarmac views with Pho station and Priority Pass access",
+    "amenities": [
+      "Pho Noodle Bar",
+      "Runway Views",
+      "Showers",
+      "Wi-Fi"
+    ],
+    "operating_hours": "06:00 – 02:00",
+    "rating": 4.3,
+    "sort_order": 6
+  },
+  {
+    "id": "29f70935-32ae-48a5-8c32-0a52c7884708",
+    "lounge_name": "Encalm Lounge (T2 Domestic)",
+    "airport_code": "DEL",
+    "airport_name": "Indira Gandhi International Airport",
+    "city": "New Delhi",
+    "country": "India",
+    "terminal": "Terminal 2 (Domestic Departures)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible domestic credit & debit cards via DreamFolks",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.1,
+    "sort_order": 7
+  },
+  {
+    "id": "9787499c-94d8-4f2e-a8cb-02aa8a9cd1d5",
+    "lounge_name": "Adani Lounge (T2 International)",
+    "airport_code": "BOM",
+    "airport_name": "Chhatrapati Shivaji Maharaj International Airport",
+    "city": "Mumbai",
+    "country": "India",
+    "terminal": "Terminal 2 (International Departures, Level 4)",
+    "access_networks": [
+      "Priority Pass",
+      "Visa Infinite",
+      "Mastercard World Elite",
+      "Amex"
+    ],
+    "eligible_cards_note": "Accepts HDFC Regalia Gold, Infinia, Axis Atlas, Amex Platinum & Priority Pass",
+    "amenities": [
+      "Live Cooking",
+      "Shower Suites",
+      "Bar",
+      "Wi-Fi",
+      "Quiet Zone"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.5,
+    "sort_order": 8
+  },
+  {
+    "id": "3d63aad6-3eae-4e2e-9e09-f1fad5983275",
+    "lounge_name": "Adani Lounge (T2 Domestic)",
+    "airport_code": "BOM",
+    "airport_name": "Chhatrapati Shivaji Maharaj International Airport",
+    "city": "Mumbai",
+    "country": "India",
+    "terminal": "Terminal 2 (Domestic Departures, Level 3)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay Select",
+      "Amex"
+    ],
+    "eligible_cards_note": "Eligible with select mid-to-premium Indian bank cards",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Workstations",
+      "Refreshments"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 9
+  },
+  {
+    "id": "f8b3f519-ba24-4b3f-8928-bb9195a0489f",
+    "lounge_name": "Loyalty Lounge",
+    "airport_code": "BOM",
+    "airport_name": "Chhatrapati Shivaji Maharaj International Airport",
+    "city": "Mumbai",
+    "country": "India",
+    "terminal": "Terminal 2 (International Departures, Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "Diners Club"
+    ],
+    "eligible_cards_note": "Popular contract lounge accepting Priority Pass, Diners Club & DreamFolks",
+    "amenities": [
+      "Hot Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Flight Monitors"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 10
+  },
+  {
+    "id": "94d1ef6e-11dc-4b10-9521-7453aec93904",
+    "lounge_name": "Travel Club Lounge (T1 Domestic)",
+    "airport_code": "BOM",
+    "airport_name": "Chhatrapati Shivaji Maharaj International Airport",
+    "city": "Mumbai",
+    "country": "India",
+    "terminal": "Terminal 1 (Domestic Departures)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Visa, Mastercard & RuPay cards for domestic departures",
+    "amenities": [
+      "Buffet",
+      "Wi-Fi",
+      "Tea & Coffee"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4,
+    "sort_order": 11
+  },
+  {
+    "id": "7c9caeda-f372-4152-a5fa-9634332de619",
+    "lounge_name": "080 Domestic Lounge (T1)",
+    "airport_code": "BLR",
+    "airport_name": "Kempegowda International Airport",
+    "city": "Bengaluru",
+    "country": "India",
+    "terminal": "Terminal 1 (Domestic Departures, Mezzanine)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay Select",
+      "Amex"
+    ],
+    "eligible_cards_note": "Accepts eligible Indian bank cards; known for South Indian & global buffet",
+    "amenities": [
+      "Live Dosa Counter",
+      "Bar",
+      "Wi-Fi",
+      "Reading Lounge"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.6,
+    "sort_order": 12
+  },
+  {
+    "id": "d37234d2-6f35-4505-96f3-2de2e0b85282",
+    "lounge_name": "080 Domestic Lounge (T2)",
+    "airport_code": "BLR",
+    "airport_name": "Kempegowda International Airport",
+    "city": "Bengaluru",
+    "country": "India",
+    "terminal": "Terminal 2 (Domestic Departures)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay Select",
+      "Amex"
+    ],
+    "eligible_cards_note": "Garden-themed T2 lounge for Air India, Akasa Air & Star Alliance domestic flights",
+    "amenities": [
+      "Artisanal Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Quiet Seating"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.7,
+    "sort_order": 13
+  },
+  {
+    "id": "8bd56887-c86c-4463-97cb-7a186c75e6fd",
+    "lounge_name": "080 International Lounge (T2)",
+    "airport_code": "BLR",
+    "airport_name": "Kempegowda International Airport",
+    "city": "Bengaluru",
+    "country": "India",
+    "terminal": "Terminal 2 (International Departures)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa Infinite",
+      "Mastercard World"
+    ],
+    "eligible_cards_note": "Accepts Priority Pass and eligible international lounge cards",
+    "amenities": [
+      "Hot Buffet",
+      "Showers",
+      "Bar",
+      "Wi-Fi",
+      "Relaxation Zone"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.7,
+    "sort_order": 14
+  },
+  {
+    "id": "8ac2723b-1d25-4a4e-a4a5-2b211ddfe5d3",
+    "lounge_name": "Encalm Lounge (Domestic)",
+    "airport_code": "HYD",
+    "airport_name": "Rajiv Gandhi International Airport",
+    "city": "Hyderabad",
+    "country": "India",
+    "terminal": "Main Terminal (Domestic Departures, Airside)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay Select",
+      "Amex"
+    ],
+    "eligible_cards_note": "Accepts eligible Indian bank credit and debit cards",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Flight Monitors",
+      "Refreshments"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 15
+  },
+  {
+    "id": "155dc118-6576-4a57-9e64-090947719eff",
+    "lounge_name": "Encalm Lounge (International)",
+    "airport_code": "HYD",
+    "airport_name": "Rajiv Gandhi International Airport",
+    "city": "Hyderabad",
+    "country": "India",
+    "terminal": "Main Terminal (International Departures, Airside)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa Infinite",
+      "Mastercard World"
+    ],
+    "eligible_cards_note": "Accepts Priority Pass and eligible international card programs",
+    "amenities": [
+      "Hot Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Workstations"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 16
+  },
+  {
+    "id": "eda95e18-4060-4c85-9287-04152344bb35",
+    "lounge_name": "Travel Club Lounge (T1 Domestic)",
+    "airport_code": "MAA",
+    "airport_name": "Chennai International Airport",
+    "city": "Chennai",
+    "country": "India",
+    "terminal": "Terminal 1 (Domestic Departures)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible domestic credit & debit cards",
+    "amenities": [
+      "South Indian & Continental Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.1,
+    "sort_order": 17
+  },
+  {
+    "id": "46341520-84e4-46f4-a83c-bdfbfc2f5f7d",
+    "lounge_name": "Travel Club Lounge (T2 International)",
+    "airport_code": "MAA",
+    "airport_name": "Chennai International Airport",
+    "city": "Chennai",
+    "country": "India",
+    "terminal": "Terminal 2 (International Departures)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard"
+    ],
+    "eligible_cards_note": "Accepts Priority Pass and DreamFolks international cards",
+    "amenities": [
+      "Hot Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Flight Displays"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 18
+  },
+  {
+    "id": "9c1f0e6a-d5df-451c-8603-353bcaf164b8",
+    "lounge_name": "Travel Club Lounge (Domestic)",
+    "airport_code": "CCU",
+    "airport_name": "Netaji Subhas Chandra Bose International Airport",
+    "city": "Kolkata",
+    "country": "India",
+    "terminal": "Terminal 2 (Domestic Departures, Mezzanine)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Visa, Mastercard & RuPay cards",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Tea & Coffee"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.1,
+    "sort_order": 19
+  },
+  {
+    "id": "e67853aa-423b-4721-ad5f-18917408708e",
+    "lounge_name": "Travel Club Lounge (International)",
+    "airport_code": "CCU",
+    "airport_name": "Netaji Subhas Chandra Bose International Airport",
+    "city": "Kolkata",
+    "country": "India",
+    "terminal": "Terminal 2 (International Departures)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard"
+    ],
+    "eligible_cards_note": "Accepts Priority Pass and DreamFolks cards",
+    "amenities": [
+      "Hot Buffet",
+      "Refreshments",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.1,
+    "sort_order": 20
+  },
+  {
+    "id": "3757df51-8d4f-4648-8034-5b5d7b52d331",
+    "lounge_name": "Encalm Lounge (Mopa)",
+    "airport_code": "GOX",
+    "airport_name": "Manohar International Airport",
+    "city": "Goa",
+    "country": "India",
+    "terminal": "Main Terminal (Airside Departures)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Serves domestic & international departures at North Goa (GOX)",
+    "amenities": [
+      "Hot Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Flight Monitors"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 21
+  },
+  {
+    "id": "4935c8a9-7605-4413-ad76-942390fddc9c",
+    "lounge_name": "Earth Lounge (T1 Domestic)",
+    "airport_code": "COK",
+    "airport_name": "Cochin International Airport",
+    "city": "Kochi",
+    "country": "India",
+    "terminal": "Terminal 1 (Domestic Departures)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Indian bank cards for domestic departures",
+    "amenities": [
+      "Kerala & Continental Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 22
+  },
+  {
+    "id": "cc9be349-16da-46ce-a009-413d879022b2",
+    "lounge_name": "Earth Lounge (T3 International)",
+    "airport_code": "COK",
+    "airport_name": "Cochin International Airport",
+    "city": "Kochi",
+    "country": "India",
+    "terminal": "Terminal 3 (International Departures)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard"
+    ],
+    "eligible_cards_note": "Accepts Priority Pass and eligible international cards",
+    "amenities": [
+      "Hot Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Rest Area"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 23
+  },
+  {
+    "id": "58ccd954-2075-4660-a794-b215d3c4f401",
+    "lounge_name": "Earth Lounge",
+    "airport_code": "PNQ",
+    "airport_name": "Pune International Airport",
+    "city": "Pune",
+    "country": "India",
+    "terminal": "Main Terminal (Domestic Departures, First Floor)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Indian debit & credit cards",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Tea & Coffee"
+    ],
+    "operating_hours": "05:00 – 23:00",
+    "rating": 4,
+    "sort_order": 24
+  },
+  {
+    "id": "261d8e2f-5d82-449d-8827-c109b4357260",
+    "lounge_name": "Adani Lounge",
+    "airport_code": "JAI",
+    "airport_name": "Jaipur International Airport",
+    "city": "Jaipur",
+    "country": "India",
+    "terminal": "Terminal 2 (Departures, Airside)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible domestic & international bank cards",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 25
+  },
+  {
+    "id": "13073e75-6e08-46fb-971d-6edf897bb5f9",
+    "lounge_name": "Adani Lounge (T3)",
+    "airport_code": "LKO",
+    "airport_name": "Chaudhary Charan Singh International Airport",
+    "city": "Lucknow",
+    "country": "India",
+    "terminal": "Terminal 3 (Departures, Airside)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Modern T3 lounge serving domestic and international flyers",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Workstations",
+      "Refreshments"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 26
+  },
+  {
+    "id": "35b1a3d2-77f6-40c8-8062-fd368506e723",
+    "lounge_name": "SATS Premier Lounge (T1)",
+    "airport_code": "SIN",
+    "airport_name": "Singapore Changi Airport",
+    "city": "Singapore",
+    "country": "Singapore",
+    "terminal": "Terminal 1 (Transit Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Complimentary with international Priority Pass visits",
+    "amenities": [
+      "Laksa Station",
+      "Showers",
+      "Massage Chairs",
+      "High-Speed Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 27
+  },
+  {
+    "id": "54bc146e-c448-43de-ae7c-54d0c8c7fa4c",
+    "lounge_name": "SATS Premier Lounge (T3)",
+    "airport_code": "SIN",
+    "airport_name": "Singapore Changi Airport",
+    "city": "Singapore",
+    "country": "Singapore",
+    "terminal": "Terminal 3 (Transit Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Complimentary with international Priority Pass visits",
+    "amenities": [
+      "Hot Buffet",
+      "Showers",
+      "Massage Chairs",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 28
+  },
+  {
+    "id": "53f1afc2-f322-4dc7-9af8-acaed3916853",
+    "lounge_name": "Marhaba Lounge (T1)",
+    "airport_code": "SIN",
+    "airport_name": "Singapore Changi Airport",
+    "city": "Singapore",
+    "country": "Singapore",
+    "terminal": "Terminal 1 (Transit Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey",
+      "Diners Club"
+    ],
+    "eligible_cards_note": "Halal-certified international buffet with Priority Pass access",
+    "amenities": [
+      "Halal Buffet",
+      "Showers",
+      "Wi-Fi",
+      "Quiet Zone"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 29
+  },
+  {
+    "id": "e50a7f11-08f5-4605-a2d5-ebd4210e0560",
+    "lounge_name": "Ambassador Transit Lounge (T2)",
+    "airport_code": "SIN",
+    "airport_name": "Singapore Changi Airport",
+    "city": "Singapore",
+    "country": "Singapore",
+    "terminal": "Terminal 2 (Transit Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Convenient layover lounge in renovated Terminal 2",
+    "amenities": [
+      "Hot Buffet",
+      "Showers",
+      "Wi-Fi",
+      "Flight Monitors"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 30
+  },
+  {
+    "id": "1e7fa8cd-49d6-4a50-8f6d-2a312a89515d",
+    "lounge_name": "Marhaba Lounge (T1 Concourse D)",
+    "airport_code": "DXB",
+    "airport_name": "Dubai International Airport",
+    "city": "Dubai",
+    "country": "United Arab Emirates",
+    "terminal": "Terminal 1 (Concourse D, Level 2)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey",
+      "Diners Club"
+    ],
+    "eligible_cards_note": "Ideal for non-Emirates international carriers operating out of Terminal 1",
+    "amenities": [
+      "Arabic & International Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Quiet Zone"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 31
+  },
+  {
+    "id": "ff22e456-44e2-4125-ac83-fe45915a58a0",
+    "lounge_name": "Marhaba Lounge (T3 Concourse B)",
+    "airport_code": "DXB",
+    "airport_name": "Dubai International Airport",
+    "city": "Dubai",
+    "country": "United Arab Emirates",
+    "terminal": "Terminal 3 (Concourse B, Level 4)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey",
+      "Diners Club"
+    ],
+    "eligible_cards_note": "Accessible for Emirates & flydubai Economy flyers with Priority Pass",
+    "amenities": [
+      "Hot Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Kids Play Area"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 32
+  },
+  {
+    "id": "404534d1-8491-41b0-99c5-855d3a91c692",
+    "lounge_name": "Plaza Premium Lounge (T3 Concourse A)",
+    "airport_code": "DXB",
+    "airport_name": "Dubai International Airport",
+    "city": "Dubai",
+    "country": "United Arab Emirates",
+    "terminal": "Terminal 3 (Concourse A, Level 4)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "Amex Platinum",
+      "Visa Infinite"
+    ],
+    "eligible_cards_note": "Spacious Concourse A lounge with family suites and shower facilities",
+    "amenities": [
+      "Live Cooking",
+      "Showers",
+      "Bar",
+      "Wi-Fi",
+      "Family Suites"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.5,
+    "sort_order": 33
+  },
+  {
+    "id": "168df4f3-c8c4-4bd4-914f-8178d0988881",
+    "lounge_name": "Pearl Lounge",
+    "airport_code": "AUH",
+    "airport_name": "Zayed International Airport",
+    "city": "Abu Dhabi",
+    "country": "United Arab Emirates",
+    "terminal": "Terminal A (Airside Departures, Level 2)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Flagship contract lounge inside Abu Dhabi Terminal A",
+    "amenities": [
+      "International Buffet",
+      "Showers",
+      "Bar",
+      "Wi-Fi",
+      "Relaxation Rooms"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.5,
+    "sort_order": 34
+  },
+  {
+    "id": "8389bc88-737c-4e3b-b280-b1457e6cda11",
+    "lounge_name": "Al Maha Lounge",
+    "airport_code": "DOH",
+    "airport_name": "Hamad International Airport",
+    "city": "Doha",
+    "country": "Qatar",
+    "terminal": "Main Terminal (South Plaza, Level 2)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Accepts Priority Pass & DragonPass for Qatar Airways layovers",
+    "amenities": [
+      "Hot Buffet",
+      "Showers",
+      "Quiet Area",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 35
+  },
+  {
+    "id": "2cf583bc-8264-4392-a122-54a7f892ba2d",
+    "lounge_name": "Oryx Lounge",
+    "airport_code": "DOH",
+    "airport_name": "Hamad International Airport",
+    "city": "Doha",
+    "country": "Qatar",
+    "terminal": "Main Terminal (South Plaza, Level 2)",
+    "access_networks": [
+      "Priority Pass",
+      "LoungeKey",
+      "Diners Club"
+    ],
+    "eligible_cards_note": "24-hour transit lounge near the Lamp Bear central concourse",
+    "amenities": [
+      "International Buffet",
+      "Showers",
+      "Business Center",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 36
+  },
+  {
+    "id": "7ceb9ae1-dcfe-4854-8d1c-2e7b4ce59779",
+    "lounge_name": "Miracle First Class Lounge (Concourse D)",
+    "airport_code": "BKK",
+    "airport_name": "Suvarnabhumi Airport",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "terminal": "Main Terminal (Concourse D, Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Flagship Miracle lounge across from Gate D5/D6 with hot Thai dishes",
+    "amenities": [
+      "Thai & Western Buffet",
+      "Showers",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 37
+  },
+  {
+    "id": "8fa2b6f3-bf97-4409-b7b1-61e6ffbc4d43",
+    "lounge_name": "The Coral Finest Business Class Lounge (Concourse D)",
+    "airport_code": "BKK",
+    "airport_name": "Suvarnabhumi Airport",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "terminal": "Main Terminal (Concourse D, Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Includes complimentary neck & shoulder massage alongside buffet dining",
+    "amenities": [
+      "Buffet",
+      "Neck & Shoulder Massage",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.5,
+    "sort_order": 38
+  },
+  {
+    "id": "ae66bb4d-ad55-412b-834d-08a0212e5705",
+    "lounge_name": "The Coral Executive Lounge (T1 International)",
+    "airport_code": "DMK",
+    "airport_name": "Don Mueang International Airport",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "terminal": "Terminal 1 (International Airside, Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Top lounge choice for Thai AirAsia & low-cost international layovers",
+    "amenities": [
+      "Thai Buffet",
+      "Shoulder Massage",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 39
+  },
+  {
+    "id": "28bbb46d-9d2c-4294-a726-96e0c1668f63",
+    "lounge_name": "Miracle Lounge (T1 International)",
+    "airport_code": "DMK",
+    "airport_name": "Don Mueang International Airport",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "terminal": "Terminal 1 (International Airside, Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "24-hour Priority Pass lounge in DMK International departures",
+    "amenities": [
+      "Hot Buffet",
+      "Beverages",
+      "Wi-Fi",
+      "Flight Monitors"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.1,
+    "sort_order": 40
+  },
+  {
+    "id": "3fd37ef6-9b1f-4f0e-8159-699a28333af0",
+    "lounge_name": "Song Hong Business Lounge (T2)",
+    "airport_code": "HAN",
+    "airport_name": "Noi Bai International Airport",
+    "city": "Hanoi",
+    "country": "Vietnam",
+    "terminal": "Terminal 2 (International Departures, Level 4)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Panoramic runway views with live Pho noodle station and Priority Pass access",
+    "amenities": [
+      "Pho Noodle Bar",
+      "Runway Views",
+      "Showers",
+      "Massage Chairs",
+      "Wi-Fi"
+    ],
+    "operating_hours": "06:00 – 02:00",
+    "rating": 4.4,
+    "sort_order": 41
+  },
+  {
+    "id": "024160a7-c28d-4cdc-959f-11cc3121fdaf",
+    "lounge_name": "Le Saigonnais Business Lounge (T2)",
+    "airport_code": "SGN",
+    "airport_name": "Tan Son Nhat International Airport",
+    "city": "Ho Chi Minh City",
+    "country": "Vietnam",
+    "terminal": "Terminal 2 (International Departures, Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Saigon-heritage themed lounge with Vietnamese cuisine and showers",
+    "amenities": [
+      "Vietnamese Buffet",
+      "Showers",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 42
+  },
+  {
+    "id": "271e17ff-908f-4c99-87f7-33a3f78439ed",
+    "lounge_name": "CIP Orchid Lounge (T2 International)",
+    "airport_code": "DAD",
+    "airport_name": "Da Nang International Airport",
+    "city": "Da Nang",
+    "country": "Vietnam",
+    "terminal": "Terminal 2 (International Departures, Mezzanine)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Primary international lounge at Da Nang T2 for Priority Pass holders",
+    "amenities": [
+      "Vietnamese & Asian Buffet",
+      "Massage Chairs",
+      "Wi-Fi"
+    ],
+    "operating_hours": "06:00 – 02:00",
+    "rating": 4.3,
+    "sort_order": 43
+  },
+  {
+    "id": "53ac0c47-27b8-465e-bae2-185f4eb577cd",
+    "lounge_name": "Plaza Premium Lounge (T1 Satellite)",
+    "airport_code": "KUL",
+    "airport_name": "Kuala Lumpur International Airport",
+    "city": "Kuala Lumpur",
+    "country": "Malaysia",
+    "terminal": "Terminal 1 (Satellite Building, Mezzanine)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "Amex Platinum",
+      "Visa Infinite"
+    ],
+    "eligible_cards_note": "Flagship Kuala Lumpur T1 lounge with made-to-order noodle bar and showers",
+    "amenities": [
+      "Noodle Bar",
+      "Showers",
+      "Bar",
+      "Wi-Fi",
+      "VIP Rooms"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 44
+  },
+  {
+    "id": "04c50ee8-5e72-4360-9b9c-972f6511c1a1",
+    "lounge_name": "Travel Club Lounge (Terminal 2)",
+    "airport_code": "KUL",
+    "airport_name": "Kuala Lumpur International Airport",
+    "city": "Kuala Lumpur",
+    "country": "Malaysia",
+    "terminal": "Terminal 2 / klia2 (International Departures, Sector 2)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Serves AirAsia international departures from klia2",
+    "amenities": [
+      "Malaysian Buffet",
+      "Showers",
+      "Wi-Fi",
+      "Flight Screens"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 45
+  },
+  {
+    "id": "5f516911-49e8-4be1-a15c-5d579e15bc98",
+    "lounge_name": "Plaza Premium Lounge (Terminal 2)",
+    "airport_code": "LHR",
+    "airport_name": "Heathrow Airport",
+    "city": "London",
+    "country": "United Kingdom",
+    "terminal": "Terminal 2 (Departures Level 4)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "Amex Platinum"
+    ],
+    "eligible_cards_note": "Award-winning Terminal 2 lounge serving Star Alliance & partner flyers",
+    "amenities": [
+      "Hot Buffet",
+      "Tapas Bar",
+      "Showers",
+      "Wi-Fi"
+    ],
+    "operating_hours": "05:00 – 22:00",
+    "rating": 4.4,
+    "sort_order": 46
+  },
+  {
+    "id": "3e8791cf-c5e3-4de4-9053-b59b159458d5",
+    "lounge_name": "Primeclass Lounge (Terminal 2)",
+    "airport_code": "FRA",
+    "airport_name": "Frankfurt Airport",
+    "city": "Frankfurt",
+    "country": "Germany",
+    "terminal": "Terminal 2 (Non-Schengen, Level 3, Gate E9)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Convenient non-Schengen lounge for international departures from FRA T2",
+    "amenities": [
+      "Hot & Cold Buffet",
+      "Bar",
+      "Showers",
+      "Wi-Fi"
+    ],
+    "operating_hours": "06:00 – 21:30",
+    "rating": 4.2,
+    "sort_order": 47
+  },
+  {
+    "id": "25cb092d-7f3f-4126-8484-d9fed81fcdd0",
+    "lounge_name": "I.A.S.S Superior Lounge -NOA- (T1)",
+    "airport_code": "NRT",
+    "airport_name": "Narita International Airport",
+    "city": "Tokyo",
+    "country": "Japan",
+    "terminal": "Terminal 1 (Central Building, Airside, Gate 26)",
+    "access_networks": [
+      "Priority Pass",
+      "LoungeKey",
+      "DragonPass"
+    ],
+    "eligible_cards_note": "Japanese cuisine, sake & matcha service inside Narita T1 airside",
+    "amenities": [
+      "Japanese Buffet",
+      "Sake & Matcha Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "07:30 – 21:00",
+    "rating": 4.4,
+    "sort_order": 48
+  },
+  {
+    "id": "43b832dc-7de7-409b-9b9e-8cc103c2d4e9",
+    "lounge_name": "Encalm Lounge (T3 Arrivals)",
+    "airport_code": "DEL",
+    "airport_name": "Indira Gandhi International Airport",
+    "city": "New Delhi",
+    "country": "India",
+    "terminal": "Terminal 3 (Ground Level Arrivals, Near Gate 4)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Arrival lounge access for eligible Indian bank credit & debit cards",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Refreshments",
+      "Seating Zone"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 49
+  },
+  {
+    "id": "e7f9455e-bd22-43ac-8be5-32ef2e11d01d",
+    "lounge_name": "Encalm Lounge (T3 Domestic Gate 49)",
+    "airport_code": "DEL",
+    "airport_name": "Indira Gandhi International Airport",
+    "city": "New Delhi",
+    "country": "India",
+    "terminal": "Terminal 3 (Mezzanine Level, Near Gate 49)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay Select",
+      "Amex"
+    ],
+    "eligible_cards_note": "Second T3 domestic concourse lounge near Gate 49",
+    "amenities": [
+      "Multi-Cuisine Buffet",
+      "Wi-Fi",
+      "Flight Monitors",
+      "Tea & Coffee"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 50
+  },
+  {
+    "id": "8215ce4e-bc99-45a5-9614-86bd8fcff1b9",
+    "lounge_name": "Encalm Lounge (T2 International)",
+    "airport_code": "GOX",
+    "airport_name": "Manohar International Airport",
+    "city": "Goa",
+    "country": "India",
+    "terminal": "International Departures (SHA)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa Infinite",
+      "Mastercard World"
+    ],
+    "eligible_cards_note": "International departures lounge at North Goa Mopa Airport",
+    "amenities": [
+      "Hot Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Flight Monitors"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 51
+  },
+  {
+    "id": "5fcdd5b9-d521-480b-9ac6-4e18131f8807",
+    "lounge_name": "Adani Lounge (T1 Domestic)",
+    "airport_code": "TRV",
+    "airport_name": "Thiruvananthapuram International Airport",
+    "city": "Thiruvananthapuram",
+    "country": "India",
+    "terminal": "Terminal 1 (Domestic Departures)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Indian debit & credit cards for domestic flights",
+    "amenities": [
+      "Kerala & Continental Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.1,
+    "sort_order": 52
+  },
+  {
+    "id": "2b401171-58f0-4539-8195-e1efbb243fca",
+    "lounge_name": "Adani Lounge (T2 International)",
+    "airport_code": "TRV",
+    "airport_name": "Thiruvananthapuram International Airport",
+    "city": "Thiruvananthapuram",
+    "country": "India",
+    "terminal": "Terminal 2 (International Departures)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard"
+    ],
+    "eligible_cards_note": "Accepts Priority Pass and eligible international lounge cards",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Refreshments",
+      "Flight Screens"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 53
+  },
+  {
+    "id": "2d545f3a-6a62-4f88-ae5c-3e7edf50af38",
+    "lounge_name": "Adani Lounge",
+    "airport_code": "GAU",
+    "airport_name": "Lokpriya Gopinath Bordoloi International Airport",
+    "city": "Guwahati",
+    "country": "India",
+    "terminal": "Main Terminal (Domestic Departures, Airside)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Primary departure lounge serving Northeast India flights",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Tea & Coffee"
+    ],
+    "operating_hours": "05:00 – 22:00",
+    "rating": 4.1,
+    "sort_order": 54
+  },
+  {
+    "id": "01cd7ecb-6cb3-46df-9ded-a5bb1a8aa72e",
+    "lounge_name": "Primus Lounge",
+    "airport_code": "IXC",
+    "airport_name": "Shaheed Bhagat Singh International Airport",
+    "city": "Chandigarh",
+    "country": "India",
+    "terminal": "Main Terminal (First Floor, Airside)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible domestic & international bank cards",
+    "amenities": [
+      "North Indian Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "05:00 – 23:00",
+    "rating": 4.2,
+    "sort_order": 55
+  },
+  {
+    "id": "87476418-72dc-4770-8808-0db91e858479",
+    "lounge_name": "Bird Lounge",
+    "airport_code": "BBI",
+    "airport_name": "Biju Patnaik International Airport",
+    "city": "Bhubaneswar",
+    "country": "India",
+    "terminal": "Terminal 1 (Domestic Departures, First Floor)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Indian credit & debit cards via DreamFolks",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "05:30 – 22:30",
+    "rating": 4.1,
+    "sort_order": 56
+  },
+  {
+    "id": "03e3ec2e-5c72-4f83-9e33-9e2ec8e8b416",
+    "lounge_name": "Zaika Lounge",
+    "airport_code": "PAT",
+    "airport_name": "Jay Prakash Narayan Airport",
+    "city": "Patna",
+    "country": "India",
+    "terminal": "Main Terminal (Domestic Departures, Airside)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible domestic credit & debit cards",
+    "amenities": [
+      "Hot Snacks & Buffet",
+      "Wi-Fi",
+      "Tea & Coffee"
+    ],
+    "operating_hours": "06:00 – 22:00",
+    "rating": 4,
+    "sort_order": 57
+  },
+  {
+    "id": "f4f59724-19a8-44bc-9304-2d023f6ae2aa",
+    "lounge_name": "Primus Lounge",
+    "airport_code": "IDR",
+    "airport_name": "Devi Ahilya Bai Holkar Airport",
+    "city": "Indore",
+    "country": "India",
+    "terminal": "Main Terminal (Domestic Departures, First Floor)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Indian credit and debit cards",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "05:30 – 23:00",
+    "rating": 4.2,
+    "sort_order": 58
+  },
+  {
+    "id": "59d55bbc-ddf7-4a59-9e9a-f33a8fd51e0a",
+    "lounge_name": "Bird Lounge",
+    "airport_code": "NAG",
+    "airport_name": "Dr. Babasaheb Ambedkar International Airport",
+    "city": "Nagpur",
+    "country": "India",
+    "terminal": "Main Terminal (Domestic Departures, Airside)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible domestic bank cards via DreamFolks",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "05:30 – 22:30",
+    "rating": 4.1,
+    "sort_order": 59
+  },
+  {
+    "id": "0a01572e-0d5b-404d-97a9-773202a9e5a8",
+    "lounge_name": "Take Off Lounge",
+    "airport_code": "VNS",
+    "airport_name": "Lal Bahadur Shastri International Airport",
+    "city": "Varanasi",
+    "country": "India",
+    "terminal": "Main Terminal (Domestic Departures, First Floor)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible domestic and international bank cards",
+    "amenities": [
+      "Vegetarian & Hot Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "06:00 – 22:00",
+    "rating": 4.1,
+    "sort_order": 60
+  },
+  {
+    "id": "da530a91-2b4e-4ec2-a171-a01b909bc161",
+    "lounge_name": "Paash Lounge",
+    "airport_code": "SXR",
+    "airport_name": "Sheikh ul-Alam International Airport",
+    "city": "Srinagar",
+    "country": "India",
+    "terminal": "Main Terminal (Departures, First Floor)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Indian bank cards & Priority Pass",
+    "amenities": [
+      "Kashmiri Kahwa & Buffet",
+      "Wi-Fi",
+      "Heated Seating"
+    ],
+    "operating_hours": "06:30 – 20:30",
+    "rating": 4.2,
+    "sort_order": 61
+  },
+  {
+    "id": "88d33987-b0f4-4d23-abdc-ba462b508911",
+    "lounge_name": "Premium Lounge",
+    "airport_code": "ATQ",
+    "airport_name": "Sri Guru Ram Dass Jee International Airport",
+    "city": "Amritsar",
+    "country": "India",
+    "terminal": "Main Terminal (International & Domestic Departures)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts Priority Pass and eligible Indian bank cards",
+    "amenities": [
+      "Punjabi & Continental Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 62
+  },
+  {
+    "id": "9a7ea822-013c-47c0-9c5c-a2815444a54d",
+    "lounge_name": "Blackberry Lounge",
+    "airport_code": "CJB",
+    "airport_name": "Coimbatore International Airport",
+    "city": "Coimbatore",
+    "country": "India",
+    "terminal": "Main Terminal (Departures, Airside)",
+    "access_networks": [
+      "Priority Pass",
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Accepts eligible Indian bank cards and Priority Pass",
+    "amenities": [
+      "South Indian Buffet",
+      "Wi-Fi",
+      "Refreshments"
+    ],
+    "operating_hours": "05:30 – 22:30",
+    "rating": 4.1,
+    "sort_order": 63
+  },
+  {
+    "id": "170838ce-394a-4679-92da-d6c0d35c92c7",
+    "lounge_name": "Encalm Lounge (Domestic)",
+    "airport_code": "BGP",
+    "airport_name": "Alluri Sitarama Raju International Airport",
+    "city": "Visakhapatnam",
+    "country": "India",
+    "terminal": "Domestic Departures (DSHA Level 2, Bhogapuram)",
+    "access_networks": [
+      "DreamFolks",
+      "Visa",
+      "Mastercard",
+      "RuPay"
+    ],
+    "eligible_cards_note": "Encalm lounge serving Visakhapatnam Bhogapuram domestic departures",
+    "amenities": [
+      "Hot Buffet",
+      "Wi-Fi",
+      "Flight Monitors"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 64
+  },
+  {
+    "id": "ecf80ab2-133f-4abd-95db-5b7dd17dc394",
+    "lounge_name": "Kyra Lounge (Terminal 1, Gate 23)",
+    "airport_code": "HKG",
+    "airport_name": "Hong Kong International Airport",
+    "city": "Hong Kong",
+    "country": "Hong Kong SAR",
+    "terminal": "Terminal 1 (Level 6, Near Gate 23)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Priority Pass Excellence Award winner with runway views and work booths",
+    "amenities": [
+      "Hot Buffet",
+      "Bar",
+      "Work Booths",
+      "High-Speed Wi-Fi"
+    ],
+    "operating_hours": "05:30 – 23:59",
+    "rating": 4.6,
+    "sort_order": 65
+  },
+  {
+    "id": "f9ebb937-c78b-4297-abac-ab65ba6d6c87",
+    "lounge_name": "Kyra Lounge (Terminal 1, Level 7)",
+    "airport_code": "HKG",
+    "airport_name": "Hong Kong International Airport",
+    "city": "Hong Kong",
+    "country": "Hong Kong SAR",
+    "terminal": "Terminal 1 (Level 7, Near Gate 40)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Spacious West Hall lounge accepting Priority Pass and DragonPass",
+    "amenities": [
+      "Made-to-Order Dining",
+      "Bar",
+      "Wi-Fi",
+      "Quiet Zone"
+    ],
+    "operating_hours": "06:00 – 23:59",
+    "rating": 4.4,
+    "sort_order": 66
+  },
+  {
+    "id": "613be707-60cc-44ea-bf8a-3a5d05841d20",
+    "lounge_name": "Plaza Premium Lounge (Terminal 1, Gate 1)",
+    "airport_code": "HKG",
+    "airport_name": "Hong Kong International Airport",
+    "city": "Hong Kong",
+    "country": "Hong Kong SAR",
+    "terminal": "Terminal 1 (Departures Level 6, Near Gate 1)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "DreamFolks",
+      "Amex Platinum"
+    ],
+    "eligible_cards_note": "24-hour lounge near South Departures with signature fish-ball noodle bar",
+    "amenities": [
+      "Noodle Bar",
+      "Showers",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 67
+  },
+  {
+    "id": "1a307997-ea52-4526-a1a2-3d6e98e8d00b",
+    "lounge_name": "Plaza Premium Lounge (Terminal 1, Gate 60)",
+    "airport_code": "HKG",
+    "airport_name": "Hong Kong International Airport",
+    "city": "Hong Kong",
+    "country": "Hong Kong SAR",
+    "terminal": "Terminal 1 (Departures Level 7, Near Gate 60)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "DreamFolks",
+      "Amex Platinum"
+    ],
+    "eligible_cards_note": "24-hour lounge ideal for long-haul departures from Gates 40–71",
+    "amenities": [
+      "Hot Buffet",
+      "Showers",
+      "Resting Cabins",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.1,
+    "sort_order": 68
+  },
+  {
+    "id": "00ff2e7e-92b4-4a22-9b36-27e40f41317b",
+    "lounge_name": "Sky Lounge South (Terminal 3)",
+    "airport_code": "HND",
+    "airport_name": "Tokyo Haneda Airport",
+    "city": "Tokyo",
+    "country": "Japan",
+    "terminal": "Terminal 3 (International Departures, Level 4)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "24-hour Priority Pass lounge for late-night and early-morning Haneda flights",
+    "amenities": [
+      "Snacks & Beverages",
+      "Wi-Fi",
+      "Flight Monitors",
+      "Charging Stations"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4,
+    "sort_order": 69
+  },
+  {
+    "id": "81b30dbc-116c-4ee6-bcec-217264ef8d12",
+    "lounge_name": "TIAT Lounge (Terminal 3)",
+    "airport_code": "HND",
+    "airport_name": "Tokyo Haneda Airport",
+    "city": "Tokyo",
+    "country": "Japan",
+    "terminal": "Terminal 3 (International Departures, Level 4)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass"
+    ],
+    "eligible_cards_note": "Accepts Priority Pass during overnight hours (01:00 – 05:00)",
+    "amenities": [
+      "Japanese & Western Buffet",
+      "Showers",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "01:00 – 05:00",
+    "rating": 4.1,
+    "sort_order": 70
+  },
+  {
+    "id": "df77f006-8313-41de-83f8-8ec82bf53f4f",
+    "lounge_name": "Power Lounge Premium (Terminal 2)",
+    "airport_code": "HND",
+    "airport_name": "Tokyo Haneda Airport",
+    "city": "Tokyo",
+    "country": "Japan",
+    "terminal": "Terminal 2 (International Departures, Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Modern Haneda T2 international lounge accepting Priority Pass",
+    "amenities": [
+      "Light Dining",
+      "Craft Coffee",
+      "Wi-Fi",
+      "Work Desks"
+    ],
+    "operating_hours": "06:30 – 01:30",
+    "rating": 4.3,
+    "sort_order": 71
+  },
+  {
+    "id": "efb39e99-61a0-4f6a-9b60-3efef5f79279",
+    "lounge_name": "I.A.S.S Executive Lounge 1 (Terminal 1)",
+    "airport_code": "NRT",
+    "airport_name": "Narita International Airport",
+    "city": "Tokyo",
+    "country": "Japan",
+    "terminal": "Terminal 1 (Central Building, Landside Level 5)",
+    "access_networks": [
+      "Priority Pass",
+      "LoungeKey",
+      "DragonPass"
+    ],
+    "eligible_cards_note": "Pre-security lounge in Narita T1 with complimentary drinks and snacks",
+    "amenities": [
+      "Snacks & Soft Drinks",
+      "Beer (1 Complimentary)",
+      "Wi-Fi"
+    ],
+    "operating_hours": "07:00 – 21:00",
+    "rating": 4,
+    "sort_order": 72
+  },
+  {
+    "id": "e83aef35-764f-499a-a8b7-07934fc0b99f",
+    "lounge_name": "Matina Lounge (Terminal 1 East)",
+    "airport_code": "ICN",
+    "airport_name": "Incheon International Airport",
+    "city": "Seoul",
+    "country": "South Korea",
+    "terminal": "Terminal 1 (Concourse Level 4, Near Gate 11)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Popular Korean hot-buffet lounge in Incheon T1",
+    "amenities": [
+      "Korean & Western Buffet",
+      "Showers",
+      "Massage Chairs",
+      "Wi-Fi"
+    ],
+    "operating_hours": "07:00 – 22:00",
+    "rating": 4.3,
+    "sort_order": 73
+  },
+  {
+    "id": "4d946f8a-c338-4ba8-a6e1-94f82e8764cc",
+    "lounge_name": "Sky Hub Lounge (Terminal 1 East)",
+    "airport_code": "ICN",
+    "airport_name": "Incheon International Airport",
+    "city": "Seoul",
+    "country": "South Korea",
+    "terminal": "Terminal 1 (Level 4, Near Gate 25)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Bibimbap bar and full buffet in Incheon Terminal 1",
+    "amenities": [
+      "Bibimbap Station",
+      "Bar",
+      "Wi-Fi",
+      "Flight Screens"
+    ],
+    "operating_hours": "07:00 – 22:00",
+    "rating": 4.2,
+    "sort_order": 74
+  },
+  {
+    "id": "57b80bf6-49c5-47f2-91a3-6f9b10f6a16d",
+    "lounge_name": "Matina Lounge (Terminal 2)",
+    "airport_code": "ICN",
+    "airport_name": "Incheon International Airport",
+    "city": "Seoul",
+    "country": "South Korea",
+    "terminal": "Terminal 2 (Level 4, Opposite Gate 252)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Serves Korean Air, Delta & SkyTeam flyers in Incheon T2",
+    "amenities": [
+      "Korean Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Rest Area"
+    ],
+    "operating_hours": "07:00 – 22:00",
+    "rating": 4.4,
+    "sort_order": 75
+  },
+  {
+    "id": "7b3da43f-5bf9-4e85-bc88-9142b53b8255",
+    "lounge_name": "Plaza Premium Lounge (Terminal 1 Zone D)",
+    "airport_code": "TPE",
+    "airport_name": "Taiwan Taoyuan International Airport",
+    "city": "Taipei",
+    "country": "Taiwan",
+    "terminal": "Terminal 1 (Departures Level 4, Zone D)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "Amex Platinum"
+    ],
+    "eligible_cards_note": "Made-to-order Taiwanese beef noodle soup and shower suites",
+    "amenities": [
+      "Taiwanese Beef Noodle Bar",
+      "Showers",
+      "Wi-Fi",
+      "VIP Rooms"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 76
+  },
+  {
+    "id": "e3658498-b07b-4f7c-83d5-4b5a73630fc9",
+    "lounge_name": "Blossom Lounge (Terminal 4)",
+    "airport_code": "SIN",
+    "airport_name": "Singapore Changi Airport",
+    "city": "Singapore",
+    "country": "Singapore",
+    "terminal": "Terminal 4 (Transit Level 2M)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Primary Priority Pass lounge for AirAsia, Cathay & Korean Air flights in T4",
+    "amenities": [
+      "Singapore Laksa",
+      "Showers",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 77
+  },
+  {
+    "id": "b2cbb9e9-e974-43b0-a0b3-da1dd1b08233",
+    "lounge_name": "Plaza Premium Lounge (Terminal 1)",
+    "airport_code": "SIN",
+    "airport_name": "Singapore Changi Airport",
+    "city": "Singapore",
+    "country": "Singapore",
+    "terminal": "Terminal 1 (Transit Level 3, West)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "Amex Platinum"
+    ],
+    "eligible_cards_note": "Made-to-order Singaporean dishes and private resting suites",
+    "amenities": [
+      "Live Cooking",
+      "Showers",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 78
+  },
+  {
+    "id": "fdf86c85-8f22-4d9f-9604-79796b039d3a",
+    "lounge_name": "Coral Executive Lounge (Domestic)",
+    "airport_code": "DMK",
+    "airport_name": "Don Mueang International Airport",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "terminal": "Terminal 2 (Domestic Departures, Airside)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Serves domestic Thailand flights to Phuket, Chiang Mai & Krabi",
+    "amenities": [
+      "Thai Buffet",
+      "Refreshments",
+      "Wi-Fi",
+      "Flight Monitors"
+    ],
+    "operating_hours": "05:00 – 22:00",
+    "rating": 4.3,
+    "sort_order": 79
+  },
+  {
+    "id": "4a28e337-5f66-447f-9c78-c87d631dd1f8",
+    "lounge_name": "Miracle First Class Lounge (Concourse G)",
+    "airport_code": "BKK",
+    "airport_name": "Suvarnabhumi Airport",
+    "city": "Bangkok",
+    "country": "Thailand",
+    "terminal": "Main Terminal (Concourse G, Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "24-hour lounge near Gates G1–G5 with shower rooms and Thai buffet",
+    "amenities": [
+      "Thai & International Buffet",
+      "Showers",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 80
+  },
+  {
+    "id": "182fea39-e462-46a4-a496-c8ffa0b3372a",
+    "lounge_name": "The Coral Executive Lounge (International)",
+    "airport_code": "HKT",
+    "airport_name": "Phuket International Airport",
+    "city": "Phuket",
+    "country": "Thailand",
+    "terminal": "International Terminal (Airside, Level 3)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Beach-house inspired lounge with buffet and neck/shoulder massage",
+    "amenities": [
+      "Thai Buffet",
+      "Shoulder Massage",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "06:00 – 24:00",
+    "rating": 4.4,
+    "sort_order": 81
+  },
+  {
+    "id": "db412712-03be-41a4-963b-661a6b03bbb9",
+    "lounge_name": "Sapphire Plaza Premium Lounge (International)",
+    "airport_code": "CGK",
+    "airport_name": "Soekarno-Hatta International Airport",
+    "city": "Jakarta",
+    "country": "Indonesia",
+    "terminal": "Terminal 3 (International Departures, Near Gate 7)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Flagship Jakarta T3 international lounge with Indonesian & global cuisine",
+    "amenities": [
+      "Indonesian Buffet",
+      "Showers",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 82
+  },
+  {
+    "id": "1eed8ebc-b42a-495c-a90b-f45b696eb869",
+    "lounge_name": "Concordia Premier Lounge (International)",
+    "airport_code": "DPS",
+    "airport_name": "I Gusti Ngurah Rai International Airport",
+    "city": "Bali",
+    "country": "Indonesia",
+    "terminal": "International Terminal (Departures Level 2)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Spacious Bali international departure lounge accepting Priority Pass",
+    "amenities": [
+      "Hot Buffet",
+      "Showers",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "06:00 – 02:00",
+    "rating": 4.2,
+    "sort_order": 83
+  },
+  {
+    "id": "2625e089-5dbe-4a4e-b400-7e4436e6a411",
+    "lounge_name": "Ahlan Business Class Lounge (T1 Concourse D)",
+    "airport_code": "DXB",
+    "airport_name": "Dubai International Airport",
+    "city": "Dubai",
+    "country": "United Arab Emirates",
+    "terminal": "Terminal 1 (Concourse D, Level 2)",
+    "access_networks": [
+      "Priority Pass",
+      "LoungeKey",
+      "Diners Club"
+    ],
+    "eligible_cards_note": "Well-rated T1 lounge with made-to-order menu and bar service",
+    "amenities": [
+      "A La Carte & Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Quiet Zone"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.4,
+    "sort_order": 84
+  },
+  {
+    "id": "01c4ae8d-3080-4093-b219-2cb5ddaa7839",
+    "lounge_name": "Sleep n Fly Sleep Lounge (T3 Concourse A)",
+    "airport_code": "DXB",
+    "airport_name": "Dubai International Airport",
+    "city": "Dubai",
+    "country": "United Arab Emirates",
+    "terminal": "Terminal 3 (Concourse A, Near Gate A1)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Private igloo sleep pods & double cabins for overnight Dubai layovers",
+    "amenities": [
+      "Private Sleep Pods",
+      "Wi-Fi",
+      "Power Outlets"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.2,
+    "sort_order": 85
+  },
+  {
+    "id": "7985b85f-f8ef-43a3-840f-4a04996d61b1",
+    "lounge_name": "IGA Lounge (International Terminal)",
+    "airport_code": "IST",
+    "airport_name": "Istanbul Airport",
+    "city": "Istanbul",
+    "country": "Turkey",
+    "terminal": "International Terminal (Airside Mezzanine)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Massive flagship lounge with Turkish pide station, showers, and terrace",
+    "amenities": [
+      "Turkish Pide & Buffet",
+      "Showers",
+      "Pool Table",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.5,
+    "sort_order": 86
+  },
+  {
+    "id": "e966ce6c-3579-4b48-82b3-0ef2d4fb512f",
+    "lounge_name": "IGA Lounge (Domestic Terminal)",
+    "airport_code": "IST",
+    "airport_name": "Istanbul Airport",
+    "city": "Istanbul",
+    "country": "Turkey",
+    "terminal": "Domestic Terminal (Airside, Near Gate G6)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "24-hour domestic lounge for Turkish domestic connections",
+    "amenities": [
+      "Turkish Buffet",
+      "Refreshments",
+      "Wi-Fi",
+      "Workstations"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 87
+  },
+  {
+    "id": "44c6f3f0-7e2a-4664-baf6-e820eff37f99",
+    "lounge_name": "Plaza Premium Lounge (Terminal 1)",
+    "airport_code": "RUH",
+    "airport_name": "King Khalid International Airport",
+    "city": "Riyadh",
+    "country": "Saudi Arabia",
+    "terminal": "Terminal 1 (International Departures, Mezzanine)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "Amex Platinum"
+    ],
+    "eligible_cards_note": "24-hour international lounge in Riyadh Terminal 1",
+    "amenities": [
+      "Arabic & International Buffet",
+      "Showers",
+      "Wi-Fi",
+      "Prayer Room"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.3,
+    "sort_order": 88
+  },
+  {
+    "id": "1c61590a-93e3-44ab-8b69-2dd47ed18845",
+    "lounge_name": "Vienna Lounge (Terminal 1)",
+    "airport_code": "VIE",
+    "airport_name": "Vienna International Airport",
+    "city": "Vienna",
+    "country": "Austria",
+    "terminal": "Terminal 1 (Airside, Level 2)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Priority Pass 2026 Excellence Award winner with Do & Co catering and pastry bar",
+    "amenities": [
+      "Do & Co Buffet",
+      "Viennese Pastry Bar",
+      "Showers",
+      "Runway Views",
+      "Wi-Fi"
+    ],
+    "operating_hours": "04:30 – 23:00",
+    "rating": 4.8,
+    "sort_order": 89
+  },
+  {
+    "id": "0a827a5f-aae0-4278-b2f3-bff8ad046ffd",
+    "lounge_name": "No1 Lounge (Terminal 3)",
+    "airport_code": "LHR",
+    "airport_name": "Heathrow Airport",
+    "city": "London",
+    "country": "United Kingdom",
+    "terminal": "Terminal 3 (Airside, Near Gate 13)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Popular Heathrow T3 lounge with tended bar and bistro dining",
+    "amenities": [
+      "Hot Bistro & Buffet",
+      "Bar",
+      "Showers",
+      "Cinema Room",
+      "Wi-Fi"
+    ],
+    "operating_hours": "05:00 – 22:00",
+    "rating": 4.2,
+    "sort_order": 90
+  },
+  {
+    "id": "86a67af4-6bde-4ef6-9df2-d9080e4449b7",
+    "lounge_name": "Club Aspire Lounge (Terminal 5)",
+    "airport_code": "LHR",
+    "airport_name": "Heathrow Airport",
+    "city": "London",
+    "country": "United Kingdom",
+    "terminal": "Terminal 5 (Airside, Near Gate A18)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Independent lounge in Heathrow T5 for British Airways passengers",
+    "amenities": [
+      "Hot Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Runway Views"
+    ],
+    "operating_hours": "05:00 – 21:00",
+    "rating": 4,
+    "sort_order": 91
+  },
+  {
+    "id": "f2ad21a8-472c-4dc6-a096-004605691602",
+    "lounge_name": "Yotelair Paris Charles de Gaulle (Terminal 2E)",
+    "airport_code": "CDG",
+    "airport_name": "Charles de Gaulle Airport",
+    "city": "Paris",
+    "country": "France",
+    "terminal": "Terminal 2E (Transit Zone, Instant Paris)",
+    "access_networks": [
+      "Priority Pass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Transit lounge and shower/refresh facility inside CDG T2E",
+    "amenities": [
+      "Snacks & Hot Drinks",
+      "Showers",
+      "Lounge Seating",
+      "Wi-Fi"
+    ],
+    "operating_hours": "06:00 – 22:00",
+    "rating": 4,
+    "sort_order": 92
+  },
+  {
+    "id": "2989c108-6ab4-4d18-9406-a973661698e0",
+    "lounge_name": "Aspire Lounge (Lounge 41 Non-Schengen)",
+    "airport_code": "AMS",
+    "airport_name": "Amsterdam Airport Schiphol",
+    "city": "Amsterdam",
+    "country": "Netherlands",
+    "terminal": "Departures Level 2 (Non-Schengen, Near Holland Boulevard)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Primary Priority Pass lounge for non-Schengen international departures",
+    "amenities": [
+      "Dutch & International Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Workstations"
+    ],
+    "operating_hours": "06:00 – 22:00",
+    "rating": 4,
+    "sort_order": 93
+  },
+  {
+    "id": "074f32c0-5aa6-41c5-b1df-399c61f24046",
+    "lounge_name": "Airport Lounge World (Terminal 1)",
+    "airport_code": "MUC",
+    "airport_name": "Munich Airport",
+    "city": "Munich",
+    "country": "Germany",
+    "terminal": "Terminal 1 (Module B, Level 6)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey",
+      "Diners Club"
+    ],
+    "eligible_cards_note": "Two-level panoramic lounge with Bavarian buffet and shower suites",
+    "amenities": [
+      "Bavarian Buffet",
+      "Showers",
+      "Bar",
+      "Panoramic Views",
+      "Wi-Fi"
+    ],
+    "operating_hours": "06:00 – 22:00",
+    "rating": 4.6,
+    "sort_order": 94
+  },
+  {
+    "id": "534728d7-d456-4270-8a70-c888986157a6",
+    "lounge_name": "Aspire Lounge (Airside Center)",
+    "airport_code": "ZRH",
+    "airport_name": "Zurich Airport",
+    "city": "Zurich",
+    "country": "Switzerland",
+    "terminal": "Airside Center (Level 2, Schengen/Non-Schengen Access)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Swiss snacks, barista coffee, and apron views at Zurich Airport",
+    "amenities": [
+      "Swiss Snacks & Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Work Desks"
+    ],
+    "operating_hours": "05:30 – 21:30",
+    "rating": 4.1,
+    "sort_order": 95
+  },
+  {
+    "id": "9fc104f0-76fb-4140-b779-cbb06857a874",
+    "lounge_name": "Primeclass Lounge (Terminal 1)",
+    "airport_code": "JFK",
+    "airport_name": "John F. Kennedy International Airport",
+    "city": "New York",
+    "country": "United States",
+    "terminal": "Terminal 1 (Airside, After Security)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "24-hour international departure lounge in JFK Terminal 1",
+    "amenities": [
+      "Hot Buffet",
+      "Bar",
+      "Wi-Fi",
+      "Flight Monitors"
+    ],
+    "operating_hours": "24 Hours",
+    "rating": 4.1,
+    "sort_order": 96
+  },
+  {
+    "id": "06ce0892-f303-4e28-b328-b48496da1e7a",
+    "lounge_name": "VIP One Lounge (Terminal 1)",
+    "airport_code": "JFK",
+    "airport_name": "John F. Kennedy International Airport",
+    "city": "New York",
+    "country": "United States",
+    "terminal": "Terminal 1 (Pre-Security, Mezzanine Level)",
+    "access_networks": [
+      "Priority Pass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Includes fast-track security escort voucher alongside lounge refreshments",
+    "amenities": [
+      "Fast-Track Security Escort",
+      "Snacks & Drinks",
+      "Wi-Fi"
+    ],
+    "operating_hours": "10:00 – 23:00",
+    "rating": 4.2,
+    "sort_order": 97
+  },
+  {
+    "id": "dfeeefcc-520c-4fe8-be6a-896cf059fac8",
+    "lounge_name": "The Club SFO (Terminal 1)",
+    "airport_code": "SFO",
+    "airport_name": "San Francisco International Airport",
+    "city": "San Francisco",
+    "country": "United States",
+    "terminal": "Harvey Milk Terminal 1 (Airside, Near Gate B4)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "Modern California-inspired lounge with shower suites and local menu",
+    "amenities": [
+      "California Buffet",
+      "Showers",
+      "Craft Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "05:00 – 23:30",
+    "rating": 4.4,
+    "sort_order": 98
+  },
+  {
+    "id": "3dcf5c2c-8504-4d71-9c3d-72308f09d7a6",
+    "lounge_name": "Plaza Premium Lounge (Terminal 1 International)",
+    "airport_code": "YYZ",
+    "airport_name": "Toronto Pearson International Airport",
+    "city": "Toronto",
+    "country": "Canada",
+    "terminal": "Terminal 1 (International Departures, Level 3, Near Gate E77)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "Amex Platinum"
+    ],
+    "eligible_cards_note": "Flagship Toronto international lounge with live cooking and bar",
+    "amenities": [
+      "Live Cooking",
+      "Bar",
+      "Wi-Fi",
+      "Workstations"
+    ],
+    "operating_hours": "05:30 – 01:00",
+    "rating": 4.2,
+    "sort_order": 99
+  },
+  {
+    "id": "d045a424-04f4-4161-97e5-ae5f823dfac6",
+    "lounge_name": "The House Lounge (Terminal 1 International)",
+    "airport_code": "SYD",
+    "airport_name": "Sydney Kingsford Smith Airport",
+    "city": "Sydney",
+    "country": "Australia",
+    "terminal": "Terminal 1 (International Departures, Near Gate 51)",
+    "access_networks": [
+      "Priority Pass",
+      "DragonPass",
+      "LoungeKey"
+    ],
+    "eligible_cards_note": "A la carte dining, barista coffee, and shower suites in Sydney T1",
+    "amenities": [
+      "A La Carte & Buffet",
+      "Barista Coffee",
+      "Showers",
+      "Bar",
+      "Wi-Fi"
+    ],
+    "operating_hours": "05:30 – 22:00",
+    "rating": 4.5,
+    "sort_order": 100
+  }
+]
