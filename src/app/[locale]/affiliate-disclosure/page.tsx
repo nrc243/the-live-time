@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
 
 export const metadata: Metadata = {
   title: 'Affiliate & Advertising Disclosure | The Live Time',
@@ -13,7 +12,6 @@ export default async function AffiliateDisclosurePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">

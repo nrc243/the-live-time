@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { getLiveComparisonData } from '@/lib/data/attractions';
 import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import { HomeEditorialLanding } from '@/components/HomeEditorialLanding';
@@ -64,7 +64,6 @@ export default async function HomePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
 
   return (
     <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#090D16] dark:text-[#F8FAFC]">

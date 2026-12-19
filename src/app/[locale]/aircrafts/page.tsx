@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
 import {
   getStaticAviationAircrafts,
   getStaticAviationAirlines,
@@ -18,7 +17,6 @@ export default async function AircraftsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
   const [aircrafts, airlines] = await Promise.all([
     Promise.resolve(getStaticAviationAircrafts()),
     Promise.resolve(getStaticAviationAirlines()),
