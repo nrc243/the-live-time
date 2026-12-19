@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
 import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import { CreditCardsExplorer } from '@/components/CreditCardsExplorer';
-
+export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Credit Cards Comparison & Reviews | The Live Time',
   description: 'Compare Indian credit cards, lounge access, reward rates, annual fees, and transfer ratios.',
