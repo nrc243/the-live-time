@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getLiveComparisonData } from '@/lib/data/attractions';
+import { getAttractionsPage } from '@/lib/data/attractions';
 import { AttractionComparisonExplorer } from '@/components/AttractionComparisonExplorer';
 
 export async function generateMetadata({
@@ -38,20 +38,21 @@ function AttractionsSkeleton() {
 }
 
 async function AttractionsContent({ locale }: { locale: string }) {
-  const [, comparisonData] = await Promise.all([
+  const [, initialPage] = await Promise.all([
     getTranslations({ locale, namespace: 'Home' }),
-    getLiveComparisonData(),
+    getAttractionsPage({ page: 1, pageSize: 24 }),
   ]);
-
-  const { items, featuredBankOffers, lastSyncedAt, activeOfferCount } =
-    comparisonData;
 
   return (
     <AttractionComparisonExplorer
-      items={items}
-      featuredBankOffers={featuredBankOffers}
-      lastSyncedAt={lastSyncedAt}
-      activeOfferCount={activeOfferCount}
+      items={initialPage.items}
+      featuredBankOffers={[]}
+      totalCount={initialPage.totalCount}
+      initialPage={initialPage.page}
+      pageSize={initialPage.pageSize}
+      initialDestinations={initialPage.destinations}
+      initialCategoryCounts={initialPage.categoryCounts}
+      lastSyncedAt={initialPage.lastSyncedAt}
     />
   );
 }

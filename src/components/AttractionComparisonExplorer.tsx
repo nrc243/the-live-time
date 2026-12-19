@@ -75,6 +75,11 @@ export interface HomeComparisonShowcaseProps {
   activeOfferCount?: number;
   externalCategory?: string;
   onCategoryChange?: (category: string) => void;
+  totalCount?: number;
+  initialPage?: number;
+  pageSize?: number;
+  initialDestinations?: Array<[string, number]>;
+  initialCategoryCounts?: Record<string, number>;
 }
 
 const HORIZONTAL_SLOT_ID = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HZ_ID ?? '';
@@ -193,7 +198,7 @@ export function AttractionComparisonExplorer({
   const handleCopyCode = (code: string) => {
     const clean = code.trim();
     if (!clean) return;
-    navigator.clipboard?.writeText(clean).catch(() => {});
+    navigator.clipboard?.writeText(clean).catch(() => { });
     setCopiedCode(clean);
     setTimeout(() => setCopiedCode(null), 1800);
   };
@@ -398,11 +403,10 @@ export function AttractionComparisonExplorer({
                   onClick={() =>
                     setSelectedDestination(active ? 'all' : dest)
                   }
-                  className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
-                    active
+                  className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${active
                       ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-[#60A5FA] dark:bg-sky-950/70 dark:text-[#60A5FA]'
                       : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
-                  }`}
+                    }`}
                 >
                   {dest.split(',')[0]} ({count})
                 </button>
@@ -522,11 +526,10 @@ export function AttractionComparisonExplorer({
                   key={cat.id}
                   type="button"
                   onClick={() => handleSelectCategory(cat.id)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                    active
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${active
                       ? 'bg-[#1D4ED8] text-white shadow-2xs dark:bg-[#2563EB]'
                       : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
-                  }`}
+                    }`}
                 >
                   <span>{cat.label}</span>
                   <span className="opacity-80">({count})</span>
@@ -559,9 +562,8 @@ export function AttractionComparisonExplorer({
 
           {/* Left Sidebar */}
           <aside
-            className={`w-full shrink-0 lg:sticky lg:top-20 lg:block lg:w-64 xl:w-72 ${
-              mobileFiltersOpen ? 'block' : 'hidden'
-            }`}
+            className={`w-full shrink-0 lg:sticky lg:top-20 lg:block lg:w-64 xl:w-72 ${mobileFiltersOpen ? 'block' : 'hidden'
+              }`}
           >
             {sidebarPanel}
           </aside>
@@ -697,16 +699,16 @@ export function AttractionComparisonExplorer({
 
                             {totalClicks + (extraClicksBySlug[item.slug] || 0) >
                               0 && (
-                              <span className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-bold text-[#475569] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
-                                <Eye className="h-3 w-3 text-[#1D4ED8] dark:text-[#60A5FA]" />
-                                <span>
-                                  {(
-                                    totalClicks +
-                                    (extraClicksBySlug[item.slug] || 0)
-                                  ).toLocaleString('en-IN')}
+                                <span className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-bold text-[#475569] dark:border-white/10 dark:bg-[#090D16] dark:text-[#94A3B8]">
+                                  <Eye className="h-3 w-3 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                                  <span>
+                                    {(
+                                      totalClicks +
+                                      (extraClicksBySlug[item.slug] || 0)
+                                    ).toLocaleString('en-IN')}
+                                  </span>
                                 </span>
-                              </span>
-                            )}
+                              )}
                           </div>
 
                           <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC] sm:text-lg">
@@ -782,25 +784,24 @@ export function AttractionComparisonExplorer({
                                       {cleanCopy(deal.partnerName)}
                                     </div>
                                     <div
-                                      className={`mt-1 text-sm font-black tabular-nums ${
-                                        isBest
+                                      className={`mt-1 text-sm font-black tabular-nums ${isBest
                                           ? 'text-emerald-600 dark:text-emerald-400'
                                           : 'text-[#0F172A] dark:text-[#F8FAFC]'
-                                      }`}
+                                        }`}
                                     >
                                       {typeof deal.dealPrice === 'number' &&
-                                      deal.dealPrice > 0
+                                        deal.dealPrice > 0
                                         ? formatDealPrice(
-                                            deal.dealPrice,
-                                            deal.currency || 'INR'
-                                          )
+                                          deal.dealPrice,
+                                          deal.currency || 'INR'
+                                        )
                                         : 'View Rate'}
                                     </div>
                                     <div className="mt-0.5 line-clamp-1 text-[10px] text-[#475569] dark:text-[#94A3B8]">
                                       {deal.couponCode
                                         ? `Code ${cleanCopy(deal.couponCode)}`
                                         : cleanCopy(deal.ticketTierName) ||
-                                          'Standard Rate'}
+                                        'Standard Rate'}
                                     </div>
                                   </div>
 
@@ -808,11 +809,10 @@ export function AttractionComparisonExplorer({
                                     href={href}
                                     target="_blank"
                                     rel="noopener noreferrer sponsored"
-                                    className={`mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                                      isBest
+                                    className={`mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition ${isBest
                                         ? 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#2563EB]'
                                         : 'border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-slate-100 dark:border-white/15 dark:bg-[#1E293B] dark:text-[#F8FAFC]'
-                                    }`}
+                                      }`}
                                   >
                                     <span>Book</span>
                                     <ArrowUpRight className="h-3.5 w-3.5" />

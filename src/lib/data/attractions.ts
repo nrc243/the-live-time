@@ -349,9 +349,9 @@ const getLiveComparisonDataCached = unstable_cache(
         ticketTierName: deal.ticket_tier_name,
         dealPrice:
           deal.deal_price !== null &&
-          deal.deal_price !== undefined &&
-          deal.deal_price !== '' &&
-          !Number.isNaN(Number(deal.deal_price))
+            deal.deal_price !== undefined &&
+            deal.deal_price !== '' &&
+            !Number.isNaN(Number(deal.deal_price))
             ? Number(deal.deal_price)
             : null,
         originalPrice:
@@ -577,30 +577,30 @@ const getLiveComparisonDataCached = unstable_cache(
         );
         const partnerDeals: PartnerDealItem[] = directBookingUrl
           ? [
-              {
-                id: hasAffiliate ? `sa-deal-${row.id}` : `sa-off-${row.id}`,
-                offerId: directBookingUrl,
-                partnerName: hasAffiliate
-                  ? `${row.state_name} Travel`
-                  : 'Official Site',
-                partnerSlug: hasAffiliate
-                  ? 'india-state-tourism'
-                  : 'official-site',
-                ticketTierName: 'Standard Entry',
-                isViatorBenchmark: false,
-                isManualOverride: false,
-                dealPrice: null,
-                originalPrice: null,
-                currency: 'INR',
-                couponCode: cleanCoupon,
-                dealSummary:
-                  row.short_summary ||
-                  `Official booking & info for ${row.name}`,
-                firstSeenAt: row.updated_at || nowIso,
-                expiresAt: null,
-                clickCount: 0,
-              },
-            ]
+            {
+              id: hasAffiliate ? `sa-deal-${row.id}` : `sa-off-${row.id}`,
+              offerId: directBookingUrl,
+              partnerName: hasAffiliate
+                ? `${row.state_name} Travel`
+                : 'Official Site',
+              partnerSlug: hasAffiliate
+                ? 'india-state-tourism'
+                : 'official-site',
+              ticketTierName: 'Standard Entry',
+              isViatorBenchmark: false,
+              isManualOverride: false,
+              dealPrice: null,
+              originalPrice: null,
+              currency: 'INR',
+              couponCode: cleanCoupon,
+              dealSummary:
+                row.short_summary ||
+                `Official booking & info for ${row.name}`,
+              firstSeenAt: row.updated_at || nowIso,
+              expiresAt: null,
+              clickCount: 0,
+            },
+          ]
           : [];
 
         const reqs: string[] = [
@@ -699,13 +699,13 @@ function parseTransportList(value: unknown): PublicTransportStop[] {
     ? value
     : typeof value === 'string' && value.startsWith('[')
       ? (() => {
-          try {
-            const p = JSON.parse(value);
-            return Array.isArray(p) ? p : [];
-          } catch {
-            return [];
-          }
-        })()
+        try {
+          const p = JSON.parse(value);
+          return Array.isArray(p) ? p : [];
+        } catch {
+          return [];
+        }
+      })()
       : [];
 
   return rawList.flatMap((entry): PublicTransportStop[] => {
@@ -737,13 +737,13 @@ function parseRatingsList(
     ? value
     : typeof value === 'string' && value.startsWith('[')
       ? (() => {
-          try {
-            const p = JSON.parse(value);
-            return Array.isArray(p) ? p : [];
-          } catch {
-            return [];
-          }
-        })()
+        try {
+          const p = JSON.parse(value);
+          return Array.isArray(p) ? p : [];
+        } catch {
+          return [];
+        }
+      })()
       : [];
 
   const parsed: PlatformRatingItem[] = rawList.flatMap(
@@ -854,31 +854,31 @@ const getAttractionBySlugCached = unstable_cache(
 
         const fallbackDeals: PartnerDealItem[] = externalUrl
           ? [
-              {
-                id: `sa-ext-${sRow.id}`,
-                offerId: externalUrl,
-                partnerName: sRow.affiliate_url
-                  ? `${sRow.state_name} Travel`
-                  : 'Official Site',
-                partnerSlug: 'india-state-tourism',
-                isViatorBenchmark: false,
-                isManualOverride: false,
-                ticketTierName: sRow.is_unesco
-                  ? 'UNESCO World Heritage'
-                  : sRow.primary_category || 'Landmark Guide',
-                dealPrice: null,
-                originalPrice: null,
-                currency: 'INR',
-                couponCode: cleanCoupon,
-                dealSummary:
-                  sRow.short_summary ||
-                  `${sRow.name} in ${sRow.state_name}, India.`,
-                firstSeenAt: toIsoOrNull(sRow.updated_at) ?? nowIso,
-                lastVerifiedAt: toIsoOrNull(sRow.updated_at),
-                expiresAt: null,
-                clickCount: 0,
-              },
-            ]
+            {
+              id: `sa-ext-${sRow.id}`,
+              offerId: externalUrl,
+              partnerName: sRow.affiliate_url
+                ? `${sRow.state_name} Travel`
+                : 'Official Site',
+              partnerSlug: 'india-state-tourism',
+              isViatorBenchmark: false,
+              isManualOverride: false,
+              ticketTierName: sRow.is_unesco
+                ? 'UNESCO World Heritage'
+                : sRow.primary_category || 'Landmark Guide',
+              dealPrice: null,
+              originalPrice: null,
+              currency: 'INR',
+              couponCode: cleanCoupon,
+              dealSummary:
+                sRow.short_summary ||
+                `${sRow.name} in ${sRow.state_name}, India.`,
+              firstSeenAt: toIsoOrNull(sRow.updated_at) ?? nowIso,
+              lastVerifiedAt: toIsoOrNull(sRow.updated_at),
+              expiresAt: null,
+              clickCount: 0,
+            },
+          ]
           : [];
         const enriched = buildStateAttractionEnrichment(sRow);
         return {
@@ -969,9 +969,9 @@ const getAttractionBySlugCached = unstable_cache(
         ticketTierName: deal.ticket_tier_name,
         dealPrice:
           deal.deal_price !== null &&
-          deal.deal_price !== undefined &&
-          deal.deal_price !== '' &&
-          !Number.isNaN(Number(deal.deal_price))
+            deal.deal_price !== undefined &&
+            deal.deal_price !== '' &&
+            !Number.isNaN(Number(deal.deal_price))
             ? Number(deal.deal_price)
             : null,
         originalPrice:
@@ -1024,9 +1024,9 @@ const getAttractionBySlugCached = unstable_cache(
         ? rawHours.startsWith('[')
           ? parseStringArray(rawHours)
           : rawHours
-              .split(/\r?\n|\s*\|\s*/)
-              .map((s) => s.trim())
-              .filter(Boolean)
+            .split(/\r?\n|\s*\|\s*/)
+            .map((s) => s.trim())
+            .filter(Boolean)
         : [];
 
     const closures = parseStringArray(attr.closures);
@@ -1056,12 +1056,12 @@ const getAttractionBySlugCached = unstable_cache(
         const rawAbout =
           typeof attr.about_details === 'string'
             ? (() => {
-                try {
-                  return JSON.parse(attr.about_details);
-                } catch {
-                  return null;
-                }
-              })()
+              try {
+                return JSON.parse(attr.about_details);
+              } catch {
+                return null;
+              }
+            })()
             : attr.about_details;
         const obj =
           rawAbout && typeof rawAbout === 'object'
@@ -1086,17 +1086,17 @@ const getAttractionBySlugCached = unstable_cache(
               : undefined,
           suggestedDuration:
             typeof obj.suggestedDuration === 'string' &&
-            obj.suggestedDuration.trim()
+              obj.suggestedDuration.trim()
               ? obj.suggestedDuration.trim()
               : typeof obj.suggested_duration === 'string' &&
-                  obj.suggested_duration.trim()
+                obj.suggested_duration.trim()
                 ? obj.suggested_duration.trim()
                 : undefined,
           whatToExpect:
             typeof obj.whatToExpect === 'string' && obj.whatToExpect.trim()
               ? obj.whatToExpect.trim()
               : typeof obj.what_to_expect === 'string' &&
-                  obj.what_to_expect.trim()
+                obj.what_to_expect.trim()
                 ? obj.what_to_expect.trim()
                 : undefined,
           tips: parseStringArray(obj.tips),
@@ -1105,7 +1105,7 @@ const getAttractionBySlugCached = unstable_cache(
             typeof obj.ratingSource === 'string' && obj.ratingSource.trim()
               ? obj.ratingSource.trim()
               : typeof obj.rating_source === 'string' &&
-                  obj.rating_source.trim()
+                obj.rating_source.trim()
                 ? obj.rating_source.trim()
                 : 'Google',
         };
@@ -1122,4 +1122,247 @@ export async function getAttractionBySlug(
   const cleanSlug = slug.trim();
   if (!cleanSlug) return null;
   return getAttractionBySlugCached(cleanSlug);
+}
+export interface AttractionsPageQuery {
+  page?: number;
+  pageSize?: number;
+  category?: string;
+  destination?: string; // e.g. "India" or "State Name, India" or "GJ"
+  search?: string;
+  sortBy?: 'views' | 'bestPrice' | 'rating' | 'name';
+}
+
+export interface AttractionsPageResult {
+  items: AttractionCardItem[];
+  totalCount: number;
+  page: number;
+  pageSize: number;
+  destinations: Array<[string, number]>;
+  categoryCounts: Record<string, number>;
+  lastSyncedAt: string;
+}
+
+export async function getAttractionsPage(
+  query: AttractionsPageQuery = {}
+): Promise<AttractionsPageResult> {
+  const page = Math.max(1, Number(query.page) || 1);
+  const pageSize = Math.min(48, Math.max(12, Number(query.pageSize) || 24));
+  const offset = (page - 1) * pageSize;
+  const end = offset + pageSize - 1;
+
+  const { url, key } = resolveSupabaseConfig();
+  const category = (query.category || 'all').trim();
+  const search = (query.search || '').trim().toLowerCase();
+  const destination = (query.destination || 'all').trim();
+  const sortBy = query.sortBy || 'views';
+
+  // Fetch trimmed list columns for base attractions + deals scoped to visible IDs
+  const orderClause =
+    sortBy === 'rating'
+      ? 'rating.desc.nullslast,updated_at.desc'
+      : sortBy === 'name'
+        ? 'name.asc'
+        : 'rating.desc.nullslast,updated_at.desc';
+
+  const baseSelect =
+    'id,name,slug,attraction_type,city,country,rating,image_url,updated_at';
+  const baseFilter =
+    category && category !== 'all' && category !== 'landmark'
+      ? `is_active=eq.true&attraction_type=ilike.*${encodeURIComponent(category)}*`
+      : 'is_active=eq.true';
+
+  const stateSelect =
+    'id,slug,name,state_code,state_name,primary_category,is_unesco,rating,image_url,updated_at';
+  const stateFilters: string[] = ['is_active=eq.true'];
+  if (destination && destination !== 'all') {
+    const statePart = destination.split(',')[0].trim();
+    if (/^[A-Z]{2}$/i.test(statePart)) {
+      stateFilters.push(`state_code=eq.${encodeURIComponent(statePart.toUpperCase())}`);
+    } else if (statePart.toLowerCase() !== 'india') {
+      stateFilters.push(`state_name=ilike.${encodeURIComponent(statePart)}`);
+    }
+  }
+  if (category && category !== 'all') {
+    stateFilters.push(`primary_category=ilike.*${encodeURIComponent(category)}*`);
+  }
+
+  const [baseRows, stateRows] = await Promise.all([
+    fetchRest<AttractionRow>(
+      url,
+      key,
+      `${'attractions'}?${baseFilter}&select=${baseSelect}&order=${orderClause}&limit=200`
+    ).catch(() => []),
+    fetchRest<{
+      id: string;
+      slug: string;
+      name: string;
+      state_code: string;
+      state_name: string;
+      primary_category: string | null;
+      is_unesco: boolean | null;
+      rating: number | string | null;
+      image_url?: string | null;
+      updated_at?: string | null;
+    }>(
+      url,
+      key,
+      `state_attractions?${stateFilters.join('&')}&select=${stateSelect}&order=is_featured.desc,sort_order.asc,name.asc`
+    ).catch(() => []),
+  ]);
+
+  const seenSlugs = new Set<string>();
+  const combined: AttractionCardItem[] = [];
+  const destMap = new Map<string, number>();
+  const catCounts: Record<string, number> = {};
+  let maxUpdatedMs = 0;
+
+  const bumpCat = (type: string) => {
+    const t = (type || '').toLowerCase();
+    const bucket =
+      t.includes('theme') || t.includes('park')
+        ? 'theme_park'
+        : t.includes('museum') || t.includes('gallery')
+          ? 'museum'
+          : t.includes('nature') ||
+            t.includes('mountain') ||
+            t.includes('island') ||
+            t.includes('beach')
+            ? 'nature_mountain'
+            : t.includes('tour') || t.includes('day')
+              ? 'tour'
+              : t.includes('show') || t.includes('cruise')
+                ? 'show'
+                : t.includes('pass') || t.includes('transport') || t.includes('rail')
+                  ? 'pass_transport'
+                  : 'landmark';
+    catCounts[bucket] = (catCounts[bucket] || 0) + 1;
+  };
+
+  for (const row of baseRows) {
+    if (!row.slug || seenSlugs.has(row.slug)) continue;
+    seenSlugs.add(row.slug);
+    const ts = row.updated_at ? Date.parse(row.updated_at) : 0;
+    if (Number.isFinite(ts) && ts > maxUpdatedMs) maxUpdatedMs = ts;
+
+    const destLabel = [row.city, row.country].filter(Boolean).join(', ');
+    if (destLabel) destMap.set(destLabel, (destMap.get(destLabel) || 0) + 1);
+    bumpCat(row.attraction_type);
+
+    combined.push({
+      id: row.id,
+      name: row.name,
+      slug: row.slug,
+      attractionType: row.attraction_type,
+      city: row.city,
+      country: row.country,
+      description: null,
+      rating: row.rating != null ? String(row.rating) : null,
+      ticketRequirements: [],
+      imageUrl: normalizeAttractionImageUrl(row.image_url),
+      partnerDeals: [],
+      bankOffers: [],
+    });
+  }
+
+  for (const row of stateRows) {
+    if (!row.slug || seenSlugs.has(row.slug)) continue;
+    seenSlugs.add(row.slug);
+    const ts = row.updated_at ? Date.parse(row.updated_at) : 0;
+    if (Number.isFinite(ts) && ts > maxUpdatedMs) maxUpdatedMs = ts;
+
+    const destLabel = `${row.state_name}, India`;
+    destMap.set(destLabel, (destMap.get(destLabel) || 0) + 1);
+    const attrType = row.primary_category || 'landmark';
+    bumpCat(attrType);
+
+    combined.push({
+      id: row.id,
+      name: row.name,
+      slug: row.slug,
+      attractionType: attrType,
+      city: row.state_name,
+      country: 'India',
+      description: null,
+      rating: row.rating != null ? String(row.rating) : '4.5',
+      ticketRequirements: row.is_unesco ? ['UNESCO World Heritage'] : [],
+      imageUrl: normalizeAttractionImageUrl(row.image_url),
+      partnerDeals: [],
+      bankOffers: [],
+    });
+  }
+
+  const filtered = combined.filter((item) => {
+    if (destination && destination !== 'all') {
+      const label = [item.city, item.country].filter(Boolean).join(', ');
+      if (label !== destination) return false;
+    }
+    if (search) {
+      const hay = `${item.name} ${item.city} ${item.country} ${item.attractionType}`.toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  if (sortBy === 'rating') {
+    filtered.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
+  } else if (sortBy === 'name') {
+    filtered.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  const totalCount = filtered.length;
+  const pageItems = filtered.slice(offset, end + 1);
+
+  // Only fetch deals for the visible page's base attraction IDs
+  const baseIds = pageItems
+    .filter((i) => i.country !== 'India' || baseRows.some((r) => r.id === i.id))
+    .map((i) => i.id);
+
+  if (baseIds.length > 0) {
+    const inList = baseIds.map((id) => encodeURIComponent(id)).join(',');
+    const deals = await fetchRest<PartnerDealRow>(
+      url,
+      key,
+      `attraction_partner_deals?is_active=eq.true&attraction_id=in.(${inList})&select=id,attraction_id,brand_id,offer_id,partner_type,ticket_tier_name,deal_price,original_price,currency,coupon_code`
+    ).catch(() => []);
+
+    const dealsById = new Map<string, PartnerDealItem[]>();
+    for (const d of deals) {
+      const arr = dealsById.get(d.attraction_id) ?? [];
+      arr.push({
+        id: d.id,
+        offerId: d.offer_id,
+        partnerName: d.partner_type || 'Partner',
+        partnerSlug: (d.partner_type || 'partner').toLowerCase(),
+        isViatorBenchmark: String(d.partner_type || '').toLowerCase().includes('viator'),
+        isManualOverride: String(d.partner_type || '').toLowerCase() === 'manual',
+        ticketTierName: d.ticket_tier_name,
+        dealPrice:
+          d.deal_price != null && d.deal_price !== '' && !Number.isNaN(Number(d.deal_price))
+            ? Number(d.deal_price)
+            : null,
+        originalPrice: d.original_price != null ? Number(d.original_price) : null,
+        currency: (d.currency || 'USD').toUpperCase(),
+        couponCode: d.coupon_code ?? null,
+        dealSummary: null,
+        firstSeenAt: new Date(maxUpdatedMs || Date.now()).toISOString(),
+        expiresAt: null,
+        clickCount: 0,
+      });
+      dealsById.set(d.attraction_id, arr);
+    }
+
+    for (const item of pageItems) {
+      item.partnerDeals = dealsById.get(item.id) ?? [];
+    }
+  }
+
+  return {
+    items: pageItems,
+    totalCount,
+    page,
+    pageSize,
+    destinations: Array.from(destMap.entries()).sort((a, b) => b[1] - a[1]),
+    categoryCounts: catCounts,
+    lastSyncedAt: maxUpdatedMs > 0 ? new Date(maxUpdatedMs).toISOString() : new Date().toISOString(),
+  };
 }
