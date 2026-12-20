@@ -76,14 +76,14 @@ export function SiteFooter({ currentLocale }: { currentLocale: string }) {
               Platform
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
-              <li>
+              {/* <li>
                 <Link
                   href={`/${currentLocale}/credit-cards`}
                   className="transition hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]"
                 >
                   Credit Cards
                 </Link>
-              </li>
+              </li> */}
               {/* <li>
                 <Link
                   href={`/${currentLocale}/lounges`}
