@@ -1,0 +1,2380 @@
+[
+  {
+    "id": "7725219d-2d79-4035-ba58-caebfd1cbed3",
+    "name": "South Indian Bank",
+    "slug": "south-indian-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Thrissur, Kerala",
+    "approx_customers": "75 Lakh+",
+    "branches_count": 955,
+    "branches_display": "955+ Branches",
+    "founded_year": 1929,
+    "rating": 4.2,
+    "interest_rate_max": 6,
+    "interest_rate_label": "Up to 6.00% p.a.",
+    "min_balance_amount": 2500,
+    "min_balance_label": "₹2,500 Metro / ₹1,000 Rural",
+    "hero_product_name": "SIB Mirror+ Digital Savings Account",
+    "hero_product_summary": "Low-minimum-balance private sector savings account with instant Video KYC, SIB Mirror+ app, and strong NRI remittance services.",
+    "hero_product_perks": [
+      "Low ₹2,500 minimum average balance in metro branches",
+      "Instant Video KYC onboarding with virtual debit card",
+      "Top-rated SIB Mirror+ mobile banking and NRI accounts"
+    ],
+    "products_offered": [
+      {
+        "name": "SIB Digital & Mahila Savings",
+        "category": "Savings Account",
+        "highlight": "Low minimum balance with instant Video KYC"
+      },
+      {
+        "name": "SIB OneCard & SBI Co-Branded Cards",
+        "category": "Credit Cards",
+        "highlight": "Metal & contactless credit cards with instant app controls"
+      },
+      {
+        "name": "SIB NRE & FCNR Deposits",
+        "category": "NRI Banking",
+        "highlight": "Instant inward remittances from GCC, US & Europe"
+      },
+      {
+        "name": "SIB Power Drive & Instant Gold Loan",
+        "category": "Gold & Vehicle Loans",
+        "highlight": "Quick digital sanctioning"
+      }
+    ],
+    "key_highlights": [
+      "Kerala's oldest private sector bank with 955+ branches nationwide",
+      "Low ₹2,500 metro balance requirement compared to larger private banks",
+      "Strong NRI and Gulf remittance network"
+    ],
+    "bank_trivia": "Founded in Thrissur in January 1929 during the Swadeshi movement, South Indian Bank was the first private sector bank in Kerala to become a Scheduled Bank in 1946.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2f/South_Indian_Bank_Logo.svg/960px-South_Indian_Bank_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.southindianbank.com",
+    "affiliate_url": null,
+    "badge_text": "Low ₹2,500 MAB",
+    "click_count": 23,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 26,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-19T16:45:40.738+00:00"
+  },
+  {
+    "id": "ba154211-5bd0-4eac-a2bf-ec37712a8089",
+    "name": "Kotak Mahindra Bank",
+    "slug": "kotak-mahindra-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": true,
+    "is_zero_balance": true,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "5.1 Crore+",
+    "branches_count": 1950,
+    "branches_display": "1,950+ Branches",
+    "founded_year": 2003,
+    "rating": 4.6,
+    "interest_rate_max": 7,
+    "interest_rate_label": "Up to 7.00% p.a. (ActivMoney)",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Zero Balance)",
+    "hero_product_name": "Kotak 811 Digital Zero-Balance Savings Account",
+    "hero_product_summary": "Instant Aadhaar-based zero-balance digital savings account with a free virtual RuPay debit card and ActivMoney auto-sweep FD.",
+    "hero_product_perks": [
+      "True ₹0 minimum balance with zero non-maintenance fees",
+      "Free virtual debit card ready immediately for UPI & online spends",
+      "ActivMoney auto-sweep earns FD-level interest up to 7% p.a."
+    ],
+    "products_offered": [
+      {
+        "name": "Kotak 811 Zero-Balance Account",
+        "applyUrl": "https://h1e.in/JfMc6T",
+        "category": "Savings Account",
+        "highlight": "₹0 balance with instant virtual debit card"
+      },
+      {
+        "name": "Kotak 811 #DreamDifferent & White Cards",
+        "applyUrl": "https://www.kotak.com/en/personal-banking/cards/credit-cards.html",
+        "category": "Credit Cards",
+        "highlight": "Entry-level to super-premium travel cards"
+      },
+      {
+        "name": "ActivMoney Auto-Sweep FD",
+        "applyUrl": "https://www.kotak.com/en/personal-banking/deposits/fixed-deposit.html",
+        "category": "Fixed Deposit",
+        "highlight": "Liquidity of savings with FD interest rates"
+      },
+      {
+        "name": "Kotak Neo Demat & 3-in-1 Account",
+        "applyUrl": "https://www.kotaksecurities.com",
+        "category": "Investment",
+        "highlight": "Zero brokerage intraday trading plans"
+      }
+    ],
+    "key_highlights": [
+      "One of India's most popular zero-balance digital accounts",
+      "Seamless UPI, Scan & Pay, and virtual card controls inside Kotak811 app",
+      "Backed by nearly 2,000 physical branches across India"
+    ],
+    "bank_trivia": "Kotak Mahindra Finance became the first non-banking finance company (NBFC) in India to receive a banking license from the RBI in February 2003.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/3b/Kotak_Mahindra_Bank_logo.svg/960px-Kotak_Mahindra_Bank_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.kotak.com",
+    "affiliate_url": "https://h1e.in/JfMc6T",
+    "badge_text": "Kotak 811 • Zero Balance",
+    "click_count": 21,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 2,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T18:03:56.731+00:00"
+  },
+  {
+    "id": "95bb47ca-df0a-4bc5-8ced-89119cddd3d0",
+    "name": "HDFC Bank",
+    "slug": "hdfc-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "9.3 Crore+",
+    "branches_count": 8850,
+    "branches_display": "8,850+ Branches",
+    "founded_year": 1994,
+    "rating": 4.6,
+    "interest_rate_max": 3.5,
+    "interest_rate_label": "3.00% – 3.50% p.a.",
+    "min_balance_amount": 10000,
+    "min_balance_label": "₹10,000 Metro / ₹5,000 Urban",
+    "hero_product_name": "HDFC Bank DigiSave Youth & Regular Savings Account",
+    "hero_product_summary": "Flagship full-service savings account unlocking India's largest credit card ecosystem, SmartBuy rewards, and nationwide branch support.",
+    "hero_product_perks": [
+      "Direct gateway to HDFC SmartBuy, PayZapp & pre-approved credit cards",
+      "8,850+ branches and 21,000+ ATMs across 4,000+ cities",
+      "Instant Video KYC opening with Millennia / EasyShop debit cards"
+    ],
+    "products_offered": [
+      {
+        "name": "HDFC Regular & DigiSave Account",
+        "category": "Savings Account",
+        "highlight": "Full-service banking with SmartBuy & PayZapp integration"
+      },
+      {
+        "name": "Regalia Gold, Infinia & Millennia",
+        "category": "Credit Cards",
+        "highlight": "India's #1 credit card issuer by spend & rewards"
+      },
+      {
+        "name": "HDFC Bank SureCover & Regular FD",
+        "category": "Fixed Deposit",
+        "highlight": "High safety rating with sweep-in overdraft facility"
+      },
+      {
+        "name": "10-Second Pre-Approved Personal & Auto Loans",
+        "category": "Loans",
+        "highlight": "Instant digital disbursal for existing account holders"
+      }
+    ],
+    "key_highlights": [
+      "India's largest private sector bank by assets and market capitalization",
+      "Holding an HDFC savings account significantly boosts approval odds for Regalia Gold and Infinia cards",
+      "Industry-leading net banking and SmartBuy flight/voucher portal"
+    ],
+    "bank_trivia": "Incorporated in August 1994, HDFC Bank was among the very first private banks approved under the RBI's 1994 economic liberalization policy and merged with parent HDFC Ltd in 2023.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/HDFC-Bank-Logo.svg/960px-HDFC-Bank-Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.hdfcbank.com",
+    "affiliate_url": null,
+    "badge_text": "Most Trusted Private",
+    "click_count": 16,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 3,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T18:03:55.386+00:00"
+  },
+  {
+    "id": "14d8fa44-3437-4ff0-8b72-287f68658932",
+    "name": "IndusInd Bank",
+    "slug": "indusind-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": true,
+    "is_zero_balance": true,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "4.1 Crore+",
+    "branches_count": 3000,
+    "branches_display": "3,000+ Branches",
+    "founded_year": 1994,
+    "rating": 4.4,
+    "interest_rate_max": 6.75,
+    "interest_rate_label": "Up to 6.75% p.a.",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (IndusInd Indie / Delite)",
+    "hero_product_name": "IndusInd Indie Digital Zero-Balance Account",
+    "hero_product_summary": "Customizable digital savings account letting you pick your own account number, earn up to 6.75% p.a., and earn Gems rewards on spends.",
+    "hero_product_perks": [
+      "Choose your own custom 10-digit account number",
+      "Up to 6.75% p.a. savings & auto-sweep FD interest",
+      "Zero forex markup option on select debit & Tiger credit cards"
+    ],
+    "products_offered": [
+      {
+        "name": "IndusInd Indie & Delite Zero-Balance",
+        "category": "Savings Account",
+        "highlight": "Custom account number + up to 6.75% p.a. interest"
+      },
+      {
+        "name": "IndusInd Tiger & EazyDiner Platinum",
+        "category": "Credit Cards",
+        "highlight": "Lifetime-free international lounge & dining cards"
+      },
+      {
+        "name": "IndusInd Sweep-In FD",
+        "category": "Fixed Deposit",
+        "highlight": "High-yield FD linked directly to savings liquidity"
+      },
+      {
+        "name": "Vehicle & Microfinance Lending",
+        "category": "Loans",
+        "highlight": "Market leader in commercial & two-wheeler financing"
+      }
+    ],
+    "key_highlights": [
+      "Lets customers pick a memorable custom account number online",
+      "Pairs seamlessly with lifetime-free IndusInd Tiger and EazyDiner credit cards",
+      "3,000+ branches across India"
+    ],
+    "bank_trivia": "Inaugurated in April 1994 by Dr. Manmohan Singh, IndusInd Bank derives its name from the Indus Valley Civilization and was conceived to serve the NRI and domestic business communities.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/IndusInd_Bank_SVG_Logo.svg/960px-IndusInd_Bank_SVG_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": null,
+    "affiliate_url": null,
+    "badge_text": "Custom A/c No.",
+    "click_count": 2,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 6,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-14T08:46:58.228+00:00"
+  },
+  {
+    "id": "345e8d47-7a33-4e36-927c-1bf5035a5440",
+    "name": "Union Bank of India",
+    "slug": "union-bank-of-india",
+    "bank_category": "Public Sector Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "15 Crore+",
+    "branches_count": 8460,
+    "branches_display": "8,460+ Branches",
+    "founded_year": 1919,
+    "rating": 4.3,
+    "interest_rate_max": 3.55,
+    "interest_rate_label": "2.75% – 3.55% p.a.",
+    "min_balance_amount": 1000,
+    "min_balance_label": "₹1,000 Metro / ₹500 Urban",
+    "hero_product_name": "Union Digital Savings Account (Vyom)",
+    "hero_product_summary": "Major public sector bank offering low ₹1,000 metro balance, Vyom super-app, and 8,460+ branches following its merger with Andhra & Corporation Bank.",
+    "hero_product_perks": [
+      "Ultra-low ₹1,000 minimum balance in metro branches",
+      "Vyom super-app for digital savings, loans, UPI & investments",
+      "8,460+ branches across India plus overseas presence"
+    ],
+    "products_offered": [
+      {
+        "name": "Union Digital & Muskaan Savings",
+        "category": "Savings Account",
+        "highlight": "Low ₹1,000 metro balance via Vyom app"
+      },
+      {
+        "name": "Union RuPay Select & JCB Wellness Cards",
+        "category": "Credit Cards",
+        "highlight": "Domestic & international lounge + spa benefits"
+      },
+      {
+        "name": "Union Home & Vidya Loans",
+        "category": "Home & Education Loans",
+        "highlight": "Competitive PSU floating rates"
+      },
+      {
+        "name": "Union 399-Day Special Term Deposit",
+        "category": "Fixed Deposit",
+        "highlight": "Attractive public sector deposit yields"
+      }
+    ],
+    "key_highlights": [
+      "One of India's largest public sector banks with 8,460+ branches",
+      "Ultra-low ₹1,000 metro minimum balance",
+      "Offers RuPay Select cards with airport lounge & health perks"
+    ],
+    "bank_trivia": "Founded in November 1919 in Mumbai, Union Bank of India's corporate headquarters building was inaugurated by Mahatma Gandhi in 1921.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Union_Bank_of_India_Logo.svg/960px-Union_Bank_of_India_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.unionbankofindia.co.in",
+    "affiliate_url": null,
+    "badge_text": "₹1,000 Min Balance",
+    "click_count": 16,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 31,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-20T18:03:49.277+00:00"
+  },
+  {
+    "id": "86f0f6f7-2972-44e6-a2c6-d02706fc4955",
+    "name": "HSBC India",
+    "slug": "hsbc-india",
+    "bank_category": "Foreign Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra (Global: London)",
+    "approx_customers": "20 Lakh+",
+    "branches_count": 26,
+    "branches_display": "26 Branches (14 Major Cities)",
+    "founded_year": 1853,
+    "rating": 4.5,
+    "interest_rate_max": 3.5,
+    "interest_rate_label": "2.75% – 3.50% p.a.",
+    "min_balance_amount": 150000,
+    "min_balance_label": "₹1,50,000 TRV (₹0 Corporate Salary)",
+    "hero_product_name": "HSBC Premier & Corporate Salary Savings Account",
+    "hero_product_summary": "Global banking powerhouse offering zero-balance corporate salary accounts, HSBC Live+ & TravelOne credit cards, and international Premier status.",
+    "hero_product_perks": [
+      "Zero minimum balance on HSBC Corporate Salary accounts",
+      "Unlocks HSBC Live+ (10% dining/grocery cashback) & HSBC TravelOne cards",
+      "Global HSBC Premier recognition across 60+ countries with free instant transfers"
+    ],
+    "products_offered": [
+      {
+        "name": "HSBC Premier & Corporate Salary A/c",
+        "category": "Savings Account",
+        "highlight": "Global Premier status & zero-balance salary perks"
+      },
+      {
+        "name": "HSBC Live+, TravelOne & Premier Metal",
+        "category": "Credit Cards",
+        "highlight": "10% dining/grocery cashback & 1:1 airline/hotel transfers"
+      },
+      {
+        "name": "HSBC Global Money & Overseas Accounts",
+        "category": "International Banking",
+        "highlight": "Open overseas HSBC accounts before moving abroad"
+      },
+      {
+        "name": "HSBC Global Private & Premier Wealth",
+        "category": "Wealth Management",
+        "highlight": "Curated domestic and global investment portfolios"
+      }
+    ],
+    "key_highlights": [
+      "Offers two of India's strongest credit cards: HSBC Live+ and HSBC TravelOne",
+      "Instant zero-fee global transfers between linked HSBC accounts worldwide",
+      "Zero minimum balance for eligible corporate salary holders"
+    ],
+    "bank_trivia": "Tracing its Indian origins to the Mercantile Bank of India founded in Mumbai in 1853, HSBC also installed India's very first Automated Teller Machine (ATM) in Mumbai in 1987.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/HSBC_logo_%282018%29.svg/960px-HSBC_logo_%282018%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.hsbc.co.in",
+    "affiliate_url": null,
+    "badge_text": "TravelOne & Live+ Hub",
+    "click_count": 9,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 35,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-20T13:50:22.042+00:00"
+  },
+  {
+    "id": "8a431b68-e03c-4f4a-91d1-6b1fc1662dd5",
+    "name": "Bank of Baroda",
+    "slug": "bank-of-baroda",
+    "bank_category": "Public Sector Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Vadodara, Gujarat",
+    "approx_customers": "16.5 Crore+",
+    "branches_count": 8240,
+    "branches_display": "8,240+ Branches",
+    "founded_year": 1908,
+    "rating": 4.3,
+    "interest_rate_max": 3.35,
+    "interest_rate_label": "2.75% – 3.35% p.a.",
+    "min_balance_amount": 2000,
+    "min_balance_label": "₹2,000 Metro / ₹1,000 Semi-Urban",
+    "hero_product_name": "bob World Digital Savings Account",
+    "hero_product_summary": "Full-service public sector savings account with low ₹2,000 metro balance requirement, international presence in 17 countries, and bob World app.",
+    "hero_product_perks": [
+      "Low ₹2,000 minimum balance in metro branches (₹0 in BSBDA/Bro Account)",
+      "Strong international footprint across UAE, UK, USA, Singapore & Kenya",
+      "100% digital Video KYC onboarding via bob World"
+    ],
+    "products_offered": [
+      {
+        "name": "bob World & Baroda Advantage Savings",
+        "category": "Savings Account",
+        "highlight": "Low minimum balance with nationwide + global reach"
+      },
+      {
+        "name": "BOBCARD Eterna, Premier & Scapia Partner",
+        "category": "Credit Cards",
+        "highlight": "Lifetime-free & zero-forex co-branded travel cards"
+      },
+      {
+        "name": "Baroda Home Loan Advantage",
+        "category": "Home & Car Loans",
+        "highlight": "Daily reducing balance with zero prepayment penalty"
+      },
+      {
+        "name": "Baroda NRI Remittance & FCNR",
+        "category": "NRI Services",
+        "highlight": "Direct branches in Dubai, London, New York & Singapore"
+      }
+    ],
+    "key_highlights": [
+      "Headquartered in Vadodara, Gujarat with 8,240+ domestic branches",
+      "One of the widest overseas branch networks among Indian banks",
+      "Low minimum balance thresholds compared to private banks"
+    ],
+    "bank_trivia": "Founded in 1908 by Maharaja Sayajirao Gaekwad III of Baroda, Bank of Baroda is one of the few major Indian banks headquartered outside Mumbai (in Vadodara, Gujarat).",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f2/BankOfBarodaLogo.svg/960px-BankOfBarodaLogo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.bankofbaroda.in",
+    "affiliate_url": null,
+    "badge_text": "Low Min Balance",
+    "click_count": 8,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 10,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T06:28:09.261+00:00"
+  },
+  {
+    "id": "23d158df-7768-4d9e-baa0-dae47bed15c1",
+    "name": "YES Bank",
+    "slug": "yes-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "4.2 Crore+",
+    "branches_count": 1230,
+    "branches_display": "1,230+ Branches",
+    "founded_year": 2004,
+    "rating": 4.3,
+    "interest_rate_max": 7,
+    "interest_rate_label": "Up to 7.00% p.a.",
+    "min_balance_amount": 10000,
+    "min_balance_label": "₹10,000 Metro / ₹5,000 Urban",
+    "hero_product_name": "YES Bank Digital Savings Account",
+    "hero_product_summary": "High-yield private bank savings account offering up to 7.00% p.a. with IRIS mobile app, YES Rewardz, and RuPay UPI credit cards.",
+    "hero_product_perks": [
+      "Up to 7.00% p.a. interest on progressive savings balances",
+      "Instant Video KYC opening via IRIS by YES Bank app",
+      "Strong UPI ecosystem powering Kiwi, POP-CLUB & FinBooster cards"
+    ],
+    "products_offered": [
+      {
+        "name": "YES Essence & Digital Savings",
+        "category": "Savings Account",
+        "highlight": "Up to 7.00% p.a. with YES Rewardz points on transactions"
+      },
+      {
+        "name": "YES Marquee, Reserv & Kiwi RuPay",
+        "category": "Credit Cards",
+        "highlight": "Lifetime-free RuPay UPI cashback & travel lounge cards"
+      },
+      {
+        "name": "YES Bank High-Yield Term Deposit",
+        "category": "Fixed Deposit",
+        "highlight": "Up to 7.75% p.a. (8.25% for senior citizens)"
+      },
+      {
+        "name": "YES First NRI & Multi-Currency Card",
+        "category": "Forex & NRI",
+        "highlight": "Dedicated NRI wealth desks and forex solutions"
+      }
+    ],
+    "key_highlights": [
+      "Competitive savings interest rates up to 7.00% p.a.",
+      "Major UPI payment processor in India with modern IRIS mobile app",
+      "1,230+ branches across 300+ districts"
+    ],
+    "bank_trivia": "Co-founded in 2004 by Rana Kapoor and Ashok Kapur, YES Bank underwent a landmark RBI-led reconstruction backed by SBI and major Indian banks in 2020 and has since returned to sustained profitability.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/85/Yes_Bank_logo.svg/960px-Yes_Bank_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.yesbank.in",
+    "affiliate_url": null,
+    "badge_text": "Up to 7.00% p.a.",
+    "click_count": 17,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 23,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-20T18:04:20.687+00:00"
+  },
+  {
+    "id": "a76ab707-ee18-42ca-9f99-d3b723646c9b",
+    "name": "Equitas Small Finance Bank",
+    "slug": "equitas-small-finance-bank",
+    "bank_category": "Small Finance Bank",
+    "is_scheduled": true,
+    "is_digital_only": true,
+    "is_zero_balance": true,
+    "head_office": "Chennai, Tamil Nadu",
+    "approx_customers": "85 Lakh+",
+    "branches_count": 965,
+    "branches_display": "965+ Branches",
+    "founded_year": 2007,
+    "rating": 4.4,
+    "interest_rate_max": 7.25,
+    "interest_rate_label": "Up to 7.25% p.a.",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Selfe Zero-Balance)",
+    "hero_product_name": "Equitas Selfe Digital Zero-Balance Savings Account",
+    "hero_product_summary": "Zero-balance online savings account offering up to 7.25% p.a. interest with instant Aadhaar Video KYC and free virtual debit card.",
+    "hero_product_perks": [
+      "₹0 minimum balance on Selfe Digital Savings Account",
+      "Up to 7.25% p.a. interest on progressive savings balances",
+      "DICGC insured up to ₹5,00,000 per depositor"
+    ],
+    "products_offered": [
+      {
+        "name": "Equitas Selfe & Eva Women's Savings",
+        "category": "Savings Account",
+        "highlight": "Zero-balance digital account up to 7.25% p.a."
+      },
+      {
+        "name": "Equitas Selfe Fixed Deposit",
+        "category": "Fixed Deposit",
+        "highlight": "Book high-yield FDs online without branch visits"
+      },
+      {
+        "name": "Equitas NRE & NRO Accounts",
+        "category": "NRI Banking",
+        "highlight": "High-interest rupee savings for NRIs"
+      },
+      {
+        "name": "Small Business & Affordable Housing Loans",
+        "category": "MSME Loans",
+        "highlight": "Tailored credit for micro-entrepreneurs"
+      }
+    ],
+    "key_highlights": [
+      "Combines true ₹0 minimum balance with up to 7.25% p.a. interest",
+      "RBI Scheduled Commercial Bank covered by ₹5 lakh DICGC deposit insurance",
+      "Open online in under 5 minutes"
+    ],
+    "bank_trivia": "Started in Chennai in 2007 as a microfinance institution by P.N. Vasudevan, Equitas became a Scheduled Small Finance Bank in 2016 and was the first SFB to list on Indian stock exchanges.",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Equitas-logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "website_url": "https://www.equitasbank.com",
+    "affiliate_url": null,
+    "badge_text": "Zero Balance + 7.25%",
+    "click_count": 14,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 14,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T02:19:37.152+00:00"
+  },
+  {
+    "id": "7d8d0354-dbd6-44fb-9b8b-0b90422e2828",
+    "name": "Bank of India (BOI)",
+    "slug": "bank-of-india",
+    "bank_category": "Public Sector Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "11 Crore+",
+    "branches_count": 5140,
+    "branches_display": "5,140+ Branches",
+    "founded_year": 1906,
+    "rating": 4.2,
+    "interest_rate_max": 3,
+    "interest_rate_label": "2.75% – 3.00% p.a.",
+    "min_balance_amount": 1000,
+    "min_balance_label": "₹1,000 Metro / ₹500 Urban",
+    "hero_product_name": "BOI Omni Neo Digital Savings Account",
+    "hero_product_summary": "Founding member of SWIFT in India offering low ₹1,000 minimum balance, BOI Omni Neo app, and 5,140+ branches across 15 countries.",
+    "hero_product_perks": [
+      "Low ₹1,000 minimum balance in metro branches",
+      "Modern BOI Omni Neo digital banking app with Video KYC",
+      "5,140+ domestic branches plus international branches in London, New York, Paris & Tokyo"
+    ],
+    "products_offered": [
+      {
+        "name": "BOI Star & Omni Neo Digital Savings",
+        "category": "Savings Account",
+        "highlight": "Low ₹1,000 metro balance with instant UPI"
+      },
+      {
+        "name": "BOI RuPay Select & Visa Platinum",
+        "category": "Credit Cards",
+        "highlight": "Airport lounge access and reward points"
+      },
+      {
+        "name": "BOI Star Dhan Vriddhi FD",
+        "category": "Fixed Deposit",
+        "highlight": "Attractive PSU term deposit rates"
+      },
+      {
+        "name": "BOI Global NRI & Trade Finance",
+        "category": "International & NRI",
+        "highlight": "Direct branches across 5 continents"
+      }
+    ],
+    "key_highlights": [
+      "Low ₹1,000 metro minimum balance requirement",
+      "Strong international presence across UK, US, Europe, Japan & Singapore",
+      "5,140+ branches across India"
+    ],
+    "bank_trivia": "Founded in September 1906 in Mumbai, Bank of India made history in 1946 by becoming the very first Indian bank to open an overseas branch outside India (in London).",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Bank_of_India.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "website_url": "https://bankofindia.co.in",
+    "affiliate_url": null,
+    "badge_text": "Global PSU Bank",
+    "click_count": 16,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 33,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-20T18:04:05.211+00:00"
+  },
+  {
+    "id": "6abf0105-e7cc-4615-805b-062b5a902d45",
+    "name": "India Post Payments Bank (IPPB)",
+    "slug": "india-post-payments-bank",
+    "bank_category": "Payments Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": true,
+    "head_office": "New Delhi, Delhi",
+    "approx_customers": "9.5 Crore+",
+    "branches_count": 164000,
+    "branches_display": "1,64,000+ Post Offices",
+    "founded_year": 2018,
+    "rating": 4.1,
+    "interest_rate_max": 2.75,
+    "interest_rate_label": "2.50% – 2.75% p.a.",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Zero Balance)",
+    "hero_product_name": "IPPB Digital & Doorstep Zero-Balance Savings Account",
+    "hero_product_summary": "100% Government of India owned payments bank bringing doorstep banking via 1.9 lakh postmen and direct Post Office Savings (POSA) sweep-in.",
+    "hero_product_perks": [
+      "100% Government of India equity with ₹0 minimum balance",
+      "Doorstep banking service delivered by your local postman/Gramin Dak Sevak",
+      "Auto-sweep linkage to Post Office Savings Account (POSA) above ₹2 lakh"
+    ],
+    "products_offered": [
+      {
+        "name": "IPPB Digital & Regular Savings",
+        "category": "Savings Account",
+        "highlight": "₹0 balance with doorstep biometric banking"
+      },
+      {
+        "name": "POSA Linked Savings",
+        "category": "Post Office Sweep",
+        "highlight": "Automatically sweeps balances above ₹2L to Post Office Savings"
+      },
+      {
+        "name": "PPF, Sukanya Samriddhi & RD Transfers",
+        "category": "Govt Schemes",
+        "highlight": "Fund Post Office small savings schemes from your phone"
+      },
+      {
+        "name": "Aadhaar Enabled Payment & Direct Benefit Transfer",
+        "category": "AEPS & DBT",
+        "highlight": "Instant government subsidy & pension credit"
+      }
+    ],
+    "key_highlights": [
+      "100% owned by the Government of India under the Department of Posts",
+      "Reaches every pin code in India through 1,64,000+ post offices",
+      "Ideal digital companion for funding PPF and Sukanya Samriddhi accounts"
+    ],
+    "bank_trivia": "Launched on September 1, 2018, IPPB transformed India's 150-year-old postal network into the world's largest financial inclusion banking network with over 1.9 lakh postman-bankers.",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/en/5/5c/India_Post_Payments_Bank_logo.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "website_url": null,
+    "affiliate_url": null,
+    "badge_text": "100% Govt Owned",
+    "click_count": 1,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 20,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-11T05:05:28.679+00:00"
+  },
+  {
+    "id": "9ab80583-b26f-40d7-b7e2-45e7329a4d23",
+    "name": "Niyo",
+    "slug": "niyo-global",
+    "bank_category": "Neo Bank",
+    "is_scheduled": false,
+    "is_digital_only": true,
+    "is_zero_balance": true,
+    "head_office": "Bengaluru, Karnataka",
+    "approx_customers": "15 Lakh+",
+    "branches_count": 0,
+    "branches_display": "100% Digital (Partner: DCB & SBM Bank)",
+    "founded_year": 2015,
+    "rating": 4.4,
+    "interest_rate_max": 7.25,
+    "interest_rate_label": "Up to 7.25% p.a. (DCB Savings)",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Zero Balance)",
+    "hero_product_name": "Niyo Global Zero-Forex Savings & Travel Card",
+    "hero_product_summary": "Travel-focused digital savings account and zero-forex card accepted in 180+ countries with live in-app currency converter and lounge perks.",
+    "hero_product_perks": [
+      "0% forex markup on all international card swipes, online bookings & ATMs",
+      "Up to 7.25% p.a. interest on savings balance via DCB Bank",
+      "Complimentary international airport lounge access on qualifying overseas spends"
+    ],
+    "products_offered": [
+      {
+        "name": "Niyo Global DCB Zero-Balance Account",
+        "category": "Travel Savings",
+        "highlight": "Zero forex markup + up to 7.25% p.a. savings interest"
+      },
+      {
+        "name": "Niyo Global SBM FD-Backed Credit Card",
+        "category": "Secured Credit Card",
+        "highlight": "Zero-forex international credit card without income proof"
+      },
+      {
+        "name": "In-App Flight, Visa & Travel Insurance",
+        "category": "Travel Booking",
+        "highlight": "Zero-convenience-fee flight deals & Schengen visa aid"
+      },
+      {
+        "name": "Zero-Markup International Remittances",
+        "category": "Remittance",
+        "highlight": "Send money abroad at live interbank FX rates"
+      }
+    ],
+    "key_highlights": [
+      "Built specifically for international travelers, students, and remote workers",
+      "Saves 3.5% + GST in forex markup on every overseas flight, hotel, or POS transaction",
+      "Instant card lock/unlock and ATM locator inside the Niyo app"
+    ],
+    "bank_trivia": "Founded in 2015 by Vinay Bagri and Virender Bisht, Niyo became India's go-to travel fintech after eliminating the 3.5% foreign exchange markup charged by traditional banks.",
+    "logo_url": "https://unavatar.io/goniyo.com?fallback=https%3A%2F%2Fwww.google.com%2Fs2%2Ffavicons%3Fdomain%3Dgoniyo.com%26sz%3D128",
+    "website_url": "https://goniyo.com",
+    "affiliate_url": null,
+    "badge_text": "0% Forex Travel",
+    "click_count": 9,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 18,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-19T17:55:07.384+00:00"
+  },
+  {
+    "id": "7ff85404-b2ce-4ce5-a67e-f21d433b4bce",
+    "name": "City Union Bank (CUB)",
+    "slug": "city-union-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Kumbakonam, Tamil Nadu",
+    "approx_customers": "55 Lakh+",
+    "branches_count": 800,
+    "branches_display": "800+ Branches",
+    "founded_year": 1904,
+    "rating": 4.2,
+    "interest_rate_max": 4.5,
+    "interest_rate_label": "Up to 4.50% p.a.",
+    "min_balance_amount": 2500,
+    "min_balance_label": "₹2,500 Metro / ₹1,000 Urban",
+    "hero_product_name": "CUB Digital Savings Account",
+    "hero_product_summary": "Traditional South Indian private bank offering low-balance savings accounts, CUB All-in-One app, and personalized MSME banking.",
+    "hero_product_perks": [
+      "Low ₹2,500 minimum balance with transparent fee structure",
+      "Instant Video KYC account opening via CUB All-in-One app",
+      "800+ branches across India"
+    ],
+    "products_offered": [
+      {
+        "name": "CUB Regular & Senior Savings",
+        "category": "Savings Account",
+        "highlight": "Low minimum balance with digital UPI & debit card"
+      },
+      {
+        "name": "CUB Tax Saver & Flexi FD",
+        "category": "Fixed Deposit",
+        "highlight": "Competitive term deposit yields"
+      },
+      {
+        "name": "CUB Trader & Working Capital",
+        "category": "MSME Banking",
+        "highlight": "Tailored credit for small traders and manufacturers"
+      },
+      {
+        "name": "CUB Bancassurance & Mutual Funds",
+        "category": "Insurance & Wealth",
+        "highlight": "Life, health & general insurance via branch/app"
+      }
+    ],
+    "key_highlights": [
+      "Founded in 1904—one of India's oldest surviving private banks",
+      "Low minimum balance and strong MSME trader focus",
+      "800+ branches nationwide"
+    ],
+    "bank_trivia": "Originally incorporated as Kumbakonam Bank Ltd in October 1904, City Union Bank made headlines in 2016 by deploying \"Lakshmi\", India's first humanoid banking robot, at its Chennai branch.",
+    "logo_url": "https://unavatar.io/cityunionbank.com?fallback=https%3A%2F%2Fwww.google.com%2Fs2%2Ffavicons%3Fdomain%3Dcityunionbank.com%26sz%3D128",
+    "website_url": "https://www.cityunionbank.com",
+    "affiliate_url": null,
+    "badge_text": "Est. 1904",
+    "click_count": 16,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 28,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-20T18:04:03.687+00:00"
+  },
+  {
+    "id": "3c499354-508a-453e-bdd7-a27a688ddb36",
+    "name": "Federal Bank",
+    "slug": "federal-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": true,
+    "head_office": "Aluva (Kochi), Kerala",
+    "approx_customers": "1.8 Crore+",
+    "branches_count": 1500,
+    "branches_display": "1,500+ Branches",
+    "founded_year": 1931,
+    "rating": 4.5,
+    "interest_rate_max": 6.5,
+    "interest_rate_label": "Up to 6.50% p.a.",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Fi / Jupiter / Selfie Zero-Balance)",
+    "hero_product_name": "Federal Bank Selfie & Partner Zero-Balance Savings",
+    "hero_product_summary": "RBI-licensed bank powering India's top neo-banks (Fi & Jupiter) while offering direct Selfie digital accounts and 1,500+ branches.",
+    "hero_product_perks": [
+      "100% digital Selfie account opening with instant UPI",
+      "Backbone banking partner for Fi Money, Jupiter & Scapia",
+      "Strong NRI remittance network handling ~20% of India's inward remittances"
+    ],
+    "products_offered": [
+      {
+        "name": "FedBook Selfie Digital Savings",
+        "category": "Savings Account",
+        "highlight": "Instant mobile onboarding with zero paperwork"
+      },
+      {
+        "name": "Federal Celesta & Scapia Co-Branded Card",
+        "category": "Credit Cards",
+        "highlight": "Zero-forex travel & domestic lounge privileges"
+      },
+      {
+        "name": "FedNRE & FCNR Deposits",
+        "category": "NRI Banking",
+        "highlight": "Dedicated NRI desks and instant remittance rails"
+      },
+      {
+        "name": "Digi Gold Loan",
+        "category": "Gold & Home Loans",
+        "highlight": "30-minute doorstep and branch gold loan disbursal"
+      }
+    ],
+    "key_highlights": [
+      "India's leading fintech-partner bank with rock-solid API uptime",
+      "Handles roughly one-fifth of India's total personal inward NRI remittances",
+      "90+ year legacy combined with modern digital banking"
+    ],
+    "bank_trivia": "Originally registered as Travancore Federal Bank in 1931 in Nedumpuram, Kerala, it was revitalized by K.P. Hormis in 1945 and renamed Federal Bank in 1949.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Federal_bank.logo.svg/960px-Federal_bank.logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.federalbank.co.in",
+    "affiliate_url": null,
+    "badge_text": "Fintech Backbone",
+    "click_count": 14,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 7,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T10:16:05.021+00:00"
+  },
+  {
+    "id": "dc63b533-54d2-4364-b01b-df3fc8db7f53",
+    "name": "State Bank of India (SBI)",
+    "slug": "state-bank-of-india",
+    "bank_category": "Public Sector Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": true,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "50 Crore+",
+    "branches_count": 22540,
+    "branches_display": "22,540+ Branches",
+    "founded_year": 1955,
+    "rating": 4.5,
+    "interest_rate_max": 3,
+    "interest_rate_label": "2.70% – 3.00% p.a.",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Zero MAB Since 2020)",
+    "hero_product_name": "SBI Insta Plus Video KYC Zero-Balance Savings",
+    "hero_product_summary": "India's largest bank offering zero minimum balance on all regular savings accounts, YONO digital banking, and unmatched branch reach.",
+    "hero_product_perks": [
+      "₹0 minimum average balance requirement across all regular savings accounts",
+      "Open instantly via YONO SBI app using Aadhaar & Video KYC",
+      "22,540+ branches and 63,500+ ATMs across every district in India"
+    ],
+    "products_offered": [
+      {
+        "name": "SBI Insta Plus & Regular Savings",
+        "category": "Savings Account",
+        "highlight": "₹0 minimum balance with sovereign-grade safety"
+      },
+      {
+        "name": "SBI Cashback, SBI Card MILES & Aurum",
+        "category": "Credit Cards",
+        "highlight": "5% online cashback and airline transfer cards"
+      },
+      {
+        "name": "SBI Home & Education Loans",
+        "category": "Loans",
+        "highlight": "Lowest benchmark-linked floating home loan rates"
+      },
+      {
+        "name": "PPF, Sukanya Samriddhi & NPS Portal",
+        "category": "Govt Schemes",
+        "highlight": "Direct digital management inside YONO SBI"
+      }
+    ],
+    "key_highlights": [
+      "Waived minimum balance penalties across all regular savings accounts",
+      "Unmatched nationwide physical and rural banking presence",
+      "Direct integration with SBI UniPay, PPF, and government bond portals"
+    ],
+    "bank_trivia": "Tracing its roots to the Bank of Calcutta founded in 1806, SBI was constituted on July 1, 1955, and today serves over 500 million customers—more than the population of the United States.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/State_Bank_of_India.svg/960px-State_Bank_of_India.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": null,
+    "affiliate_url": null,
+    "badge_text": "Zero MAB & Sovereign",
+    "click_count": 3,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 9,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-14T00:11:40.54+00:00"
+  },
+  {
+    "id": "9c672e90-10a1-4ed9-8335-a3f18d4b111e",
+    "name": "Punjab National Bank (PNB)",
+    "slug": "punjab-national-bank",
+    "bank_category": "Public Sector Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "New Delhi, Delhi",
+    "approx_customers": "18 Crore+",
+    "branches_count": 10150,
+    "branches_display": "10,150+ Branches",
+    "founded_year": 1894,
+    "rating": 4.2,
+    "interest_rate_max": 3,
+    "interest_rate_label": "2.70% – 3.00% p.a.",
+    "min_balance_amount": 2000,
+    "min_balance_label": "₹2,000 Metro / ₹1,000 Urban",
+    "hero_product_name": "PNB Unnati & Video KYC Digital Savings Account",
+    "hero_product_summary": "India's first Swadeshi bank offering low-balance savings accounts, PNB One super-app, and over 10,150 branches nationwide.",
+    "hero_product_perks": [
+      "Instant Video KYC account opening through PNB One app",
+      "Low ₹2,000 quarterly average balance in metro cities",
+      "Extensive network of 10,150+ branches and 12,000+ ATMs"
+    ],
+    "products_offered": [
+      {
+        "name": "PNB Digital & Rakshak Plus Savings",
+        "category": "Savings Account",
+        "highlight": "Low QAB with specialized defence & salary perks"
+      },
+      {
+        "name": "PNB RuPay Select & Rakshak Cards",
+        "category": "Credit Cards",
+        "highlight": "Domestic & international lounge access on RuPay Select"
+      },
+      {
+        "name": "PNB Uttam & 400-Day Special FD",
+        "category": "Fixed Deposit",
+        "highlight": "Attractive public sector term deposit yields"
+      },
+      {
+        "name": "PNB e-Mudra & Kisan Credit",
+        "category": "MSME & Agri",
+        "highlight": "Fast digital working capital for small businesses"
+      }
+    ],
+    "key_highlights": [
+      "Second-largest public sector bank in India by branch count",
+      "Offers PNB RuPay Select debit & credit cards with spa, gym & lounge perks",
+      "Low quarterly average balance requirements"
+    ],
+    "bank_trivia": "Founded in Lahore in May 1894 by Lala Lajpat Rai and Dyal Singh Majithia, PNB was the first bank managed solely by Indians with Indian capital, and once held the accounts of Mahatma Gandhi and Jawaharlal Nehru.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Punjab_National_Bank.svg/960px-Punjab_National_Bank.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": null,
+    "affiliate_url": null,
+    "badge_text": "10,150+ Branches",
+    "click_count": 3,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 11,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-15T02:07:57.961+00:00"
+  },
+  {
+    "id": "71c07866-e210-4a5f-8484-815ec1e0f5ad",
+    "name": "Indian Bank",
+    "slug": "indian-bank",
+    "bank_category": "Public Sector Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Chennai, Tamil Nadu",
+    "approx_customers": "10.5 Crore+",
+    "branches_count": 5850,
+    "branches_display": "5,850+ Branches",
+    "founded_year": 1907,
+    "rating": 4.2,
+    "interest_rate_max": 3,
+    "interest_rate_label": "2.75% – 3.00% p.a.",
+    "min_balance_amount": 1000,
+    "min_balance_label": "₹1,000 Metro / ₹500 Rural",
+    "hero_product_name": "IndOASIS Digital Savings Account",
+    "hero_product_summary": "Chennai-headquartered public sector bank offering low ₹1,000 minimum balance, IndOASIS mobile app, and 5,850+ branches nationwide.",
+    "hero_product_perks": [
+      "Low ₹1,000 minimum average balance in metro cities",
+      "Instant Video KYC opening via IndOASIS app",
+      "5,850+ branches across India plus Singapore & Sri Lanka branches"
+    ],
+    "products_offered": [
+      {
+        "name": "IB Digital & Salary Savings",
+        "category": "Savings Account",
+        "highlight": "Low ₹1,000 metro balance with sovereign safety"
+      },
+      {
+        "name": "Indian Bank RuPay Select & Platinum",
+        "category": "Credit Cards",
+        "highlight": "Low-fee PSU credit cards with lounge access"
+      },
+      {
+        "name": "Ind Super 400 Days FD",
+        "category": "Fixed Deposit",
+        "highlight": "Higher interest rates for general & senior citizens"
+      },
+      {
+        "name": "Ind SME Secure & Kisan Credit",
+        "category": "MSME & Agri",
+        "highlight": "Fast digital working capital loans"
+      }
+    ],
+    "key_highlights": [
+      "Amalgamated with Allahabad Bank in 2020 to form a 5,850+ branch network",
+      "Low ₹1,000 metro minimum balance",
+      "Overseas branches in Singapore and Colombo"
+    ],
+    "bank_trivia": "Established in August 1907 in Madras (Chennai) as part of the Swadeshi movement following the Arbuthnot Bank crash, Indian Bank has operated continuously for over 118 years.",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/en/f/f9/Indian_Bank_logo_2023.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "website_url": "https://www.indianbank.in",
+    "affiliate_url": null,
+    "badge_text": "5,850+ Branches",
+    "click_count": 8,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 32,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-20T12:08:33.032+00:00"
+  },
+  {
+    "id": "7c0a1f63-5e35-4f29-bdac-ac5bf169e4ed",
+    "name": "IDFC FIRST Bank",
+    "slug": "idfc-first-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "3.5 Crore+",
+    "branches_count": 950,
+    "branches_display": "950+ Branches",
+    "founded_year": 2015,
+    "rating": 4.7,
+    "interest_rate_max": 7.25,
+    "interest_rate_label": "Up to 7.25% p.a.",
+    "min_balance_amount": 10000,
+    "min_balance_label": "₹10,000 AMB (₹25,000 Variant)",
+    "hero_product_name": "IDFC FIRST Future First / Pratham Savings Account",
+    "hero_product_summary": "Monthly interest credit savings account with up to 7.25% p.a. interest and zero fees on 30+ common banking services.",
+    "hero_product_perks": [
+      "Monthly interest payout instead of quarterly",
+      "Zero fees on NEFT, RTGS, IMPS, SMS alerts & ATM usage",
+      "100% digital Video KYC account opening in 5 minutes"
+    ],
+    "products_offered": [
+      {
+        "name": "IDFC FIRST Savings Account",
+        "applyUrl": "https://idfcfirst.ref-r.com/c/i/12572/129402574",
+        "category": "Savings Account",
+        "highlight": "Up to 7.25% p.a. with monthly interest credits"
+      },
+      {
+        "name": "IDFC FIRST Select & Power+ Cards",
+        "applyUrl": "https://www.idfcfirstbank.com/credit-card",
+        "category": "Credit Cards",
+        "highlight": "Lifetime-free travel & fuel cards with low forex markup"
+      },
+      {
+        "name": "Green & Callable Fixed Deposits",
+        "applyUrl": "https://www.idfcfirstbank.com/personal-banking/deposits/fixed-deposit",
+        "category": "Fixed Deposit",
+        "highlight": "Up to 7.75% p.a. with instant digital booking"
+      },
+      {
+        "name": "FIRSTmoney Instant Personal Loan",
+        "applyUrl": "https://www.idfcfirstbank.com/personal-banking/loans/personal-loan",
+        "category": "Loans",
+        "highlight": "Zero foreclosure charges and instant disbursal"
+      }
+    ],
+    "key_highlights": [
+      "Credits savings interest every single month for faster compounding",
+      "Zero charges on 36 essential savings account services",
+      "Strong digital app paired with 950+ physical branches"
+    ],
+    "bank_trivia": "IDFC FIRST Bank was formed in December 2018 through the merger of infrastructure financier IDFC Bank and retail lender Capital First, pioneering monthly interest payouts on Indian savings accounts.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Logo_of_IDFC_First_Bank.svg/960px-Logo_of_IDFC_First_Bank.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.idfcfirstbank.com",
+    "affiliate_url": "https://idfcfirst.ref-r.com/c/i/12572/129402574",
+    "badge_text": "Up to 7.25% p.a. • Monthly Credit",
+    "click_count": 13,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 1,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T06:16:12.557+00:00"
+  },
+  {
+    "id": "cae13664-3402-4df3-8f39-1709e1a27f28",
+    "name": "Airtel Payments Bank",
+    "slug": "airtel-payments-bank",
+    "bank_category": "Payments Bank",
+    "is_scheduled": true,
+    "is_digital_only": true,
+    "is_zero_balance": true,
+    "head_office": "New Delhi, Delhi",
+    "approx_customers": "16 Crore+",
+    "branches_count": 500000,
+    "branches_display": "5,00,000+ Banking Points",
+    "founded_year": 2017,
+    "rating": 4.2,
+    "interest_rate_max": 7,
+    "interest_rate_label": "Up to 7.00% p.a. (Smart Save)",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Zero Balance)",
+    "hero_product_name": "Airtel Payments Bank Rewards123 Digital Account",
+    "hero_product_summary": "Zero-balance digital payments account inside Airtel Thanks app with safe-pay OTP protection and cashback on utility & FASTag recharges.",
+    "hero_product_perks": [
+      "Open in 2 minutes inside Airtel Thanks app with ₹0 minimum balance",
+      "Safe Pay second-layer authentication prevents accidental UPI/card debits",
+      "Up to ₹960/year cashback on utility bills, recharges & FASTag"
+    ],
+    "products_offered": [
+      {
+        "name": "Rewards123 & Bharosa Savings Account",
+        "category": "Savings Account",
+        "highlight": "Zero balance + Airtel Safe Pay fraud shield"
+      },
+      {
+        "name": "Airtel Payments Bank Eco-Friendly & Virtual Card",
+        "category": "Debit Card",
+        "highlight": "Instant virtual card for online & contactless payments"
+      },
+      {
+        "name": "Airtel NCMC Transit & FASTag",
+        "category": "Transit & FASTag",
+        "highlight": "One-tap metro, bus, and highway toll payments"
+      },
+      {
+        "name": "Partner Bank Fixed Deposits",
+        "category": "Fixed Deposit",
+        "highlight": "Book FDs directly inside Airtel Thanks"
+      }
+    ],
+    "key_highlights": [
+      "India's first operational Payments Bank (launched January 2017)",
+      "Airtel Safe Pay adds an extra confirmation step before money leaves your account",
+      "Massive 5,00,000+ neighborhood retail banking point network"
+    ],
+    "bank_trivia": "Airtel Payments Bank became the first payments bank in India to go live in January 2017 and is profitable with over 160 million engaged users.",
+    "logo_url": "https://unavatar.io/airtel.in?fallback=https%3A%2F%2Fwww.google.com%2Fs2%2Ffavicons%3Fdomain%3Dairtel.in%26sz%3D128",
+    "website_url": "https://www.airtel.in/bank",
+    "affiliate_url": null,
+    "badge_text": "Safe Pay Shield",
+    "click_count": 11,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 19,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T00:21:15.133+00:00"
+  },
+  {
+    "id": "59605311-8a94-4ac9-9dd0-758d379dfdde",
+    "name": "Canara Bank",
+    "slug": "canara-bank",
+    "bank_category": "Public Sector Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Bengaluru, Karnataka",
+    "approx_customers": "11.5 Crore+",
+    "branches_count": 9600,
+    "branches_display": "9,600+ Branches",
+    "founded_year": 1906,
+    "rating": 4.2,
+    "interest_rate_max": 4,
+    "interest_rate_label": "2.90% – 4.00% p.a.",
+    "min_balance_amount": 2000,
+    "min_balance_label": "₹2,000 Metro / ₹1,000 Urban",
+    "hero_product_name": "Canara ai1 Digital Savings Account",
+    "hero_product_summary": "Public sector savings account offering up to 4.00% p.a. interest, Canara ai1 super-app, and strong Southern & Western India branch density.",
+    "hero_product_perks": [
+      "Up to 4.00% p.a. interest—among the highest among PSU banks",
+      "Canara ai1 app combines 250+ banking, UPI, and investment services",
+      "Low ₹2,000 monthly average balance in metro branches"
+    ],
+    "products_offered": [
+      {
+        "name": "Canara SB General & Aspire Account",
+        "category": "Savings Account",
+        "highlight": "Up to 4.00% p.a. PSU savings interest rate"
+      },
+      {
+        "name": "Canara MasterCard World & RuPay Select",
+        "category": "Credit Cards",
+        "highlight": "Low-fee PSU credit cards with lounge access"
+      },
+      {
+        "name": "Vidya Turant Premier Institute Loan",
+        "category": "Education Loans",
+        "highlight": "Collateral-free loans for IIT/IIM and global universities"
+      },
+      {
+        "name": "Canara 444-Day Term Deposit",
+        "category": "Fixed Deposit",
+        "highlight": "Higher interest rates for regular & senior depositors"
+      }
+    ],
+    "key_highlights": [
+      "Headquartered in Bengaluru with 9,600+ branches nationwide",
+      "Higher savings interest slab (up to 4.00% p.a.) than most PSU peers",
+      "Strong student and education loan programs"
+    ],
+    "bank_trivia": "Started in Mangalore in 1906 by philanthropist Ammembal Subba Rao Pai as Canara Hindu Permanent Fund, Canara Bank is also famous for founding Canbank Venture Capital and pioneering rural banking.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Canara_Bank_Logo.svg/960px-Canara_Bank_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://canarabank.com",
+    "affiliate_url": null,
+    "badge_text": "Up to 4.00% PSU",
+    "click_count": 13,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 12,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T06:15:43.26+00:00"
+  },
+  {
+    "id": "6364d6b3-de27-4a25-a928-aed3063c71b6",
+    "name": "Fi Money",
+    "slug": "fi-money",
+    "bank_category": "Neo Bank",
+    "is_scheduled": false,
+    "is_digital_only": true,
+    "is_zero_balance": true,
+    "head_office": "Bengaluru, Karnataka",
+    "approx_customers": "35 Lakh+",
+    "branches_count": 0,
+    "branches_display": "100% Digital (Partner: Federal Bank)",
+    "founded_year": 2019,
+    "rating": 4.5,
+    "interest_rate_max": 7,
+    "interest_rate_label": "Up to 7.00% p.a. (Smart Deposit)",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Standard Zero-Balance)",
+    "hero_product_name": "Fi Federal Zero-Balance Savings Account",
+    "hero_product_summary": "Neo-banking app built for working professionals with automated FIT rules, Smart Deposits, zero-forex Infinite/Plus tiers, and Amplifi credit card.",
+    "hero_product_perks": [
+      "Zero-balance Federal Bank account opened 100% online",
+      "Zero forex markup on international card spends on Prime/Infinite plans",
+      "Automated FIT savings rules that save whenever you shop or order food"
+    ],
+    "products_offered": [
+      {
+        "name": "Fi Federal Zero-Balance Savings",
+        "category": "Savings Account",
+        "highlight": "Automated FIT rules + zero-forex debit card tiers"
+      },
+      {
+        "name": "Fi-Federal Amplifi & MagniFi Cards",
+        "category": "Credit Cards",
+        "highlight": "Up to 5% rewards on top Indian brands + zero forex"
+      },
+      {
+        "name": "Fi Jump & Smart Deposits",
+        "category": "Fixed & Smart Deposits",
+        "highlight": "Flexible goal-based high-yield deposits"
+      },
+      {
+        "name": "Fi Invest (Direct MF & US Equities)",
+        "category": "US & Indian Stocks",
+        "highlight": "Invest in US stocks and mutual funds in one app"
+      }
+    ],
+    "key_highlights": [
+      "Zero forex markup available on international debit card transactions",
+      "Backed by RBI-scheduled Federal Bank with ₹5L deposit insurance",
+      "Smart AI search (\"Ask Fi\") to query your bank transactions"
+    ],
+    "bank_trivia": "Co-founded by Sujith Narayanan and Sumit Gwalani—the duo who previously built Google Pay (Tez) in India—Fi Money launched to bring Google Pay-level simplicity to everyday banking.",
+    "logo_url": "https://unavatar.io/fi.money?fallback=https%3A%2F%2Fwww.google.com%2Fs2%2Ffavicons%3Fdomain%3Dfi.money%26sz%3D128",
+    "website_url": "https://fi.money",
+    "affiliate_url": null,
+    "badge_text": "Zero Forex Option",
+    "click_count": 4,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 17,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T11:42:46.196+00:00"
+  },
+  {
+    "id": "78d78212-e9b7-4c2f-bbbb-0c33607baba1",
+    "name": "Axis Bank",
+    "slug": "axis-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "5.5 Crore+",
+    "branches_count": 5400,
+    "branches_display": "5,400+ Branches",
+    "founded_year": 1993,
+    "rating": 4.5,
+    "interest_rate_max": 3.5,
+    "interest_rate_label": "3.00% – 3.50% p.a.",
+    "min_balance_amount": 12000,
+    "min_balance_label": "₹12,000 Metro / ₹5,000 Urban",
+    "hero_product_name": "Axis Amaze Zero-Balance / Easy Access Digital Savings",
+    "hero_product_summary": "Digital-first savings account built around Axis open app, Grab Deals cashback, and fast eligibility for Axis Atlas & Airtel Axis cards.",
+    "hero_product_perks": [
+      "Instant Video KYC with Axis open mobile app",
+      "Exclusive Grab Deals cashback across Amazon, Flipkart & Myntra",
+      "Zero-balance Amaze variant available with flat monthly subscription"
+    ],
+    "products_offered": [
+      {
+        "name": "Axis Amaze & Easy Access Digital",
+        "applyUrl": "https://axmobile.axis.bank.in/refernearn/services/refer/6065518175404f0b9d2181a638d75d76",
+        "category": "Savings Account",
+        "highlight": "Digital onboarding with Grab Deals cashback"
+      },
+      {
+        "name": "Axis Atlas, Airtel Axis & Magnus",
+        "applyUrl": "https://www.axisbank.com/retail/cards/credit-card",
+        "category": "Credit Cards",
+        "highlight": "Top-tier airline transfer & utility cashback credit cards"
+      },
+      {
+        "name": "Express FD (Even Without Axis Savings)",
+        "applyUrl": "https://www.axisbank.com/retail/deposits/fixed-deposits",
+        "category": "Fixed Deposit",
+        "highlight": "Open FDs digitally in 3 minutes using PAN & Aadhaar"
+      },
+      {
+        "name": "Axis Multi-Currency Forex Card",
+        "applyUrl": "https://www.axisbank.com/retail/forex/forex-card",
+        "category": "Forex",
+        "highlight": "Lock exchange rates across 16 global currencies"
+      }
+    ],
+    "key_highlights": [
+      "Third-largest private sector bank in India with 5,400+ branches",
+      "Strong synergy with Axis EDGE Rewards and Grab Deals shopping offers",
+      "Instant digital Fixed Deposit and Burgundy wealth tier upgrades"
+    ],
+    "bank_trivia": "Founded in December 1993 as UTI Bank (headquartered initially in Ahmedabad before moving to Mumbai), the bank rebranded to Axis Bank in July 2007.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/AXISBank_Logo.svg/960px-AXISBank_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.axisbank.com",
+    "affiliate_url": "https://axmobile.axis.bank.in/refernearn/services/refer/6065518175404f0b9d2181a638d75d76",
+    "badge_text": "Instant Video KYC • Grab Deals",
+    "click_count": 9,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 3,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T02:52:12.662+00:00"
+  },
+  {
+    "id": "d92822c1-87df-47d5-9db0-25dd96eb66c1",
+    "name": "Bandhan Bank",
+    "slug": "bandhan-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": true,
+    "is_zero_balance": false,
+    "head_office": "Kolkata, West Bengal",
+    "approx_customers": "3.4 Crore+",
+    "branches_count": 1700,
+    "branches_display": "1,700+ Branches (6,200+ Outlets)",
+    "founded_year": 2015,
+    "rating": 4.3,
+    "interest_rate_max": 7.5,
+    "interest_rate_label": "Up to 7.50% p.a.",
+    "min_balance_amount": 5000,
+    "min_balance_label": "₹5,000 Standard / ₹0 BSBDA",
+    "hero_product_name": "Bandhan Bank Neo+ Digital Savings Account",
+    "hero_product_summary": "Instant Video KYC digital savings account offering up to 7.50% p.a. interest with daily interest calculation and mBandhan app.",
+    "hero_product_perks": [
+      "Up to 7.50% p.a. interest on progressive savings slabs",
+      "100% digital Neo+ onboarding via Aadhaar & Video KYC",
+      "1,700+ full-service bank branches across 35 states & UTs"
+    ],
+    "products_offered": [
+      {
+        "name": "Neo+ Digital & Elite Savings",
+        "category": "Savings Account",
+        "highlight": "Up to 7.50% p.a. with instant Video KYC onboarding"
+      },
+      {
+        "name": "Bandhan Bank Advantage FD",
+        "category": "Fixed Deposit",
+        "highlight": "Up to 8.05% p.a. with premature withdrawal flexibility"
+      },
+      {
+        "name": "Bandhan Bank One & Co-Branded Cards",
+        "category": "Credit Cards",
+        "highlight": "Reward points and fuel surcharge waivers"
+      },
+      {
+        "name": "Bandhan Business & Micro Loans",
+        "category": "MSME & Micro Banking",
+        "highlight": "Market leader in micro-enterprise and small business credit"
+      }
+    ],
+    "key_highlights": [
+      "Offers one of the highest savings interest rates (up to 7.50% p.a.) among universal private banks",
+      "Headquartered in Kolkata with deep Eastern and pan-India branch coverage",
+      "6,200+ total banking outlets nationwide"
+    ],
+    "bank_trivia": "Started in 2001 as a not-for-profit microfinance NGO in West Bengal by Chandra Shekhar Ghosh, Bandhan became the first microfinance institution in India to receive a universal banking license in 2015.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Bandhan_Bank_Svg_Logo.svg/960px-Bandhan_Bank_Svg_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://bandhanbank.com",
+    "affiliate_url": null,
+    "badge_text": "Up to 7.50% p.a.",
+    "click_count": 11,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 24,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-19T10:50:57.617+00:00"
+  },
+  {
+    "id": "2beca0a9-3297-49f0-a9ab-26153ac23327",
+    "name": "Saraswat Co-operative Bank",
+    "slug": "saraswat-cooperative-bank",
+    "bank_category": "Co-operative Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "30 Lakh+",
+    "branches_count": 300,
+    "branches_display": "300+ Branches",
+    "founded_year": 1918,
+    "rating": 4.1,
+    "interest_rate_max": 3.25,
+    "interest_rate_label": "3.00% – 3.25% p.a.",
+    "min_balance_amount": 1000,
+    "min_balance_label": "₹1,000 Metro / ₹500 Non-Metro",
+    "hero_product_name": "Saraswat Bank Regular & Youngster Savings Account",
+    "hero_product_summary": "India's largest Urban Co-operative Bank offering personalized branch service, low ₹1,000 minimum balance, and full UPI/RTGS digital banking.",
+    "hero_product_perks": [
+      "Low ₹1,000 minimum balance in metro cities",
+      "Scheduled Multi-State Co-operative Bank with ₹5L DICGC deposit cover",
+      "Strong presence across Maharashtra, Gujarat, Karnataka & Goa"
+    ],
+    "products_offered": [
+      {
+        "name": "Saraswat Regular & Samruddhi Savings",
+        "category": "Savings Account",
+        "highlight": "Low ₹1,000 minimum balance with personalized service"
+      },
+      {
+        "name": "Saraswat High-Yield Term Deposits",
+        "category": "Fixed Deposit",
+        "highlight": "Attractive FD rates for regular & senior citizens"
+      },
+      {
+        "name": "Saraswat Griha & Udyog Loans",
+        "category": "Home & MSME Loans",
+        "highlight": "Quick local sanctioning for housing and small businesses"
+      },
+      {
+        "name": "Authorized Dealer Category-I Forex",
+        "category": "Forex & NRI",
+        "highlight": "Full international trade & NRI remittance capabilities"
+      }
+    ],
+    "key_highlights": [
+      "Largest Urban Co-operative Bank in India by business volume",
+      "RBI Scheduled Bank with Category-I Authorized Dealer forex license",
+      "Low minimum balance and personalized branch relationships"
+    ],
+    "bank_trivia": "Founded in 1918 in Mumbai, Saraswat Bank is India's largest Urban Co-operative Bank and was among the first co-operative banks granted Scheduled status by the RBI.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Sarwar.svg/960px-Sarwar.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.saraswatbank.com",
+    "affiliate_url": null,
+    "badge_text": "Largest Co-op Bank",
+    "click_count": 11,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 21,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T10:23:29.284+00:00"
+  },
+  {
+    "id": "1c237cff-e60a-4bdd-a729-d9e30e0cc43f",
+    "name": "Karur Vysya Bank (KVB)",
+    "slug": "karur-vysya-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Karur, Tamil Nadu",
+    "approx_customers": "85 Lakh+",
+    "branches_count": 840,
+    "branches_display": "840+ Branches",
+    "founded_year": 1916,
+    "rating": 4.2,
+    "interest_rate_max": 4.5,
+    "interest_rate_label": "Up to 4.50% p.a.",
+    "min_balance_amount": 2500,
+    "min_balance_label": "₹2,500 Metro / ₹1,000 Semi-Urban",
+    "hero_product_name": "KVB DLite Digital Savings Account",
+    "hero_product_summary": "108-year-old private bank offering instant KVB DLite digital account opening, low minimum balance, and fast MSME & gold loans.",
+    "hero_product_perks": [
+      "Open digitally in minutes via KVB DLite mobile app",
+      "Low ₹2,500 metro minimum balance requirement",
+      "840+ branches with strong Southern & Western India presence"
+    ],
+    "products_offered": [
+      {
+        "name": "KVB DLite & Pride Savings",
+        "category": "Savings Account",
+        "highlight": "Instant mobile onboarding with virtual debit card"
+      },
+      {
+        "name": "KVB SBI Co-Branded Credit Cards",
+        "category": "Credit Cards",
+        "highlight": "Travel, shopping & fuel rewards"
+      },
+      {
+        "name": "KVB Rainbow & Tax Shield FD",
+        "category": "Fixed Deposit",
+        "highlight": "Flexible tenure options with auto-renewal"
+      },
+      {
+        "name": "KVB Jewel & Vyapar Loans",
+        "category": "MSME & Gold Loans",
+        "highlight": "Same-day gold & working capital disbursal"
+      }
+    ],
+    "key_highlights": [
+      "Over a century of profitable banking heritage since 1916",
+      "Low ₹2,500 metro minimum balance",
+      "840+ branches across 22 states"
+    ],
+    "bank_trivia": "Founded in 1916 in Karur, Tamil Nadu by M.A. Venkatarama Chettiar and Athi Krishna Chettiar, KVB has paid an uninterrupted dividend to shareholders every year since its inception.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Karur_Vysya_Bank.svg/960px-Karur_Vysya_Bank.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": null,
+    "affiliate_url": null,
+    "badge_text": "100+ Yr Legacy",
+    "click_count": 2,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 27,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-15T02:24:17.169+00:00"
+  },
+  {
+    "id": "e25db7ce-2608-4966-8e6c-9d2b41e5f2ff",
+    "name": "DBS Bank India (digibank)",
+    "slug": "dbs-bank-india",
+    "bank_category": "Foreign Bank",
+    "is_scheduled": true,
+    "is_digital_only": true,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "45 Lakh+",
+    "branches_count": 530,
+    "branches_display": "530+ Branches",
+    "founded_year": 1994,
+    "rating": 4.5,
+    "interest_rate_max": 5.5,
+    "interest_rate_label": "Up to 5.50% p.a.",
+    "min_balance_amount": 5000,
+    "min_balance_label": "₹5,000 Average Monthly Balance",
+    "hero_product_name": "digibank by DBS Savings Account",
+    "hero_product_summary": "Paperless digital savings account from Singapore's largest bank (named World's Best Bank multiple times) with 530+ Indian branches.",
+    "hero_product_perks": [
+      "Open digitally in minutes via digibank by DBS mobile app",
+      "Up to 5.50% p.a. interest on savings balances",
+      "Backed by DBS Group (Singapore) + 530+ physical branches across India"
+    ],
+    "products_offered": [
+      {
+        "name": "digibank Savings & DBS Treasures",
+        "category": "Savings Account",
+        "highlight": "Global digital banking with up to 5.50% p.a. interest"
+      },
+      {
+        "name": "DBS Bank Vantage & Spark Credit Cards",
+        "category": "Credit Cards",
+        "highlight": "International travel privileges and accelerated rewards"
+      },
+      {
+        "name": "DBS Remit Same-Day International Transfers",
+        "category": "Remittance",
+        "highlight": "Zero-fee fast transfers to Singapore, UK, US & Europe"
+      },
+      {
+        "name": "digibank Goal-Based Wealth",
+        "category": "Wealth & Mutual Funds",
+        "highlight": "Curated Morningstar-rated mutual fund portfolios"
+      }
+    ],
+    "key_highlights": [
+      "Wholly owned subsidiary of Singapore's DBS Bank (AA- / Aa1 rated)",
+      "Combines digibank mobile app with 530+ physical Indian branches",
+      "Fast zero-fee international remittances via DBS Remit"
+    ],
+    "bank_trivia": "DBS (Development Bank of Singapore) launched digibank in India in 2016 as the country's first mobile-only bank, and later expanded to 530+ branches after amalgamating Lakshmi Vilas Bank in 2020.",
+    "logo_url": "https://unavatar.io/dbs.com?fallback=https%3A%2F%2Fwww.google.com%2Fs2%2Ffavicons%3Fdomain%3Ddbs.com%26sz%3D128",
+    "website_url": "https://www.dbs.com/digibank/in",
+    "affiliate_url": null,
+    "badge_text": "Global Foreign Bank",
+    "click_count": 12,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 22,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T10:23:20.465+00:00"
+  },
+  {
+    "id": "4633a33b-1d18-4e65-89aa-d28a5d67390d",
+    "name": "Jana Small Finance Bank",
+    "slug": "jana-small-finance-bank",
+    "bank_category": "Small Finance Bank",
+    "is_scheduled": true,
+    "is_digital_only": true,
+    "is_zero_balance": true,
+    "head_office": "Bengaluru, Karnataka",
+    "approx_customers": "1.2 Crore+",
+    "branches_count": 800,
+    "branches_display": "800+ Banking Outlets",
+    "founded_year": 2008,
+    "rating": 4.3,
+    "interest_rate_max": 7.5,
+    "interest_rate_label": "Up to 7.50% p.a.",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Zero Balance Digital)",
+    "hero_product_name": "Jana Digital Zero-Balance Savings Account",
+    "hero_product_summary": "Scheduled Small Finance Bank offering up to 7.50% p.a. savings interest with zero minimum balance and full DICGC ₹5 lakh insurance.",
+    "hero_product_perks": [
+      "Up to 7.50% p.a. interest on progressive savings slabs",
+      "₹0 minimum average balance requirement",
+      "800+ banking outlets across 22 states with ₹5L DICGC deposit protection"
+    ],
+    "products_offered": [
+      {
+        "name": "Jana Digital & Regular Savings",
+        "category": "Savings Account",
+        "highlight": "Zero minimum balance with up to 7.50% p.a. interest"
+      },
+      {
+        "name": "Jana High-Yield & FD Plus",
+        "category": "Fixed Deposit",
+        "highlight": "Up to 8.25% p.a. term deposits"
+      },
+      {
+        "name": "Jana Affordable Housing & Business Loans",
+        "category": "Home & MSME Loans",
+        "highlight": "Fast sanctioning for self-employed and salaried"
+      },
+      {
+        "name": "Jana Instant Gold Loan",
+        "category": "Gold Loans",
+        "highlight": "Quick branch disbursal with minimal documentation"
+      }
+    ],
+    "key_highlights": [
+      "Combines ₹0 minimum balance with up to 7.50% p.a. interest",
+      "RBI Scheduled Small Finance Bank listed on NSE/BSE",
+      "800+ physical outlets nationwide"
+    ],
+    "bank_trivia": "Founded in Bengaluru in 2008 as Janalakshmi Financial Services, Jana commenced operations as a Scheduled Small Finance Bank in March 2018 and listed on Indian stock exchanges in 2024.",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/en/5/5f/Logo_of_Jana_Small_Finance_Bank.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "website_url": "https://www.janabank.com",
+    "affiliate_url": null,
+    "badge_text": "Zero Bal + 7.50%",
+    "click_count": 11,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 36,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-19T15:13:43.831+00:00"
+  },
+  {
+    "id": "8568fb9a-e12a-407c-a2b7-c68225319f2e",
+    "name": "ICICI Bank",
+    "slug": "icici-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "7.5 Crore+",
+    "branches_count": 6520,
+    "branches_display": "6,520+ Branches",
+    "founded_year": 1994,
+    "rating": 4.6,
+    "interest_rate_max": 3.5,
+    "interest_rate_label": "3.00% – 3.50% p.a.",
+    "min_balance_amount": 10000,
+    "min_balance_label": "₹10,000 Metro / ₹5,000 Semi-Urban",
+    "hero_product_name": "ICICI Bank Insta Save Digital Account",
+    "hero_product_summary": "Feature-rich savings account powered by iMobile Pay with instant PPF/NPS opening, global forex cards, and multi-currency accounts.",
+    "hero_product_perks": [
+      "Award-winning iMobile Pay app supporting any-bank UPI & bill pays",
+      "Instant Video KYC onboarding with virtual debit card",
+      "Seamless international wire transfers & Student/NRI banking"
+    ],
+    "products_offered": [
+      {
+        "name": "Insta Save & Titanium Privilege Account",
+        "category": "Savings Account",
+        "highlight": "Instant digital onboarding via iMobile Pay"
+      },
+      {
+        "name": "Amazon Pay ICICI, Sapphiro & Emeralde",
+        "category": "Credit Cards",
+        "highlight": "Co-branded shopping and international lounge cards"
+      },
+      {
+        "name": "ICICI Sapphiro Forex & Student Cards",
+        "category": "Forex & Travel",
+        "highlight": "Zero cross-currency markup reloadable travel cards"
+      },
+      {
+        "name": "ICICI Direct 3-in-1 Demat & Mutual Funds",
+        "category": "Wealth",
+        "highlight": "Unified banking, equity, and sovereign gold bond investing"
+      }
+    ],
+    "key_highlights": [
+      "iMobile Pay is widely rated among India's best mobile banking apps",
+      "6,520+ domestic branches plus international subsidiaries in UK, Canada & Singapore",
+      "Fast pre-approved Amazon Pay ICICI and Sapphiro card upgrades"
+    ],
+    "bank_trivia": "ICICI Bank introduced internet banking to India in 1998 and was the first Indian bank to list on the New York Stock Exchange (NYSE) in 1999.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/ICICI_Bank_Logo.svg/960px-ICICI_Bank_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.icicibank.com",
+    "affiliate_url": null,
+    "badge_text": "Best Mobile App",
+    "click_count": 13,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 4,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T13:31:33.388+00:00"
+  },
+  {
+    "id": "6a89aeae-32d0-40f7-9fc7-ccc93fa9a52a",
+    "name": "DCB Bank",
+    "slug": "dcb-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "1.2 Crore+",
+    "branches_count": 445,
+    "branches_display": "445+ Branches",
+    "founded_year": 1930,
+    "rating": 4.3,
+    "interest_rate_max": 7.25,
+    "interest_rate_label": "Up to 7.25% p.a.",
+    "min_balance_amount": 5000,
+    "min_balance_label": "₹5,000 Classic / ₹0 Niyo Partner",
+    "hero_product_name": "DCB Zippi+ & Niyo Partner Savings Account",
+    "hero_product_summary": "Scheduled private bank offering up to 7.25% p.a. savings interest, cashback debit cards, and zero-forex travel banking with Niyo.",
+    "hero_product_perks": [
+      "Earn up to 7.25% p.a. interest on savings account balances",
+      "Cashback benefits on DCB debit card spends",
+      "Core banking partner for Niyo Global zero-forex savings accounts"
+    ],
+    "products_offered": [
+      {
+        "name": "DCB Zippi+ & Classic Savings",
+        "category": "Savings Account",
+        "highlight": "Up to 7.25% p.a. interest with digital onboarding"
+      },
+      {
+        "name": "Niyo Global DCB Savings Account",
+        "category": "Travel Account",
+        "highlight": "0% forex markup across 180+ countries"
+      },
+      {
+        "name": "DCB Suraksha & Zippi Online FD",
+        "category": "Fixed Deposit",
+        "highlight": "Book FDs online in minutes with ₹5L DICGC cover"
+      },
+      {
+        "name": "DCB Affordable Home & Gold Loans",
+        "category": "Home & Gold Loans",
+        "highlight": "Fast turnaround for self-employed borrowers"
+      }
+    ],
+    "key_highlights": [
+      "High savings interest rate up to 7.25% p.a.",
+      "Powers Niyo Global zero-forex travel accounts",
+      "445+ branches across 20 states"
+    ],
+    "bank_trivia": "Converted from Development Co-operative Bank into a Scheduled Commercial Bank in 1995, DCB Bank was an early pioneer in Aadhaar-based biometric ATMs in India.",
+    "logo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/DCB_BANK_reverse_logo_June_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "website_url": "https://www.dcbbank.com",
+    "affiliate_url": null,
+    "badge_text": "Up to 7.25% p.a.",
+    "click_count": 4,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 25,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-18T22:45:49.98+00:00"
+  },
+  {
+    "id": "0c00d81c-f316-4b49-9742-1bd10568c044",
+    "name": "Jupiter",
+    "slug": "jupiter-money",
+    "bank_category": "Neo Bank",
+    "is_scheduled": false,
+    "is_digital_only": true,
+    "is_zero_balance": true,
+    "head_office": "Bengaluru, Karnataka",
+    "approx_customers": "30 Lakh+",
+    "branches_count": 0,
+    "branches_display": "100% Digital (Partner: Federal Bank)",
+    "founded_year": 2019,
+    "rating": 4.5,
+    "interest_rate_max": 6.5,
+    "interest_rate_label": "Up to 6.50% p.a. (via Pots/FD)",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Zero Balance)",
+    "hero_product_name": "Jupiter Pro / Zero-Balance Digital Savings Account",
+    "hero_product_summary": "Smart money app powered by Federal Bank offering goal-based Pots, real-time spend analytics, 1% UPI/debit rewards, and Edge CSB RuPay credit card.",
+    "hero_product_perks": [
+      "100% digital onboarding in 3 minutes with zero branch visits",
+      "Organize savings into automated goal Pots & Super Pots",
+      "Earn Jewels rewards on UPI and debit card transactions"
+    ],
+    "products_offered": [
+      {
+        "name": "Jupiter Zero-Balance Federal Bank A/c",
+        "category": "Savings Account",
+        "highlight": "Automated Pots, spend insights & ₹0 balance"
+      },
+      {
+        "name": "Jupiter Edge CSB Bank RuPay Credit Card",
+        "category": "Credit Cards",
+        "highlight": "Scan & Pay UPI credit card with up to 5% cashback"
+      },
+      {
+        "name": "Zero-Commission Direct Mutual Funds & Digital Gold",
+        "category": "Investments",
+        "highlight": "Automated daily/weekly SIPs from spare change"
+      },
+      {
+        "name": "Jupiter Salary Account",
+        "category": "On-Demand Salary",
+        "highlight": "Zero-balance salary perks with health & lounge benefits"
+      }
+    ],
+    "key_highlights": [
+      "Funds are held in an RBI-licensed Federal Bank account with ₹5L DICGC cover",
+      "Best-in-class expense categorization and automated savings Pots",
+      "Integrates Edge RuPay UPI credit card inside the same app"
+    ],
+    "bank_trivia": "Founded in 2019 by Jitendra Gupta (founder of Citrus Pay), Jupiter built its core banking stack directly on top of Federal Bank's APIs to eliminate paperwork and hidden fees.",
+    "logo_url": "https://www.google.com/s2/favicons?domain=jupiter.money&sz=256",
+    "website_url": "https://jupiter.money",
+    "affiliate_url": null,
+    "badge_text": "Best Neo Bank UI",
+    "click_count": 10,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 16,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T02:20:06.458+00:00"
+  },
+  {
+    "id": "ec6af68d-4744-4b7e-924c-43f596acf57b",
+    "name": "AU Small Finance Bank",
+    "slug": "au-small-finance-bank",
+    "bank_category": "Small Finance Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Jaipur, Rajasthan",
+    "approx_customers": "1.1 Crore+",
+    "branches_count": 2380,
+    "branches_display": "2,380+ Touchpoints",
+    "founded_year": 1996,
+    "rating": 4.6,
+    "interest_rate_max": 7.25,
+    "interest_rate_label": "Up to 7.25% p.a.",
+    "min_balance_amount": 5000,
+    "min_balance_label": "₹5,000 Urban / ₹2,000 Core",
+    "hero_product_name": "AU Digital Savings Account (Monthly Interest Payout)",
+    "hero_product_summary": "India's largest Small Finance Bank offering up to 7.25% p.a. with monthly interest payouts and Video KYC account opening.",
+    "hero_product_perks": [
+      "Earn up to 7.25% p.a. credited monthly to your savings account",
+      "100% digital Video KYC opening via AU 0101 app",
+      "Direct eligibility path for lifetime-free AU ixigo Zero-Forex Credit Card"
+    ],
+    "products_offered": [
+      {
+        "name": "AU Digital & Ivy Savings Account",
+        "category": "Savings Account",
+        "highlight": "Up to 7.25% p.a. with monthly interest credit"
+      },
+      {
+        "name": "AU ixigo, LIT & Zenith+ Credit Cards",
+        "category": "Credit Cards",
+        "highlight": "Lifetime-free zero-forex travel & customizable cards"
+      },
+      {
+        "name": "AU High-Yield Fixed Deposit",
+        "category": "Fixed Deposit",
+        "highlight": "Up to 8.00% p.a. with DICGC ₹5L insurance"
+      },
+      {
+        "name": "AU Wheels & MSME Loans",
+        "category": "Vehicle & Business",
+        "highlight": "Fast commercial and personal vehicle financing"
+      }
+    ],
+    "key_highlights": [
+      "India's largest Small Finance Bank with Universal Bank transition approval",
+      "Monthly interest payout boosts effective annual yield",
+      "Pairs with the lifetime-free AU ixigo zero-forex travel credit card"
+    ],
+    "bank_trivia": "Founded in Jaipur by Sanjay Agarwal in 1996 as AU Financiers, it converted into a Scheduled Small Finance Bank in 2017 and became the first SFB in a decade to apply for an RBI Universal Bank license.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/AU-Bank-new-logo-for-GBM_1024X1024_%28cropped%29.png/960px-AU-Bank-new-logo-for-GBM_1024X1024_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.aubank.in",
+    "affiliate_url": null,
+    "badge_text": "Monthly Interest 7.25%",
+    "click_count": 8,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 13,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-19T16:02:36.314+00:00"
+  },
+  {
+    "id": "f3ab9b49-1c83-4236-bb3d-26cf3ca330d5",
+    "name": "Slice Small Finance Bank",
+    "slug": "slice-small-finance-bank",
+    "bank_category": "Small Finance Bank",
+    "is_scheduled": true,
+    "is_digital_only": true,
+    "is_zero_balance": true,
+    "head_office": "Guwahati, Assam & Bengaluru, Karnataka",
+    "approx_customers": "1.8 Crore+",
+    "branches_count": 260,
+    "branches_display": "260+ Branches + 100% Digital App",
+    "founded_year": 2016,
+    "rating": 4.6,
+    "interest_rate_max": 6.25,
+    "interest_rate_label": "100% RBI Repo-Linked (Daily Credit)",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Zero Balance)",
+    "hero_product_name": "Slice Digital Savings Account",
+    "hero_product_summary": "Zero-balance Scheduled Small Finance Bank account earning 100% of the RBI repo rate with daily interest credits and instant UPI.",
+    "hero_product_perks": [
+      "Earns 100% of the RBI repo rate with daily interest credited directly to your balance",
+      "True ₹0 minimum balance with zero hidden maintenance fees",
+      "RBI Scheduled Small Finance Bank with ₹5,00,000 DICGC deposit insurance"
+    ],
+    "products_offered": [
+      {
+        "name": "Slice Digital Zero-Balance Savings",
+        "applyUrl": "https://slice.bank.in/t?c=aWrBAqr&ic=NILES5892033",
+        "category": "Savings Account",
+        "highlight": "Repo-linked interest credited daily with ₹0 minimum balance"
+      },
+      {
+        "name": "Slice High-Yield Fixed Deposit",
+        "applyUrl": "https://www.sliceit.com",
+        "category": "Fixed Deposit",
+        "highlight": "Instant digital FD booking inside the Slice app"
+      },
+      {
+        "name": "Slice UPI Credit Card & Credit Line",
+        "applyUrl": "https://www.sliceit.com",
+        "category": "Credit Cards",
+        "highlight": "Scan & Pay UPI credit with instant cashback"
+      }
+    ],
+    "key_highlights": [
+      "Credits savings interest every single day at 100% of the RBI repo rate",
+      "Combines neo-bank app speed with full Scheduled Small Finance Bank licensing",
+      "Instant Aadhaar Video KYC onboarding in under 3 minutes"
+    ],
+    "bank_trivia": "Following its landmark merger with North East Small Finance Bank (NESFB), Slice became India's first consumer fintech unicorn to operate directly as an RBI-licensed Scheduled Small Finance Bank.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Slice_SFB_Logo.png/960px-Slice_SFB_Logo.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.sliceit.com",
+    "affiliate_url": null,
+    "badge_text": "Daily Interest • Zero Bal",
+    "click_count": 15,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 4,
+    "created_at": "2026-12-07T19:26:33.636189+00:00",
+    "updated_at": "2026-12-20T10:23:48.874+00:00"
+  },
+  {
+    "id": "d74452c2-c112-43ee-b93b-6f20d43015e2",
+    "name": "Standard Chartered Bank India",
+    "slug": "standard-chartered-india",
+    "bank_category": "Foreign Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra (Global: London)",
+    "approx_customers": "25 Lakh+",
+    "branches_count": 100,
+    "branches_display": "100+ Branches (42 Cities)",
+    "founded_year": 1858,
+    "rating": 4.5,
+    "interest_rate_max": 3.25,
+    "interest_rate_label": "2.75% – 3.25% p.a.",
+    "min_balance_amount": 10000,
+    "min_balance_label": "₹10,000 DigiSmart / ₹50,000 Super Value",
+    "hero_product_name": "Standard Chartered DigiSmart / Super Value Savings",
+    "hero_product_summary": "India's largest international bank offering global wealth management, Priority Banking, and premium travel & cashback credit cards.",
+    "hero_product_perks": [
+      "Access to Standard Chartered Priority Banking & global wealth desks",
+      "Unlocks Standard Chartered Ultimate, EaseMyTrip & Smart Credit Cards",
+      "100+ branches across 42 major Indian cities"
+    ],
+    "products_offered": [
+      {
+        "name": "DigiSmart & Priority Savings Account",
+        "category": "Savings Account",
+        "highlight": "Global banking privileges with SC Mobile app"
+      },
+      {
+        "name": "SC Ultimate, EaseMyTrip & Smart Cards",
+        "category": "Credit Cards",
+        "highlight": "3.3% reward rate & flat 10-20% travel discounts"
+      },
+      {
+        "name": "Standard Chartered Priority & NRI Banking",
+        "category": "Wealth & NRI",
+        "highlight": "Cross-border wealth solutions across Asia, UK & Middle East"
+      },
+      {
+        "name": "Loan Against Securities & Smart Credit",
+        "category": "Loans & Overdraft",
+        "highlight": "Instant liquidity against mutual funds and shares"
+      }
+    ],
+    "key_highlights": [
+      "India's oldest and largest foreign bank network (100+ branches)",
+      "Gateway to high-reward Standard Chartered Ultimate & EaseMyTrip cards",
+      "Seamless global banking across Asia, Middle East, and the UK"
+    ],
+    "bank_trivia": "Operating continuously in India since April 1858—when the Chartered Bank of India, Australia and China opened its first branch in Kolkata—Standard Chartered is India's oldest foreign bank.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Standard_Chartered_%282021%29.svg/960px-Standard_Chartered_%282021%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.sc.com/in",
+    "affiliate_url": null,
+    "badge_text": "Oldest Foreign Bank",
+    "click_count": 9,
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 34,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-19T16:14:00.495+00:00"
+  },
+  {
+    "id": "c49abd90-a27f-403c-aa6e-d71a6165d786",
+    "name": "Ujjivan Small Finance Bank",
+    "slug": "ujjivan-small-finance-bank",
+    "bank_category": "Small Finance Bank",
+    "is_scheduled": true,
+    "is_digital_only": true,
+    "is_zero_balance": true,
+    "head_office": "Bengaluru, Karnataka",
+    "approx_customers": "90 Lakh+",
+    "branches_count": 750,
+    "branches_display": "750+ Branches",
+    "founded_year": 2004,
+    "rating": 4.3,
+    "interest_rate_max": 7.5,
+    "interest_rate_label": "Up to 7.50% p.a.",
+    "min_balance_amount": 0,
+    "min_balance_label": "₹0 (Digital Savings)",
+    "hero_product_name": "Ujjivan Digital Zero-Balance Savings Account",
+    "hero_product_summary": "Zero-balance digital savings account offering up to 7.50% p.a. interest with zero hidden charges and instant UPI activation.",
+    "hero_product_perks": [
+      "Up to 7.50% p.a. interest rate on higher balance slabs",
+      "₹0 minimum balance requirement with free virtual RuPay card",
+      "750+ physical branches across 26 states"
+    ],
+    "products_offered": [
+      {
+        "name": "Ujjivan Digital & Maxima Savings",
+        "category": "Savings Account",
+        "highlight": "Zero balance with up to 7.50% p.a. interest"
+      },
+      {
+        "name": "Ujjivan Sampoorna & Regular FD",
+        "category": "Fixed Deposit",
+        "highlight": "Up to 8.25% p.a. term deposits"
+      },
+      {
+        "name": "Affordable Home Improvement Loans",
+        "category": "Housing",
+        "highlight": "Quick sanction for salaried and self-employed"
+      },
+      {
+        "name": "Digital Goal-Based RD",
+        "category": "Recurring Deposit",
+        "highlight": "Flexible monthly SIP-style savings"
+      }
+    ],
+    "key_highlights": [
+      "Among the highest savings account interest rates (up to 7.50% p.a.)",
+      "Zero non-maintenance charges on Digital Savings variant",
+      "Full DICGC insurance up to ₹5 lakh"
+    ],
+    "bank_trivia": "Founded in Bengaluru in 2004 by Samit Ghosh to serve the urban working poor, Ujjivan transitioned into a Scheduled Small Finance Bank in February 2017.",
+    "logo_url": "https://www.google.com/s2/favicons?domain=ujjivansfb.in&sz=256",
+    "website_url": null,
+    "affiliate_url": null,
+    "badge_text": "Up to 7.50% p.a.",
+    "click_count": 1,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 15,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-11T05:05:13.777+00:00"
+  },
+  {
+    "id": "9fbb91a0-afff-404f-ba42-215325c3b3a6",
+    "name": "CSB Bank",
+    "slug": "csb-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Thrissur, Kerala",
+    "approx_customers": "25 Lakh+",
+    "branches_count": 780,
+    "branches_display": "780+ Branches",
+    "founded_year": 1920,
+    "rating": 4.1,
+    "interest_rate_max": 6,
+    "interest_rate_label": "Up to 6.00% p.a.",
+    "min_balance_amount": 2500,
+    "min_balance_label": "₹2,500 Metro / ₹1,000 Rural",
+    "hero_product_name": "CSB Digital Savings & Co-Branded RuPay Ecosystem",
+    "hero_product_summary": "104-year-old scheduled private bank offering digital savings accounts, gold loans, and Jupiter Edge CSB RuPay UPI credit cards.",
+    "hero_product_perks": [
+      "Low ₹2,500 minimum balance with digital Video KYC",
+      "Issuer of the popular Jupiter Edge CSB Bank RuPay UPI Credit Card",
+      "780+ branches with strong gold loan & retail presence"
+    ],
+    "products_offered": [
+      {
+        "name": "CSB Regular & Digital Savings",
+        "category": "Savings Account",
+        "highlight": "Low minimum balance with instant UPI access"
+      },
+      {
+        "name": "Jupiter Edge CSB Bank RuPay Card",
+        "category": "Credit Cards",
+        "highlight": "Up to 5% cashback on Scan & Pay UPI spends"
+      },
+      {
+        "name": "CSB Instant Gold Loan",
+        "category": "Gold Loans",
+        "highlight": "High per-gram LTV and quick branch disbursal"
+      },
+      {
+        "name": "CSB NRE & NRO Savings",
+        "category": "NRI Banking",
+        "highlight": "Tailored accounts for Gulf and global NRIs"
+      }
+    ],
+    "key_highlights": [
+      "Backed by Fairfax India Holdings with strong capital adequacy",
+      "Powers the Jupiter Edge RuPay UPI credit card",
+      "780+ branches across India"
+    ],
+    "bank_trivia": "Founded in November 1920 in Thrissur as Catholic Syrian Bank, the institution rebranded to CSB Bank in 2019 ahead of its oversubscribed IPO.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/CSB_Bank_New_Logo-02.svg/960px-CSB_Bank_New_Logo-02.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.csb.co.in",
+    "affiliate_url": null,
+    "badge_text": "Jupiter Card Partner",
+    "click_count": 6,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 30,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-19T15:23:38.011+00:00"
+  },
+  {
+    "id": "f62d51cb-3315-4a52-86c1-0b2087c4b8ba",
+    "name": "Karnataka Bank",
+    "slug": "karnataka-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mangaluru, Karnataka",
+    "approx_customers": "1.3 Crore+",
+    "branches_count": 915,
+    "branches_display": "915+ Branches",
+    "founded_year": 1924,
+    "rating": 4.2,
+    "interest_rate_max": 4.5,
+    "interest_rate_label": "Up to 4.50% p.a.",
+    "min_balance_amount": 2500,
+    "min_balance_label": "₹2,500 Metro / ₹1,000 Urban",
+    "hero_product_name": "KBL Xpress Digital Savings Account",
+    "hero_product_summary": "Centenary private sector bank offering KBL Xpress online savings accounts, KBL Mobile Plus app, and 915+ branches across India.",
+    "hero_product_perks": [
+      "Instant Aadhaar-based KBL Xpress digital account opening",
+      "Low ₹2,500 metro minimum balance requirement",
+      "915+ branches across 22 states and 2 union territories"
+    ],
+    "products_offered": [
+      {
+        "name": "KBL Xpress & SB Money Sapphire",
+        "category": "Savings Account",
+        "highlight": "Digital onboarding with free virtual debit card"
+      },
+      {
+        "name": "KBL SBI Co-Branded Credit Cards",
+        "category": "Credit Cards",
+        "highlight": "Reward points and lounge access perks"
+      },
+      {
+        "name": "KBL Apna Ghar & Car Finance",
+        "category": "Home & Car Loans",
+        "highlight": "Competitive interest rates with minimal processing fee"
+      },
+      {
+        "name": "KBL Centenary Term Deposit",
+        "category": "Fixed Deposit",
+        "highlight": "Special higher-yield deposit slabs"
+      }
+    ],
+    "key_highlights": [
+      "Celebrated 100 years of banking in 2024",
+      "915+ branches with strong Karnataka and pan-India presence",
+      "Low ₹2,500 metro minimum balance"
+    ],
+    "bank_trivia": "Founded in February 1924 in Mangaluru by B.R. Vysaray Achar, Karnataka Bank grew from a coastal community bank into a pan-India scheduled commercial bank serving 13 million+ customers.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Karnataka_Bank_svg_Logo.svg/960px-Karnataka_Bank_svg_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://karnatakabank.com",
+    "affiliate_url": null,
+    "badge_text": "Centenary Bank",
+    "click_count": 10,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 29,
+    "created_at": "2026-12-07T19:10:00.72739+00:00",
+    "updated_at": "2026-12-19T22:30:29.929+00:00"
+  },
+  {
+    "id": "8d389719-1f57-48a3-8e51-89f1b5d67958",
+    "name": "RBL Bank",
+    "slug": "rbl-bank",
+    "bank_category": "Private Bank",
+    "is_scheduled": true,
+    "is_digital_only": false,
+    "is_zero_balance": false,
+    "head_office": "Mumbai, Maharashtra",
+    "approx_customers": "1.5 Crore+",
+    "branches_count": 545,
+    "branches_display": "545+ Branches",
+    "founded_year": 1943,
+    "rating": 4.2,
+    "interest_rate_max": 7,
+    "interest_rate_label": "Up to 7.00% p.a.",
+    "min_balance_amount": 5000,
+    "min_balance_label": "₹5,000 Urban / ₹2,500 Rural",
+    "hero_product_name": "RBL Bank Digital Savings Account",
+    "hero_product_summary": "High-yield private bank savings account offering up to 7.00% p.a. on progressive balance slabs with instant Video KYC.",
+    "hero_product_perks": [
+      "Up to 7.00% p.a. interest on higher savings slabs",
+      "Complimentary virtual debit card with online shopping offers",
+      "Fast Video KYC digital onboarding"
+    ],
+    "products_offered": [
+      {
+        "name": "RBL Digital & Prime Savings",
+        "category": "Savings Account",
+        "highlight": "Up to 7.00% p.a. tiered interest rates"
+      },
+      {
+        "name": "RBL ICON, ShopRite & BookMyShow Play",
+        "category": "Credit Cards",
+        "highlight": "Entertainment, lounge & milestone reward cards"
+      },
+      {
+        "name": "RBL Ace & Digital Fixed Deposits",
+        "category": "Fixed Deposit",
+        "highlight": "Competitive senior citizen and regular FD rates"
+      },
+      {
+        "name": "Current Accounts & Trade Services",
+        "category": "Business Banking",
+        "highlight": "Tailored MSME working capital solutions"
+      }
+    ],
+    "key_highlights": [
+      "Competitive tiered savings interest up to 7.00% p.a.",
+      "Fifth-largest credit card issuer in India",
+      "545+ branches across 28 Indian states and union territories"
+    ],
+    "bank_trivia": "Founded in 1943 as Ratnakar Bank in Kolhapur, Maharashtra, it transformed into a national scheduled commercial bank and rebranded as RBL Bank in 2014.",
+    "logo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/RBL_Bank_SVG_Logo.svg/960px-RBL_Bank_SVG_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "website_url": "https://www.rblbank.com",
+    "affiliate_url": null,
+    "badge_text": "High Savings Rate",
+    "click_count": 15,
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 8,
+    "created_at": "2026-12-07T18:53:36.549105+00:00",
+    "updated_at": "2026-12-20T07:18:34.654+00:00"
+  }
+]

@@ -1,0 +1,226 @@
+[
+  {
+    "id": "c1933751-7361-433b-a9e8-098723b7a402",
+    "domain": "tpm.li",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T10:51:34.373473"
+  },
+  {
+    "id": "8a6bb31e-c338-4885-98cd-6ae3838d0e56",
+    "domain": "tp.media",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T10:51:34.373473"
+  },
+  {
+    "id": "a6478257-fb40-4021-a058-af99c4a6995e",
+    "domain": "tp.st",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T10:51:34.373473"
+  },
+  {
+    "id": "c5573c8d-d3c2-44ad-bb67-2bc7b0ac2288",
+    "domain": "gocity.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T10:51:34.373473"
+  },
+  {
+    "id": "87117098-72e2-4979-9d33-68e627dedd1c",
+    "domain": "clnk.in",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "de4dbd48-0138-4e4d-8cf5-7ba2f6079baf",
+    "domain": "lmd.link",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T12:36:45.270924"
+  },
+  {
+    "id": "39096080-d89f-4a17-853b-f72be81a26a4",
+    "domain": "feedico.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T12:53:50.17893"
+  },
+  {
+    "id": "b6dbcb20-b3c0-4a07-82ff-337c896c40f3",
+    "domain": "api.feedico.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T12:53:50.17893"
+  },
+  {
+    "id": "a1190bda-4efe-440d-b5c1-d2fec68a4e57",
+    "domain": "feedico.io",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T13:18:05.596473"
+  },
+  {
+    "id": "4568b83d-7ef2-4aeb-a116-00c53c1ec417",
+    "domain": "partner.feedico.io",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T13:18:05.596473"
+  },
+  {
+    "id": "d514d1f3-0d46-464c-a315-bc70ab36daff",
+    "domain": "klook.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T10:51:34.373473"
+  },
+  {
+    "id": "fc85a00c-6503-42eb-91aa-2515a0fbfd10",
+    "domain": "tiqets.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T10:51:34.373473"
+  },
+  {
+    "id": "7ac73e47-41e8-4cc5-9572-3e9d8298840e",
+    "domain": "getyourguide.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T10:51:34.373473"
+  },
+  {
+    "id": "1eb00d2f-2ef3-434d-bf5d-74ee0d2a6323",
+    "domain": "thrillophilia.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "6d83b0f2-a036-418c-99aa-dc920795a5af",
+    "domain": "headout.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "4944624f-c457-46c5-a7ce-1bc7c657cbd0",
+    "domain": "makemytrip.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "6bb6bcfe-459e-4a53-a60d-b7844d56c478",
+    "domain": "easemytrip.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "7a3f2af3-00f7-4d98-826b-b2febfa6bdbc",
+    "domain": "cleartrip.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "91218b94-f0eb-4e80-b558-057c308e853e",
+    "domain": "goibibo.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "9d115724-7c09-456b-9a89-2c8a72b007af",
+    "domain": "yatra.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "65aab6df-a2bb-41f0-b090-9583aa4aaab3",
+    "domain": "agoda.com",
+    "partner_name": "Agoda",
+    "is_active": true,
+    "created_at": "2026-12-06T15:46:31.735891"
+  },
+  {
+    "id": "cb88849e-d60e-48b2-80b7-98a862d3c4f8",
+    "domain": "booking.com",
+    "partner_name": "Booking.com",
+    "is_active": true,
+    "created_at": "2026-12-06T15:46:31.735891"
+  },
+  {
+    "id": "a7c3d7b1-1bcb-4f11-9f0c-5b9d2c989325",
+    "domain": "ixigo.com",
+    "partner_name": "ixigo",
+    "is_active": true,
+    "created_at": "2026-12-06T15:46:31.735891"
+  },
+  {
+    "id": "87682c65-297b-428b-b9bd-97bede05caf0",
+    "domain": "bookmyshow.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "36727a9a-45b8-43ef-9e0e-dcb8da4c3e1e",
+    "domain": "cuelinks.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "eb258b78-6273-44cd-afe4-334c59a1f9f6",
+    "domain": "linksredirect.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T11:55:21.159791"
+  },
+  {
+    "id": "64d36124-7292-4f54-b4d4-9f4e74c1b6bf",
+    "domain": "inrdeals.com",
+    "partner_name": "INRDeals",
+    "is_active": true,
+    "created_at": "2026-12-06T15:46:31.735891"
+  },
+  {
+    "id": "b6259735-9538-4d1e-9d98-268a72f7baa3",
+    "domain": "smartlink.linkmydeals.com",
+    "partner_name": "LinkMyDeals SmartLink",
+    "is_active": true,
+    "created_at": "2026-12-06T15:58:24.161229"
+  },
+  {
+    "id": "7e06e670-db48-4694-8b2e-f265197fe418",
+    "domain": "linkmydeals.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T12:36:45.270924"
+  },
+  {
+    "id": "8dc83715-4efa-4057-ab34-19356d3219d6",
+    "domain": "viator.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-05T10:51:34.373473"
+  },
+  {
+    "id": "b3cc0fc5-108e-4d14-b3ad-b2ceb1855bf1",
+    "domain": "kkday.com",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-07T12:08:49.160297"
+  },
+  {
+    "id": "3e41c7b4-b01d-457a-a99d-f846118a0772",
+    "domain": "kkday.tpm.li",
+    "partner_name": null,
+    "is_active": true,
+    "created_at": "2026-12-07T12:08:49.160297"
+  }
+]

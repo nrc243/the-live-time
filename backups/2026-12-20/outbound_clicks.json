@@ -1,0 +1,18 @@
+[
+  {
+    "id": "f113a431-a39e-4a37-87f2-bae8ec543a34",
+    "offer_id": "f954e271-5aac-4a10-b670-0d5941e90291",
+    "ip_hash": "4569d5d89587e8fddd3108c69bf374bbfd2ca8aa22f281b9dd6426551a781f34",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "referer": null,
+    "created_at": "2026-12-05T11:32:30.625365"
+  },
+  {
+    "id": "42011b4e-3a06-444a-b2dd-632c3061b4fa",
+    "offer_id": "3dd24de5-67eb-434e-9e65-b07ef89a4ae0",
+    "ip_hash": "4569d5d89587e8fddd3108c69bf374bbfd2ca8aa22f281b9dd6426551a781f34",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "referer": null,
+    "created_at": "2026-12-05T11:39:25.723016"
+  }
+]
