@@ -1,0 +1,38 @@
+import snapshot from '@/data/landing-snapshot.json';
+import { HomeEditorialLanding
+} from '@/components/HomeEditorialLanding';
+import type { HomeEditorialLandingProps
+} from '@/components/HomeEditorialLanding';
+
+export const dynamic = 'force-static';
+export const revalidate = false;
+
+export default async function LocaleHomePage({
+  params,
+}: {
+  params: Promise<{ locale: string
+    }>;
+}) {
+  const { locale
+    } = await params;
+  const data = snapshot as Omit<HomeEditorialLandingProps, 'locale'>;
+
+  return (
+    <HomeEditorialLanding
+      locale={locale
+    }
+      creditCards={data.creditCards ?? []
+    }
+      articles={data.articles ?? []
+    }
+      aircrafts={data.aircrafts ?? []
+    }
+      lounges={data.lounges ?? []
+    }
+      attractions={data.attractions ?? []
+    }
+      activeOfferCount={data.activeOfferCount ?? 0
+    }
+    />
+  );
+}

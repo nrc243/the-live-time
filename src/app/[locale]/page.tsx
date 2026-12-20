@@ -5,7 +5,9 @@ import { getLiveComparisonData } from '@/lib/data/attractions';
 import { getPublicCreditCards } from '@/lib/data/credit-cards';
 import { HomeEditorialLanding } from '@/components/HomeEditorialLanding';
 import { getStaticAviationAircrafts, getStaticAviationLounges } from '@/lib/data/aviation';
-
+// Static build-time generation (no runtime SSR queries)
+export const dynamic = 'force-static';
+export const revalidate = false;
 export async function generateMetadata({
   params,
 }: {
