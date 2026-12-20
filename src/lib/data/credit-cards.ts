@@ -1,4 +1,5 @@
 ﻿import { unstable_cache } from 'next/cache';
+import landingSnapshot from '@/data/landing-snapshot.json';
 import type {
   CardComplimentaryDetail,
   CreditCardItem,
@@ -264,7 +265,39 @@ export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
 }
 
 const memoryCache = new Map<string, { expiresAt: number; data: unknown }>();
-const TTL_MS = 5 * 60 * 1000;
+const inFlight = new Map<string, Promise<unknown>>();
+const TTL_MS = 15 * 60 * 1000;
+
+function getSnapshotFallbackCards(): CreditCardItem[] {
+  const raw = Array.isArray(landingSnapshot?.creditCards)
+    ? (landingSnapshot.creditCards as Array<Record<string, unknown>>)
+    : [];
+  return raw.map((c) =>
+    mapCreditCardRow({
+      id: c.id,
+      name: c.name,
+      slug: c.slug,
+      issuer_bank: c.issuerBank,
+      card_network: c.cardNetwork,
+      card_category: c.cardCategory,
+      best_used_for: c.bestUsedFor,
+      short_description: c.shortDescription,
+      complimentary_benefits: c.complimentaryBenefits,
+      annual_fee: c.annualFee,
+      is_lifetime_free: c.isLifetimeFree,
+      base_earn_label: c.baseEarnLabel,
+      accelerated_earn_label: c.acceleratedEarnLabel,
+      image_url: c.imageUrl,
+      official_url: c.officialUrl,
+      affiliate_url: c.affiliateUrl,
+      is_featured: c.isFeatured,
+      is_hero_featured: c.isHeroFeatured,
+      hero_badge: c.heroBadge,
+      sort_order: c.sortOrder,
+      is_active: true,
+    })
+  );
+}
 
 async function cachedSupabaseJson<T>(
   url: string,
@@ -276,19 +309,38 @@ async function cachedSupabaseJson<T>(
     return hit.data as T;
   }
 
-  const res = await fetch(url, {
-    headers,
-    signal: AbortSignal.timeout(5000),
-    next: { revalidate: 300, tags: ['credit-cards'] },
-  });
-
-  if (!res.ok) {
-    throw new Error(`Supabase error ${res.status}`);
+  const existing = inFlight.get(url);
+  if (existing) {
+    return existing as Promise<T>;
   }
 
-  const data = (await res.json()) as T;
-  memoryCache.set(url, { expiresAt: now + TTL_MS, data });
-  return data;
+  const task = (async () => {
+    try {
+      const res = await fetch(url, {
+        headers,
+        cache: 'no-store',
+        signal: AbortSignal.timeout(5000),
+      });
+
+      if (!res.ok) {
+        throw new Error(`Supabase error ${res.status}`);
+      }
+
+      const data = (await res.json()) as T;
+      memoryCache.set(url, { expiresAt: Date.now() + TTL_MS, data });
+      return data;
+    } catch (err) {
+      if (hit) {
+        return hit.data as T;
+      }
+      throw err;
+    } finally {
+      inFlight.delete(url);
+    }
+  })();
+
+  inFlight.set(url, task);
+  return task;
 }
 
 const getPublicCreditCardsCached = unstable_cache(
@@ -301,23 +353,35 @@ const getPublicCreditCardsCached = unstable_cache(
       Range: '0-499',
     };
 
-    try {
-      const data =
-        await cachedSupabaseJson<Array<Record<string, unknown>>>(
-          endpoint,
-          headers
-        );
-      return Array.isArray(data) ? data.map(mapCreditCardRow) : [];
-    } catch {
-      return [];
-    }
+    const data =
+      await cachedSupabaseJson<Array<Record<string, unknown>>>(
+        endpoint,
+        headers
+      );
+    return Array.isArray(data) ? data.map(mapCreditCardRow) : [];
   },
-  ['credit-cards-public-list-v1'],
+  ['credit-cards-public-list-v2'],
   { revalidate: 3600, tags: ['credit-cards'] }
 );
 
 export async function getPublicCreditCards(): Promise<CreditCardItem[]> {
-  return getPublicCreditCardsCached();
+  try {
+    const cards = await getPublicCreditCardsCached();
+    return cards.length > 0 ? cards : getSnapshotFallbackCards();
+  } catch {
+    return getSnapshotFallbackCards();
+  }
+}
+
+export async function getCreditCardSearchIndex() {
+  const cards = await getPublicCreditCards();
+  return cards.map(({ id, slug, name, issuerBank, bestUsedFor }) => ({
+    id,
+    slug,
+    name,
+    issuerBank,
+    bestUsedFor,
+  }));
 }
 
 const getPublicCreditCardBySlugCached = unstable_cache(
@@ -329,18 +393,14 @@ const getPublicCreditCardBySlugCached = unstable_cache(
       Authorization: `Bearer ${key}`,
     };
 
-    try {
-      const rows =
-        await cachedSupabaseJson<Array<Record<string, unknown>>>(
-          endpoint,
-          headers
-        );
-      return rows[0] ? mapCreditCardRow(rows[0]) : null;
-    } catch {
-      return null;
-    }
+    const rows =
+      await cachedSupabaseJson<Array<Record<string, unknown>>>(
+        endpoint,
+        headers
+      );
+    return rows[0] ? mapCreditCardRow(rows[0]) : null;
   },
-  ['credit-cards-by-slug-v1'],
+  ['credit-cards-by-slug-v2'],
   { revalidate: 3600, tags: ['credit-cards'] }
 );
 
@@ -349,5 +409,15 @@ export async function getPublicCreditCardBySlug(
 ): Promise<CreditCardItem | null> {
   const cleanSlug = slug.trim();
   if (!cleanSlug) return null;
-  return getPublicCreditCardBySlugCached(cleanSlug);
+
+  try {
+    const card = await getPublicCreditCardBySlugCached(cleanSlug);
+    if (card) return card;
+  } catch {
+    // Fall through to local snapshot fallback on HTTP 402 or network timeout
+  }
+
+  return (
+    getSnapshotFallbackCards().find((c) => c.slug === cleanSlug) ?? null
+  );
 }
