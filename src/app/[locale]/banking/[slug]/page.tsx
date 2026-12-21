@@ -16,9 +16,7 @@ import {
 } from 'lucide-react';
 import { getPublicBankBySlug, getPublicBanks } from '@/lib/data/banking';
 import { BankBrandBanner } from '@/components/BankingExplorer';
-import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
 import { DetailVoteButtons } from '@/components/DetailVoteButtons';
-import { getShortInfoBySlug } from '@/lib/short-urls';
 
 export async function generateMetadata({
   params,
@@ -43,10 +41,9 @@ export default async function BankDetailPage({
 }) {
   const { locale, slug } = await params;
 
-  const [bank, allBanks, shortInfo] = await Promise.all([
+  const [bank, allBanks] = await Promise.all([
     getPublicBankBySlug(slug),
     getPublicBanks(),
-    getShortInfoBySlug('bank', slug, locale),
   ]);
 
   if (!bank) notFound();
@@ -73,17 +70,10 @@ export default async function BankDetailPage({
 
           <div className="flex flex-wrap items-center gap-2">
             <DetailVoteButtons entityType="banking" slug={slug} compact />
-            <ShareShortUrlBar
-              title={bank.name}
-              shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/banking/${encodeURIComponent(slug)}`}
-              entityType="bank"
-              slug={slug}
-              canonicalPath={`/${locale}/banking/${encodeURIComponent(slug)}`}
-            />
           </div>
         </div>
 
-{/* Institutional Header Card */}
+        {/* Institutional Header Card */}
         <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-xs sm:p-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">

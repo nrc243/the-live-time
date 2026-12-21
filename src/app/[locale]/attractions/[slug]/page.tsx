@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getShortInfoBySlug } from '@/lib/short-urls';
 import {
   getAttractionBySlug,
   getLiveComparisonData,
@@ -76,10 +75,9 @@ export default async function AttractionDetailPage({
   const { locale, slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
 
-  const [attraction, comparisonData, shortInfo] = await Promise.all([
+  const [attraction, comparisonData] = await Promise.all([
     getAttractionBySlug(decodedSlug),
     getLiveComparisonData(),
-    getShortInfoBySlug('attraction', decodedSlug, locale),
   ]);
 
   if (!attraction) {
@@ -105,10 +103,6 @@ export default async function AttractionDetailPage({
       initialCount={initialCount}
       locale={locale}
       slug={decodedSlug}
-      shortUrl={
-        shortInfo?.shortUrl ||
-        `https://thelivetime.com/${locale}/attractions/${encodeURIComponent(decodedSlug)}`
-      }
       imageUrl={resolvedImageUrl}
     />
   );

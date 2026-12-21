@@ -134,61 +134,88 @@ export function mapBankingRow(
   };
 }
 
+const memoryCache = new Map<
+  string,
+  { expiresAt: number; data: BankingInstitutionItem[] }
+>();
+const inFlight = new Map<string, Promise<BankingInstitutionItem[]>>();
+const TTL_MS = 15 * 60 * 1000;
+
+async function fetchBankingList(
+  endpoint: string,
+  headers: HeadersInit
+): Promise<BankingInstitutionItem[]> {
+  const now = Date.now();
+  const hit = memoryCache.get(endpoint);
+  if (hit && hit.expiresAt > now) {
+    return hit.data;
+  }
+
+  const existing = inFlight.get(endpoint);
+  if (existing) {
+    return existing;
+  }
+
+  const task = (async () => {
+    try {
+      const res = await fetch(endpoint, {
+        headers,
+        cache: 'no-store',
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!res.ok) {
+        throw new Error(`Supabase banking error ${res.status}`);
+      }
+      const raw = await res.json();
+      const mapped = Array.isArray(raw)
+        ? (raw as Array<Record<string, unknown>>).map(mapBankingRow)
+        : [];
+      memoryCache.set(endpoint, {
+        expiresAt: Date.now() + TTL_MS,
+        data: mapped,
+      });
+      return mapped;
+    } catch (err) {
+      if (hit) {
+        return hit.data;
+      }
+      throw err;
+    } finally {
+      inFlight.delete(endpoint);
+    }
+  })();
+
+  inFlight.set(endpoint, task);
+  return task;
+}
+
 const getPublicBanksCached = unstable_cache(
   async (): Promise<BankingInstitutionItem[]> => {
     const { url, key } = resolveBankingSupabaseConfig();
-    const res = await fetch(
-      `${url}/rest/v1/banking_institutions?is_active=eq.true&select=${BANKING_COLUMNS}&order=is_featured.desc,sort_order.asc,name.asc`,
-      {
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-          Range: '0-499',
-        },
-        signal: AbortSignal.timeout(5000),
-        next: { revalidate: 300, tags: ['banking-institutions'] },
-      }
-    );
-    if (!res.ok) return [];
-    const data = await res.json();
-    return Array.isArray(data)
-      ? (data as Array<Record<string, unknown>>).map(mapBankingRow)
-      : [];
+    const endpoint = `${url}/rest/v1/banking_institutions?is_active=eq.true&select=${BANKING_COLUMNS}&order=is_featured.desc,sort_order.asc,name.asc`;
+    return fetchBankingList(endpoint, {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      Range: '0-499',
+    });
   },
-  ['banking-public-list-v1'],
+  ['banking-public-list-v2'],
   { revalidate: 3600, tags: ['banking-institutions'] }
 );
 
 export async function getPublicBanks(): Promise<BankingInstitutionItem[]> {
-  return getPublicBanksCached();
+  try {
+    return await getPublicBanksCached();
+  } catch {
+    return [];
+  }
 }
-
-const getPublicBankBySlugCached = unstable_cache(
-  async (cleanSlug: string): Promise<BankingInstitutionItem | null> => {
-    const { url, key } = resolveBankingSupabaseConfig();
-    const res = await fetch(
-      `${url}/rest/v1/banking_institutions?slug=eq.${encodeURIComponent(cleanSlug)}&is_active=eq.true&select=${BANKING_COLUMNS}&limit=1`,
-      {
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-        },
-        signal: AbortSignal.timeout(5000),
-        next: { revalidate: 300, tags: ['banking-institutions'] },
-      }
-    );
-    if (!res.ok) return null;
-    const rows = (await res.json()) as Array<Record<string, unknown>>;
-    return rows[0] ? mapBankingRow(rows[0]) : null;
-  },
-  ['banking-by-slug-v1'],
-  { revalidate: 3600, tags: ['banking-institutions'] }
-);
 
 export async function getPublicBankBySlug(
   slug: string
 ): Promise<BankingInstitutionItem | null> {
   const cleanSlug = slug.trim();
   if (!cleanSlug) return null;
-  return getPublicBankBySlugCached(cleanSlug);
+  const banks = await getPublicBanks();
+  return banks.find((b) => b.slug === cleanSlug) ?? null;
 }

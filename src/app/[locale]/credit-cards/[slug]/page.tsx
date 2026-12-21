@@ -20,9 +20,7 @@ import {
   getPublicCreditCards,
 } from '@/lib/data/credit-cards';
 import { CreditCardVisual } from '@/components/CreditCardVisual';
-import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
 import { DetailVoteButtons } from '@/components/DetailVoteButtons';
-import { getShortInfoBySlug } from '@/lib/short-urls';
 import { ApplyCardButton } from '@/components/ApplyCardButton';
 import {
   BreakEvenGaugePanel,
@@ -46,9 +44,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const [allCards, shortInfo] = await Promise.all([
-    getPublicCreditCards(),
-    getShortInfoBySlug('card', slug, locale),
+  const [allCards] = await Promise.all([
+    getPublicCreditCards()
   ]);
   const card = allCards.find((c) => c.slug === slug);
   if (!card) return { title: 'Credit Card Not Found | The Live Time' };
@@ -59,9 +56,7 @@ export async function generateMetadata({
       ? 'Lifetime Free'
       : `₹${card.annualFee.toLocaleString('en-IN')} + GST`;
   const description = `${card.name} (${card.issuerBank}): Best used for ${cleanText(card.bestUsedFor)}. Annual fee: ${feeSummary} | The Live Time`;
-  const url = shortInfo
-    ? `https://${shortInfo.shortUrl}`
-    : `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`;
+  const url = `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`;
   const previewImages = card.imageUrl
     ? [card.imageUrl]
     : [{ url: '/og-preview.png?v3', width: 1200, height: 630, alt: card.name }];
@@ -94,9 +89,8 @@ export default async function CreditCardDetailPage({
 }) {
   const { locale, slug } = await params;
 
-  const [allCards, shortInfo] = await Promise.all([
-    getPublicCreditCards(),
-    getShortInfoBySlug('card', slug, locale),
+  const [allCards] = await Promise.all([
+    getPublicCreditCards()
   ]);
 
   const card = allCards.find((c) => c.slug === slug);
@@ -148,16 +142,6 @@ export default async function CreditCardDetailPage({
 
           <div className="flex flex-wrap items-center gap-2">
             <DetailVoteButtons entityType="credit-card" slug={slug} compact />
-            <ShareShortUrlBar
-              title={card.name}
-              shortUrl={
-                shortInfo?.shortUrl ||
-                `https://thelivetime.com/${locale}/credit-cards/${encodeURIComponent(slug)}`
-              }
-              entityType="card"
-              slug={slug}
-              canonicalPath={`/${locale}/credit-cards/${encodeURIComponent(slug)}`}
-            />
           </div>
         </div>
 

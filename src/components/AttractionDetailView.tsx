@@ -29,7 +29,6 @@ import type {
   BankOfferItem,
   PartnerDealItem,
 } from '@/components/AttractionComparisonExplorer';
-import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
 import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 
 export interface AttractionDetailData extends AttractionCardItem {
@@ -76,7 +75,6 @@ export interface AttractionDetailViewProps {
   initialCount?: number;
   locale: string;
   slug: string;
-  shortUrl: string;
   imageUrl?: string | null;
 }
 
@@ -137,7 +135,6 @@ export function AttractionDetailView({
   initialCount,
   locale,
   slug,
-  shortUrl,
   imageUrl,
 }: AttractionDetailViewProps) {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
@@ -327,13 +324,6 @@ export function AttractionDetailView({
 
         <div className="flex flex-wrap items-center gap-2">
           <DetailVoteButtons entityType="attraction" slug={slug} compact />
-          <ShareShortUrlBar
-            title={attraction.name}
-            shortUrl={shortUrl}
-            entityType="attraction"
-            slug={slug}
-            canonicalPath={`/${locale}/attractions/${encodeURIComponent(slug)}`}
-          />
           <button
             type="button"
             onClick={toggleShortlist}

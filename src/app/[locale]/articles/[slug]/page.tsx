@@ -3,9 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { AviationArticleItem } from '@/lib/aviation-types';
-import { ShareShortUrlBar } from '@/components/ShareShortUrlBar';
 import { DetailVoteButtons } from '@/components/DetailVoteButtons';
-import { getShortInfoBySlug } from '@/lib/short-urls';
 
 export const revalidate = 300;
 
@@ -68,9 +66,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const [article, shortInfo] = await Promise.all([
+  const [article] = await Promise.all([
     getArticleBySlug(slug),
-    getShortInfoBySlug('article', slug, locale),
   ]);
   if (!article) {
     return { title: 'Article Not Found | The Live Time' };
@@ -78,9 +75,7 @@ export async function generateMetadata({
   const title = `${article.title} | The Live Time`;
   const description =
     article.summary?.slice(0, 180) || article.content.slice(0, 180);
-  const url = shortInfo
-    ? `https://${shortInfo.shortUrl}`
-    : `https://thelivetime.com/${locale}/articles/${encodeURIComponent(slug)}`;
+  const url = `https://thelivetime.com/${locale}/articles/${encodeURIComponent(slug)}`;
 
   return {
     title,
@@ -152,9 +147,8 @@ export default async function ArticleDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const [article, shortInfo] = await Promise.all([
+  const [article] = await Promise.all([
     getArticleBySlug(slug),
-    getShortInfoBySlug('article', slug, locale),
   ]);
   if (!article) notFound();
 
@@ -173,13 +167,6 @@ export default async function ArticleDetailPage({
 
           <div className="flex flex-wrap items-center gap-2">
             <DetailVoteButtons entityType="article" slug={slug} compact />
-            <ShareShortUrlBar
-              title={article.title}
-              shortUrl={shortInfo?.shortUrl || `https://thelivetime.com/${locale}/articles/${encodeURIComponent(slug)}`}
-              entityType="article"
-              slug={slug}
-              canonicalPath={`/${locale}/articles/${encodeURIComponent(slug)}`}
-            />
           </div>
         </div>
 
