@@ -99,15 +99,15 @@ const NAV_ITEMS: NavItem[] = [
 
 const LOCALES = [
   { code: 'en', label: 'EN' },
-  { code: 'zh', label: '\u4e2d\u6587 (ZH)' },
-  { code: 'hi', label: '\u0939\u093f\u0928\u094d\u0926\u0940 (HI)' },
-  { code: 'es', label: 'ES' },
-  { code: 'ar', label: 'AR' },
-  { code: 'ru', label: 'RU' },
-  { code: 'vi', label: 'VI' },
-  { code: 'ja', label: 'JA' },
-  { code: 'ta', label: '\u0ba4\u0bae\u0bbf\u0bb4\u0bcd (TA)' },
-  { code: 'mr', label: '\u092e\u0930\u093e\u0920\u0940 (MR)' },
+  // { code: 'zh', label: '\u4e2d\u6587 (ZH)' },
+  // { code: 'hi', label: '\u0939\u093f\u0928\u094d\u0926\u0940 (HI)' },
+  // { code: 'es', label: 'ES' },
+  // { code: 'ar', label: 'AR' },
+  // { code: 'ru', label: 'RU' },
+  // { code: 'vi', label: 'VI' },
+  // { code: 'ja', label: 'JA' },
+  // { code: 'ta', label: '\u0ba4\u0bae\u0bbf\u0bb4\u0bcd (TA)' },
+  // { code: 'mr', label: '\u092e\u0930\u093e\u0920\u0940 (MR)' },
 ] as const;
 
 export function SiteHeader({ currentLocale = 'en' }: { currentLocale?: string }) {
