@@ -1,139 +1,80 @@
-﻿import { unstable_cache } from 'next/cache';
-import type { AffiliatePickItem } from '@/lib/affiliate-categories';
+﻿import picksSnapshot from '@/data/affiliate-picks.json';
 
-interface AffiliatePickRow {
+export interface AffiliatePickSnapshotRow {
   id: string;
   title: string;
-  category: string;
-  merchant_name: string;
-  description: string | null;
-  badge_text: string | null;
-  price_label: string | null;
-  numeric_price: string | number | null;
-  currency: string | null;
-  image_url: string | null;
-  destination_url: string;
-  coupon_code: string | null;
-  tags: unknown;
-  is_featured: boolean | null;
-  is_active: boolean | null;
-  sort_order: number | null;
-  click_count: number | null;
-  created_at: string | null;
-  updated_at: string | null;
+  category?: string | null;
+  merchant_name?: string | null;
+  description?: string | null;
+  badge_text?: string | null;
+  price_label?: string | null;
+  numeric_price?: number | null;
+  currency?: string | null;
+  image_url?: string | null;
+  destination_url?: string | null;
+  affiliate_url?: string | null;
+  coupon_code?: string | null;
+  tags?: string[] | null;
+  is_featured?: boolean;
+  is_active?: boolean;
+  sort_order?: number | null;
+  click_count?: number | null;
+  created_at?: string | null;
+  updated_at?: string | null;
 }
 
-const SELECT_COLUMNS = [
-  'id',
-  'title',
-  'category',
-  'merchant_name',
-  'description',
-  'badge_text',
-  'price_label',
-  'numeric_price',
-  'currency',
-  'image_url',
-  'destination_url',
-  'coupon_code',
-  'tags',
-  'is_featured',
-  'is_active',
-  'sort_order',
-  'click_count',
-  'created_at',
-  'updated_at',
-].join(',');
+let cachedPicks: AffiliatePickSnapshotRow[] | null = null;
 
-function resolveSupabaseConfig(): { url: string; key: string } {
-  const explicit =
-    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  let url = '';
-  if (explicit) {
-    url = explicit.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
-  } else {
-    const dbUrl = process.env.DATABASE_URL || '';
-    const match = dbUrl.match(/postgres\.([a-z0-9]+)/i);
-    if (match?.[1]) {
-      url = `https://${match[1]}.supabase.co`;
-    }
-  }
+export async function getPublicAffiliatePicks(): Promise<AffiliatePickSnapshotRow[]> {
+  if (cachedPicks) return cachedPicks;
 
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_SECRET_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    '';
+  const rows = Array.isArray(picksSnapshot)
+    ? (picksSnapshot as AffiliatePickSnapshotRow[])
+    : [];
 
-  if (!url || !key) {
-    throw new Error('Supabase URL or API key is missing in environment');
-  }
+  cachedPicks = rows
+    .filter((r) => r && r.id && r.is_active !== false)
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.is_featured)) - Number(Boolean(a.is_featured)) ||
+        Number(a.sort_order ?? 999) - Number(b.sort_order ?? 999) ||
+        String(b.created_at || '').localeCompare(String(a.created_at || ''))
+    );
 
-  return { url, key };
+  return cachedPicks;
 }
 
-function parseTags(value: unknown): string[] {
-  if (Array.isArray(value)) return value.map(String).filter(Boolean);
-  return [];
-}
-
-export function mapPickRow(row: AffiliatePickRow): AffiliatePickItem {
-  const hasNumPrice =
-    row.numeric_price !== null &&
-    row.numeric_price !== undefined &&
-    row.numeric_price !== '' &&
-    !Number.isNaN(Number(row.numeric_price));
-
+export function mapPickRow(r: Record<string, unknown>): AffiliatePickSnapshotRow {
   return {
-    id: row.id,
-    title: row.title,
-    category: row.category,
-    merchantName: row.merchant_name,
-    description: row.description ?? null,
-    badgeText: row.badge_text ?? null,
-    priceLabel: row.price_label ?? null,
-    numericPrice: hasNumPrice ? Number(row.numeric_price) : null,
-    currency: (row.currency || 'INR').toUpperCase(),
-    imageUrl: row.image_url ?? null,
-    destinationUrl: row.destination_url,
-    couponCode: row.coupon_code ?? null,
-    tags: parseTags(row.tags),
-    isFeatured: Boolean(row.is_featured),
-    isActive: row.is_active !== false,
-    sortOrder: Number(row.sort_order ?? 0),
-    clickCount: Number(row.click_count ?? 0),
-    createdAt: row.created_at || new Date().toISOString(),
-    updatedAt: row.updated_at || new Date().toISOString(),
+    id: String(r.id || ''),
+    title: String(r.title || ''),
+    category: r.category ? String(r.category) : null,
+    merchant_name: r.merchant_name ? String(r.merchant_name) : null,
+    description: r.description ? String(r.description) : null,
+    badge_text: r.badge_text ? String(r.badge_text) : null,
+    price_label: r.price_label ? String(r.price_label) : null,
+    numeric_price:
+      r.numeric_price !== null && r.numeric_price !== undefined
+        ? Number(r.numeric_price)
+        : null,
+    currency: r.currency ? String(r.currency) : 'INR',
+    image_url: r.image_url ? String(r.image_url) : null,
+    destination_url: r.destination_url ? String(r.destination_url) : null,
+    affiliate_url: r.affiliate_url ? String(r.affiliate_url) : null,
+    coupon_code: r.coupon_code ? String(r.coupon_code) : null,
+    tags: Array.isArray(r.tags) ? r.tags.map(String) : [],
+    is_featured: Boolean(r.is_featured),
+    is_active: r.is_active !== false,
+    sort_order:
+      r.sort_order !== null && r.sort_order !== undefined
+        ? Number(r.sort_order)
+        : null,
+    click_count: Number(r.click_count || 0),
+    created_at: r.created_at ? String(r.created_at) : null,
+    updated_at: r.updated_at ? String(r.updated_at) : null,
   };
 }
 
-const fetchActiveAffiliatePicksCached = unstable_cache(
-  async (): Promise<AffiliatePickItem[]> => {
-    const { url, key } = resolveSupabaseConfig();
-
-    const res = await fetch(
-      `${url}/rest/v1/affiliate_picks?is_active=eq.true&select=${SELECT_COLUMNS}&order=is_featured.desc,sort_order.asc,created_at.desc`,
-      {
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-          Range: '0-999',
-        },
-        next: { revalidate: 3600 },
-      }
-    );
-
-    if (!res.ok) {
-      return [];
-    }
-
-    const rows = (await res.json()) as AffiliatePickRow[];
-    return Array.isArray(rows) ? rows.map(mapPickRow) : [];
-  },
-  ['active-affiliate-picks-v1'],
-  { revalidate: 3600, tags: ['affiliate-picks'] }
-);
-
-export async function getActiveAffiliatePicks(): Promise<AffiliatePickItem[]> {
-  return fetchActiveAffiliatePicksCached();
+export async function getActiveAffiliatePicks(): Promise<AffiliatePickSnapshotRow[]> {
+  return getPublicAffiliatePicks();
 }

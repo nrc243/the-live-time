@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Info } from 'lucide-react';
 import { getActiveAffiliatePicks } from '@/lib/data/affiliate-picks';
+import type { AffiliatePickItem } from '@/lib/affiliate-categories';
 import { AffiliatePicksExplorer } from '@/components/AffiliatePicksExplorer';
 
 interface LocalePageProps {
@@ -34,7 +35,40 @@ export const metadata: Metadata = {
 
 async function LivePicksContent({ locale }: { locale: string }) {
   const picks = await getActiveAffiliatePicks();
-  return <AffiliatePicksExplorer initialPicks={picks} locale={locale} />;
+  return <AffiliatePicksExplorer initialPicks={picks.map((row) => toAffiliatePickItem(row as unknown as Record<string, unknown>))} locale={locale} />;
+}
+
+
+function toAffiliatePickItem(row: Record<string, unknown>): AffiliatePickItem {
+  const tags = Array.isArray(row.tags) ? row.tags.map(String).filter(Boolean) : [];
+  const priceNum =
+    row.numeric_price !== null && row.numeric_price !== undefined
+      ? Number(row.numeric_price)
+      : row.numericPrice !== null && row.numericPrice !== undefined
+        ? Number(row.numericPrice)
+        : null;
+
+  return {
+    id: String(row.id || ''),
+    title: String(row.title || ''),
+    category: String(row.category || 'general'),
+    merchantName: String(row.merchant_name ?? row.merchantName ?? ''),
+    description: String(row.description ?? ''),
+    badgeText: (row.badge_text ?? row.badgeText ?? null) as string | null,
+    priceLabel: (row.price_label ?? row.priceLabel ?? null) as string | null,
+    numericPrice: Number.isFinite(priceNum as number) ? (priceNum as number) : null,
+    currency: String(row.currency || 'INR'),
+    imageUrl: (row.image_url ?? row.imageUrl ?? null) as string | null,
+    destinationUrl: String(row.destination_url ?? row.destinationUrl ?? row.affiliate_url ?? '#'),
+    couponCode: (row.coupon_code ?? row.couponCode ?? null) as string | null,
+    tags,
+    isFeatured: Boolean(row.is_featured ?? row.isFeatured ?? false),
+    isActive: (row.is_active ?? row.isActive ?? true) !== false,
+    sortOrder: Number(row.sort_order ?? row.sortOrder ?? 0),
+    clickCount: Number(row.click_count ?? row.clickCount ?? 0),
+    createdAt: String(row.created_at ?? row.createdAt ?? '2026-12-20T00:00:00.000Z'),
+    updatedAt: String(row.updated_at ?? row.updatedAt ?? '2026-12-20T00:00:00.000Z'),
+  };
 }
 
 export default async function AffiliatePicksPage({ params }: LocalePageProps) {

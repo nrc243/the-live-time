@@ -71,7 +71,8 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'credit-cards', label: 'Credit Cards', href: '/credit-cards', enabled: true },
-  // { id: 'banking', label: 'Banking', href: '/banking', enabled: true },
+  { id: 'banking', label: 'Banking', href: '/banking', enabled: true },
+  { id: 'articles', label: 'Articles', href: '/articles', enabled: true },
   // {
   //   id: 'points-miles',
   //   label: 'Points & Miles',
@@ -94,7 +95,7 @@ const NAV_ITEMS: NavItem[] = [
   //   ],
   // },
   // { id: 'attractions', label: 'Attractions & Places', href: '/attractions', enabled: true },
-  // { id: 'affiliate-picks', label: 'Affiliate Picks', href: '/affiliate-picks', enabled: true },
+  { id: 'affiliate-picks', label: 'Affiliate Picks', href: '/affiliate-picks', enabled: true },
 ];
 
 const LOCALES = [
