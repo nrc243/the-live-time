@@ -20,10 +20,55 @@ function resolveSupabaseConfig(): { url: string; key: string } | null {
   return url && key ? { url, key } : null;
 }
 
+
+function toAviationArticleItem(
+  row: ArticleSnapshotRow & Record<string, unknown>
+): AviationArticleItem {
+  const rawTags = row.tags;
+  const tags = Array.isArray(rawTags) ? rawTags.map(String).filter(Boolean) : [];
+  const bodyText = String(row.content ?? row.body ?? row.summary ?? row.excerpt ?? '');
+  const wordCount = bodyText.trim() ? bodyText.trim().split(/\s+/).length : 0;
+  const readTimeMinutes =
+    typeof row.readTimeMinutes === 'number'
+      ? row.readTimeMinutes
+      : typeof row.read_time_minutes === 'number'
+        ? row.read_time_minutes
+        : Math.max(1, Math.ceil(wordCount / 200));
+
+  return {
+    id: String(row.id ?? row.slug ?? ''),
+    slug: String(row.slug ?? ''),
+    title: String(row.title ?? ''),
+    excerpt: String(row.excerpt ?? row.summary ?? ''),
+    summary: String(row.summary ?? row.excerpt ?? ''),
+    content: bodyText,
+    coverImageUrl: String(
+      row.cover_image_url ?? row.coverImageUrl ?? ''
+    ),
+    category: String(row.category ?? 'Guides'),
+    authorName: String(
+      row.author_name ?? row.authorName ?? 'The Live Time Editorial'
+    ),
+    readTimeMinutes,
+    tags,
+    isFeatured: Boolean(row.is_featured ?? row.isFeatured ?? false),
+    isPublished: (row.is_published ?? row.isPublished ?? true) !== false,
+    publishedAt: String(
+      row.published_at ?? row.publishedAt ?? row.created_at ?? '2026-12-20T00:00:00.000Z'
+    ),
+    createdAt: String(
+      row.created_at ?? row.createdAt ?? row.published_at ?? '2026-12-20T00:00:00.000Z'
+    ),
+    updatedAt: String(
+      row.updated_at ?? row.updatedAt ?? row.published_at ?? '2026-12-20T00:00:00.000Z'
+    ),
+  } as AviationArticleItem;
+}
+
 async function getArticleBySlug(slug: string): Promise<AviationArticleItem | null> {
   const snapshotHit = await getPublicArticleBySlug(slug);
   if (snapshotHit) {
-    return snapshotHit as unknown as ArticleRow;
+    return toAviationArticleItem(snapshotHit as ArticleSnapshotRow & Record<string, unknown>);
   }
 
   const cfg = resolveSupabaseConfig();
