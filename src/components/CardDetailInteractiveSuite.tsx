@@ -365,7 +365,7 @@ export function MobileStickyApplyBar({ card }: { card: CreditCardItem }) {
   const applyHref =
     card.affiliateUrl?.trim() ||
     card.officialUrl?.trim() ||
-    `/go/card/${card.id}`;
+    '#';
 
   const feeText =
     card.isLifetimeFree || Number(card.annualFee || 0) === 0

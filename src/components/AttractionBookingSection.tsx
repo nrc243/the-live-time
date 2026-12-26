@@ -60,7 +60,7 @@ function resolveDirectBookingHref(offerId: string | null | undefined): string | 
   const trimmed = offerId.trim();
   if (!trimmed || trimmed.startsWith('sa-info-offer-')) return null;
   if (UUID_RE.test(trimmed)) {
-    return `/go/${encodeURIComponent(trimmed)}`;
+    return null;
   }
   try {
     const parsed = new URL(trimmed);

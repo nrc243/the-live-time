@@ -648,7 +648,7 @@ export function BankingExplorer({
                       </Link>
 
                       <a
-                        href={`/go/bank/${bank.id}`}
+                        href={bank.affiliateUrl?.trim() || bank.websiteUrl?.trim() || '#'}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
                         className="tlt-cta-btn inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs"

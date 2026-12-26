@@ -123,7 +123,7 @@ export default async function BankDetailPage({
 
             <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col">
               <a
-                href={`/go/bank/${bank.id}`}
+                href={bank.affiliateUrl?.trim() || bank.websiteUrl?.trim() || '#'}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-emerald-700"
@@ -223,7 +223,7 @@ export default async function BankDetailPage({
 
           <div className="mt-5">
             <a
-              href={`/go/bank/${bank.id}`}
+              href={bank.affiliateUrl?.trim() || bank.websiteUrl?.trim() || '#'}
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 sm:text-sm"
@@ -267,7 +267,7 @@ export default async function BankDetailPage({
 
                   <div className="mt-3 pt-2">
                     <a
-                      href={prod.applyUrl || `/go/bank/${bank.id}`}
+                      href={prod.applyUrl || bank.affiliateUrl?.trim() || bank.websiteUrl?.trim() || '#'}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                       className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline"

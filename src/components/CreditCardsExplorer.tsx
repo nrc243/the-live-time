@@ -751,7 +751,7 @@ export function CreditCardsExplorer({
                 const applyHref =
                   card.affiliateUrl?.trim() ||
                   card.officialUrl?.trim() ||
-                  `/go/card/${card.id}`;
+                  '#';
                 const viewsCount = detailClicks[`card:${card.id}`] ?? 0;
 
                 return (

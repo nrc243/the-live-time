@@ -125,7 +125,7 @@ function CategoryFallbackIcon({
 
 function getBookingHref(deal: PartnerDealItem, attractionSlug: string): string {
   if (deal.offerId) {
-    return `/go/${encodeURIComponent(deal.offerId)}?attraction=${encodeURIComponent(attractionSlug)}`;
+    return '#ota-comparison';
   }
   return `/attractions/${encodeURIComponent(attractionSlug)}`;
 }

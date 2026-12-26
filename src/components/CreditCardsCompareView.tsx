@@ -164,7 +164,7 @@ export function CreditCardsCompareView({
               const applyHref =
                 card.affiliateUrl?.trim() ||
                 card.officialUrl?.trim() ||
-                `/go/card/${card.id}`;
+                '#';
 
               return (
                 <div

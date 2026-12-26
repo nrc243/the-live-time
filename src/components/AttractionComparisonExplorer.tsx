@@ -157,7 +157,7 @@ function getBookingHref(deal: PartnerDealItem, attractionSlug?: string): string 
     const qs = attractionSlug
       ? `?attraction=${encodeURIComponent(attractionSlug)}`
       : '';
-    return `/go/${encodeURIComponent(deal.offerId)}${qs}`;
+    return '#ota-comparison';
   }
   return attractionSlug ? '/en/attractions' : '/attractions';
 }

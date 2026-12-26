@@ -1,58 +1,9 @@
-﻿import { unstable_cache } from 'next/cache';
-import landingSnapshot from '@/data/landing-snapshot.json';
+﻿import listSnapshot from '@/data/credit-cards-list.json';
+import fullSnapshot from '@/data/credit-cards-full.json';
 import type {
   CardComplimentaryDetail,
   CreditCardItem,
 } from '@/lib/credit-card-types';
-
-const CREDIT_CARD_COLUMNS = [
-  'id',
-  'name',
-  'slug',
-  'issuer_bank',
-  'card_network',
-  'card_category',
-  'best_used_for',
-  'short_description',
-  'use_cases',
-  'complimentary_benefits',
-  'joining_fee',
-  'annual_fee',
-  'annual_fee_with_gst',
-  'fee_waiver_spend',
-  'fee_waiver_label',
-  'is_lifetime_free',
-  'forex_markup',
-  'fee_offset_spend',
-  'fee_offset_explanation',
-  'reward_unit_name',
-  'point_value_inr',
-  'base_spend_unit',
-  'base_points_per_unit',
-  'base_earn_label',
-  'accelerated_spend_unit',
-  'accelerated_points_per_unit',
-  'accelerated_earn_label',
-  'fast_track_ways',
-  'key_features',
-  'complimentary_details',
-  'redemption_options',
-  'transfer_partners',
-  'exclusions_notes',
-  'rating',
-  'image_url',
-  'official_url',
-  'affiliate_url',
-  'click_count',
-  'is_featured',
-  'is_hero_featured',
-  'hero_badge',
-  'is_active',
-  'sort_order',
-  'last_verified_at',
-  'created_at',
-  'updated_at',
-].join(',');
 
 export function resolveCardsSupabaseConfig(): { url: string; key: string } {
   const explicit =
@@ -80,6 +31,7 @@ export function resolveCardsSupabaseConfig(): { url: string; key: string } {
 
   return { url, key };
 }
+
 
 function toStringArray(val: unknown): string[] {
   return Array.isArray(val) ? val.map(String).filter(Boolean) : [];
@@ -257,120 +209,41 @@ export function mapCreditCardRow(r: Record<string, unknown>): CreditCardItem {
     isActive: r.is_active !== false,
     sortOrder: Number(r.sort_order || 0),
     lastVerifiedAt: String(
-      r.last_verified_at || r.updated_at || new Date().toISOString()
+      r.last_verified_at || r.updated_at || '2026-12-20T00:00:00.000Z'
     ),
-    createdAt: String(r.created_at || new Date().toISOString()),
-    updatedAt: String(r.updated_at || new Date().toISOString()),
+    createdAt: String(r.created_at || '2026-12-20T00:00:00.000Z'),
+    updatedAt: String(r.updated_at || '2026-12-20T00:00:00.000Z'),
   };
 }
 
-const memoryCache = new Map<string, { expiresAt: number; data: unknown }>();
-const inFlight = new Map<string, Promise<unknown>>();
-const TTL_MS = 15 * 60 * 1000;
+let cachedListCards: CreditCardItem[] | null = null;
+let cachedFullBySlug: Map<string, CreditCardItem> | null = null;
+let cachedFullById: Map<string, CreditCardItem> | null = null;
 
-function getSnapshotFallbackCards(): CreditCardItem[] {
-  const raw = Array.isArray(landingSnapshot?.creditCards)
-    ? (landingSnapshot.creditCards as Array<Record<string, unknown>>)
+function ensureFullIndexes() {
+  if (cachedFullBySlug && cachedFullById) return;
+  const bySlug = new Map<string, CreditCardItem>();
+  const byId = new Map<string, CreditCardItem>();
+  const rows = Array.isArray(fullSnapshot)
+    ? (fullSnapshot as Array<Record<string, unknown>>)
     : [];
-  return raw.map((c) =>
-    mapCreditCardRow({
-      id: c.id,
-      name: c.name,
-      slug: c.slug,
-      issuer_bank: c.issuerBank,
-      card_network: c.cardNetwork,
-      card_category: c.cardCategory,
-      best_used_for: c.bestUsedFor,
-      short_description: c.shortDescription,
-      complimentary_benefits: c.complimentaryBenefits,
-      annual_fee: c.annualFee,
-      is_lifetime_free: c.isLifetimeFree,
-      base_earn_label: c.baseEarnLabel,
-      accelerated_earn_label: c.acceleratedEarnLabel,
-      image_url: c.imageUrl,
-      official_url: c.officialUrl,
-      affiliate_url: c.affiliateUrl,
-      is_featured: c.isFeatured,
-      is_hero_featured: c.isHeroFeatured,
-      hero_badge: c.heroBadge,
-      sort_order: c.sortOrder,
-      is_active: true,
-    })
-  );
-}
-
-async function cachedSupabaseJson<T>(
-  url: string,
-  headers: HeadersInit
-): Promise<T> {
-  const now = Date.now();
-  const hit = memoryCache.get(url);
-  if (hit && hit.expiresAt > now) {
-    return hit.data as T;
+  for (const row of rows) {
+    const item = mapCreditCardRow(row);
+    if (item.slug) bySlug.set(item.slug, item);
+    if (item.id) byId.set(item.id, item);
   }
-
-  const existing = inFlight.get(url);
-  if (existing) {
-    return existing as Promise<T>;
-  }
-
-  const task = (async () => {
-    try {
-      const res = await fetch(url, {
-        headers,
-        cache: 'no-store',
-        signal: AbortSignal.timeout(5000),
-      });
-
-      if (!res.ok) {
-        throw new Error(`Supabase error ${res.status}`);
-      }
-
-      const data = (await res.json()) as T;
-      memoryCache.set(url, { expiresAt: Date.now() + TTL_MS, data });
-      return data;
-    } catch (err) {
-      if (hit) {
-        return hit.data as T;
-      }
-      throw err;
-    } finally {
-      inFlight.delete(url);
-    }
-  })();
-
-  inFlight.set(url, task);
-  return task;
+  cachedFullBySlug = bySlug;
+  cachedFullById = byId;
 }
-
-const getPublicCreditCardsCached = unstable_cache(
-  async (): Promise<CreditCardItem[]> => {
-    const { url, key } = resolveCardsSupabaseConfig();
-    const endpoint = `${url}/rest/v1/credit_cards?is_active=eq.true&select=${CREDIT_CARD_COLUMNS}&order=is_featured.desc,sort_order.asc,name.asc`;
-    const headers: HeadersInit = {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      Range: '0-499',
-    };
-
-    const data =
-      await cachedSupabaseJson<Array<Record<string, unknown>>>(
-        endpoint,
-        headers
-      );
-    return Array.isArray(data) ? data.map(mapCreditCardRow) : [];
-  },
-  ['credit-cards-public-list-v2'],
-  { revalidate: 3600, tags: ['credit-cards'] }
-);
 
 export async function getPublicCreditCards(): Promise<CreditCardItem[]> {
-  try {
-    const cards = await getPublicCreditCardsCached();
-    return cards.length > 0 ? cards : getSnapshotFallbackCards();
-  } catch {
-    return getSnapshotFallbackCards();
+  if (!cachedListCards) {
+    const rows = Array.isArray(listSnapshot)
+      ? (listSnapshot as Array<Record<string, unknown>>)
+      : [];
+    cachedListCards = rows.map(mapCreditCardRow);
   }
+  return cachedListCards;
 }
 
 export async function getCreditCardSearchIndex() {
@@ -384,40 +257,20 @@ export async function getCreditCardSearchIndex() {
   }));
 }
 
-const getPublicCreditCardBySlugCached = unstable_cache(
-  async (cleanSlug: string): Promise<CreditCardItem | null> => {
-    const { url, key } = resolveCardsSupabaseConfig();
-    const endpoint = `${url}/rest/v1/credit_cards?slug=eq.${encodeURIComponent(cleanSlug)}&is_active=eq.true&select=${CREDIT_CARD_COLUMNS}&limit=1`;
-    const headers: HeadersInit = {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-    };
-
-    const rows =
-      await cachedSupabaseJson<Array<Record<string, unknown>>>(
-        endpoint,
-        headers
-      );
-    return rows[0] ? mapCreditCardRow(rows[0]) : null;
-  },
-  ['credit-cards-by-slug-v2'],
-  { revalidate: 3600, tags: ['credit-cards'] }
-);
-
 export async function getPublicCreditCardBySlug(
   slug: string
 ): Promise<CreditCardItem | null> {
   const cleanSlug = slug.trim();
   if (!cleanSlug) return null;
+  ensureFullIndexes();
+  return cachedFullBySlug?.get(cleanSlug) ?? null;
+}
 
-  try {
-    const card = await getPublicCreditCardBySlugCached(cleanSlug);
-    if (card) return card;
-  } catch {
-    // Fall through to local snapshot fallback on HTTP 402 or network timeout
-  }
-
-  return (
-    getSnapshotFallbackCards().find((c) => c.slug === cleanSlug) ?? null
-  );
+export async function getPublicCreditCardById(
+  id: string
+): Promise<CreditCardItem | null> {
+  const cleanId = id.trim();
+  if (!cleanId) return null;
+  ensureFullIndexes();
+  return cachedFullById?.get(cleanId) ?? null;
 }

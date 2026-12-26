@@ -4,6 +4,8 @@ import { ArrowUpRight } from 'lucide-react';
 
 interface ApplyCardButtonProps {
   cardId: string;
+  affiliateUrl?: string | null;
+  officialUrl?: string | null;
   label?: string;
   className?: string;
 }
@@ -22,10 +24,12 @@ export function trackCardApplyClick(cardId: string) {
 
 export function ApplyCardButton({
   cardId,
+  affiliateUrl,
+  officialUrl,
   label = 'Apply on Official Partner Portal',
   className = 'inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-blue-700 dark:text-indigo-300',
 }: ApplyCardButtonProps) {
-  const href = `/go/card/${cardId}`;
+  const href = affiliateUrl?.trim() || officialUrl?.trim() || '#';
 
   return (
     <a

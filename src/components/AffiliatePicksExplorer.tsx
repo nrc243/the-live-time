@@ -339,7 +339,7 @@ export function AffiliatePicksExplorer({
             <div className="flex items-center gap-2">
               <DetailVoteButtons entityType='affiliate-pick' slug={pick.id} compact />
               <a
-                href={`/go/pick/${pick.id}`}
+                href={(pick as { destinationUrl?: string; affiliateUrl?: string }).destinationUrl?.trim() || (pick as { affiliateUrl?: string }).affiliateUrl?.trim() || '#'}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 onClick={() => handleTrackClick(pick.id)}

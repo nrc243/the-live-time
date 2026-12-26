@@ -338,7 +338,7 @@ export function LandingClient({
                     </span>
                   ) : (
                     <a
-                      href={`/go/${deal.offerId}`}
+                      href='#featured-attractions'
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-600"

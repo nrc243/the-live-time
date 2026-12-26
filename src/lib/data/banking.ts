@@ -1,44 +1,8 @@
-﻿import { unstable_cache } from 'next/cache';
+﻿import bankingSnapshot from '@/data/banking-institutions.json';
 import type {
   BankProductItem,
   BankingInstitutionItem,
 } from '@/lib/banking-types';
-
-const BANKING_COLUMNS = [
-  'id',
-  'name',
-  'slug',
-  'bank_category',
-  'is_scheduled',
-  'is_digital_only',
-  'is_zero_balance',
-  'head_office',
-  'approx_customers',
-  'branches_count',
-  'branches_display',
-  'founded_year',
-  'rating',
-  'interest_rate_max',
-  'interest_rate_label',
-  'min_balance_amount',
-  'min_balance_label',
-  'hero_product_name',
-  'hero_product_summary',
-  'hero_product_perks',
-  'products_offered',
-  'key_highlights',
-  'bank_trivia',
-  'logo_url',
-  'website_url',
-  'affiliate_url',
-  'badge_text',
-  'click_count',
-  'is_featured',
-  'is_active',
-  'sort_order',
-  'created_at',
-  'updated_at',
-].join(',');
 
 export function resolveBankingSupabaseConfig(): { url: string; key: string } {
   const explicit =
@@ -129,86 +93,36 @@ export function mapBankingRow(
     isFeatured: Boolean(r.is_featured),
     isActive: r.is_active !== false,
     sortOrder: Number(r.sort_order || 0),
-    createdAt: String(r.created_at || new Date().toISOString()),
-    updatedAt: String(r.updated_at || new Date().toISOString()),
+    createdAt: String(r.created_at || '2026-12-20T00:00:00.000Z'),
+    updatedAt: String(r.updated_at || '2026-12-20T00:00:00.000Z'),
   };
 }
 
-const memoryCache = new Map<
-  string,
-  { expiresAt: number; data: BankingInstitutionItem[] }
->();
-const inFlight = new Map<string, Promise<BankingInstitutionItem[]>>();
-const TTL_MS = 15 * 60 * 1000;
+let cachedBanks: BankingInstitutionItem[] | null = null;
+let cachedBanksBySlug: Map<string, BankingInstitutionItem> | null = null;
 
-async function fetchBankingList(
-  endpoint: string,
-  headers: HeadersInit
-): Promise<BankingInstitutionItem[]> {
-  const now = Date.now();
-  const hit = memoryCache.get(endpoint);
-  if (hit && hit.expiresAt > now) {
-    return hit.data;
+function ensureBanksCache() {
+  if (cachedBanks && cachedBanksBySlug) return;
+  const rows = Array.isArray(bankingSnapshot)
+    ? (bankingSnapshot as Array<Record<string, unknown>>)
+    : [];
+  const mapped = rows.map(mapBankingRow).sort(
+    (a, b) =>
+      Number(b.isFeatured) - Number(a.isFeatured) ||
+      a.sortOrder - b.sortOrder ||
+      a.name.localeCompare(b.name)
+  );
+  const bySlug = new Map<string, BankingInstitutionItem>();
+  for (const bank of mapped) {
+    if (bank.slug) bySlug.set(bank.slug, bank);
   }
-
-  const existing = inFlight.get(endpoint);
-  if (existing) {
-    return existing;
-  }
-
-  const task = (async () => {
-    try {
-      const res = await fetch(endpoint, {
-        headers,
-        cache: 'no-store',
-        signal: AbortSignal.timeout(5000),
-      });
-      if (!res.ok) {
-        throw new Error(`Supabase banking error ${res.status}`);
-      }
-      const raw = await res.json();
-      const mapped = Array.isArray(raw)
-        ? (raw as Array<Record<string, unknown>>).map(mapBankingRow)
-        : [];
-      memoryCache.set(endpoint, {
-        expiresAt: Date.now() + TTL_MS,
-        data: mapped,
-      });
-      return mapped;
-    } catch (err) {
-      if (hit) {
-        return hit.data;
-      }
-      throw err;
-    } finally {
-      inFlight.delete(endpoint);
-    }
-  })();
-
-  inFlight.set(endpoint, task);
-  return task;
+  cachedBanks = mapped;
+  cachedBanksBySlug = bySlug;
 }
 
-const getPublicBanksCached = unstable_cache(
-  async (): Promise<BankingInstitutionItem[]> => {
-    const { url, key } = resolveBankingSupabaseConfig();
-    const endpoint = `${url}/rest/v1/banking_institutions?is_active=eq.true&select=${BANKING_COLUMNS}&order=is_featured.desc,sort_order.asc,name.asc`;
-    return fetchBankingList(endpoint, {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      Range: '0-499',
-    });
-  },
-  ['banking-public-list-v2'],
-  { revalidate: 3600, tags: ['banking-institutions'] }
-);
-
 export async function getPublicBanks(): Promise<BankingInstitutionItem[]> {
-  try {
-    return await getPublicBanksCached();
-  } catch {
-    return [];
-  }
+  ensureBanksCache();
+  return cachedBanks ?? [];
 }
 
 export async function getPublicBankBySlug(
@@ -216,6 +130,6 @@ export async function getPublicBankBySlug(
 ): Promise<BankingInstitutionItem | null> {
   const cleanSlug = slug.trim();
   if (!cleanSlug) return null;
-  const banks = await getPublicBanks();
-  return banks.find((b) => b.slug === cleanSlug) ?? null;
+  ensureBanksCache();
+  return cachedBanksBySlug?.get(cleanSlug) ?? null;
 }
