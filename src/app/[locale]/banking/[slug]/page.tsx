@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import { getPublicBankBySlug, getPublicBanks } from '@/lib/data/banking';
 import { BankBrandBanner } from '@/components/BankingExplorer';
-import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 
 export async function generateMetadata({
   params,
@@ -69,7 +68,6 @@ export default async function BankDetailPage({
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
-            <DetailVoteButtons entityType="banking" slug={slug} compact />
           </div>
         </div>
 

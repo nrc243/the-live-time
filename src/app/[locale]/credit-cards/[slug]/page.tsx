@@ -19,9 +19,7 @@ import {
   getPublicCreditCardBySlug,
   getPublicCreditCards,
 } from '@/lib/data/credit-cards';
-import { CreditCardVisual } from '@/components/CreditCardVisual';
-import { DetailVoteButtons } from '@/components/DetailVoteButtons';
-import { ApplyCardButton } from '@/components/ApplyCardButton';
+import { CreditCardVisual } from '@/components/CreditCardVisual';import { ApplyCardButton } from '@/components/ApplyCardButton';
 import {
   BreakEvenGaugePanel,
   MobileStickyApplyBar,
@@ -140,9 +138,7 @@ export default async function CreditCardDetailPage({
             <span>Back to Credit Cards</span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <DetailVoteButtons entityType="credit-card" slug={slug} compact />
-          </div>
+          <div className="flex flex-wrap items-center gap-2">          </div>
         </div>
 
         {/* Hero Card + Fee-Recovery & Break-Even Gauge */}

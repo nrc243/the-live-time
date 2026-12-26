@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { getPublicArticleBySlug, type ArticleSnapshotRow } from '@/lib/data/articles';
 import Link from 'next/link';
 import type { AviationArticleItem } from '@/lib/aviation-types';
-import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 
 export const revalidate = 300;
 
@@ -217,7 +216,6 @@ export default async function ArticleDetailPage({
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
-            <DetailVoteButtons entityType="article" slug={slug} compact />
           </div>
         </div>
 

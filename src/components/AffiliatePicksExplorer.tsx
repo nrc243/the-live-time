@@ -26,7 +26,6 @@ import {
   getCategoryLabel,
   type AffiliatePickItem,
 } from '@/lib/affiliate-categories';
-import { DetailVoteButtons } from '@/components/DetailVoteButtons';
 
 type SortOption =
   | 'popular'
@@ -337,7 +336,6 @@ export function AffiliatePicksExplorer({
             </div>
 
             <div className="flex items-center gap-2">
-              <DetailVoteButtons entityType='affiliate-pick' slug={pick.id} compact />
               <a
                 href={(pick as { destinationUrl?: string; affiliateUrl?: string }).destinationUrl?.trim() || (pick as { affiliateUrl?: string }).affiliateUrl?.trim() || '#'}
                 target="_blank"
