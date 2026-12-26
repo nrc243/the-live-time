@@ -1,5 +1,6 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import type { Metadata } from 'next';
+import { getPublicArticles } from '@/lib/data/articles';
 
 export const revalidate = 300;
 
@@ -23,54 +24,26 @@ interface PublicArticleRow {
   created_at: string | null;
 }
 
-async function getPublishedArticles(): Promise<PublicArticleRow[]> {
-  const baseUrl = (
-    process.env.SUPABASE_URL ||
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    ''
-  )
-    .replace(/\/+$/, '')
-    .replace(/\/rest\/v1$/i, '');
-
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_SECRET_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    '';
-
-  if (!baseUrl || !key) return [];
-
-  const query = new URLSearchParams({
-    select:
-      'id,title,slug,excerpt,summary,cover_image_url,category,author_name,is_featured,published_at,created_at',
-    is_published: 'eq.true',
-    order: 'is_featured.desc,created_at.desc',
-  });
-
-  try {
-    const res = await fetch(`${baseUrl}/rest/v1/articles?${query.toString()}`, {
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-      },
-      signal: AbortSignal.timeout(5000),
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
-}
-
 export default async function ArticlesIndexPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const articles = await getPublishedArticles();
+  const rawArticles = await getPublicArticles();
+  const articles: PublicArticleRow[] = rawArticles.map((row, idx) => ({
+    id: String(row.id || row.slug || idx),
+    title: String(row.title || ''),
+    slug: String(row.slug || ''),
+    excerpt: row.excerpt ?? null,
+    summary: row.summary ?? null,
+    cover_image_url: row.cover_image_url ?? null,
+    category: row.category ?? null,
+    author_name: row.author_name ?? null,
+    is_featured: row.is_featured ?? null,
+    published_at: row.published_at ?? null,
+    created_at: row.created_at ?? null,
+  }));
 
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-4 py-8 text-[#0F172A] dark:text-[#F8FAFC] sm:px-6 lg:px-8">
