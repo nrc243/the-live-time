@@ -42,7 +42,24 @@ export function middleware(request: NextRequest) {
   if (pathname.startsWith('/login')) {
     return NextResponse.next();
   }
-
+  // Example guard to place before locale rewriting in src/middleware.ts
+  const seg = pathname.split('/').filter(Boolean)[0];
+  if (seg && seg !== 'en' && /^(hi|gu|mr|ta|te|bn|fr|de|es|ja|zh)$/i.test(seg)) {
+    const rest = pathname.slice(seg.length + 1);
+    const url = request.nextUrl.clone();
+    url.pathname = `/en${rest || ''}`;
+    return NextResponse.redirect(url, 308);
+  }
+  const REMOVED_LOCALES = new Set([
+    'zh', 'hi', 'es', 'ar', 'ru', 'vi', 'ja', 'ta', 'mr',
+  ]);
+  const segments = pathname.split('/').filter(Boolean);
+  if (segments[0] && REMOVED_LOCALES.has(segments[0].toLowerCase())) {
+    const rest = segments.slice(1).join('/');
+    const url = request.nextUrl.clone();
+    url.pathname = rest ? `/en/${rest}` : '/en';
+    return NextResponse.redirect(url, 308);
+  }
   return intlMiddleware(request);
 }
 
