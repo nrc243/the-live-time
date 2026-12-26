@@ -1,6 +1,7 @@
 import sanitizeHtml from 'sanitize-html';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { getPublicArticleBySlug, type ArticleSnapshotRow } from '@/lib/data/articles';
 import Link from 'next/link';
 import type { AviationArticleItem } from '@/lib/aviation-types';
 import { DetailVoteButtons } from '@/components/DetailVoteButtons';
@@ -20,6 +21,11 @@ function resolveSupabaseConfig(): { url: string; key: string } | null {
 }
 
 async function getArticleBySlug(slug: string): Promise<AviationArticleItem | null> {
+  const snapshotHit = await getPublicArticleBySlug(slug);
+  if (snapshotHit) {
+    return snapshotHit as unknown as ArticleRow;
+  }
+
   const cfg = resolveSupabaseConfig();
   if (!cfg) return null;
 
